@@ -16,9 +16,17 @@ export async function ue(command, args=[]) {
   return runLogged('doctor',dotnet,[ubt,'-Mode=ValidatePlatforms','-Platforms=Win64'],{cwd:path.join(e,'Engine/Source')});
  }
  if(!await exists(project)) throw Error('Missing '+project+'; implement feat-001 first');
- if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE','-MaxParallelActions=4'],{cwd:path.join(e,'Engine/Source')});
+ if(command==='build' && c.msvcRoot) {
+  const sdkRoot=path.join(root,'.harness/sdk');
+  const link=path.join(sdkRoot,'HostWin64/Win64/VS2022',path.basename(c.msvcRoot));
+  await fs.mkdir(path.dirname(link),{recursive:true});
+  if(!await exists(link)) await fs.symlink(c.msvcRoot,link,'junction');
+  process.env.UE_SDKS_ROOT=sdkRoot;
+ }
+ if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE','-MaxParallelActions=4','-NoUBA'],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ if(command==='create-level') return runLogged('create-level',path.join(e,'Engine/Binaries/Win64/UnrealEditor-Cmd.exe'),[project,'-run=pythonscript','-script='+path.join(root,'scripts/create_level.py'),'-AllowCommandletRendering','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
  if(command==='launch') {
-  const child=spawn(editor,[project,...args],{cwd:root,windowsHide:true,detached:true,stdio:'ignore'});
+  const child=spawn(editor,[project,'-ddc=InstalledNoZenLocalFallback',...args],{cwd:root,windowsHide:true,detached:true,stdio:'ignore'});
   await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject)});
   child.unref(); console.log('Editor PID '+child.pid);return;
  }
@@ -27,7 +35,7 @@ export async function ue(command, args=[]) {
   if(!filter?.startsWith('JFA.')) throw Error('Filter must start with JFA.');
   const report=path.join(root,'.harness/reports',Date.now()+'-'+filter.replaceAll('.','-'));
   await fs.mkdir(report,{recursive:true});
-  const result=await runLogged('test',editor,[project,'-unattended','-nop4','-nosplash','-nosound','-d3d12','-RenderOffscreen','-NoLiveCoding','-stdout','-FullStdOutLogOutput','-ExecCmds=Automation RunTests '+filter,'-TestExit=Automation Test Queue Empty','-ReportExportPath='+report,'-log='+path.join(report,'UE.log')],{timeoutMs:1200000});
+  const result=await runLogged('test',editor,[project,'-ddc=InstalledNoZenLocalFallback','-unattended','-nop4','-nosplash','-nosound','-d3d12','-RenderOffscreen','-NoLiveCoding','-stdout','-FullStdOutLogOutput','-ExecCmds=Automation RunTests '+filter,'-TestExit=Automation Test Queue Empty','-ReportExportPath='+report,'-abslog='+path.join(report,'UE.log')],{timeoutMs:1200000});
   const count=validateAutomation(await readJson(path.join(report,'index.json')),filter===c.testPrefix?c.requiredTestGroups:[filter]);
   const log=await fs.readFile(path.join(report,'UE.log'),'utf8');
   if(/LogRHI.*NullRHI|Using Null RHI/i.test(log)||! /LogD3D12RHI/.test(log)) throw Error('Real D3D12 RHI evidence missing');

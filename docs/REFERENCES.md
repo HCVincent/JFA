@@ -18,3 +18,5 @@
 
 ## 来源区分
 新增源码、选取的教程资产和 UE 自带资产分别注明；Git 不导入整份参考工程。初始 harness 未复制教程资产，未声称已运行其蓝图。
+
+2026-09-22 intake: inspected the reference Content layout (BP_01–04 and Niagara_01–04, ping-pong RT buffers and distance/outline debug materials) and License.txt. No reference assets or source copied. All JFA project code and generated assets are authored here.

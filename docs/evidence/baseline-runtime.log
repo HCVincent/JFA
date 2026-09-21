@@ -1,0 +1,94 @@
+LogWindows: Error: Visual C++ redistributable version 14.44.35211.0 is outdated.
+[2026.09.21-16.10.45:962][  0]LogConsoleManager: Warning: Setting the console variable 'r.Lumen.DiffuseIndirect.Allow' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '0'
+[2026.09.21-16.10.45:962][  0]LogConsoleManager: Warning: Setting the console variable 'r.Lumen.Reflections.Allow' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '0'
+[2026.09.21-16.10.46:487][  0]LogRHI: Using Forced RHI: D3D12
+[2026.09.21-16.10.46:487][  0]LogRHI: Using Highest Feature Level of D3D12: SM6
+[2026.09.21-16.10.46:487][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.09.21-16.10.46:489][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.09.21-16.10.46:490][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM6 is supported by your system.
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 4060 Ti (VendorId: 10de, DeviceId: 2803, SubSysId: 28051ed3, Revision: 00a1
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI:   Adapter has 16107MB of dedicated video memory, 0MB of dedicated system memory, and 32622MB of shared system memory, 2 output[s], TileBased:false UMA:false CacheCoherentUMA:false GPU Upload Heaps:false
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI:   Driver Version: 591.74 (internal:32.0.15.9174, unified:591.74)
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI:      Driver Date: 12-30-2025
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.2, binding tier 3, wave ops supported, atomic64 unsupported
+[2026.09.21-16.10.46:733][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 32622MB of shared system memory, 0 output[s], TileBased:false UMA:true CacheCoherentUMA:true GPU Upload Heaps:false
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI:   D3D10Warp Version: 10.0.19041.546
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI: Found D3D12 adapter 2: NVIDIA GeForce RTX 4060 Ti (VendorId: 10de, DeviceId: 2803, SubSysId: 28051ed3, Revision: 00a1
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI:   Max supported Feature Level 12_2, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI:   Adapter has 16107MB of dedicated video memory, 0MB of dedicated system memory, and 32622MB of shared system memory, 0 output[s], TileBased:false UMA:false CacheCoherentUMA:false GPU Upload Heaps:false
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI:   Driver Version: 591.74 (internal:32.0.15.9174, unified:591.74)
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI:      Driver Date: 12-30-2025
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.09.21-16.10.46:734][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.09.21-16.10.46:734][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.
+[2026.09.21-16.10.46:758][  0]LogD3D12RHI: Integrated GPU (iGPU): false
+[2026.09.21-16.10.46:758][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.09.21-16.10.46:764][  0]LogD3D12RHI: NVIDIA Architecture=400
+[2026.09.21-16.10.46:764][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary:
+[2026.09.21-16.10.46:764][  0]LogRHI: RHI Adapter Info:
+[2026.09.21-16.10.46:764][  0]LogRHI:             Name: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-16.10.46:764][  0]LogRHI:   Driver Version: 591.74 (internal:32.0.15.9174, unified:591.74)
+[2026.09.21-16.10.46:764][  0]LogRHI:      Driver Date: 12-30-2025
+[2026.09.21-16.10.46:765][  0]LogRHI: Performing driver check for denylisted drivers.
+[2026.09.21-16.10.46:765][  0]LogD3D12RHI:     GPU DeviceId: 0x2803 (for the marketing name, search the web for "GPU Device Id")
+[2026.09.21-16.10.46:765][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.09.21-16.10.46:846][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Bindless is supported. MaxNonSamplerDescriptors: 1000000, MaxSamplerDescriptors: 2048
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Stencil ref from pixel shader is not supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Raster order views are supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=32 max=32).
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI:      Legacy Barriers Present in Build: Yes
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI:    Enhanced Barriers Present in Build: Yes
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI:      Enhanced Barriers Driver Support: Yes
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Preferred Barrier Implementation Type: Legacy
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI:         Chosen Barrier Implementation: D3D12LegacyBarriers
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: D3D12 ray tracing tier 1.1 and bindless resources are supported.
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Mesh shader tier 1.0 is supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: AtomicInt64OnGroupShared is supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.09.21-16.10.46:894][  0]LogD3D12RHI: Work Graphs are supported
+[2026.09.21-16.10.46:895][  0]LogD3D12RHI: Bindless is enabled (Configuration=RayTracing). Initializing allocators with 32768 Resource and 2048 Sampler descriptors
+[2026.09.21-16.10.46:963][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00000260C1E8E400)
+[2026.09.21-16.10.46:963][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00000260C1E8E6C0)
+[2026.09.21-16.10.46:963][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00000260C1E8E980)
+[2026.09.21-16.10.46:964][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.09.21-16.10.46:964][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: NVIDIA Shader Execution Reordering interface supported!
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: NVIDIA Ray Tracing Cluster Operations supported and enabled
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: LSS not supported on this device.
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: NVIDIA Extended ray tracing pipeline state applied.
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: Warning: TSR 16-bit VALU is disabled on NVIDIA due to known compiler bugs in drivers older than 610.00.
+[2026.09.21-16.10.47:139][  0]LogRHI: Texture pool is 9663 MB (70% of 13805 MB)
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: Async texture creation enabled
+[2026.09.21-16.10.47:139][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.09.21-16.10.47:148][  0]LogRHI: Render tracing channels set: 'Submission' -> 0xf
+[2026.09.21-16.14.15:908][  0]LogInit: Initializing Editor Engine Completed
+[2026.09.21-16.14.25:245][  0]Cmd: OBJ SAVEPACKAGE PACKAGE="/Game/Maps/Mycelium" FILE="../../../../../UE5_Projects/JFA/Content/Maps/Mycelium.umap" SILENT=true AUTOSAVING=false KEEPDIRTY=false
+[2026.09.21-16.14.25:261][  0]LogSavePackage: Moving output files for package: /Game/Maps/Mycelium
+[2026.09.21-16.14.25:261][  0]LogSavePackage: Moving '../../../../../UE5_Projects/JFA/Saved/Mycelium255A92EC452FE0A189F785A4EF257F30.tmp' to '../../../../../UE5_Projects/JFA/Content/Maps/Mycelium.umap'
+[2026.09.21-16.14.25:610][  0]Cmd: OBJ SAVEPACKAGE PACKAGE="/Game/Maps/Mycelium" FILE="../../../../../UE5_Projects/JFA/Content/Maps/Mycelium.umap" SILENT=true AUTOSAVING=false KEEPDIRTY=false
+[2026.09.21-16.14.25:615][  0]LogSavePackage: Moving output files for package: /Game/Maps/Mycelium
+[2026.09.21-16.14.25:616][  0]LogSavePackage: Moving '../../../../../UE5_Projects/JFA/Saved/Mycelium533402B24CFD909D15C6AD9894B3E510.tmp' to '../../../../../UE5_Projects/JFA/Content/Maps/Mycelium.umap'
+[2026.09.21-16.14.25:621][  0]LogPython: JFA_BASELINE_MAP_SAVED
+[2026.09.21-16.14.25:621][  0]LogInit: Display: LogWindows: Error: Visual C++ redistributable version 14.44.35211.0 is outdated.
+[2026.09.21-16.14.25:621][  0]LogInit: Display: LogConsoleManager: Warning: Setting the console variable 'r.Lumen.DiffuseIndirect.Allow' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '0'
+[2026.09.21-16.14.25:621][  0]LogInit: Display: LogConsoleManager: Warning: Setting the console variable 'r.Lumen.Reflections.Allow' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByProjectSetting'. Value remains '0'
+[2026.09.21-16.14.25:621][  0]LogInit: Display: LogD3D12RHI: Warning: TSR 16-bit VALU is disabled on NVIDIA due to known compiler bugs in drivers older than 610.00.
+[2026.09.21-16.14.25:621][  0]LogInit: Display: Failure - 1 error(s), 3 warning(s)
+[2026.09.21-16.14.35:527][  0]LogD3D12RHI: ~FD3D12DynamicRHI

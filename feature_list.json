@@ -33,7 +33,7 @@
       "dependencies": [
         "feat-000"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs build",
         "acceptance": [
@@ -45,7 +45,18 @@
         "build",
         "runtime"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/baseline-build.log",
+          "summary": "UE5.8 Editor compiled and linked successfully."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/baseline-tests.json",
+          "summary": "1 real D3D12 baseline Automation test passed; saved map loaded."
+        }
+      ]
     },
     {
       "id": "feat-002",
@@ -54,7 +65,7 @@
       "dependencies": [
         "feat-001"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/ue.mjs test --filter JFA.CPU",
         "acceptance": [

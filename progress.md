@@ -12,3 +12,5 @@ Create and build UE 5.8 project, launch real D3D12 baseline, then CPU oracle.
 
 ## Blockers
 None confirmed. Full C++ build and GPU runtime not yet established.
+
+2026-09-22: feat-001 complete: compiled Editor, saved map/camera, real D3D12 baseline 1/1 passed. Active feat-002. Runtime prerequisite warning remains in ENVIRONMENT and baseline.md.

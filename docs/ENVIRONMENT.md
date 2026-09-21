@@ -24,3 +24,10 @@ nvidia-smi 返回 Failed to initialize NVML，不能据此断言没有 GPU。使
 新机器复制 harness.local.example.json 到 .harness/local.json 并填写真实路径，或使用 UE_ROOT。
 使用 init.cmd 自动寻找 JFA_NODE、PATH Node、用户目录中的 bundled Node。无需下载依赖。
 引擎切换和全局安装不是默认解决方案；先验证真实错误并在本项目范围修复。
+
+## 2026-09-22 compiler discovery recovery
+UBT full build initially failed to discover MSVC although actual cl.exe files exist. Local msvcRoot now opts into a junction under .harness/sdk/HostWin64/Win64/VS2022/<version>, and UE_SDKS_ROOT is set only for the build process. This uses the installed UBT AutoSDK discovery path without changing Engine or Visual Studio. NoUBA avoids the unrelated UBA null-reference initialization failure. The junction and machine path remain ignored; no toolchain binaries are copied. Full build result still determines success.
+
+UE 5.8 always uses the UBA executor; -NoUBA only disables detouring. Source inspection traced the null-reference to CommonApplicationData lookup. Build now supplies UBA_ROOT=.harness/uba explicitly. Earlier claim that NoUBA avoids initialization was incorrect; it does not.
+
+Runtime findings: RTX 4060 Ti, 16107 MB dedicated VRAM, driver 591.74. Default Zen loopback service was unreachable; scripts use InstalledNoZenLocalFallback DDC graph. UE reports installed VC redistributable 14.44.35211.0 below required 14.50.35719.0. Bundled installer attempts (quiet, no restart, including explicit local TEMP) returned 0x80070003 before creating a log. This is unresolved. Python saved the baseline map successfully, but commandlet exit was 1 because the preflight redist error is counted. Do not describe that commandlet run as passed.

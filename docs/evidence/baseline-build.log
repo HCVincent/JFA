@@ -1,0 +1,34 @@
+C:\Users\hc1449\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml(4): warning: The element 'ParallelExecutor' in namespace 'https://www.unrealengine.com/BuildConfiguration' has invalid child element 'MaxProcessorCount' in namespace 'https://www.unrealengine.com/BuildConfiguration'. List of possible elements expected: 'ProcessorCountMultiplier, MemoryPerActionBytes, ProcessPriority, bStopCompilationAfterErrors, StopCompilationAfterNumErrors, bShowCompilationTimes, bShowPerActionCompilationTimes, bLogActionCommandLines, bPrintActionTargetNames, bShowCPUUtilization' in namespace 'https://www.unrealengine.com/BuildConfiguration'.
+Log file: C:\Users\hc1449\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+Using 'git status' to determine working set for adaptive non-unity build (D:\UE5_Projects\JFA).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Failed to read makefile D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\JFAEditor\Development\Makefile.bin: Offset and length were out of bounds for the array or count is greater than the number of elements from index to the end of the source collection.
+Creating makefile for JFAEditor (couldn't read existing makefile)
+Building JFAEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+=================================
+Using Unreal Build Accelerator local executor to run 8 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 62 GB/75.14 GB committed
+  UBA Storage capacity 40 GB
+[1/8] Compile Resource [x64] Default.rc2 [NoUba]
+[2/8] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp [NoUba]
+[3/8] Compile [x64] JFA.cpp [NoUba]
+[4/8] Compile [x64] JFABaselineTests.cpp [NoUba]
+[5/8] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[6/8] Link [x64] UnrealEditor-JFA.lib [NoUba]
+  ?????????�V D:/UE5_Projects/JFA/Intermediate/Build/Win64/x64/UnrealEditor/Development/JFA/UnrealEditor-JFA.lib ?????? D:/UE5_Projects/JFA/Intermediate/Build/Win64/x64/UnrealEditor/Development/JFA/UnrealEditor-JFA.exp
+[7/8] Link [x64] UnrealEditor-JFA.dll [NoUba]
+[8/8] WriteMetadata JFAEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 40.85 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 46.34 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 7.9kb
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T16-08-47-644Z-build-0f7ca2d7
