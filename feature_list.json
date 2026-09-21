@@ -129,7 +129,7 @@
       "dependencies": [
         "feat-003"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs test --filter JFA.Growth",
         "acceptance": [
@@ -141,7 +141,18 @@
         "test",
         "gpu"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/growth-tests.json",
+          "summary": "All actual GPU arrival and growth assertions passed."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/growth-validation.md",
+          "summary": "12 GPU scenarios compared with independent Dijkstra, retreat and recovery validated."
+        }
+      ]
     },
     {
       "id": "feat-005",
@@ -150,7 +161,7 @@
       "dependencies": [
         "feat-004"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/ue.mjs build",
         "acceptance": [

@@ -1,0 +1,28 @@
+#include "/Engine/Public/Platform.ush"
+int2 Size;uint SeedCount;float Time;
+float Delta;
+float Speed;float4 Inhibitor;
+StructuredBuffer<int4> Seeds;
+StructuredBuffer<uint> Obstacles;
+StructuredBuffer<float> InArrival;
+StructuredBuffer<float> InCoverage;
+RWStructuredBuffer<float> OutArrival;
+RWStructuredBuffer<float> OutCoverage;
+[numthreads(8,8,1)]
+void ArrivalInitCS(uint3 tid:SV_DispatchThreadID){int2 p=tid.xy;if(any(p>=Size))return;uint i=p.y*Size.x+p.x;float a=1e20;
+ if(!Obstacles[i])for(uint s=0;s<SeedCount;++s)if(all(Seeds[s].xy==p)&&Seeds[s].z>=0&&Seeds[s].z<16777216)a=0;
+ OutArrival[i]=a;}
+[numthreads(8,8,1)]
+void ArrivalStepCS(uint3 tid:SV_DispatchThreadID){int2 p=tid.xy;if(any(p>=Size))return;uint i=p.y*Size.x+p.x;float a=InArrival[i];
+ if(Obstacles[i]){OutArrival[i]=1e20;return;}
+ const int2 offsets[4]={int2(1,0),int2(-1,0),int2(0,1),int2(0,-1)};
+ [unroll]for(int k=0;k<4;++k){int2 q=p+offsets[k];if(all(q>=0)&&all(q<Size)&&!Obstacles[q.y*Size.x+q.x])a=min(a,InArrival[q.y*Size.x+q.x]+1);}
+ OutArrival[i]=a;}
+[numthreads(8,8,1)]
+void GrowthCS(uint3 tid:SV_DispatchThreadID){int2 p=tid.xy;if(any(p>=Size))return;uint i=p.y*Size.x+p.x;
+ if(Obstacles[i]||InArrival[i]>1e19){OutCoverage[i]=0;return;}
+ float target=saturate((Time-InArrival[i]/max(Speed,0.01))*0.9);
+ float influence=Inhibitor.z>0?saturate(1-length(float2(p)-Inhibitor.xy)/Inhibitor.z)*saturate(Inhibitor.w):0;
+ float old=InCoverage[i];float grown=lerp(old,target,1-exp(-Delta*2.2));
+ OutCoverage[i]=saturate(grown-Delta*influence*3.5);
+}
