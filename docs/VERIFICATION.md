@@ -1,0 +1,43 @@
+# 验证合同
+
+## 入口与阶段
+- init.cmd 或 node scripts/verify.mjs --harness：检查 harness 文件、JSON、依赖 DAG、WIP、证据引用与脚本语法。不编译产品，不能算产品通过。
+- node scripts/ue.mjs doctor：读取 UE 版本，检查 Editor/UBT/.NET，运行 UBT ValidatePlatforms Win64。
+- node scripts/ue.mjs build：使用 UE 自带 .NET 运行 UBT，编译 JFAEditor Win64 Development。
+- node scripts/ue.mjs test：运行 JFA.* 自动测试并读取新建的 Automation index.json；无测试、缺报告、任何失败/未运行都失败。真实 D3D12 RHI，不加 NullRHI。
+- node scripts/verify.mjs：harness → build → test → curated acceptance evidence。项目尚未生成时明确失败。
+
+需要单组调试时：node scripts/ue.mjs test --filter JFA.CPU。完整 test 必须含 JFA.CPU、JFA.GPU、JFA.Growth，每组至少一个实际测试。测试名称是本项目的实现合同，初始仓库尚未实现它们。
+
+## 算法验收
+CPU 参考：直接枚举种子计算 squared distance；无种子、单种子、重复种子、边角种子、等距 tie、非二次幂与窄尺寸都有断言。
+GPU：实际 dispatch / readback，至少 32x32、64x64 与非二次幂尺寸；对照独立 CPU exact oracle。给出 max/RMS distance error、错误位置和最坏案例；tie 不应被误判成距离错误。
+JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前在测试中确定针对固定语料的误差预算并解释，不能见到失败后悄悄放宽。精确特例必须满足精确解；近似随机用例必须报告误差，不仅检查有限数。
+增加一步修正的版本必须与标准版本对照；算法贡献可以是实现/测量，不声称首创。
+
+## 生长/交互验收
+固定种子、固定模拟步；自动断言有效区内 growth 增长、抑制后减少、重置恢复，障碍占据为零（允许预先明确的浮点容差）。
+封闭环不能漏入；有限墙绕端部；窄缺口能通过而实体墙不能通过；对角接触不能穿角。取至少三个时刻，检查远侧新生长与可达传播有关，不是全屏独立噪声出现。
+比较不同渲染帧率但相同模拟时间；检查暂停/重开 PIE/分辨率切换无旧数据和崩溃。
+
+## 视觉与性能验收
+实际启动 UE / PIE 或 standalone -game，操作播种、抑制、暂停、重置、调试视图。保存关卡后重开再次验证。
+截图必须来自本项目真实帧；程序生成概念图、材质预览、CPU 模拟图不能代替 UE 最终画面。
+审看 growth / retreat / obstacle 的三段证据：轮廓有机、分枝层次、边缘与成熟区可辨、Bloom 不淹没细节、障碍绕行可读、画面无黑屏/棋盘材质/明显闪烁。审看结论写入 docs/evidence/visual-review.md，指出缺陷与修复，而非只写“好看”。
+记录 GPU/驱动、分辨率、场大小、种子数、step 数、pass 耗时、显存和观察方法。时间戳不可用时说明并继续获取有效 profiling，不伪造数据。
+
+## 最终证据清单
+完成产品前创建 docs/evidence/acceptance.json，格式：
+- sourceFingerprint：node scripts/verify.mjs --fingerprint 当前输出（包含 Source/Plugins/Config/Content/Build 与 uproject）
+- engineVersion：本次运行 UE 的版本字符串，须为 5.8.x
+- scenarios：growth、retreat、obstacle 三项，每项 status=passed、steps（实际复现操作）、artifacts（相对仓库的真实截图/视频路径）
+- visualReview：docs/evidence/visual-review.md
+- gpuValidation：docs/evidence/gpu-validation.md（含原始数据路径和误差结论）
+- performance：docs/evidence/performance.md（实际硬件与测量表）
+- reopenVerification：docs/evidence/reopen.md（重开步骤、时间及结果）
+脚本检查上述证据存在、范围及源码签名。机器检查不能替代对截图的真实审看，也不能证明报告陈述真实；实现者必须完成实际观察。
+原始日志留在 .harness/runs 或 Saved；最终支撑结论的小型 JSON/CSV/截图复制到 docs/evidence 并提交。不要把整个 DDC 或测试临时目录提交。
+
+## 提交与回归
+每个 feature 的 evidence 数组记录 kind、path、summary；done 必须覆盖 requiredEvidence。若失败保持 in-progress/blocked。修改相关实现后重新生成证据；发现回归可重开 feature 并写明原因。
+最终验收后提交；git status --short 应为空。不存在“只做文档/只编译就完成菌毯”的捷径。

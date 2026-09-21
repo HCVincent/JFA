@@ -1,0 +1,35 @@
+# Unreal generated outputs (root and plugins)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.xcodeproj/
+*.xcworkspace/
+*.pdb
+*.obj
+*.ilk
+# Local harness environment and raw runs
+.harness/
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+# Local reference copies must never enter the deliverable
+ReferenceLocal/
+# Content/*.uasset, *.umap and Build resources are intentionally tracked.

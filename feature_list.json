@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "project": "JFA",
+  "features": [
+    {
+      "id": "feat-000",
+      "name": "Harness 与 Git 初始检查点",
+      "description": "新会话可从可执行入口恢复需求、状态、验证和下一步。",
+      "dependencies": [],
+      "status": "in-progress",
+      "verification": {
+        "command": "node scripts/verify.mjs --harness",
+        "acceptance": [
+          "JSON、依赖/WIP/证据校验通过；入口真实执行",
+          "课程结构 validator 结果已解释；未实现产品不冒充完成"
+        ]
+      },
+      "requiredEvidence": [
+        "harness"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-001",
+      "name": "UE 5.8 项目基线",
+      "description": "JFA.uproject 的 C++ Editor target 可编译并打开最小关卡。",
+      "dependencies": [
+        "feat-000"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/ue.mjs build",
+        "acceptance": [
+          "UE 5.8.x，源模块/targets/config 已保存",
+          "实际 UE 启动与渲染硬件日志；非 NullRHI 验证，不只有进程退出码"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "runtime"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-002",
+      "name": "CPU 精确参考与算法合同",
+      "description": "小网格最近种子/距离和边界特例有独立 CPU oracle。",
+      "dependencies": [
+        "feat-001"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/ue.mjs test --filter JFA.CPU",
+        "acceptance": [
+          "无/单/重复/边角种子、tie、非二次幂和窄尺寸",
+          "确定坐标/距离/ID/sentinel/误差预算，禁止用同一 GPU 算法模拟当精确 oracle"
+        ]
+      },
+      "requiredEvidence": [
+        "test"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-003",
+      "name": "RDG 多轮 JFA 与真 GPU 对照",
+      "description": "C++/HLSL JFA 输出种子坐标、ID、距离及梯度，可展示中间结果并与 CPU 对照。",
+      "dependencies": [
+        "feat-002"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/ue.mjs test --filter JFA.GPU",
+        "acceptance": [
+          "实际 RHI dispatch/readback，标准和额外修正轮次对比",
+          "记录 max/RMS 误差和成本；resize、无种子、生命周期无错误"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-004",
+      "name": "有障碍的生长与退缩",
+      "description": "菌毯状态连续演化，抑制能退缩，传播不能穿墙/穿角/进入封闭无种子区域。",
+      "dependencies": [
+        "feat-003"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/ue.mjs test --filter JFA.Growth",
+        "acceptance": [
+          "缺口墙、有限墙、封闭环可达性断言",
+          "固定时间、重置、暂停、输入边界、帧率变化验证"
+        ]
+      },
+      "requiredEvidence": [
+        "test",
+        "gpu"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-005",
+      "name": "可交互完整演示",
+      "description": "关卡中可以播种、抑制、移动代理、暂停、重置和切换调试视图。",
+      "dependencies": [
+        "feat-004"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/ue.mjs build",
+        "acceptance": [
+          "交互输入贯穿真实 UE 数据流，三段固定场景可重现",
+          "关卡、相机、材质、初始状态保存完整；重开仍可使用"
+        ]
+      },
+      "requiredEvidence": [
+        "runtime",
+        "visual"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-006",
+      "name": "菌丝视觉完成度",
+      "description": "形成可辨分枝/边缘/成熟区与克制发光层次，三段演示均有美术完整画面。",
+      "dependencies": [
+        "feat-005"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/verify.mjs --harness",
+        "acceptance": [
+          "真实 UE 早中晚帧、退缩恢复、障碍绕行截图/录屏",
+          "审看并修复过曝、平板圆圈、黑屏、材质错误、明显闪烁；完整 gate 仍需 feat-007"
+        ]
+      },
+      "requiredEvidence": [
+        "visual"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-007",
+      "name": "研究报告与最终交付",
+      "description": "完整验证、真实性能/误差报告、重开复现、使用说明和分阶段 Git 历史齐备。",
+      "dependencies": [
+        "feat-006"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/verify.mjs",
+        "acceptance": [
+          "docs/evidence/acceptance.json 匹配当前源码 fingerprint",
+          "完整 build/test/视觉/性能证据 gate 通过，所有需求完成，git status clean"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "visual",
+        "performance",
+        "runtime"
+      ],
+      "evidence": []
+    }
+  ]
+}

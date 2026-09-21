@@ -1,0 +1,14 @@
+{
+  "project": "JFA",
+  "engineMajor": 5,
+  "engineMinor": 8,
+  "uproject": "JFA.uproject",
+  "editorTarget": "JFAEditor",
+  "testPrefix": "JFA.",
+  "requiredTestGroups": [
+    "JFA.CPU",
+    "JFA.GPU",
+    "JFA.Growth"
+  ],
+  "acceptance": "docs/evidence/acceptance.json"
+}
