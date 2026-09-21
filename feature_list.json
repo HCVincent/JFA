@@ -65,7 +65,7 @@
       "dependencies": [
         "feat-001"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs test --filter JFA.CPU",
         "acceptance": [
@@ -76,7 +76,13 @@
       "requiredEvidence": [
         "test"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/cpu-tests.json",
+          "summary": "2/2 CPU nearest and Dijkstra tests executed in UE, all assertions passed."
+        }
+      ]
     },
     {
       "id": "feat-003",
@@ -85,7 +91,7 @@
       "dependencies": [
         "feat-002"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/ue.mjs test --filter JFA.GPU",
         "acceptance": [

@@ -1,0 +1,72 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "YT-PC-617",
+			"instance": "22D050574A6A013302F240A8565465A4",
+			"instanceName": "YT-PC-617-55744",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.2006] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "AMD Ryzen 9 7900X 12-Core Processor            ",
+			"rAMInGB": 64,
+			"renderMode": "D3D12_SM6",
+			"rHI": "D3D12 (SM6)",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.21-16.20.41",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.014353398233652115,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ConstrainedDijkstra",
+			"fullTestPath": "JFA.CPU.ConstrainedDijkstra",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"22D050574A6A013302F240A8565465A4"
+			],
+			"duration": 0.0071828998625278473,
+			"dateTime": "2026.09.21-16.20.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ExactNearestContract",
+			"fullTestPath": "JFA.CPU.ExactNearestContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"22D050574A6A013302F240A8565465A4"
+			],
+			"duration": 0.0071704983711242676,
+			"dateTime": "2026.09.21-16.20.41",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Contract: pixel centers, lower-ID tie break, invalid/outside seeds ignored, finite no-seed sentinel 1e20.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.21-16.20.41"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

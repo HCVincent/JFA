@@ -1,0 +1,7 @@
+# Algorithm contract (before GPU implementation)
+
+Grid coordinates are integer pixel centers, X right, Y increasing down the texture; valid extent 1..2048 each axis. Seed IDs 0..16777215, invalid seeds ignored. No nearest seed is (-1,-1,-1,0), distance 1e20. Equal squared distance chooses smaller ID, then Y, then X. Duplicate locations select the smaller ID. Distance is Euclidean in texels, not normalized UV and not signed.
+CPU nearest oracle enumerates every valid seed using int64 squared distances; it does not simulate JFA. CPU reachability uses priority-queue Dijkstra over four cardinal neighbors with unit edge costs. Four-neighbor propagation intentionally uses Manhattan path length and cannot cut diagonal corners.
+GPU test budget declared before execution: analytic single/empty/corner cases max absolute distance error <=1e-4; fixed random corpus 32x32,64x64,47x29 (32 seeds each, deterministic seed 20260922), standard JFA and JFA+1 max <=2 texels, RMS <=0.25 texels. All variants report measured values and worst location; extra final step=1 must not increase any pixel distance. This is a corpus-specific acceptance budget, not a universal JFA guarantee.
+GPU nearest output retains integer seed coordinates/ID. Resolve outputs distance, normalized gradient (pixel minus nearest seed), and ID. No-seed gradient=0; no division by zero at seed centers.
+Obstacle propagation is a separate local solver; never use the Euclidean threshold as reachability. GPU convergence is compared to independent CPU Dijkstra and closed-region assertions.
