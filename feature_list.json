@@ -193,7 +193,7 @@
       "dependencies": [
         "feat-005"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/verify.mjs --harness",
         "acceptance": [
@@ -204,7 +204,13 @@
       "requiredEvidence": [
         "visual"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "visual",
+          "path": "docs/evidence/visual-review.md",
+          "summary": "All nine true UE frames inspected; missing material, glow, framing and ghost veins fixed."
+        }
+      ]
     },
     {
       "id": "feat-007",
@@ -213,7 +219,7 @@
       "dependencies": [
         "feat-006"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/verify.mjs",
         "acceptance": [
