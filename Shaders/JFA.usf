@@ -1,0 +1,33 @@
+#include "/Engine/Public/Platform.ush"
+int2 Size;
+uint SeedCount;
+int Jump;
+StructuredBuffer<int4> Seeds;
+StructuredBuffer<int4> InNearest;
+RWStructuredBuffer<int4> OutNearest;
+RWStructuredBuffer<float4> OutResolved;
+bool Valid(int4 s){return s.x>=0&&s.y>=0&&s.x<Size.x&&s.y<Size.y&&s.z>=0&&s.z<16777216;}
+int Dist2(int2 p,int4 s){int2 d=p-s.xy;return dot(d,d);}
+bool Better(int2 p,int4 a,int4 b){
+ if(!Valid(a))return false;if(!Valid(b))return true;
+ int da=Dist2(p,a),db=Dist2(p,b);
+ return da<db||(da==db&&(a.z<b.z||(a.z==b.z&&(a.y<b.y||(a.y==b.y&&a.x<b.x)))));
+}
+[numthreads(8,8,1)]
+void InitCS(uint3 tid:SV_DispatchThreadID){
+ int2 p=tid.xy;if(any(p>=Size))return;int4 best=int4(-1,-1,-1,0);
+ for(uint i=0;i<SeedCount;++i){int4 s=Seeds[i];if(all(s.xy==p)&&Better(p,s,best))best=s;}
+ OutNearest[p.y*Size.x+p.x]=best;
+}
+[numthreads(8,8,1)]
+void StepCS(uint3 tid:SV_DispatchThreadID){
+ int2 p=tid.xy;if(any(p>=Size))return;int4 best=InNearest[p.y*Size.x+p.x];
+ [unroll] for(int y=-1;y<=1;++y)[unroll] for(int x=-1;x<=1;++x){int2 q=p+int2(x,y)*Jump;if(any(q<0)||any(q>=Size))continue;int4 s=InNearest[q.y*Size.x+q.x];if(Better(p,s,best))best=s;}
+ OutNearest[p.y*Size.x+p.x]=best;
+}
+[numthreads(8,8,1)]
+void ResolveCS(uint3 tid:SV_DispatchThreadID){
+ int2 p=tid.xy;if(any(p>=Size))return;uint i=p.y*Size.x+p.x;int4 s=InNearest[i];
+ float2 d=float2(p-s.xy);float len=length(d);
+ OutResolved[i]=Valid(s)?float4(len,len>0?d/len:float2(0,0),float(s.z)):float4(1e20,0,0,-1);
+}

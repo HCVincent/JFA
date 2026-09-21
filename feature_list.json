@@ -91,7 +91,7 @@
       "dependencies": [
         "feat-002"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs test --filter JFA.GPU",
         "acceptance": [
@@ -104,7 +104,23 @@
         "test",
         "gpu"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/gpu-build.log",
+          "summary": "Compiled JFA RDG global shaders module."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/gpu-tests.json",
+          "summary": "18 actual GPU graphs read back and checked."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/gpu-validation.md",
+          "summary": "Measured distance/gradient/ID error and GPU timing."
+        }
+      ]
     },
     {
       "id": "feat-004",
@@ -113,7 +129,7 @@
       "dependencies": [
         "feat-003"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/ue.mjs test --filter JFA.Growth",
         "acceptance": [

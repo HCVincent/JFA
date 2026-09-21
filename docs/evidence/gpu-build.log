@@ -1,0 +1,30 @@
+Log file: C:\Users\hc1449\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+Using 'git status' to determine working set for adaptive non-unity build (D:\UE5_Projects\JFA).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for JFAEditor (source file added)
+Building JFAEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from JFA unity file: JFAGPU.cpp, JFAGPUTests.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 5 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 62.72 GB/75.14 GB committed
+  UBA Storage capacity 40 GB
+[1/5] Compile [x64] JFAGPU.cpp [NoUba]
+[2/5] Compile [x64] JFAGPUTests.cpp [NoUba]
+[3/5] Link [x64] UnrealEditor-JFA.dll [NoUba]
+[4/5] Link [x64] UnrealEditor-JFA.lib [NoUba]
+  ?????????�V D:/UE5_Projects/JFA/Intermediate/Build/Win64/x64/UnrealEditor/Development/JFA/UnrealEditor-JFA.lib ?????? D:/UE5_Projects/JFA/Intermediate/Build/Win64/x64/UnrealEditor/Development/JFA/UnrealEditor-JFA.exp
+[5/5] WriteMetadata JFAEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 6.19 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 8.56 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 4.2kb
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T16-23-23-563Z-build-9a368357

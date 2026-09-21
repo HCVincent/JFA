@@ -16,3 +16,5 @@ None confirmed. Full C++ build and GPU runtime not yet established.
 2026-09-22: feat-001 complete: compiled Editor, saved map/camera, real D3D12 baseline 1/1 passed. Active feat-002. Runtime prerequisite warning remains in ENVIRONMENT and baseline.md.
 
 2026-09-22: feat-002 complete: CPU exact nearest and Dijkstra contract tests 2/2 passed. Active feat-003: HLSL/RDG JFA with true dispatch/readback. Budget in docs/ALGORITHM-CONTRACT.md fixed before GPU implementation.
+
+2026-09-22: feat-003 complete: 18 GPU JFA graphs dispatch/readback passed oracle checks; measurements in gpu-jfa.csv. Active feat-004 constrained growth/retreat. Debug buffer presentation is integrated with feat-005 UI.
