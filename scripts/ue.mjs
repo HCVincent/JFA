@@ -24,9 +24,33 @@ export async function ue(command, args=[]) {
   process.env.UE_SDKS_ROOT=sdkRoot;
  }
  if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE','-MaxParallelActions=4','-NoUBA'],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
- if(command==='create-level') return runLogged('create-level',path.join(e,'Engine/Binaries/Win64/UnrealEditor-Cmd.exe'),[project,'-run=pythonscript','-script='+path.join(root,'scripts/create_level.py'),'-AllowCommandletRendering','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+ if(command==='create-level') {
+  const result=await runLogged('create-level',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/create_level.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('MYCELIUM_EXHIBIT_SAVED')||log.includes('LogPython: Error')) throw Error('Exhibit generation failed; inspect '+result.logPath);
+  return result;
+ }
+ if(command==='input-audit') {
+  const result=await runLogged('input-audit',editor,[project,'-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFAInputAudit']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('MYCELIUM_INPUT_COMPLETE PASS')||/Fatal error|Failed to compile Material|MYCELIUM_INPUT_ASSERT .*FAIL/.test(log))throw Error('Live input audit failed');
+  return result;
+ }
+ if(command==='capture') {
+  const scenarios=args.length?[Number(args[0])]:[1,2,3];
+  for(const scenario of scenarios){
+   if(![1,2,3].includes(scenario))throw Error('Capture scenario must be 1, 2 or 3');
+   for(let i=0;i<3;i++)await fs.rm(path.join(root,'Saved/JFA', 'scenario-'+scenario+'-'+i+'.png'),{force:true});
+   const result=await runLogged('capture-'+scenario,editor,[project,'-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFACapture='+scenario]);
+   const log=await fs.readFile(result.logPath,'utf8');
+   if(!log.includes('MYCELIUM_CAPTURE_COMPLETE')||/Fatal error|Failed to compile Material/.test(log))throw Error('Incomplete or invalid capture '+scenario);
+   for(let i=0;i<3;i++)if(!await exists(path.join(root,'Saved/JFA','scenario-'+scenario+'-'+i+'.png')))throw Error('Missing screenshot');
+   await fs.copyFile(path.join(root,'Saved/JFA/runtime-gpu.csv'),path.join(root,'Saved/JFA/runtime-gpu-'+scenario+'.csv'));
+  }
+  return;
+ }
  if(command==='launch') {
-  const child=spawn(editor,[project,'-ddc=InstalledNoZenLocalFallback',...args],{cwd:root,windowsHide:true,detached:true,stdio:'ignore'});
+  const child=spawn(editor,[project,'-ddc=InstalledNoZenLocalFallback','-unattended',...args],{cwd:root,windowsHide:false,detached:true,stdio:'ignore'});
   await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject)});
   child.unref(); console.log('Editor PID '+child.pid);return;
  }
@@ -41,6 +65,6 @@ export async function ue(command, args=[]) {
   if(/LogRHI.*NullRHI|Using Null RHI/i.test(log)||! /LogD3D12RHI/.test(log)) throw Error('Real D3D12 RHI evidence missing');
   console.log('PASS '+count+' real-RHI Automation tests. Report: '+report);return {...result,report};
  }
- throw Error('Usage: node scripts/ue.mjs doctor|build|test [--filter JFA.CPU]|launch [UE arguments]');
+ throw Error('Usage: node scripts/ue.mjs doctor|build|test [--filter JFA.CPU]|create-level|capture [1|2|3]|launch [UE arguments]');
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===path.join(root,'scripts/ue.mjs')) ue(process.argv[2],process.argv.slice(3)).catch(e=>{console.error(e.message);process.exitCode=1});

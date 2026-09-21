@@ -1,0 +1,30 @@
+#pragma once
+#include "JFAGrowth.h"
+#include "RHIResources.h"
+#include "RenderGraphResources.h"
+struct FMyceliumRenderState
+{
+    TRefCountPtr<FRDGPooledBuffer> Obstacles, Arrival, Coverage, Resolved, Exact, Partial;
+    struct FTimer
+    {
+        FRenderQueryRHIRef Start, End;
+        bool Dirty;
+        int32 Steps;
+    };
+    TArray<FTimer> Pending;
+    int32 Samples = 0;
+    FString Timings = TEXT("dirty,steps,gpu_graph_us\n");
+};
+struct FMyceliumFrame
+{
+    FIntPoint Grid;
+    int32 Steps = 0, IterationBound = 0, Mode = 0, Round = 3;
+    uint64 EndTick = 0;
+    bool Dirty = false, PartialDirty = false, WriteTimings = false;
+    FVector4f Inhibitor;
+    TArray<uint32> Obstacles;
+    TArray<JFA::FSeed> Seeds;
+    TArray<float> Exact;
+};
+void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &State, const FMyceliumFrame &Frame,
+                    FRHITexture *Output);

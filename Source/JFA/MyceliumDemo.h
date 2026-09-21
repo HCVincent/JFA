@@ -1,0 +1,63 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/HUD.h"
+#include "JFAGrowth.h"
+#include "MyceliumDemo.generated.h"
+class UTextureRenderTarget2D;
+class UStaticMeshComponent;
+class UMaterialInterface;
+struct FMyceliumRenderState;
+UCLASS()
+class JFA_API AMyceliumDemo : public AActor
+{
+    GENERATED_BODY()
+  public:
+    AMyceliumDemo();
+    virtual void BeginPlay() override;
+    virtual void Tick(float DeltaSeconds) override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Surface;
+    UPROPERTY(EditAnywhere, Category = "Mycelium") TObjectPtr<UMaterialInterface> SurfaceMaterial;
+    UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> Display;
+    int32 Scenario = 1, Mode = 0, IntermediateRound = 3;
+    bool Paused = false;
+    FIntPoint Grid = FIntPoint(192, 128);
+    JFA::FFixedClock Clock;
+    TArray<JFA::FSeed> Seeds;
+    FString ViewName() const;
+    void ResetField(int32 NewScenario);
+
+  private:
+    TSharedPtr<FMyceliumRenderState, ESPMode::ThreadSafe> RenderState;
+    TArray<uint32> Obstacles;
+    bool Dirty = true, PartialDirty = true;
+    int32 ArrivalIterations = 0;
+    FVector2D Agent = FVector2D(96, 64);
+    bool AgentActive = false;
+    int32 CaptureScenario = 0, CaptureIndex = 0, Frame = 0;
+    bool InputAudit = false, AuditPassed = true;
+    FVector2D AuditScreen;
+    uint64 AuditPausedTick = 0;
+    FString AuditReport;
+    void AuditFrame();
+    void AuditCheck(bool Value, const TCHAR *Label);
+    float AuditCoverage();
+    bool MouseCell(FVector2D &Cell) const;
+    void Submit(int32 Steps, FVector4f Inhibitor);
+};
+UCLASS()
+class JFA_API AMyceliumHUD : public AHUD
+{
+    GENERATED_BODY()
+  public:
+    virtual void DrawHUD() override;
+};
+UCLASS()
+class JFA_API AMyceliumGameMode : public AGameModeBase
+{
+    GENERATED_BODY()
+  public:
+    AMyceliumGameMode();
+};

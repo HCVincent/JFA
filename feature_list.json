@@ -161,7 +161,7 @@
       "dependencies": [
         "feat-004"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs build",
         "acceptance": [
@@ -173,7 +173,18 @@
         "runtime",
         "visual"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/demo-validation.md",
+          "summary": "Saved scene reopened, real keyboard and simulated UE mouse events validated with live GPU coverage readback."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/debug-id.png",
+          "summary": "Real UE screenshot after keyboard debug switch."
+        }
+      ]
     },
     {
       "id": "feat-006",
@@ -182,7 +193,7 @@
       "dependencies": [
         "feat-005"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/verify.mjs --harness",
         "acceptance": [

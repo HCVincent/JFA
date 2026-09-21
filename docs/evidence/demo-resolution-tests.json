@@ -1,0 +1,59 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "YT-PC-617",
+			"instance": "6206884041BA871130E0DEA54A7B6F8E",
+			"instanceName": "YT-PC-617-58432",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.2006] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "AMD Ryzen 9 7900X 12-Core Processor            ",
+			"rAMInGB": 64,
+			"renderMode": "D3D12_SM6",
+			"rHI": "D3D12 (SM6)",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.21-16.47.03",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 1.7527697086334229,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "DemoResolution",
+			"fullTestPath": "JFA.Growth.DemoResolution",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"6206884041BA871130E0DEA54A7B6F8E"
+			],
+			"duration": 1.5821837186813354,
+			"dateTime": "2026.09.21-16.47.01",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ObstaclesAndRetreat",
+			"fullTestPath": "JFA.Growth.ObstaclesAndRetreat",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"6206884041BA871130E0DEA54A7B6F8E"
+			],
+			"duration": 0.1705860048532486,
+			"dateTime": "2026.09.21-16.47.03",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

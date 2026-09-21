@@ -1,0 +1,14 @@
+screen/world/cell roundtrip: PASS
+left button plants in live actor: PASS
+outside click rejected without wrapping: PASS
+frame=300 coverage=0.999780
+live GPU grown coverage: PASS
+frame=450 coverage=0.000000
+held right button retreats live GPU state: PASS
+frame=610 coverage=0.995761
+released right button recovers live GPU state: PASS
+pause preserves simulation tick: PASS
+reset restores preset and time: PASS
+debug view input: PASS
+live resize reconstructs resources: PASS
+resize restored: PASS

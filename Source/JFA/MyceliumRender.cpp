@@ -1,0 +1,118 @@
+#include "MyceliumRender.h"
+#include "GlobalShader.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "RenderGraphBuilder.h"
+#include "RenderGraphUtils.h"
+#include "RenderTargetPool.h"
+#include "ShaderParameterStruct.h"
+class FMyceliumDisplayCS : public FGlobalShader
+{
+    DECLARE_GLOBAL_SHADER(FMyceliumDisplayCS);
+    SHADER_USE_PARAMETER_STRUCT(FMyceliumDisplayCS, FGlobalShader);
+    BEGIN_SHADER_PARAMETER_STRUCT(FParameters, )
+    SHADER_PARAMETER(FIntPoint, Grid)
+    SHADER_PARAMETER(FIntPoint, OutputSize)
+    SHADER_PARAMETER(int32, Mode)
+    SHADER_PARAMETER(float, Time)
+    SHADER_PARAMETER(FVector4f, Inhibitor)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<uint>, Obstacles)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>, Arrival)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>, Coverage)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float4>, Resolved)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>, Exact)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float4>, Partial)
+    SHADER_PARAMETER_RDG_TEXTURE_UAV(RWTexture2D<float4>, Output)
+    END_SHADER_PARAMETER_STRUCT()
+};
+IMPLEMENT_GLOBAL_SHADER(FMyceliumDisplayCS, "/JFA/Display.usf", "DisplayCS", SF_Compute);
+void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, const FMyceliumFrame &F,
+                    FRHITexture *Output)
+{
+    for (int32 I = S.Pending.Num() - 1; I >= 0; --I)
+    {
+        uint64 A = 0, B = 0;
+        if (RHIGetRenderQueryResult(S.Pending[I].End, B, false) &&
+            RHIGetRenderQueryResult(S.Pending[I].Start, A, false))
+        {
+            ++S.Samples;
+            S.Timings += FString::Printf(TEXT("%d,%d,%llu\n"), S.Pending[I].Dirty ? 1 : 0, S.Pending[I].Steps, B - A);
+            S.Pending.RemoveAt(I);
+        }
+    }
+    // Queries are polled without waiting; a bounded queue avoids accumulating work when GPU is behind.
+    FMyceliumRenderState::FTimer Timer;
+    const bool Measure = S.Pending.Num() < 8 && S.Samples < 2000;
+    if (Measure)
+    {
+        Timer.Start = RHICreateRenderQuery(RQT_AbsoluteTime);
+        Timer.End = RHICreateRenderQuery(RQT_AbsoluteTime);
+        Timer.Dirty = F.Dirty;
+        Timer.Steps = F.Steps;
+        Cmd.EndRenderQuery(Timer.Start);
+    }
+    FRDGBuilder G(Cmd);
+    FRDGBufferRef O, A, C, R, E, P;
+    if (F.Dirty)
+    {
+        O = CreateStructuredBuffer(G, TEXT("Mycelium.Obstacles"), F.Obstacles);
+        A = JFA::AddArrival(G, F.Grid, O, F.Seeds, F.IterationBound);
+        R = JFA::AddJFA(G, F.Grid, F.Seeds, true).Resolved;
+        E = CreateStructuredBuffer(G, TEXT("Mycelium.ExactDebug"), F.Exact);
+        TArray<float> Z;
+        Z.Init(0, F.Grid.X * F.Grid.Y);
+        C = CreateStructuredBuffer(G, TEXT("Mycelium.Reset"), Z);
+    }
+    else
+    {
+        O = G.RegisterExternalBuffer(S.Obstacles);
+        A = G.RegisterExternalBuffer(S.Arrival);
+        R = G.RegisterExternalBuffer(S.Resolved);
+        E = G.RegisterExternalBuffer(S.Exact);
+        C = G.RegisterExternalBuffer(S.Coverage);
+    }
+    if (F.Dirty || F.PartialDirty)
+        P = JFA::AddJFA(G, F.Grid, F.Seeds, false, F.Round).Resolved;
+    else
+        P = G.RegisterExternalBuffer(S.Partial);
+    for (int32 I = 0; I < F.Steps; ++I)
+        C = JFA::AddGrowthStep(G, F.Grid, O, A, C, float((F.EndTick - F.Steps + I + 1) / 60.), 1.f / 60, F.Inhibitor,
+                               24.f * F.Grid.X / 192.f);
+    auto T = G.RegisterExternalTexture(CreateRenderTarget(Output, TEXT("Mycelium.Display")));
+    auto Params = G.AllocParameters<FMyceliumDisplayCS::FParameters>();
+    Params->Grid = F.Grid;
+    Params->OutputSize = FIntPoint(Output->GetSizeX(), Output->GetSizeY());
+    Params->Mode = F.Mode;
+    Params->Time = float(F.EndTick / 60.);
+    Params->Inhibitor = F.Inhibitor;
+    Params->Obstacles = G.CreateSRV(O);
+    Params->Arrival = G.CreateSRV(A);
+    Params->Coverage = G.CreateSRV(C);
+    Params->Resolved = G.CreateSRV(R);
+    Params->Exact = G.CreateSRV(E);
+    Params->Partial = G.CreateSRV(P);
+    Params->Output = G.CreateUAV(T);
+    FComputeShaderUtils::AddPass(G, RDG_EVENT_NAME("Mycelium.Display"),
+                                 TShaderMapRef<FMyceliumDisplayCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)), Params,
+                                 FIntVector(FMath::DivideAndRoundUp(Params->OutputSize.X, 8),
+                                            FMath::DivideAndRoundUp(Params->OutputSize.Y, 8), 1));
+    G.SetTextureAccessFinal(T, ERHIAccess::SRVMask);
+    G.QueueBufferExtraction(O, &S.Obstacles);
+    G.QueueBufferExtraction(A, &S.Arrival);
+    G.QueueBufferExtraction(C, &S.Coverage);
+    G.QueueBufferExtraction(R, &S.Resolved);
+    G.QueueBufferExtraction(E, &S.Exact);
+    G.QueueBufferExtraction(P, &S.Partial);
+    G.Execute();
+    if (Measure)
+    {
+        Cmd.EndRenderQuery(Timer.End);
+        S.Pending.Add(MoveTemp(Timer));
+    }
+    if (F.WriteTimings)
+    {
+        IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("JFA")), true);
+        FFileHelper::SaveStringToFile(S.Timings, *(FPaths::ProjectSavedDir() / TEXT("JFA/runtime-gpu.csv")));
+    }
+}

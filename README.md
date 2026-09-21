@@ -1,36 +1,46 @@
-# JFA — Bioluminescent Mycelium
+# MYCELIUM — A study in living light
 
-UE 5.8 的 C++ / HLSL / RDG 图形学研究作品：可交互、会生长、退缩并绕过障碍的发光菌毯。
+UE 5.8.2 / C++ / HLSL / RDG。可播种、抑制、恢复和绕障碍的平面发光菌毯。算法测试已实现；当前演示与最终证据进度见 feature_list.json。
 
-当前仓库阶段以 feature_list.json 为准。初始交接仅完成 harness；尚无 UE 产品实现，不能运行菌毯。第一项工作是创建并编译 JFA.uproject。
+## 运行
 
-## 开始
+在本仓库运行 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
 
-本机目录：D:/UE5_Projects/JFA。先读 AGENTS.md，再运行 init.cmd。
-命令行有 Node 时可直接运行 node scripts/verify.mjs --harness；所有脚本只依赖 Node 标准库，无 npm install。
-本机 Node 不在 PATH，init.cmd 会使用已确认的 Codex bundled Node；详情见 docs/ENVIRONMENT.md。
-
-## 文档地图
-
-- docs/PRODUCT.md — 视觉目标、交互、验收及非目标
-- docs/ARCHITECTURE.md — 距离场、传播、UE 资源生命周期的初始决策
-- docs/VERIFICATION.md — 构建、真实 GPU 测试和视觉证据
-- docs/ENVIRONMENT.md — 本机路径、工具链与 CET 回退方式
-- docs/REFERENCES.md — Ghislain 工程与算法资料
-- docs/HARNESS-DESIGN.md — 从本地课程提取的设计及适配理由
-- feature_list.json — 唯一机器可读任务状态
-- progress.md / session-handoff.md — 发现与下一步
-
-## 常用命令
-
-    init.cmd
-    node scripts/ue.mjs doctor
     node scripts/ue.mjs build
+    node scripts/ue.mjs launch -game -windowed -ResX=1600 -ResY=1000
+
+打开编辑器：node scripts/ue.mjs launch，然后 Play。保存关卡 /Game/Maps/Mycelium 与材质 /Game/Materials/M_Mycelium 已包含在项目内。
+
+本机存在 VC++ runtime 版本预检错误；launch 使用 -unattended 避免阻塞启动对话框，真实 D3D12 仍执行。它没有升级或修复系统运行库，详情见 docs/ENVIRONMENT.md。
+
+## 交互
+
+- 1 / 2 / 3：生长、自动抑制恢复、障碍三组实验。
+- 左键：在有效区域增加种子并重启该组生长时间，最多 32 个种子。
+- 右键按住：鼠标局部抑制；放开后恢复。
+- 方向键：移动抑制代理；A 开关代理。
+- Space 暂停，R 重置当前实验。
+- D：最终画面、种子 ID、欧氏距离、梯度、障碍/可达性、覆盖量、精确距离误差、中间轮次。
+- J：选择 JFA 中间轮次 0–8；V：192×128 / 96×64 状态网格切换并重置。
+- F9：保存当前画面至 Saved/JFA。时间、种子数与视图显示在 HUD。
+
+## 复现与验证
+
+    node scripts/ue.mjs doctor
     node scripts/ue.mjs test
-    node scripts/ue.mjs launch
+    node scripts/ue.mjs capture
     node scripts/verify.mjs
 
-环境路径来自 .harness/local.json（不提交），可参考 harness.local.example.json。UE_ROOT 环境变量优先于本地 engineRoot。
-实际进程输出保存在 .harness/runs；精选的报告/截图与结论保存并提交到 docs/evidence。源代码签名使用 node scripts/verify.mjs --fingerprint 获取。
+capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍摄真实 D3D12 帧，输出 Saved/JFA/scenario-{1,2,3}-{0,1,2}.png。不是 CPU 生成图片。create-level 可重新生成本项目的地图展示对象和材质；通常无需执行。
 
-本项目在已有 Codex JFA 任务中实施，用户要求 GPT-6 Astra / High；模型由任务工具设置，文档本身不会切换模型。
+## 文档
+
+- docs/PRODUCT.md：范围与行为合同。
+- docs/ALGORITHM-CONTRACT.md：oracle、tie、sentinel 与先验误差预算。
+- docs/RESEARCH.md：算法、图形资源与实现限制。
+- docs/evidence：真实测试、回读 CSV、视觉与性能记录。
+- docs/VERIFICATION.md：失败关闭的验证门槛。
+- docs/REFERENCES.md：只读参考项目与来源。
+- AGENTS.md / progress.md / session-handoff.md：后续维护入口。
+
+不包含参考项目资产，不修改 UE 引擎。默认只做本地 Git 提交。
