@@ -1,0 +1,30 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "stdout": "Run evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-533Z-syntax\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-700Z-syntax\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-822Z-syntax\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-980Z-syntax\n✔ reject zero, failed, incomplete and missing-group reports (0.6846ms)\n✔ reject WIP conflicts, cycles, unknown and incomplete dependencies, unproved completion (0.5065ms)\n✔ evidence paths cannot escape and stale product evidence fails (12.1061ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 316.0333\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-48-095Z-harness-tests\nPASS harness: 8 features. This is NOT product acceptance.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "stdout": "UE 5.8.2 CL 56702186\n##PlatformValidate: Win64 VALID \r\nTrace written to file C:\\Users\\hc1449\\AppData\\Local\\UnrealBuildTool\\Trace.uba with size 354b\r\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-538Z-doctor\n",
+      "stderr": ""
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "stdout": "Harness validation for D:\\UE5_Projects\\JFA\nOverall: 88/100\nBottleneck: verification\n\ninstructions: 5/5 (5/5)\n  PASS Agent instruction file exists\n  PASS Startup workflow documented\n  PASS Definition of done documented\n  PASS Verification commands discoverable\n  PASS State artifacts routed from instructions\n\nstate: 5/5 (5/5)\n  PASS Feature tracker exists\n  PASS Feature tracker is valid and has feature fields\n  PASS Progress log exists\n  PASS Progress log supports restart\n  PASS Handoff captures blockers/files/next step\n\nverification: 3/5 (3/5)\n  FAIL Verification entrypoint exists\n  FAIL Verification fails fast\n  PASS Test command documented\n  PASS Static/build check documented\n  PASS Verification evidence is recorded\n\nscope: 5/5 (5/5)\n  PASS One-feature-at-a-time rule exists\n  PASS Feature dependencies are tracked\n  PASS Feature status is explicit\n  PASS Scope boundary documented\n  PASS Completion gate limits scope closure\n\nlifecycle: 4/5 (4/5)\n  FAIL Startup script exists\n  PASS End-of-session procedure exists\n  PASS Session handoff template exists\n  PASS Session restart markers exist\n  PASS Clean restart path documented\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "stdout": "Run evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-678Z-syntax\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-47-822Z-syntax\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-48-021Z-syntax\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-48-141Z-syntax\n✔ reject zero, failed, incomplete and missing-group reports (0.7873ms)\n✔ reject WIP conflicts, cycles, unknown and incomplete dependencies, unproved completion (0.4387ms)\n✔ evidence paths cannot escape and stale product evidence fails (13.4292ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 128.7762\nRun evidence: D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T16-03-48-242Z-harness-tests\nPASS harness: 8 features. This is NOT product acceptance.\n",
+      "stderr": ""
+    }
+  }
+]

@@ -7,7 +7,7 @@
       "name": "Harness 与 Git 初始检查点",
       "description": "新会话可从可执行入口恢复需求、状态、验证和下一步。",
       "dependencies": [],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/verify.mjs --harness",
         "acceptance": [
@@ -18,7 +18,13 @@
       "requiredEvidence": [
         "harness"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "harness",
+          "path": "docs/evidence/harness.md",
+          "summary": "Executed Windows entrypoint, fail-closed tests, doctor and course validator."
+        }
+      ]
     },
     {
       "id": "feat-001",
@@ -27,7 +33,7 @@
       "dependencies": [
         "feat-000"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/ue.mjs build",
         "acceptance": [

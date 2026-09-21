@@ -1,0 +1,24 @@
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import {root,readJson,artifact,validateState,sourceFingerprint,validateAcceptance,runLogged} from './lib/harness.mjs';
+import {ue} from './ue.mjs';
+try {
+ const args=process.argv.slice(2);
+ if(args.includes('--fingerprint')) console.log(await sourceFingerprint());
+ else {
+  for(const file of ['AGENTS.md','README.md','progress.md','session-handoff.md','init.cmd','docs/PRODUCT.md','docs/ARCHITECTURE.md','docs/VERIFICATION.md']) await artifact(root,file);
+  for(const file of ['harness.config.json','harness.local.example.json']) await readJson(path.join(root,file));
+  const count=await validateState(await readJson(path.join(root,'feature_list.json')),root);
+  for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
+  await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs']);
+  console.log('PASS harness: '+count+' features. This is NOT product acceptance.');
+  if(!args.includes('--harness')) {
+   await ue('build'); await ue('test');
+   const c=await readJson(path.join(root,'harness.config.json'));
+   await validateAcceptance(await readJson(path.join(root,c.acceptance)));
+   const state=await readJson(path.join(root,'feature_list.json'));
+   if(state.features.some(f=>f.id!=='feat-007'&&f.status!=='done')) throw Error('Product features remain incomplete');
+   console.log('PASS full product verification');
+  }
+ }
+} catch(e) {console.error('FAIL: '+e.message);process.exitCode=1;}
