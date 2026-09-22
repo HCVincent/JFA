@@ -24,6 +24,12 @@ export async function ue(command, args=[]) {
   process.env.UE_SDKS_ROOT=sdkRoot;
  }
  if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE','-MaxParallelActions=4','-NoUBA'],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ if(command==='art-assets') {
+  const result=await runLogged('art-assets',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/inspect_art_assets.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('ART_ASSETS_PASS')||/LogPython: Error|Failed to compile Material|Failed to load.*\/Game\//.test(log))throw Error('Art asset validation failed');
+  return result;
+ }
  if(command==='create-level') {
   const result=await runLogged('create-level',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/create_level.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
   const log=await fs.readFile(result.logPath,'utf8');

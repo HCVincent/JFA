@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/Game/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf01",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x000001D2AD5EFAC0) {x: 10.516377, y: -0.332152, z: 2.276118}>",
+      "extent": "<Struct 'Vector' (0x000001D2AD5EFAD8) {x: 10.300013, y: 10.467844, z: 2.179408}>"
+    },
+    "materials": [
+      "/Game/Environments/SceneRP/04Environment/PostSovietWorld/Materials/MI_Vine.MI_Vine"
+    ]
+  },
+  {
+    "path": "/Game/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf02",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x000001D2AD5EF880) {x: 8.746783, y: 1.186778, z: 3.422844}>",
+      "extent": "<Struct 'Vector' (0x000001D2AD5EF898) {x: 10.648561, y: 11.246418, z: 3.942785}>"
+    },
+    "materials": [
+      "/Game/Environments/SceneRP/04Environment/PostSovietWorld/Materials/MI_Vine.MI_Vine"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/S_Mossy_Forest_Rock_vimrfjsaw_lod0_Var1",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x000001D2494D5740) {x: 0.593911, y: -0.286842, z: 22.252314}>",
+      "extent": "<Struct 'Vector' (0x000001D2494D5758) {x: 29.486607, y: 43.520844, z: 31.041746}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/MI_Mossy_Forest_Rock_vimrfjsaw_4K.MI_Mossy_Forest_Rock_vimrfjsaw_4K"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/Surfaces/Juniper_Branch_Bark_vgkibcamw/T_Juniper_Branch_Bark_vgkibcamw_4K_D",
+    "class": "Texture2D"
+  },
+  {
+    "path": "/Game/Megascans/Surfaces/Juniper_Branch_Bark_vgkibcamw/T_Juniper_Branch_Bark_vgkibcamw_4K_N",
+    "class": "Texture2D"
+  },
+  {
+    "path": "/Game/Megascans/Surfaces/Rocky_Forest_Floor_vl0gaiso/T_Rocky_Forest_Floor_vl0gaiso_2K_D",
+    "class": "Texture2D"
+  },
+  {
+    "path": "/Game/Megascans/Surfaces/Rocky_Forest_Floor_vl0gaiso/T_Rocky_Forest_Floor_vl0gaiso_2K_N",
+    "class": "Texture2D"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "sourceRoot": "D:/P4V/A32/Content",
+  "selection": "Vine leaf meshes, mossy forest rock, juniper bark and forest floor; conservative package references, to be validated by UE registry",
+  "files": [
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf01.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf01.uasset",
+      "bytes": 97111,
+      "sha256": "5fa3b2ac8f922932fa14bfc6b20d9a77e85221a29df5ae2d8908ec3a053f4a40"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/PostSovietWorld/Materials/MI_Vine.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/PostSovietWorld/Materials/MI_Vine.uasset",
+      "bytes": 127372,
+      "sha256": "da78faf6e39ad0f19fdf882fc52ee05e9bb8a1aadf193034e73a68de2394e1de"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/PostSovietWorld/Textures/T_Vines_BC.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/PostSovietWorld/Textures/T_Vines_BC.uasset",
+      "bytes": 1109172,
+      "sha256": "f4a8d126d75eb7955f3bde036c9d1590a871150b688ceb4dfe5e9beb352ee03d"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/PostSovietWorld/Materials/M_Vines.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/PostSovietWorld/Materials/M_Vines.uasset",
+      "bytes": 129417,
+      "sha256": "f3c69bc45b90fcc405f1f828aa48d6a43394e46c95dde32eebd7d8937ffa09a6"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf02.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf02.uasset",
+      "bytes": 95451,
+      "sha256": "83f35b5308b5f7277718a199a6ff1c9344ad182a6fcd2b10ace3e723f3b2c055"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/S_Mossy_Forest_Rock_vimrfjsaw_lod0_Var1.uasset",
+      "destination": "Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/S_Mossy_Forest_Rock_vimrfjsaw_lod0_Var1.uasset",
+      "bytes": 482554,
+      "sha256": "49addf598b80ae36929e72244e7ead3e15c9fb7a00054d8a7af4e4955cf9db87"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/MI_Mossy_Forest_Rock_vimrfjsaw_4K.uasset",
+      "destination": "Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/MI_Mossy_Forest_Rock_vimrfjsaw_4K.uasset",
+      "bytes": 18762,
+      "sha256": "927e85a1d2455f4825943e77ca2352bed9502c9239c689c9562411070a6a0cd6"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/T_Mossy_Forest_Rock_vimrfjsaw_4K_D.uasset",
+      "destination": "Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/T_Mossy_Forest_Rock_vimrfjsaw_4K_D.uasset",
+      "bytes": 96476117,
+      "sha256": "5a8a97e983504d14e0642f554bb7aba60050ee0d01ac6ae426a72c4813eaed07"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/T_Mossy_Forest_Rock_vimrfjsaw_4K_N.uasset",
+      "destination": "Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/T_Mossy_Forest_Rock_vimrfjsaw_4K_N.uasset",
+      "bytes": 82279373,
+      "sha256": "51d979e25cbafe4effd708b5bf6475b2a5b48359ea4fa64b373f2e4551e23fb7"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/T_MossyForestRock_vimrfjsaw_4K_DpRF.uasset",
+      "destination": "Content/Megascans/3D_Assets/Mossy_Forest_Rock_vimrfjsaw/T_MossyForestRock_vimrfjsaw_4K_DpRF.uasset",
+      "bytes": 68250029,
+      "sha256": "a2275dbd2a4c42a308cfb0ef6439c16a8de1705511074b14a89f8d2a98662dfc"
+    },
+    {
+      "source": "D:/P4V/A32/Content/MSPresets/M_MS_Default_Fuzz_Material/M_MS_Default_Fuzz_Material.uasset",
+      "destination": "Content/MSPresets/M_MS_Default_Fuzz_Material/M_MS_Default_Fuzz_Material.uasset",
+      "bytes": 26408,
+      "sha256": "f7e469ee0718368ddaeffc070c58348a72f3cbf1a1ae4a5fa879f8a1b648b35e"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/Surfaces/Juniper_Branch_Bark_vgkibcamw/T_Juniper_Branch_Bark_vgkibcamw_4K_D.uasset",
+      "destination": "Content/Megascans/Surfaces/Juniper_Branch_Bark_vgkibcamw/T_Juniper_Branch_Bark_vgkibcamw_4K_D.uasset",
+      "bytes": 11954621,
+      "sha256": "f0dc74be6b02b84a1c2ffa609e6e24a07125bdc60dd1a0d777bb81dca0e77115"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/Surfaces/Juniper_Branch_Bark_vgkibcamw/T_Juniper_Branch_Bark_vgkibcamw_4K_N.uasset",
+      "destination": "Content/Megascans/Surfaces/Juniper_Branch_Bark_vgkibcamw/T_Juniper_Branch_Bark_vgkibcamw_4K_N.uasset",
+      "bytes": 10678066,
+      "sha256": "735ea87fcb67bbf25e60ea69eee37992809dd3c79d13ab0fa0b0e3b85f9167e4"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/Surfaces/Rocky_Forest_Floor_vl0gaiso/T_Rocky_Forest_Floor_vl0gaiso_2K_D.uasset",
+      "destination": "Content/Megascans/Surfaces/Rocky_Forest_Floor_vl0gaiso/T_Rocky_Forest_Floor_vl0gaiso_2K_D.uasset",
+      "bytes": 24157482,
+      "sha256": "5b38158e60e78567900436db6e2b9905a5149189f6a3c4da9069294f659cfead"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Megascans/Surfaces/Rocky_Forest_Floor_vl0gaiso/T_Rocky_Forest_Floor_vl0gaiso_2K_N.uasset",
+      "destination": "Content/Megascans/Surfaces/Rocky_Forest_Floor_vl0gaiso/T_Rocky_Forest_Floor_vl0gaiso_2K_N.uasset",
+      "bytes": 20993818,
+      "sha256": "45b1519588caa1d0240a1cb74e5b54da4ecba7249a97aaf0433f6b6740f529a3"
+    }
+  ]
+}

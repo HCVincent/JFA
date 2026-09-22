@@ -267,6 +267,56 @@
           "summary": "Full gate, eleven live input assertions and saved-asset reopen passed."
         }
       ]
+    },
+    {
+      "id": "feat-008",
+      "name": "实体植物资产验证与样段",
+      "description": "从只读 A32 选择真实植物和地表资产，验证依赖与 UE5.8 加载。",
+      "dependencies": [
+        "feat-007"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/ue.mjs art-assets",
+        "acceptance": [
+          "选择性复制并记录来源与校验值",
+          "真实 UE 加载网格和材质，无缺失依赖"
+        ]
+      },
+      "requiredEvidence": [
+        "runtime"
+      ],
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/art-assets-load.json",
+          "summary": "UE5.8 loaded selected mesh/texture assets and material references."
+        }
+      ]
+    },
+    {
+      "id": "feat-009",
+      "name": "交织藤蔓艺术场景与 GPU 驱动",
+      "description": "真实枝叶资产、连续藤蔓几何与 PCG 装配，绑定生长退缩和障碍，保存透视场景。",
+      "dependencies": [
+        "feat-008"
+      ],
+      "status": "in-progress",
+      "verification": {
+        "command": "node scripts/ue.mjs art-capture",
+        "acceptance": [
+          "实体植物显示生长、局部退缩和恢复",
+          "父子连通、障碍与几何一致；PCG 资产装配可检查",
+          "真实渲染审看、回归测试、重开和性能证据"
+        ]
+      },
+      "requiredEvidence": [
+        "visual",
+        "test",
+        "runtime",
+        "performance"
+      ],
+      "evidence": []
     }
   ]
 }
