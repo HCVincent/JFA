@@ -1,0 +1,65 @@
+{
+  "engineVersion": "5.8.2",
+  "sourceFingerprint": "6171faadfca632ccbcf033ed1fedcfa8e49032dfc2edf6eeaf9eb7b53091d5bd",
+  "command": "node scripts/ue.mjs capture",
+  "exitCode": 0,
+  "renderer": "D3D12 RTX 4060 Ti",
+  "capture": "FScreenshotRequest from saved game viewport",
+  "allFramesIdenticalToReviewedPreInstrumentationCapture": true,
+  "artifacts": [
+    {
+      "path": "docs/evidence/scenario-1-0.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "0af36e069c4b3cd6a397df490ec47728b4f30f2ca2926f3b6a29c10ebc1a77b2"
+    },
+    {
+      "path": "docs/evidence/scenario-1-1.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "33187ae35c021eecac600bb0fcd48646a3ea09a3568bb23d133aec9b32ba84dd"
+    },
+    {
+      "path": "docs/evidence/scenario-1-2.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "b9f7c3b27859478376cafa93d4b7212117ac817380b1e7add8aa48652f44e7e0"
+    },
+    {
+      "path": "docs/evidence/scenario-2-0.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "d29736857acf471af41e025fa21a9072bac32dade86130f953d6d6ca01a0e158"
+    },
+    {
+      "path": "docs/evidence/scenario-2-1.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "89335eee97710434dcf641368d82f4918b947390f2b2e0b8faccc15a3fae21e3"
+    },
+    {
+      "path": "docs/evidence/scenario-2-2.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "a1370d63040ce2100bb5117810846979b07c48ff63c2e508cf6ef3322928dc9e"
+    },
+    {
+      "path": "docs/evidence/scenario-3-0.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "8536b6b51136bb3e396e617ab6ca243edf25ac0777dbe442a686c420b9a18fe1"
+    },
+    {
+      "path": "docs/evidence/scenario-3-1.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "6c0f7cdfdeb4ac9e7c9d6fd1e3ab6c426a18840c7bed197a1a10141c0a00af94"
+    },
+    {
+      "path": "docs/evidence/scenario-3-2.png",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "d71729b81777f6883fa5419fc00ef680f30ea3c5687ec483aabd78ba9aee08a0"
+    }
+  ]
+}

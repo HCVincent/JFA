@@ -1,0 +1,39 @@
+LogInit: OS: Windows 10 (22H2) [10.0.19045.2006] (), CPU: AMD Ryzen 9 7900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-17.06.53:493][  0]LogRHI:             Name: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-17.06.53:493][  0]LogRHI:   Driver Version: 591.74 (internal:32.0.15.9174, unified:591.74)
+[2026.09.21-17.06.58:493][  0]LogTemp: Display: MYCELIUM_RESET scenario=1 seeds=3 arrival_bound=636
+[2026.09.21-17.06.58:493][  0]LogTemp: Display: MYCELIUM_BEGIN scenario=1 grid=192x128 material=M_Mycelium
+[2026.09.21-17.06.58:992][ 60]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-1-0.png tick=60
+[2026.09.21-17.06.59:330][ 60]LogCore: Display: Tracing Screenshot "scenario-1-0" taken with size: 1600 x 1000
+[2026.09.21-17.06.59:627][180]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-1-1.png tick=180
+[2026.09.21-17.06.59:656][180]LogCore: Display: Tracing Screenshot "scenario-1-1" taken with size: 1600 x 1000
+[2026.09.21-17.07.00:334][480]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-1-2.png tick=480
+[2026.09.21-17.07.00:362][480]LogCore: Display: Tracing Screenshot "scenario-1-2" taken with size: 1600 x 1000
+[2026.09.21-17.07.00:559][541]LogTemp: Display: MYCELIUM_CAPTURE_COMPLETE
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-06-50-623Z-capture-1-c68b10c1
+LogInit: OS: Windows 10 (22H2) [10.0.19045.2006] (), CPU: AMD Ryzen 9 7900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-17.07.04:912][  0]LogRHI:             Name: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-17.07.04:912][  0]LogRHI:   Driver Version: 591.74 (internal:32.0.15.9174, unified:591.74)
+[2026.09.21-17.07.09:849][  0]LogTemp: Display: MYCELIUM_RESET scenario=2 seeds=3 arrival_bound=636
+[2026.09.21-17.07.09:850][  0]LogTemp: Display: MYCELIUM_BEGIN scenario=2 grid=192x128 material=M_Mycelium
+[2026.09.21-17.07.10:813][294]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-2-0.png tick=294
+[2026.09.21-17.07.11:157][294]LogCore: Display: Tracing Screenshot "scenario-2-0" taken with size: 1600 x 1000
+[2026.09.21-17.07.11:587][474]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-2-1.png tick=474
+[2026.09.21-17.07.11:612][474]LogCore: Display: Tracing Screenshot "scenario-2-1" taken with size: 1600 x 1000
+[2026.09.21-17.07.12:059][660]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-2-2.png tick=660
+[2026.09.21-17.07.12:088][660]LogCore: Display: Tracing Screenshot "scenario-2-2" taken with size: 1600 x 1000
+[2026.09.21-17.07.12:285][721]LogTemp: Display: MYCELIUM_CAPTURE_COMPLETE
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-07-02-272Z-capture-2-219d8a57
+LogInit: OS: Windows 10 (22H2) [10.0.19045.2006] (), CPU: AMD Ryzen 9 7900X 12-Core Processor            , GPU: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-17.07.16:727][  0]LogRHI:             Name: NVIDIA GeForce RTX 4060 Ti
+[2026.09.21-17.07.16:727][  0]LogRHI:   Driver Version: 591.74 (internal:32.0.15.9174, unified:591.74)
+[2026.09.21-17.07.21:653][  0]LogTemp: Display: MYCELIUM_RESET scenario=3 seeds=1 arrival_bound=636
+[2026.09.21-17.07.21:653][  0]LogTemp: Display: MYCELIUM_BEGIN scenario=3 grid=192x128 material=M_Mycelium
+[2026.09.21-17.07.22:131][ 60]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-3-0.png tick=60
+[2026.09.21-17.07.22:473][ 60]LogCore: Display: Tracing Screenshot "scenario-3-0" taken with size: 1600 x 1000
+[2026.09.21-17.07.22:893][240]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-3-1.png tick=240
+[2026.09.21-17.07.22:923][240]LogCore: Display: Tracing Screenshot "scenario-3-1" taken with size: 1600 x 1000
+[2026.09.21-17.07.23:681][600]LogTemp: Display: MYCELIUM_CAPTURE ../../../../../UE5_Projects/JFA/Saved/JFA/scenario-3-2.png tick=600
+[2026.09.21-17.07.23:708][600]LogCore: Display: Tracing Screenshot "scenario-3-2" taken with size: 1600 x 1000
+[2026.09.21-17.07.23:903][661]LogTemp: Display: MYCELIUM_CAPTURE_COMPLETE
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-07-13-876Z-capture-3-c30f3309

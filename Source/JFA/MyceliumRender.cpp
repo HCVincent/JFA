@@ -3,6 +3,7 @@
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "RHIStats.h"
 #include "RenderGraphBuilder.h"
 #include "RenderGraphUtils.h"
 #include "RenderTargetPool.h"
@@ -32,22 +33,27 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
 {
     for (int32 I = S.Pending.Num() - 1; I >= 0; --I)
     {
-        uint64 A = 0, B = 0;
+        uint64 A = 0, B = 0, C = 0, D = 0;
         if (RHIGetRenderQueryResult(S.Pending[I].End, B, false) &&
-            RHIGetRenderQueryResult(S.Pending[I].Start, A, false))
+            RHIGetRenderQueryResult(S.Pending[I].Start, A, false) &&
+            RHIGetRenderQueryResult(S.Pending[I].GrowthStart, C, false) &&
+            RHIGetRenderQueryResult(S.Pending[I].DisplayStart, D, false))
         {
             ++S.Samples;
-            S.Timings += FString::Printf(TEXT("%d,%d,%llu\n"), S.Pending[I].Dirty ? 1 : 0, S.Pending[I].Steps, B - A);
+            S.Timings += FString::Printf(TEXT("%d,%d,%llu,%llu,%llu,%llu\n"), S.Pending[I].Dirty ? 1 : 0,
+                                         S.Pending[I].Steps, C - A, D - C, B - D, B - A);
             S.Pending.RemoveAt(I);
         }
     }
     // Queries are polled without waiting; a bounded queue avoids accumulating work when GPU is behind.
     FMyceliumRenderState::FTimer Timer;
-    const bool Measure = S.Pending.Num() < 8 && S.Samples < 2000;
+    const bool Measure = S.Pending.Num() < 8 && S.Samples + S.Pending.Num() < 2000;
     if (Measure)
     {
         Timer.Start = RHICreateRenderQuery(RQT_AbsoluteTime);
         Timer.End = RHICreateRenderQuery(RQT_AbsoluteTime);
+        Timer.GrowthStart = RHICreateRenderQuery(RQT_AbsoluteTime);
+        Timer.DisplayStart = RHICreateRenderQuery(RQT_AbsoluteTime);
         Timer.Dirty = F.Dirty;
         Timer.Steps = F.Steps;
         Cmd.EndRenderQuery(Timer.Start);
@@ -76,9 +82,15 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
         P = JFA::AddJFA(G, F.Grid, F.Seeds, false, F.Round).Resolved;
     else
         P = G.RegisterExternalBuffer(S.Partial);
+    if (Measure)
+        G.AddPass(RDG_EVENT_NAME("Mycelium.GrowthTimestamp"), ERDGPassFlags::None,
+                  [Q = Timer.GrowthStart](FRHICommandList &RHICmd) { RHICmd.EndRenderQuery(Q); });
     for (int32 I = 0; I < F.Steps; ++I)
         C = JFA::AddGrowthStep(G, F.Grid, O, A, C, float((F.EndTick - F.Steps + I + 1) / 60.), 1.f / 60, F.Inhibitor,
                                24.f * F.Grid.X / 192.f);
+    if (Measure)
+        G.AddPass(RDG_EVENT_NAME("Mycelium.DisplayTimestamp"), ERDGPassFlags::None,
+                  [Q = Timer.DisplayStart](FRHICommandList &RHICmd) { RHICmd.EndRenderQuery(Q); });
     auto T = G.RegisterExternalTexture(CreateRenderTarget(Output, TEXT("Mycelium.Display")));
     auto Params = G.AllocParameters<FMyceliumDisplayCS::FParameters>();
     Params->Grid = F.Grid;
@@ -114,5 +126,12 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
     {
         IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("JFA")), true);
         FFileHelper::SaveStringToFile(S.Timings, *(FPaths::ProjectSavedDir() / TEXT("JFA/runtime-gpu.csv")));
+        FTextureMemoryStats Memory;
+        RHIGetTextureMemoryStats(Memory);
+        FString Report = FString::Printf(TEXT("dedicated_video_bytes=%lld\nstreaming_texture_bytes=%llu\nnonstreaming_"
+                                              "texture_bytes=%llu\ntexture_pool_bytes=%lld\n"),
+                                         Memory.DedicatedVideoMemory, Memory.StreamingMemorySize,
+                                         Memory.NonStreamingMemorySize, Memory.TexturePoolSize);
+        FFileHelper::SaveStringToFile(Report, *(FPaths::ProjectSavedDir() / TEXT("JFA/runtime-memory.txt")));
     }
 }

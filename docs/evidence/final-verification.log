@@ -1,0 +1,34 @@
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-31-912Z-syntax-84575b5a
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-32-070Z-syntax-1761068a
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-32-177Z-syntax-2c6daca8
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-32-284Z-syntax-a5408324
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-32-391Z-harness-tests-4b235c4a
+PASS harness: 8 features. This is NOT product acceptance.
+Target is up to date
+Result: Succeeded
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-32-655Z-build-844304d9
+[2026.09.21-17.13.54:824][208]LogAutomationController: Display: Test Completed. Result={Success} Name={ConstrainedDijkstra} Path={JFA.CPU.ConstrainedDijkstra}
+[2026.09.21-17.13.54:840][210]LogAutomationController: Display: Test Completed. Result={Success} Name={ExactNearestContract} Path={JFA.CPU.ExactNearestContract}
+[2026.09.21-17.13.54:868][212]LogAutomationController: Display: Test Completed. Result={Success} Name={DispatchReadbackOracle} Path={JFA.GPU.DispatchReadbackOracle}
+[2026.09.21-17.13.54:906][215]LogAutomationController: Display: Test Completed. Result={Success} Name={DemoResolution} Path={JFA.Growth.DemoResolution}
+[2026.09.21-17.13.54:966][218]LogAutomationController: Display: Test Completed. Result={Success} Name={ObstaclesAndRetreat} Path={JFA.Growth.ObstaclesAndRetreat}
+[2026.09.21-17.13.54:991][221]LogAutomationController: Display: Test Completed. Result={Success} Name={Baseline} Path={JFA.Runtime.Baseline}
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-34-232Z-test-34d907e8
+PASS 6 real-RHI Automation tests. Report: D:\UE5_Projects\JFA\.harness\reports\1790010814231-JFA-
+[2026.09.21-17.14.03:249][ 10]LogTemp: Display: MYCELIUM_PROJECTION screen=800.000000,500.000000 cell=96.000000,64.000010
+[2026.09.21-17.14.03:249][ 10]LogTemp: Display: MYCELIUM_INPUT_ASSERT screen/world/cell roundtrip PASS
+[2026.09.21-17.14.03:313][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT left button plants in live actor PASS
+[2026.09.21-17.14.03:334][ 46]LogTemp: Display: MYCELIUM_INPUT_ASSERT outside click rejected without wrapping PASS
+[2026.09.21-17.14.03:851][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT live GPU grown coverage PASS
+[2026.09.21-17.14.04:149][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT held right button retreats live GPU state PASS
+[2026.09.21-17.14.04:470][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT released right button recovers live GPU state PASS
+[2026.09.21-17.14.04:554][655]LogTemp: Display: MYCELIUM_INPUT_ASSERT pause preserves simulation tick PASS
+[2026.09.21-17.14.04:597][676]LogTemp: Display: MYCELIUM_INPUT_ASSERT reset restores preset and time PASS
+[2026.09.21-17.14.04:636][696]LogTemp: Display: MYCELIUM_INPUT_ASSERT debug view input PASS
+[2026.09.21-17.14.04:657][706]LogTemp: Display: MYCELIUM_INPUT_ASSERT live resize reconstructs resources PASS
+[2026.09.21-17.14.04:685][720]LogTemp: Display: MYCELIUM_INPUT_ASSERT resize restored PASS
+[2026.09.21-17.14.04:686][720]LogTemp: Display: MYCELIUM_INPUT_COMPLETE PASS
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-13-55-859Z-input-audit-ccdd86b0
+[2026.09.21-17.14.16:581][  2]LogPython: MYCELIUM_REOPEN_PASS saved actor, camera, material and map verified without regenerating
+Run evidence: D:\UE5_Projects\JFA\.harness\runs\2026-09-21T17-14-06-946Z-reopen-01962f90
+PASS full product verification

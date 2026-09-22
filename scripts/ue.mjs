@@ -30,6 +30,12 @@ export async function ue(command, args=[]) {
   if(!log.includes('MYCELIUM_EXHIBIT_SAVED')||log.includes('LogPython: Error')) throw Error('Exhibit generation failed; inspect '+result.logPath);
   return result;
  }
+ if(command==='reopen') {
+  const result=await runLogged('reopen',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/check_saved.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('MYCELIUM_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Saved exhibit reopen failed');
+  return result;
+ }
  if(command==='input-audit') {
   const result=await runLogged('input-audit',editor,[project,'-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFAInputAudit']);
   const log=await fs.readFile(result.logPath,'utf8');
@@ -46,6 +52,7 @@ export async function ue(command, args=[]) {
    if(!log.includes('MYCELIUM_CAPTURE_COMPLETE')||/Fatal error|Failed to compile Material/.test(log))throw Error('Incomplete or invalid capture '+scenario);
    for(let i=0;i<3;i++)if(!await exists(path.join(root,'Saved/JFA','scenario-'+scenario+'-'+i+'.png')))throw Error('Missing screenshot');
    await fs.copyFile(path.join(root,'Saved/JFA/runtime-gpu.csv'),path.join(root,'Saved/JFA/runtime-gpu-'+scenario+'.csv'));
+   await fs.copyFile(path.join(root,'Saved/JFA/runtime-memory.txt'),path.join(root,'Saved/JFA/runtime-memory-'+scenario+'.txt'));
   }
   return;
  }

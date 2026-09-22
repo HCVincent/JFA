@@ -5,9 +5,9 @@
 - node scripts/ue.mjs doctor：读取 UE 版本，检查 Editor/UBT/.NET，运行 UBT ValidatePlatforms Win64。
 - node scripts/ue.mjs build：使用 UE 自带 .NET 运行 UBT，编译 JFAEditor Win64 Development。
 - node scripts/ue.mjs test：运行 JFA.* 自动测试并读取新建的 Automation index.json；无测试、缺报告、任何失败/未运行都失败。真实 D3D12 RHI，不加 NullRHI。
-- node scripts/verify.mjs：harness → build → test → curated acceptance evidence。项目尚未生成时明确失败。
+- node scripts/verify.mjs：harness → build → test → live input-audit → saved-asset reopen → curated acceptance evidence。项目尚未生成时明确失败。
 
-需要单组调试时：node scripts/ue.mjs test --filter JFA.CPU。完整 test 必须含 JFA.CPU、JFA.GPU、JFA.Growth，每组至少一个实际测试。测试名称是本项目的实现合同，初始仓库尚未实现它们。
+需要单组调试时：node scripts/ue.mjs test --filter JFA.CPU。完整 test 必须含 JFA.CPU、JFA.GPU、JFA.Growth，每组至少一个实际测试。当前共六个 Automation 测试，另有十一条 live input-audit 断言。模拟输入与真实 Windows 键盘检查的区别见 evidence/demo-validation.md。
 
 ## 算法验收
 CPU 参考：直接枚举种子计算 squared distance；无种子、单种子、重复种子、边角种子、等距 tie、非二次幂与窄尺寸都有断言。

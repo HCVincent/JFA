@@ -1,6 +1,6 @@
-# 初始架构与关键不变量
+# 实现架构与关键不变量
 
-这是实现前的设计约束，不是假称已经存在的代码。实现者依据 UE 5.8 源码选择具体 API，并在此更新实质决策。
+本文件保留实现合同与决策历史。当前实现细节、复杂度与限制见 RESEARCH.md；实际证据见 docs/evidence。
 
 ## 分层
 - JFA 项目/演示层：输入、相机、障碍、种子和参数；保持可录制的确定性场景。
@@ -23,6 +23,11 @@ Signed distance 若需要，明确 inside/outside 的分类方法和符号约定
 - 先验证 32 位精度，再研究低精度；相等距离时 ID tie-break 一致，误差测试以距离正确性为主。
 - 不在日常渲染路径逐帧阻塞 GPU 回读；测试/统计使用受控 readback，报告其成本。
 - 不修改 Engine 安装。使用项目模块/插件可支持的接口，把绑定与渲染顺序记录清楚。
+
+## 已实现的具体资源路径
+MyceliumDemo 接收输入并按固定 60 Hz 提交快照。MyceliumRender 在 RenderThread 构建 RDG：JFAGPU 最近场、JFAGrowth 障碍到达场与覆盖量，Display.usf 输出 RGBA16F 展示纹理。六个 pooled buffer 通过 extraction 保持跨帧状态；EndPlay 等待排队命令再释放。日常路径只非阻塞轮询 timestamp，缓冲区回读仅出现在 Automation 与显式 input-audit。
+
+JFAScene 的 BFS 只计算安全的 GPU 迭代上界。Dijkstra 和穷举最近场是独立参考，不替代核心 GPU 到达场与 JFA。误差视图明确使用 CPU exact debug 数据。
 
 ## 决策记录
 2026-09-21：新建 UE 5.8 工程；5.3 教程只读参考。理由：避免把迁移工作和自己的算法混为一体。

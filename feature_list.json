@@ -219,7 +219,7 @@
       "dependencies": [
         "feat-006"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/verify.mjs",
         "acceptance": [
@@ -235,7 +235,38 @@
         "performance",
         "runtime"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/final-build.log",
+          "summary": "Final UE5.8 Editor build succeeded."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/final-tests.json",
+          "summary": "Six real-D3D12 Automation tests passed."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/gpu-validation.md",
+          "summary": "True dispatch/readback oracle and live-state validation completed."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/visual-review.md",
+          "summary": "Nine real viewport frames reviewed and repeat hashes identical."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/performance.md",
+          "summary": "Measured setup/growth/display timestamps and RHI texture stats."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/final-verification.json",
+          "summary": "Full gate, eleven live input assertions and saved-asset reopen passed."
+        }
+      ]
     }
   ]
 }

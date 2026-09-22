@@ -1,10 +1,10 @@
 # MYCELIUM — A study in living light
 
-UE 5.8.2 / C++ / HLSL / RDG。可播种、抑制、恢复和绕障碍的平面发光菌毯。算法测试已实现；当前演示与最终证据进度见 feature_list.json。
+UE 5.8.2 / C++ / HLSL / RDG。可播种、抑制、恢复和绕障碍的平面发光菌毯。全部 8 个阶段已完成；完整验证通过：6 项真实 D3D12 Automation 测试、11 项交互断言、9 张实机截图及保存关卡重开检查。证据见 docs/evidence/final-verification.json。
 
 ## 运行
 
-在本仓库运行 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
+双击 run-demo.cmd 会先构建再打开演示，无需手工配置材质。维护入口是 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
 
     node scripts/ue.mjs build
     node scripts/ue.mjs launch -game -windowed -ResX=1600 -ResY=1000
@@ -29,6 +29,8 @@ UE 5.8.2 / C++ / HLSL / RDG。可播种、抑制、恢复和绕障碍的平面�
     node scripts/ue.mjs doctor
     node scripts/ue.mjs test
     node scripts/ue.mjs capture
+    node scripts/ue.mjs input-audit
+    node scripts/ue.mjs reopen
     node scripts/verify.mjs
 
 capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍摄真实 D3D12 帧，输出 Saved/JFA/scenario-{1,2,3}-{0,1,2}.png。不是 CPU 生成图片。create-level 可重新生成本项目的地图展示对象和材质；通常无需执行。

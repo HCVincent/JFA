@@ -7,13 +7,13 @@ struct FMyceliumRenderState
     TRefCountPtr<FRDGPooledBuffer> Obstacles, Arrival, Coverage, Resolved, Exact, Partial;
     struct FTimer
     {
-        FRenderQueryRHIRef Start, End;
+        FRenderQueryRHIRef Start, GrowthStart, DisplayStart, End;
         bool Dirty;
         int32 Steps;
     };
     TArray<FTimer> Pending;
     int32 Samples = 0;
-    FString Timings = TEXT("dirty,steps,gpu_graph_us\n");
+    FString Timings = TEXT("dirty,steps,setup_us,growth_us,display_us,gpu_graph_us\n");
 };
 struct FMyceliumFrame
 {

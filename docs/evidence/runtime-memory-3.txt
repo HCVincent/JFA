@@ -1,0 +1,4 @@
+dedicated_video_bytes=16889413632
+streaming_texture_bytes=45813760
+nonstreaming_texture_bytes=103096320
+texture_pool_bytes=1048576000
