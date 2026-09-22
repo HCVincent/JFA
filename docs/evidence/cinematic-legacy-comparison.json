@@ -1,0 +1,137 @@
+{
+  "preservedTag": "vine-garden-v1",
+  "frames": [
+    {
+      "file": "scenario-1-0.png",
+      "baseline": "0af36e069c4b3cd6a397df490ec47728b4f30f2ca2926f3b6a29c10ebc1a77b2",
+      "current": "0af36e069c4b3cd6a397df490ec47728b4f30f2ca2926f3b6a29c10ebc1a77b2",
+      "identical": true
+    },
+    {
+      "file": "scenario-1-1.png",
+      "baseline": "33187ae35c021eecac600bb0fcd48646a3ea09a3568bb23d133aec9b32ba84dd",
+      "current": "33187ae35c021eecac600bb0fcd48646a3ea09a3568bb23d133aec9b32ba84dd",
+      "identical": true
+    },
+    {
+      "file": "scenario-1-2.png",
+      "baseline": "b9f7c3b27859478376cafa93d4b7212117ac817380b1e7add8aa48652f44e7e0",
+      "current": "b9f7c3b27859478376cafa93d4b7212117ac817380b1e7add8aa48652f44e7e0",
+      "identical": true
+    },
+    {
+      "file": "scenario-2-0.png",
+      "baseline": "d29736857acf471af41e025fa21a9072bac32dade86130f953d6d6ca01a0e158",
+      "current": "d29736857acf471af41e025fa21a9072bac32dade86130f953d6d6ca01a0e158",
+      "identical": true
+    },
+    {
+      "file": "scenario-2-1.png",
+      "baseline": "89335eee97710434dcf641368d82f4918b947390f2b2e0b8faccc15a3fae21e3",
+      "current": "89335eee97710434dcf641368d82f4918b947390f2b2e0b8faccc15a3fae21e3",
+      "identical": true
+    },
+    {
+      "file": "scenario-2-2.png",
+      "baseline": "a1370d63040ce2100bb5117810846979b07c48ff63c2e508cf6ef3322928dc9e",
+      "current": "a1370d63040ce2100bb5117810846979b07c48ff63c2e508cf6ef3322928dc9e",
+      "identical": true
+    },
+    {
+      "file": "scenario-3-0.png",
+      "baseline": "8536b6b51136bb3e396e617ab6ca243edf25ac0777dbe442a686c420b9a18fe1",
+      "current": "8536b6b51136bb3e396e617ab6ca243edf25ac0777dbe442a686c420b9a18fe1",
+      "identical": true
+    },
+    {
+      "file": "scenario-3-1.png",
+      "baseline": "6c0f7cdfdeb4ac9e7c9d6fd1e3ab6c426a18840c7bed197a1a10141c0a00af94",
+      "current": "6c0f7cdfdeb4ac9e7c9d6fd1e3ab6c426a18840c7bed197a1a10141c0a00af94",
+      "identical": true
+    },
+    {
+      "file": "scenario-3-2.png",
+      "baseline": "d71729b81777f6883fa5419fc00ef680f30ea3c5687ec483aabd78ba9aee08a0",
+      "current": "d71729b81777f6883fa5419fc00ef680f30ea3c5687ec483aabd78ba9aee08a0",
+      "identical": true
+    },
+    {
+      "file": "art-scenario-1-0.png",
+      "baseline": "6830e8de61ad2f7b19a205cba4feb7dfec1094aec10813c832b26f71e16f7ce1",
+      "current": "5ae3712198f3fb5eecab4290bd209469e976b14f4cc3127412b1dd304d1724a4",
+      "identical": false,
+      "changedChannels": 3477,
+      "totalChannels": 6400000,
+      "maxByteDelta": 15,
+      "meanByteDelta": 0.0006878125
+    },
+    {
+      "file": "art-scenario-1-1.png",
+      "baseline": "ed9b9f8afd81feb9d59fb5aade1f1ad81758eac1028b3197b106a6d7bbfb73c1",
+      "current": "819748534cf3cbd9ebb443775868f56d12a4eab6672bd2f70d73a1e875151476",
+      "identical": false,
+      "changedChannels": 1143,
+      "totalChannels": 6400000,
+      "maxByteDelta": 15,
+      "meanByteDelta": 0.00026578125
+    },
+    {
+      "file": "art-scenario-1-2.png",
+      "baseline": "e7a05fd2a6362aa1456ba88ffa6347836bd986ebd1077331e938c1c0a905e592",
+      "current": "9a451ef63c174e47774612e5f33b63470ea1bbca94d925c0c86ea6243d48547d",
+      "identical": false,
+      "changedChannels": 811,
+      "totalChannels": 6400000,
+      "maxByteDelta": 15,
+      "meanByteDelta": 0.00020359375
+    },
+    {
+      "file": "art-scenario-2-0.png",
+      "baseline": "bc9b473861f18a8ebaf53b7edac914fdabecf7b37091c1b082abe72b2c092a65",
+      "current": "ac062b1d4178bef742fefbb950a03f5251c071a95ab9324f7838150608ea1cff",
+      "identical": false,
+      "changedChannels": 880,
+      "totalChannels": 6400000,
+      "maxByteDelta": 13,
+      "meanByteDelta": 0.000203125
+    },
+    {
+      "file": "art-scenario-2-1.png",
+      "baseline": "713062494641f5c51946e50b161863e0a62c9344c94a3f0b06ec02dfc25eece6",
+      "current": "70be683aa4bc345208c325b45655b0f5d8b462e82d7b4e520915325df8d64279",
+      "identical": false,
+      "changedChannels": 722,
+      "totalChannels": 6400000,
+      "maxByteDelta": 12,
+      "meanByteDelta": 0.00017421875
+    },
+    {
+      "file": "art-scenario-2-2.png",
+      "baseline": "4b49980c1c7ce20c2a43a1bf0741a188ae28276a5625269e3d874c43a2f25d11",
+      "current": "7a7f30f60917445c62a6e69c7db45d4faecaf9446df1c295aba9647c4e2dd365",
+      "identical": false,
+      "changedChannels": 727,
+      "totalChannels": 6400000,
+      "maxByteDelta": 15,
+      "meanByteDelta": 0.00018171875
+    },
+    {
+      "file": "art-scenario-3-0.png",
+      "baseline": "ac0436a6724f03f2a2f4904db22e791eb8a3b9e3047623259bfa2c272e6d5854",
+      "current": "ac0436a6724f03f2a2f4904db22e791eb8a3b9e3047623259bfa2c272e6d5854",
+      "identical": true
+    },
+    {
+      "file": "art-scenario-3-1.png",
+      "baseline": "35f4f7ff1b2307f52e014f6ee0be84ea5178121083a2ff49a7c94da8aa1f5ee8",
+      "current": "35f4f7ff1b2307f52e014f6ee0be84ea5178121083a2ff49a7c94da8aa1f5ee8",
+      "identical": true
+    },
+    {
+      "file": "art-scenario-3-2.png",
+      "baseline": "fddad74bd5ff4a0b437b2f564e18f6e9ca7bffe17d415ad4a042ef6885ab5cb2",
+      "current": "fddad74bd5ff4a0b437b2f564e18f6e9ca7bffe17d415ad4a042ef6885ab5cb2",
+      "identical": true
+    }
+  ]
+}

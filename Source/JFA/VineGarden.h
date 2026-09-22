@@ -17,6 +17,7 @@ class JFA_API AVineGarden : public AActor
  GENERATED_BODY()
 public:
  AVineGarden();
+ UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction") bool Cinematic=false;
  UPROPERTY(VisibleAnywhere) TObjectPtr<UProceduralMeshComponent> Vines;
  UPROPERTY(VisibleAnywhere) TObjectPtr<UPCGComponent> Foliage;
  UPROPERTY(EditAnywhere) TObjectPtr<UMaterialInterface> StemMaterial;

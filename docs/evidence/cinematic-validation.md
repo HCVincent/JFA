@@ -1,0 +1,13 @@
+# UNDERSTORY executed validation
+
+PASS: 7 registered JFA Automation tests on real D3D12, report cinematic-tests.json. PASS: 33 new-map controller-input assertions (cinematic-input.txt), including screen/cell picking, preserving topology on planting, GPU texture readback/finite bounds/ancestry, exact PCG counts, growth/retreat/recovery, pause/reset/resize, three camera transitions, HUD hide/restore.
+
+Saved Understory reopened without regeneration: 1207 PCG instances, procedural sections, assigned assets, three camera tags, one active camera, Lumen override, and packed ART.R leaf mask verified. Reopen process exit 0; see cinematic-reopen.log. Cinematic study 3 actual GPU readback: VINE_PASSAGE PASS clear=1 connected=1 mature_far_nodes=33. Full executed command/result records: cinematic-runtime-runs.json.
+
+Legacy regression: original 11 input assertions and garden 28 assertions passed; both old maps reopened with exit 0. Original nine images are SHA256-identical to preserved baseline; garden study 3's three images are identical. Other six garden images have tiny image differences: at most 3477 of 6400000 channels changed (0.05433%), mean channel delta at most 0.000688/255; visual inspection of baseline/current mature view found no composition change. Exact cause was not isolated. Do not claim all eighteen are identical. The exact prior code/assets remain recoverable at vine-garden-v1 (4c85743). Detailed hashes/deltas: cinematic-legacy-comparison.json.
+
+A32 read-only intake audit: all 65 source/copied package SHA256 values match their manifest. No Fab acquisition was necessary. 64 packages were new to this repository (883 MiB). Hero fungus is a separate project-owned PN-tessellated derivative.
+
+Resolved validation failures: early invalid material sampler changed to Masks; real image review found incorrect opacity source and excessive activity emission, both corrected before final captures. Two new Python batch checks and one legacy check completed assertions but exited 0xC0000005 after redundant quit_editor; removed explicit quit_editor from inspection/reopen scripts and used ExecutePythonScript's own shutdown. New-map and legacy-map checks then exited 0. One diagnostic PNG texture export hit UE SupportsTexture assertion; no asset was edited and inspection continued by reading original material wiring. An input batch was interrupted at frame 311 during tool-session reset; it was rerun to all 980 frames and passed. No nonzero/partial run is counted as success.
+
+Actual GPU profiler capture confirms Lumen GI/reflections/card capture and VSM passes execute; see cinematic-gpu-profile.log. It also exposes 1400×788 internal rendering upsampled to a 1920×1080 output, which is documented in the performance report.

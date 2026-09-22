@@ -20,4 +20,4 @@ assert cc.get_editor_property('projection_mode')==unreal.CameraProjectionMode.PE
 assert cameras[0].get_editor_property('auto_activate_for_player')==unreal.AutoReceiveInput.PLAYER0
 assert cameras[0].get_actor_forward_vector().z<-.6
 unreal.log('VINE_REOPEN_PASS saved mesh sections, PCG graph, '+str(count)+' instances, materials and perspective camera')
-unreal.SystemLibrary.quit_editor()
+# ExecutePythonScript owns engine shutdown.

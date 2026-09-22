@@ -50,3 +50,14 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 - art-input checks 28 assertions through UE input and actual GPU texture readback.
 - art-reopen verifies saved geometry, PCG instances/materials and camera without regeneration.
 - Full verify now runs both input/reopen suites and validates both source-fingerprinted acceptance manifests.
+
+## UNDERSTORY 影视美术扩展
+
+- node scripts/ue.mjs cinema-create：生成独立地图与材质，等待真实 PCG 输出后保存；材质编译或 Python 错误会失败。
+- node scripts/ue.mjs cinema-assets：真实 UE 加载新增扫描资产。
+- node scripts/ue.mjs cinema-capture：分别启动三个 D3D12 进程，1920×1080 捕获生长、抑制恢复、障碍，总共九张图片。cinema-capture 1 1 额外捕获微距镜头。
+- node scripts/ue.mjs cinema-input：在运行地图上注入真实控制器输入，检查 GPU 状态及三次镜头切换、HUD 隐藏恢复。
+- node scripts/ue.mjs cinema-reopen：重开保存地图，确认 PCG、几何、材质、三台镜头、Lumen，以及扫描叶片 ART.R 透明度接线。
+- 完整 verify 仍执行原版和实体藤蔓的输入与重开，同时加入新场景验收 manifest；三个 manifest 均必须匹配当前产品指纹。
+
+性能区分：cinema-gpu-N.csv 是核心 RDG 图时戳，cinema-frames-N.csv 是 RHIGetGPUFrameCycles 得到的整帧 GPU 时间与实际 Tick DeltaSeconds。固定 60 Hz 指模拟取样时间，不能把它当作实机 60 FPS。统计排除前 120 帧预热及无效 0 值，保留截图期间的其余样本。

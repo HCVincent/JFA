@@ -13,4 +13,4 @@ for p in paths:
     report.append(item)
 with open(unreal.Paths.project_dir()+'Saved/JFA/art-assets.json','w') as f: json.dump(report,f,indent=2)
 unreal.log('ART_ASSETS_PASS '+json.dumps(report))
-unreal.SystemLibrary.quit_editor()
+# ExecutePythonScript owns engine shutdown.

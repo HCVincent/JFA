@@ -13,4 +13,4 @@ assert cameras[0].get_editor_property('auto_activate_for_player') == unreal.Auto
 mat = unreal.load_asset('/Game/Materials/M_Mycelium')
 assert mat.get_editor_property('shading_model') == unreal.MaterialShadingModel.MSM_UNLIT
 unreal.log('MYCELIUM_REOPEN_PASS saved actor, camera, material and map verified without regenerating')
-unreal.SystemLibrary.quit_editor()
+# ExecutePythonScript owns engine shutdown.

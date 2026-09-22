@@ -26,7 +26,9 @@ class JFA_API AMyceliumDemo : public AActor
     UPROPERTY(Transient) TObjectPtr<AVineGarden> Garden;
     bool PreserveCoverage = false;
     int32 Scenario = 1, Mode = 0, IntermediateRound = 3;
-    bool Paused = false;
+    bool Paused = false, HideArtHUD = false;
+    int32 ArtCamera = 0;
+    int32 PreviousVirtualShadows = -1;
     FIntPoint Grid = FIntPoint(192, 128);
     JFA::FFixedClock Clock;
     TArray<JFA::FSeed> Seeds;
@@ -46,6 +48,7 @@ class JFA_API AMyceliumDemo : public AActor
     uint64 AuditPausedTick = 0;
     TArray<FVector4f> AuditOriginalNodes;
     FString AuditReport;
+    FString CinemaFrameTimings=TEXT("frame,engine_delta_ms,gpu_frame_ms\n");
     void AuditFrame();
     void AuditCheck(bool Value, const TCHAR *Label);
     float AuditCoverage();

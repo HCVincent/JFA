@@ -54,7 +54,7 @@ void AVineGarden::OnFoliageGenerated(UPCGComponent*)
 {
  GeneratedLeaves=0;
  TArray<UInstancedStaticMeshComponent*> Parts;GetComponents(Parts);
- for(auto C:Parts){GeneratedLeaves+=C->GetInstanceCount();if(LeafMID)C->SetMaterial(0,LeafMID);C->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
+ for(auto C:Parts){GeneratedLeaves+=C->GetInstanceCount();if(LeafMID)for(int Slot=0;Slot<C->GetNumMaterials();++Slot)C->SetMaterial(Slot,LeafMID);if(Cinematic)C->SetForcedLodModel(1);C->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
  UE_LOG(LogTemp,Display,TEXT("VINE_PCG_INSTANCES %d expected=%d"),GeneratedLeaves,LeafTransforms.Num());
 }
 void AVineGarden::PreviewGarden()
@@ -97,24 +97,25 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
   int Goal=Start;float Best=MAX_flt;FVector Target(440,100,4);
   for(int Head=0;Head<Open.Num();++Head){int I=Open[Head],X=I%Grid.X,Y=I/Grid.X;float D=FVector::DistSquared2D(WorldCell(I),Target);if(D<Best){Best=D;Goal=I;}
    for(int DY=-1;DY<=1;++DY)for(int DX=-1;DX<=1;++DX){if(!DX&&!DY)continue;int NX=X+DX,NY=Y+DY;if(NX<3||NY<3||NX>=Grid.X-3||NY>=Grid.Y-3)continue;int N=NY*Grid.X+NX;
-    if(PrevCell[N]!=-2||!Clear(WorldCell(N),5)||!Clear((WorldCell(I)+WorldCell(N))*.5,5))continue;
-    if(DX&&DY&&(!Clear(WorldCell(Y*Grid.X+NX),5)||!Clear(WorldCell(NY*Grid.X+X),5)))continue;
+    if(PrevCell[N]!=-2||!Clear(WorldCell(N),Cinematic?10:5)||!Clear((WorldCell(I)+WorldCell(N))*.5,Cinematic?10:5))continue;
+    if(DX&&DY&&(!Clear(WorldCell(Y*Grid.X+NX),Cinematic?10:5)||!Clear(WorldCell(NY*Grid.X+X),Cinematic?10:5)))continue;
     PrevCell[N]=I;Open.Add(N);}}
   for(int I=Goal;I>=0;I=PrevCell[I])Route.Insert(WorldCell(I),0);
-  for(int Pass=0;Pass<4;++Pass)for(int I=1;I<Route.Num()-1;++I){auto P=(Route[I-1]+Route[I]*2+Route[I+1])*.25;if(Clear(P,5))Route[I]=P;}
+  for(int Pass=0;Pass<4;++Pass)for(int I=1;I<Route.Num()-1;++I){auto P=(Route[I-1]+Route[I]*2+Route[I+1])*.25;if(Clear(P,Cinematic?10:5))Route[I]=P;}
   if(Route.Num()>1)Queue.Add({Route[0],0,2.7f,-1,Route.Num(),0,0,float(S.Pad)/60.f,true});
  }
- FVector SeedPosition((float(S.X)+.5)/Grid.X*1200-600,(float(S.Y)+.5)/Grid.Y*800-400,4);for(int K=0;K<5;++K)Queue.Add({SeedPosition,float(K*2*PI/5+S.Id*.8),2.3f,-1,84,0,0,float(S.Pad)/60.f});
+ FVector SeedPosition((float(S.X)+.5)/Grid.X*1200-600,(float(S.Y)+.5)/Grid.Y*800-400,4);for(int K=0;K<5;++K)Queue.Add({SeedPosition,float(K*2*PI/5+S.Id*.8),(Cinematic?3.8f:2.3f),-1,84,0,0,float(S.Pad)/60.f});
  for(int32 B=0;B<Queue.Num()&&Nodes.Num()<7400;++B)
  {
-  auto Q=Queue[B];FVector P=Q.P;float Angle=Q.Angle,Dist=Q.Distance;int32 Prev=Q.Parent,PreviousRing=-1;
+  auto Q=Queue[B];FVector P=Q.P;float Angle=Q.Angle,Dist=Q.Distance;int32 Prev=Q.Parent,PreviousRing=-1,PreviousTwin=-1;
   for(int32 J=0;J<Q.Steps&&Nodes.Num()<7800;++J)
   {
    if(Q.Routed){if(J)Dist+=FVector::Dist2D(P,Route[J]);P=Route[J];auto D=Route[FMath::Min(J+1,Route.Num()-1)]-Route[FMath::Max(0,J-1)];Angle=FMath::Atan2(D.Y,D.X);}
-   else if(J){float Desired=Angle+.07f*FMath::Sin(J*.19f+B*2.1f)+Random.FRandRange(-.09f,.09f);bool Found=false;for(int K=0;K<17;++K){float A=Desired+(K?((K%2?1:-1)*((K+1)/2)*.18f):0);FVector N=P+FVector(cos(A)*5,sin(A)*5,0);if(Clear(N,Q.Radius+2)){P=N;Angle=A;Found=true;break;}}if(!Found)break;Dist+=5;}
-   if(!Clear(P,Q.Radius+2))break;
+   else if(J){float Desired=Angle+.07f*FMath::Sin(J*.19f+B*2.1f)+Random.FRandRange(-.09f,.09f);bool Found=false;for(int K=0;K<17;++K){float A=Desired+(K?((K%2?1:-1)*((K+1)/2)*.18f):0);FVector N=P+FVector(cos(A)*5,sin(A)*5,0);if(Clear(N,Cinematic?Q.Radius*1.9f+3:Q.Radius+2)){P=N;Angle=A;Found=true;break;}}if(!Found)break;Dist+=5;}
+   if(!Clear(P,Cinematic?Q.Radius*1.9f+3:Q.Radius+2))break;
    // Stable vertical weave; each branch has a distinct phase. Ground clearance remains positive.
    P.Z=4+Q.Radius+((Q.Depth==0)?(7+6*FMath::Sin(J*.105f+B*1.9f)):2.0f*FMath::Sin(J*.16f+B));
+   if(Cinematic)P.Z=Q.Radius+1+(18+16*FMath::Pow(FMath::Sin(B*.9f),2))*FMath::Pow(FMath::Sin(J*.065f),2);
    if(Q.Parent>=0&&J<7)P.Z=FMath::Lerp(Centers[Q.Parent].Z,float(P.Z),J/7.f);
    if(J==0&&Q.Parent>=0)P=Centers[Q.Parent];
    float R=Q.Radius*FMath::Pow(FMath::Max(.035f,1.f-float(J)/Q.Steps),.65f);
@@ -122,10 +123,20 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
     if(D<Sum+14&&P.Z<Centers[Old].Z+Sum&&P.Z>Centers[Old].Z-Sum){float Fade=FMath::Clamp((Sum+14-D)/14.f,0.f,1.f);P.Z=FMath::Max(P.Z,FMath::Lerp(float(P.Z),float(Centers[Old].Z)+Sum,Fade));}}
    auto C=Cell(P);int32 Id=Nodes.Num();Nodes.Add(FVector4f(C.X,C.Y,float(Prev),Q.Birth+Dist/130.f));Centers.Add(P);Radii.Add(R);
    FVector Direction(cos(Angle),sin(Angle),0),Side(-sin(Angle),cos(Angle),0);
+   const int Sides=Cinematic?16:8;
+   if(Cinematic&&Prev>=0){auto D=(P-Centers[Prev]).GetSafeNormal();if(!D.IsNearlyZero())Direction=D;}
+   FVector UpAxis=Cinematic?FVector::CrossProduct(Direction,Side).GetSafeNormal():FVector::UpVector;
    int32 Ring=Vertices.Num();
-   for(int K=0;K<=8;++K){float A=K*2*PI/8;FVector N=Side*cos(A)+FVector::UpVector*sin(A);Vertices.Add(P+N*R);Normals.Add(N);UV.Add(FVector2D(K/8.f,Dist/40.f));StateUV.Add(FVector2D((Id+.5f)/8192.f,.5f));RadiusUV.Add(FVector2D(R,0));Colors.Add(FLinearColor::White);Tangents.Add(FProcMeshTangent(Direction,false));}
-   if(PreviousRing>=0)for(int K=0;K<8;++K){Triangles.Append({PreviousRing+K,PreviousRing+K+1,Ring+K,PreviousRing+K+1,Ring+K+1,Ring+K});}
-   if(J>3&&J<Q.Steps-5&&J%4==0&&Clear(P,18)){float LeafScale=Random.FRandRange(.55f,.95f)*(Q.Depth? .8f:1);float Yaw=FMath::RadiansToDegrees(Angle)+(J%8?70:-70);LeafTransforms.Add(FTransform(FRotator(Random.FRandRange(8,28),Yaw,Random.FRandRange(-22,22)),P,FVector(LeafScale)));LeafNodes.Add(Id);}
+   for(int K=0;K<=Sides;++K){float A=K*2*PI/Sides;FVector N=Side*cos(A)+UpAxis*sin(A);Vertices.Add(P+N*R);Normals.Add(N);UV.Add(FVector2D(float(K)/Sides,Dist/40.f));StateUV.Add(FVector2D((Id+.5f)/8192.f,.5f));RadiusUV.Add(FVector2D(R,0));Colors.Add(FLinearColor::White);Tangents.Add(FProcMeshTangent(Cinematic?(-Side*sin(A)+UpAxis*cos(A)):Direction,false));}
+   if(PreviousRing>=0)for(int K=0;K<Sides;++K){Triangles.Append({PreviousRing+K,PreviousRing+K+1,Ring+K,PreviousRing+K+1,Ring+K+1,Ring+K});}
+   if(Cinematic){
+    const float Phase=Dist*.045f+Q.Birth+B*.8f;const float Offset=R*1.45f+1.2f;
+    FVector TwinCenter=P+(Side*cos(Phase)+FVector::UpVector*sin(Phase))*Offset;int TwinRing=Vertices.Num();
+    for(int K=0;K<=Sides;++K){float A=K*2*PI/Sides;FVector N=Side*cos(A)+UpAxis*sin(A);float TR=R*.36f;
+     Vertices.Add(TwinCenter+N*TR);Normals.Add(N);UV.Add(FVector2D(float(K)/Sides,Dist/29.f));StateUV.Add(FVector2D((Id+.5f)/8192.f,.5f));RadiusUV.Add(FVector2D(TR,0));Colors.Add(FLinearColor(.3f,.65f,.35f));Tangents.Add(FProcMeshTangent(Cinematic?(-Side*sin(A)+UpAxis*cos(A)):Direction,false));}
+    if(PreviousTwin>=0)for(int K=0;K<Sides;++K)Triangles.Append({PreviousTwin+K,PreviousTwin+K+1,TwinRing+K,PreviousTwin+K+1,TwinRing+K+1,TwinRing+K});PreviousTwin=TwinRing;
+   }
+   if(J>3&&J<Q.Steps-5&&J%(Cinematic?3:4)==0&&Clear(P,Cinematic?23:18)){float LeafScale=Cinematic?Random.FRandRange(.55f,.9f):Random.FRandRange(.55f,.95f)*(Q.Depth? .8f:1);float Yaw=FMath::RadiansToDegrees(Angle)+(J%8?70:-70);LeafTransforms.Add(FTransform(FRotator(Random.FRandRange(8,28),Yaw,Random.FRandRange(-22,22)),P,FVector(LeafScale)));LeafNodes.Add(Id);if(Cinematic&&J%2==0){LeafTransforms.Add(FTransform(FRotator(Random.FRandRange(20,48),Yaw+135,Random.FRandRange(-25,25)),P+Direction*2,FVector(LeafScale*.72f)));LeafNodes.Add(Id);}}
    if(Q.Depth==0&&(J==20||J==42||J==62)){Queue.Add({P,Angle+(J==42?-1.0f:1.1f),Q.Radius*.46f,Id,44,1,Dist,Q.Birth});}
    PreviousRing=Ring;Prev=Id;
   }
@@ -139,7 +150,7 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
   UVinePointsSettings* PointSettings=nullptr;auto PointsNode=AssemblyGraph->AddNodeOfType(PointSettings);
   UPCGStaticMeshSpawnerSettings* SpawnSettings=nullptr;auto SpawnNode=AssemblyGraph->AddNodeOfType(SpawnSettings);
   SpawnSettings->SetMeshSelectorType(UPCGMeshSelectorWeighted::StaticClass());auto Selector=CastChecked<UPCGMeshSelectorWeighted>(SpawnSettings->MeshSelectorParameters);
-  for(auto Mesh:{LeafMesh.Get(),LeafMeshB.Get()})if(Mesh){FPCGMeshSelectorWeightedEntry E;E.Descriptor.StaticMesh=Mesh;E.Weight=1;if(LeafMaterial)E.Descriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));Selector->MeshEntries.Add(E);}
+  for(auto Mesh:{LeafMesh.Get(),LeafMeshB.Get()})if(Mesh){FPCGMeshSelectorWeightedEntry E;E.Descriptor.StaticMesh=Mesh;E.Weight=1;if(LeafMaterial)for(int Slot=0;Slot<Mesh->GetStaticMaterials().Num();++Slot)E.Descriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));Selector->MeshEntries.Add(E);}
   SpawnSettings->SetInstancePackerType(UPCGInstanceDataPackerByAttribute::StaticClass());auto Packer=CastChecked<UPCGInstanceDataPackerByAttribute>(SpawnSettings->InstanceDataPackerParameters);FPCGAttributePropertyInputSelector Attr;Attr.SetAttributeName(TEXT("StateIndex"));Packer->AttributeSelectors.Add(Attr);
   AssemblyGraph->AddEdge(PointsNode,PCGPinConstants::DefaultOutputLabel,SpawnNode,PCGPinConstants::DefaultInputLabel);
   AssemblyGraph->AddEdge(SpawnNode,PCGPinConstants::DefaultOutputLabel,AssemblyGraph->GetOutputNode(),PCGPinConstants::DefaultOutputLabel);

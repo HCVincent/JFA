@@ -1,0 +1,94 @@
+[
+  {
+    "path": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var1_lod0",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DFC6525C0) {x: -3.391272, y: -3.339938, z: 5.795523}>",
+      "extent": "<Struct 'Vector' (0x0000017DFC6525D8) {x: 3.510818, y: 3.471699, z: 5.826309}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_4K.MI_Silvery_Glade_Fern_xf5lebcqx_4K",
+      "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K.MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var2_lod0",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DFC653140) {x: -6.216354, y: 17.248564, z: 11.273721}>",
+      "extent": "<Struct 'Vector' (0x0000017DFC653158) {x: 26.087746, y: 25.964020, z: 11.374957}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_4K.MI_Silvery_Glade_Fern_xf5lebcqx_4K",
+      "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K.MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/S_Old_Wooden_Log_wcolfdz_lod0_Var1",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DFC65A080) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+      "extent": "<Struct 'Vector' (0x0000017DFC65A098) {x: 161.673218, y: 16.605286, z: 15.708710}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/MI_Old_Wooden_Log_wcolfdz_4K.MI_Old_Wooden_Log_wcolfdz_4K"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/S_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_lod0_Var1",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DFC653D80) {x: -0.745323, y: 5.058926, z: 43.341404}>",
+      "extent": "<Struct 'Vector' (0x0000017DFC653D98) {x: 193.228333, y: 101.799286, z: 45.923763}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/MI_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K.MI_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K"
+    ]
+  },
+  {
+    "path": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DF612AAC0) {x: -6.375916, y: 1.098892, z: 3.238271}>",
+      "extent": "<Struct 'Vector' (0x0000017DF612AAD8) {x: 86.839447, y: 74.302994, z: 6.275325}>"
+    },
+    "materials": [
+      "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/MI_Moss_Clump_01.MI_Moss_Clump_01"
+    ]
+  },
+  {
+    "path": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Meshes/SM_mushroom_01",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DF612CEC0) {x: -0.129745, y: -1.841465, z: 13.225793}>",
+      "extent": "<Struct 'Vector' (0x0000017DF612CED8) {x: 10.680833, y: 10.443012, z: 16.346691}>"
+    },
+    "materials": [
+      "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/MI_Trunks.MI_Trunks"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var1_lod1",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DF6302940) {x: -3.509308, y: 5.301971, z: 47.118343}>",
+      "extent": "<Struct 'Vector' (0x0000017DF6302958) {x: 65.756432, y: 94.186203, z: 47.373581}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_2K.MI_Blackberry_vkmofctha_2K",
+      "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_Billboard_2K.MI_Blackberry_vkmofctha_Billboard_2K"
+    ]
+  },
+  {
+    "path": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var2_lod1",
+    "class": "StaticMesh",
+    "bounds": {
+      "origin": "<Struct 'Vector' (0x0000017DF6307100) {x: 0.053164, y: -0.936289, z: 13.464898}>",
+      "extent": "<Struct 'Vector' (0x0000017DF6307118) {x: 16.108942, y: 13.741847, z: 14.075242}>"
+    },
+    "materials": [
+      "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_2K.MI_Blackberry_vkmofctha_2K",
+      "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_Billboard_2K.MI_Blackberry_vkmofctha_Billboard_2K"
+    ]
+  }
+]

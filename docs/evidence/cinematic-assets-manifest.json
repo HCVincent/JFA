@@ -1,0 +1,535 @@
+{
+  "sourceReadOnly": true,
+  "roots": [
+    "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var1_lod0",
+    "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var2_lod0",
+    "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/S_Old_Wooden_Log_wcolfdz_lod0_Var1",
+    "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/S_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_lod0_Var1",
+    "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01",
+    "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Meshes/SM_mushroom_01",
+    "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var1_lod1",
+    "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var2_lod1"
+  ],
+  "assets": [
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var1_lod0",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var1_lod0.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var1_lod0.uasset",
+      "bytes": 91946,
+      "sha256": "402e8244826a5957e8ed59d6c29e2be98bea665f2796079eb018f3a2f5c80127",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var2_lod0",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var2_lod0.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glade_Fern_xf5lebcqx_Var2_lod0.uasset",
+      "bytes": 4479698,
+      "sha256": "c4e1287e342334360f26e73b69aa7b04c28b13ca1116bc7a2119b061ce9fe0bd",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/S_Old_Wooden_Log_wcolfdz_lod0_Var1",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/S_Old_Wooden_Log_wcolfdz_lod0_Var1.uasset",
+      "destination": "Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/S_Old_Wooden_Log_wcolfdz_lod0_Var1.uasset",
+      "bytes": 850515,
+      "sha256": "57bfd501c49ca2125e6184d17f483fb041f4385242a6388da1811b17643d4ab5",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/S_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_lod0_Var1",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/S_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_lod0_Var1.uasset",
+      "destination": "Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/S_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_lod0_Var1.uasset",
+      "bytes": 418110,
+      "sha256": "aa601cc783f97e2f50c1fe69389158858e4df4b03660ed06167e459b76f68c9e",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01.uasset",
+      "bytes": 203032,
+      "sha256": "43af2b93690e1b43b3ae34e87fe33a984aec74f706865bbbb42929b84de10133",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_4K",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_4K.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_4K.uasset",
+      "bytes": 4481,
+      "sha256": "ab9f28ea07bdfde738ceb36b691ab8741bcd9e3e3da67351403a1b49fee1ebf2",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/MI_Silvery_Glade_Fern_xf5lebcqx_Billboard_4K.uasset",
+      "bytes": 4571,
+      "sha256": "c28719af3d5634d0e78df4a45b47795bbf956075b742b4cb2f80f5457169bac3",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/MI_Old_Wooden_Log_wcolfdz_4K",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/MI_Old_Wooden_Log_wcolfdz_4K.uasset",
+      "destination": "Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/MI_Old_Wooden_Log_wcolfdz_4K.uasset",
+      "bytes": 10237,
+      "sha256": "0824bd7fd23f2ad9fc21d6708855834b0759915b91de2fb4de0bf16fcc4ce567",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/MI_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/MI_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K.uasset",
+      "destination": "Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/MI_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K.uasset",
+      "bytes": 4483,
+      "sha256": "4b9a2017b429eed6facdd8d8ccfb04aed855f878a4d6b051123c9326037ce64f",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/MI_Moss_Clump_01",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/MI_Moss_Clump_01.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/MI_Moss_Clump_01.uasset",
+      "bytes": 191282,
+      "sha256": "852f69482e6b414ab0575fd16fc0a4092e73c09c8a151f3f32f084a3dfc3f67b",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_4K_D",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_4K_D.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_4K_D.uasset",
+      "bytes": 81845933,
+      "sha256": "49465c78527ecff40d8b6e7d4bc584f3a11a5c5a3d649a57d55e1e72fd95b3c1",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_4K_N",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_4K_N.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_4K_N.uasset",
+      "bytes": 68877657,
+      "sha256": "22168f0330f3ab02c4b5674865a7473c3de2b0d0aea8517e53b37ce8063186ce",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_SilveryGladeFern_xf5lebcqx_4K_ART",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_SilveryGladeFern_xf5lebcqx_4K_ART.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_SilveryGladeFern_xf5lebcqx_4K_ART.uasset",
+      "bytes": 46316859,
+      "sha256": "7e21b51c1d3129fcdea5b6508b61a6b708170593786dd887a4d2d52f4e881ee6",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/MSPresets/M_MS_Foliage_Material/M_MS_Foliage_Material",
+      "source": "D:/P4V/A32/Content/MSPresets/M_MS_Foliage_Material/M_MS_Foliage_Material.uasset",
+      "destination": "Content/MSPresets/M_MS_Foliage_Material/M_MS_Foliage_Material.uasset",
+      "bytes": 114726,
+      "sha256": "ac6f0177fd3c6a5b7cd86f59b65d9804fef23a3c09fb6692bcc2bdfeb526f58e",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_Billboard_D",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_Billboard_D.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_Billboard_D.uasset",
+      "bytes": 4815703,
+      "sha256": "eaf5e5ef63128ceff06373d0218703b3f42b2509721c1d89b398bb671f87ae00",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_Billboard_N",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_Billboard_N.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_Silvery_Glade_Fern_xf5lebcqx_Billboard_N.uasset",
+      "bytes": 5026797,
+      "sha256": "a9ffdc8147231878b600c57a71899fe561dde2d50644ffbf797947201597cbac",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_SilveryGladeFern_xf5lebcqx_4K_billboard_ART",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_SilveryGladeFern_xf5lebcqx_4K_billboard_ART.uasset",
+      "destination": "Content/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/T_SilveryGladeFern_xf5lebcqx_4K_billboard_ART.uasset",
+      "bytes": 33991068,
+      "sha256": "359071101447d31df422a10c3f1a3539b2fcaeeeff06a4f07f56e99f007004c0",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/MSPresets/M_MS_Billboard_Material/M_MS_Billboard_Material",
+      "source": "D:/P4V/A32/Content/MSPresets/M_MS_Billboard_Material/M_MS_Billboard_Material.uasset",
+      "destination": "Content/MSPresets/M_MS_Billboard_Material/M_MS_Billboard_Material.uasset",
+      "bytes": 130048,
+      "sha256": "db2694ba185124533607cdbe98873fc2d844e62a2ac5893e7f1f0e7f6ada5772",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_Old_Wooden_Log_wcolfdz_4K_D",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_Old_Wooden_Log_wcolfdz_4K_D.uasset",
+      "destination": "Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_Old_Wooden_Log_wcolfdz_4K_D.uasset",
+      "bytes": 72302003,
+      "sha256": "64d5915f9036fa540420c42ad072b26c4f77a08beafb8690b2b1d12fa4725640",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_Old_Wooden_Log_wcolfdz_4K_N",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_Old_Wooden_Log_wcolfdz_4K_N.uasset",
+      "destination": "Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_Old_Wooden_Log_wcolfdz_4K_N.uasset",
+      "bytes": 56496600,
+      "sha256": "4e6e21d69d5441ed252b7a2601ffd008b2ab24d14afef6dbe870a4b38fffaa92",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_OldWoodenLog_wcolfdz_4K_DpR",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_OldWoodenLog_wcolfdz_4K_DpR.uasset",
+      "destination": "Content/Megascans/3D_Assets/Old_Wooden_Log_wcolfdz/T_OldWoodenLog_wcolfdz_4K_DpR.uasset",
+      "bytes": 32311915,
+      "sha256": "8fc905ceebab1dec8b30fed2948a79ec7d6289920928db28b4f8e81226498cc7",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/MSPresets/M_MS_Default_Material/M_MS_Default_Material",
+      "source": "D:/P4V/A32/Content/MSPresets/M_MS_Default_Material/M_MS_Default_Material.uasset",
+      "destination": "Content/MSPresets/M_MS_Default_Material/M_MS_Default_Material.uasset",
+      "bytes": 18459,
+      "sha256": "a469468189fdc180bfe252c9de22a37faf42db98d1d76c0e351ed7d74d181c6a",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K_D",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K_D.uasset",
+      "destination": "Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K_D.uasset",
+      "bytes": 97806163,
+      "sha256": "33a1058380b0521307c2b655964538cb39ddd224b58296243b5316f4526dd049",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K_N",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K_N.uasset",
+      "destination": "Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_Nordic_Forest_Ledge_Rock_Medium_xeumdd1_4K_N.uasset",
+      "bytes": 82036308,
+      "sha256": "ee4da50dd5c692da7f73fb7e7740d26f1bddac4bf1efa46e982d072c00e095aa",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_NordicForestLedgeRockMedium_xeumdd1_4K_DpRF",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_NordicForestLedgeRockMedium_xeumdd1_4K_DpRF.uasset",
+      "destination": "Content/Megascans/3D_Assets/Nordic_Forest_Ledge_Rock_Medium_xeumdd1/T_NordicForestLedgeRockMedium_xeumdd1_4K_DpRF.uasset",
+      "bytes": 67541736,
+      "sha256": "ccb65be30548aafe669d3b9d11e989822933fdb1529ba26e2a8a1e876a583f6a",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/MSPresets/M_MS_Default_Fuzz_Material/M_MS_Default_Fuzz_Material",
+      "source": "D:/P4V/A32/Content/MSPresets/M_MS_Default_Fuzz_Material/M_MS_Default_Fuzz_Material.uasset",
+      "destination": "Content/MSPresets/M_MS_Default_Fuzz_Material/M_MS_Default_Fuzz_Material.uasset",
+      "bytes": 26408,
+      "sha256": "f7e469ee0718368ddaeffc070c58348a72f3cbf1a1ae4a5fa879f8a1b648b35e",
+      "alreadyPresent": true
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Detail/T_Detail_Moss_01",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Detail/T_Detail_Moss_01.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Detail/T_Detail_Moss_01.uasset",
+      "bytes": 14132395,
+      "sha256": "3215f046606cef71f6400334d16f81b962680981a975999b3d0f68c99022a4c8",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Detail/T_Detail_Moss_01_C",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Detail/T_Detail_Moss_01_C.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Detail/T_Detail_Moss_01_C.uasset",
+      "bytes": 9614316,
+      "sha256": "bd0e7abe0b20b3eba98fbfc37e93babf99350ba7e58926cfe46e3a9a566f7829",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_AORH",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_AORH.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_AORH.uasset",
+      "bytes": 11580922,
+      "sha256": "019d8715129d93f871abbd471a536ffacbaacaa91c4203d8d07695dfd7651ef4",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_C",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_C.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_C.uasset",
+      "bytes": 12612809,
+      "sha256": "29bee7e8eec9b43d80974c385ee48f469057b84d376f3c97ca767c9ece5eaa47",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_N",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_N.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/Landscape/T_Ground_Moss_03_N.uasset",
+      "bytes": 13228212,
+      "sha256": "3eab88b7d06c1423718e4a75ddd1f83bdaa59f72a1b49d868b1d3366a2bc943c",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/ParentMaterials/M_Nature",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/ParentMaterials/M_Nature.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/ParentMaterials/M_Nature.uasset",
+      "bytes": 24980,
+      "sha256": "f1b5f78cbe2b0321ccd79d24794e9c4d26ae0156586ccef8cf0233c000b0f429",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/T_Snow_N",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/T_Snow_N.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/Textures/T_Snow_N.uasset",
+      "bytes": 3281525,
+      "sha256": "5fc801b9da3d9362ec29645a32c62a56da1fa233bc6fd7825c975e1648e00056",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_BlendNormal",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_BlendNormal.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_BlendNormal.uasset",
+      "bytes": 88319,
+      "sha256": "9ea3a625788fec9353986e2fcaa397fea65f14b1dbc4a56737c3b06a4d4aff9f",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_ContactShadowFromTexture",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_ContactShadowFromTexture.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_ContactShadowFromTexture.uasset",
+      "bytes": 79498,
+      "sha256": "320b4b693eed2d34cc2d0e86e2ed6a89dc22169e5064103728419dad677f60ef",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_DetailMapping",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_DetailMapping.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_DetailMapping.uasset",
+      "bytes": 86675,
+      "sha256": "d8c5398a0e86c65dffd03ac5edbd70f08a37aa163f96d96269c05ed849c1f298",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_LASTLOD",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_LASTLOD.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_LASTLOD.uasset",
+      "bytes": 123355,
+      "sha256": "c69e6557fa04a12b4b23baa93cfad52787a96f7d9f61c6c5aa9f70b1dd63ee78",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Moss",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Moss.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Moss.uasset",
+      "bytes": 139210,
+      "sha256": "6931583c4e7705121e2e73eb7028ce4fc25005f30665512c5911b76af761d474",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Nature",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Nature.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Nature.uasset",
+      "bytes": 128927,
+      "sha256": "af962645a20e0fc13749d5aef0819dd92e2d792b66cae60ec3005303d793c452",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_NormalStr",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_NormalStr.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_NormalStr.uasset",
+      "bytes": 82980,
+      "sha256": "7bfb502f8f4a5f4712ccf0c1bab15f5c6240bf91b6c5bcc02b7ae2da21081b03",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_ObjectScale_PG",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_ObjectScale_PG.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_ObjectScale_PG.uasset",
+      "bytes": 125365,
+      "sha256": "90c655d8dfafb4ecbb966c88862902ecebd182a4e6731beabbb7acad965ec04c",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Range",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Range.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Range.uasset",
+      "bytes": 83660,
+      "sha256": "d90f608eb864520859326ef8b755736a633d41980c91ed5da61c2327d5c0b2f5",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Reconstruct_Z",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Reconstruct_Z.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Reconstruct_Z.uasset",
+      "bytes": 82778,
+      "sha256": "ad793447dc6a8f3970bf1390b81641013a757f6ce236b0c8d1bf73dda29382de",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Snow",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Snow.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_Snow.uasset",
+      "bytes": 97415,
+      "sha256": "dc9b4663b78da752ffc9b711d3ad3a462a2e19dbe88b6cfc95228832c3a97daa",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_TrunkBlend",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_TrunkBlend.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialFunctions/MF_TrunkBlend.uasset",
+      "bytes": 94986,
+      "sha256": "f63838f8c80329330878836d169549b6e1609d8d58c0e34c98b1c323449e2f59",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialParameterCollections/MPC_WeatherControls",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialParameterCollections/MPC_WeatherControls.uasset",
+      "destination": "Content/Environments/SceneRP/04Environment/NordicConiferBiome/MaterialLibrary/MaterialParameterCollections/MPC_WeatherControls.uasset",
+      "bytes": 2178,
+      "sha256": "c9d0c214cf121ab9fd1fe6dc6a222db234a6518c4f30f629eb0e2b32ced33951",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Meshes/SM_mushroom_01",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Meshes/SM_mushroom_01.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Meshes/SM_mushroom_01.uasset",
+      "bytes": 38239,
+      "sha256": "a46500796d9cba082a57086cffacda85b79a95e9c97257aed02b61e5834a7d99",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/MI_Trunks",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/MI_Trunks.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/MI_Trunks.uasset",
+      "bytes": 162333,
+      "sha256": "25436d50fc0b4671947aaeb9ac2c1f9e73b0cae769b95abb38d81c714c1db58b",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_BC",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_BC.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_BC.uasset",
+      "bytes": 41373855,
+      "sha256": "49d70f41810fc30d618ca77d530507453d654d6ab0be27903dee03220dc4564a",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_MT_R_AO",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_MT_R_AO.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_MT_R_AO.uasset",
+      "bytes": 22311257,
+      "sha256": "fc3acacff4103c178e7a7f5f68b875c0a7ed7da1cbadea8a3efeef7be9e41bb4",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_N",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_N.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Tree_Stumps_N.uasset",
+      "bytes": 30826815,
+      "sha256": "834add2e84afea58cac50336b95aa3ad94f8e4b1f759bbb9b2e01a669f3eda7a",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/M_Bark",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/M_Bark.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Materials/M_Bark.uasset",
+      "bytes": 154142,
+      "sha256": "46b8f1bab3cf8e92b09bc6b8f0bd5b637eb4fbe245adaeaa33ce0ca2564b812e",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_BC",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_BC.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_BC.uasset",
+      "bytes": 11332523,
+      "sha256": "ec0c87a760bd5c051ecdb1d3f16ff36d4ba17607f8dd2e79a8c3b94bc22ac75a",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_MT_R_AO",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_MT_R_AO.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_MT_R_AO.uasset",
+      "bytes": 10741667,
+      "sha256": "613622b9936660bc7bea0f9fe1a255289fdb25c4cb34e860c19ca606707dd101",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_N",
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_N.uasset",
+      "destination": "Content/Environments/SceneRP/02Vegetation/Meadow_Environment_Set/Environment/Foliage/Textures/T_Poplar_bark_06_N.uasset",
+      "bytes": 10145732,
+      "sha256": "5b8bb2b3a81b08663c97266ccc2d2d2509c9761cf641163b36c65c96dffb146b",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var1_lod1",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var1_lod1.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var1_lod1.uasset",
+      "bytes": 390583,
+      "sha256": "a9994e6c1c93543bc9ce4499d6c709068cc5aa52349a0fd6471ef7a665cf7da2",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var2_lod1",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var2_lod1.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/S_Blackberry_vkmofctha_Var2_lod1.uasset",
+      "bytes": 61202,
+      "sha256": "3176a88adcae0d5e8d1a1218feab5849a1610443ebae156e3bcd059afe247e6a",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_2K",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_2K.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_2K.uasset",
+      "bytes": 4147,
+      "sha256": "5639b2f550244ee21af2eaeddca77bff70422bec81fd251e30c578d601bbbf14",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_Billboard_2K",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_Billboard_2K.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/MI_Blackberry_vkmofctha_Billboard_2K.uasset",
+      "bytes": 4237,
+      "sha256": "7beeaabccc1ca2c1b989edde3e9528f3f8d03fec3610f90be8b4c444db527248",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_ART",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_ART.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_ART.uasset",
+      "bytes": 15056410,
+      "sha256": "93ea5c11864afec3fe892b9bfaef94419e7a915fa19787c2c50bc1554be9a702",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_D",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_D.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_D.uasset",
+      "bytes": 22607647,
+      "sha256": "9361d9db9491051f7ff490b6dc1e081503dd51fb1e69e1ace2f31afdfb616452",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_N",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_N.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_N.uasset",
+      "bytes": 17614406,
+      "sha256": "988c45e2fee859da6e9bc000c8a795f9ee80c0b56809beefa9a88b9a030884ff",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_billboard_ART",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_billboard_ART.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_2K_billboard_ART.uasset",
+      "bytes": 11310126,
+      "sha256": "b37dab82b285ce12b17b7961268952b64215ff60da399a3fdca07cf6cf8e8a93",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_Billboard_D",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_Billboard_D.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_Billboard_D.uasset",
+      "bytes": 5222451,
+      "sha256": "6f9da405ad585110637336dd60c183b093c1d667ea9027eb6793b7a2aa66f214",
+      "alreadyPresent": false
+    },
+    {
+      "package": "/Game/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_Billboard_N",
+      "source": "D:/P4V/A32/Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_Billboard_N.uasset",
+      "destination": "Content/Megascans/3D_Plants/Blackberry_vkmofctha/T_Blackberry_vkmofctha_Billboard_N.uasset",
+      "bytes": 5040863,
+      "sha256": "a295751779f87d2b6c64ff671c1af79390dfb76b0994a925d6d0cac924c8562d",
+      "alreadyPresent": false
+    }
+  ]
+}

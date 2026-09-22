@@ -1,0 +1,23 @@
+{
+  "command": "node scripts/verify.mjs",
+  "exitCode": 0,
+  "sourceFingerprint": "467871486d6a6e8a983157bf26623f54a4e3560b35f96dd17c492f95da36ac29",
+  "engine": "5.8.2",
+  "realRHI": "D3D12",
+  "automationTests": 7,
+  "inputAssertions": {
+    "original": 11,
+    "garden": 28,
+    "understory": 33
+  },
+  "reopens": [
+    "Mycelium",
+    "VineGarden",
+    "Understory"
+  ],
+  "log": "docs/evidence/cinematic-full-verification.log",
+  "preservedTag": "vine-garden-v1",
+  "visualComparison": "docs/evidence/cinematic-legacy-comparison.json",
+  "performance": "docs/evidence/cinematic-performance.md",
+  "lastEngineRunFinishedAt": "2026-09-22T15:55:55.330Z"
+}

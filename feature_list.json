@@ -263,8 +263,8 @@
         },
         {
           "kind": "runtime",
-          "path": "docs/evidence/final-verification.json",
-          "summary": "Full gate, 11 original plus 28 garden input assertions and both saved-map reopens passed."
+          "path": "docs/evidence/cinematic-full-verification.json",
+          "summary": "Current integrated gate passes: seven D3D12 tests, 72 assertions across three maps, three reopens and all current-fingerprint evidence manifests."
         }
       ]
     },
@@ -336,6 +336,52 @@
           "kind": "performance",
           "path": "docs/evidence/art-performance.md",
           "summary": "Measured graph timestamps, raw CSV and scope documented."
+        }
+      ]
+    },
+    {
+      "id": "feat-010",
+      "name": "影视美术林下场景",
+      "description": "保留 v1，制作有镜头层次、复杂植被与艺术灯光的独立可交互场景。",
+      "dependencies": [
+        "feat-009"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/ue.mjs cinema-capture",
+        "acceptance": [
+          "旧版本有明确标签且旧地图保留",
+          "真实UE镜头呈现前中后景、植物交织和克制发光",
+          "生长退缩与绕障碍保持有效，重开与回归通过",
+          "实机画面审看并记录渲染设置、成本与限制"
+        ]
+      },
+      "requiredEvidence": [
+        "visual",
+        "runtime",
+        "test",
+        "performance"
+      ],
+      "evidence": [
+        {
+          "kind": "visual",
+          "path": "docs/evidence/cinematic-visual-review.md",
+          "summary": "Nine D3D12 scene frames and macro inspected; opacity, geometry and activity light corrected."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/cinematic-validation.md",
+          "summary": "33 input assertions, saved-map reopen and actual GPU obstacle passage passed; legacy regressions passed."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/cinematic-tests.json",
+          "summary": "Seven registered real-D3D12 JFA tests passed."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/cinematic-performance.md",
+          "summary": "Whole-frame RHI GPU timing and separate RDG graph costs measured and documented."
         }
       ]
     }

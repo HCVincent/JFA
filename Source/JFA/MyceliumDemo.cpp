@@ -3,7 +3,11 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
 #include "Engine/LocalPlayer.h"
+#include "Camera/CameraActor.h"
 #include "SceneView.h"
+#include "DynamicRHI.h"
+#include "HAL/PlatformTime.h"
+#include "HAL/IConsoleManager.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -65,6 +69,7 @@ void AMyceliumDemo::BeginPlay()
     CaptureScenario = FMath::Clamp(CaptureScenario, 0, 3);
     for(TActorIterator<AVineGarden> It(GetWorld());It;++It){Garden=*It;break;}
     if(Garden){PlantState=NewObject<UTextureRenderTarget2D>(this);PlantState->bCanCreateUAV=true;PlantState->RenderTargetFormat=RTF_RGBA16f;PlantState->InitAutoFormat(8192,1);PlantState->UpdateResourceImmediate(true);Garden->BindState(PlantState);Surface->SetVisibility(false);}
+    if(Garden&&Garden->Cinematic){if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.Virtual.Enable"))){PreviousVirtualShadows=C->GetInt();C->SetWithCurrentPriority(1);UE_LOG(LogTemp,Display,TEXT("CINEMA_VSM %d"),C->GetInt());}}
     ResetField(CaptureScenario ? CaptureScenario : 1);
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_BEGIN scenario=%d grid=%dx%d material=%s"), Scenario, Grid.X, Grid.Y,
            *GetNameSafe(SurfaceMaterial));
@@ -73,6 +78,7 @@ void AMyceliumDemo::EndPlay(const EEndPlayReason::Type Reason)
 {
     FlushRenderingCommands();
     RenderState.Reset();
+    if(PreviousVirtualShadows>=0)if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.Virtual.Enable")))C->SetWithCurrentPriority(PreviousVirtualShadows);
     Super::EndPlay(Reason);
 }
 void AMyceliumDemo::ResetField(int32 NewScenario)
@@ -90,6 +96,7 @@ void AMyceliumDemo::ResetField(int32 NewScenario)
     PreserveCoverage = false;
     PartialDirty = true;
     if(Garden)Garden->Rebuild(Grid,Seeds,Obstacles);
+    if(Garden&&Garden->Cinematic&&Frame>2){ArtCamera=Scenario==3?2:0;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(*It,.8f);break;}}
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_RESET scenario=%d seeds=%d arrival_bound=%d"), Scenario, Seeds.Num(),
            ArrivalIterations);
 }
@@ -169,11 +176,16 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     ++Frame;
+    if(Frame==2&&Garden&&Garden->Cinematic){int32 Requested=Scenario==3?2:0;FParse::Value(FCommandLine::Get(),TEXT("JFACamera="),Requested);if(Requested>0&&Requested<3){ArtCamera=Requested;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){GetWorld()->GetFirstPlayerController()->SetViewTarget(*It);break;}}}
     if (InputAudit)
         AuditFrame();
     auto PC = GetWorld()->GetFirstPlayerController();
     if (!PC)
         return;
+    if(Garden&&Garden->Cinematic){
+        if(PC->WasInputKeyJustPressed(EKeys::H))HideArtHUD=!HideArtHUD;
+        if(PC->WasInputKeyJustPressed(EKeys::C)){ArtCamera=(ArtCamera+1)%3;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){PC->SetViewTargetWithBlend(*It,.8f);break;}}
+    }
     if (PC->WasInputKeyJustPressed(EKeys::One))
         ResetField(1);
     if (PC->WasInputKeyJustPressed(EKeys::Two))
@@ -245,6 +257,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         Inhibitor = FVector4f(Grid.X * .5, Grid.Y * .5, Grid.X * .30, 1);
     int32 Steps = Clock.Advance((CaptureScenario || InputAudit) ? 1. / 60. : DeltaSeconds, Paused, 8);
     Submit(Steps, Inhibitor);
+    if(CaptureScenario&&Garden&&Garden->Cinematic)CinemaFrameTimings+=FString::Printf(TEXT("%d,%.6f,%.6f\n"),Frame,DeltaSeconds*1000.,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()));
     if (CaptureScenario)
     {
         const double Times[3][4] = {{1, 3, 8, 9}, {4.9, 7.9, 11, 12}, {1, 4, 10, 11}};
@@ -253,7 +266,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         if (CaptureIndex < 3 && Clock.Tick / 60. >= CaptureTimes[CaptureIndex])
         {
             FString Name = FPaths::ProjectSavedDir() /
-                           FString::Printf(TEXT("JFA/%sscenario-%d-%d.png"), Garden ? TEXT("art-") : TEXT(""), CaptureScenario, CaptureIndex);
+                           FString::Printf(TEXT("JFA/%sscenario-%d-%d.png"), Garden ? (Garden->Cinematic?TEXT("cinema-"):TEXT("art-")) : TEXT(""), CaptureScenario, CaptureIndex);
             IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("JFA")), true);
             FScreenshotRequest::RequestScreenshot(Name, true, false);
             UE_LOG(LogTemp, Display, TEXT("MYCELIUM_CAPTURE %s tick=%llu"), *Name, Clock.Tick);
@@ -271,6 +284,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         }
         if (Clock.Tick / 60. > CaptureTimes[3])
         {
+            if(Garden&&Garden->Cinematic)FFileHelper::SaveStringToFile(CinemaFrameTimings,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/cinema-frames-%d.csv"),CaptureScenario)));
             UE_LOG(LogTemp, Display, TEXT("MYCELIUM_CAPTURE_COMPLETE"));
             FPlatformMisc::RequestExit(false);
         }
@@ -290,6 +304,15 @@ void AMyceliumHUD::DrawHUD()
     if (!A)
         return;
     float W = Canvas->ClipX, H = Canvas->ClipY;
+    if(A->Garden&&A->Garden->Cinematic){
+        if(A->HideArtHUD)return;
+        float K=W/1920.f;FLinearColor Ivory(.74,.77,.66),Muted(.36,.43,.39);
+        DrawText(TEXT("U N D E R S T O R Y"),Ivory,64*K,48*K,GEngine->GetLargeFont(),1.25*K);
+        DrawText(TEXT("A STUDY IN LIVING LIGHT"),Muted,66*K,84*K,GEngine->GetSmallFont(),.9*K);
+        DrawText(FString::Printf(TEXT("%02d  /  %05.2f s  /  %s"),A->Scenario,A->Clock.Tick/60.,A->Paused?TEXT("PAUSED"):TEXT("LIVE")),Ivory,W-280*K,H-57*K,GEngine->GetSmallFont(),K);
+        DrawText(TEXT("LMB plant    RMB suppress    1 / 2 / 3 studies    C camera    H hide    SPACE pause    R reset"),Muted,64*K,H-55*K,GEngine->GetSmallFont(),.9*K);
+        return;
+    }
     float S = W / 1600.f;
     FLinearColor White(.77f, .86f, .83f), Muted(.36f, .50f, .49f), Mint(.25f, .8f, .60f);
     DrawRect(FLinearColor(.002f, .007f, .010f, .92f), 0, 0, W, 112 * S);
@@ -433,6 +456,17 @@ void AMyceliumDemo::AuditFrame()
     if (Frame == 720)
     {
         AuditCheck(Grid == FIntPoint(192, 128), TEXT("resize restored"));
+    }
+    if(Garden&&Garden->Cinematic){
+        if(Frame==730||Frame==810||Frame==890)Key(EKeys::C,true);
+        if(Frame==732||Frame==812||Frame==892)Key(EKeys::C,false);
+        if(Frame==795||Frame==875||Frame==955){int Expected=Frame==795?1:Frame==875?2:0;AuditCheck(ArtCamera==Expected&&PC->GetViewTarget()->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),Expected))),TEXT("cinematic camera transition reaches tagged lens"));}
+        if(Frame==960||Frame==970)Key(EKeys::H,true);
+        if(Frame==962||Frame==972)Key(EKeys::H,false);
+        if(Frame==965)AuditCheck(HideArtHUD,TEXT("cinematic HUD hides for clean viewing"));
+        if(Frame==976)AuditCheck(!HideArtHUD,TEXT("cinematic HUD returns"));
+    }
+    if(Frame==(Garden&&Garden->Cinematic?980:720)){
         FFileHelper::SaveStringToFile(AuditReport, *(FPaths::ProjectSavedDir() / TEXT("JFA/input-audit.txt")));
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_INPUT_COMPLETE %s"), AuditPassed ? TEXT("PASS") : TEXT("FAIL"));
         FPlatformMisc::RequestExitWithStatus(false, AuditPassed ? 0 : 1);

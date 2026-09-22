@@ -1,0 +1,26 @@
+{
+  "scenario1": {
+    "samples": 421,
+    "medianMs": 17.5571,
+    "p95Ms": 18.9182,
+    "maxMs": 20.0797
+  },
+  "scenario2": {
+    "samples": 601,
+    "medianMs": 16.9881,
+    "p95Ms": 18.615,
+    "maxMs": 19.5965
+  },
+  "scenario3": {
+    "samples": 901,
+    "medianMs": 13.4574,
+    "p95Ms": 14.3877,
+    "maxMs": 19.2316
+  },
+  "macro": {
+    "samples": 421,
+    "medianMs": 18.566299,
+    "p95Ms": 20.080099,
+    "maxMs": 20.837601
+  }
+}
