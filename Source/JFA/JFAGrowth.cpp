@@ -13,6 +13,7 @@ class FArrivalInitCS : public FGlobalShader
     BEGIN_SHADER_PARAMETER_STRUCT(FParameters, )
     SHADER_PARAMETER(FIntPoint, Size)
     SHADER_PARAMETER(uint32, SeedCount)
+    SHADER_PARAMETER(float, SeedTickCost)
     SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<int4>, Seeds)
     SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<uint>, Obstacles)
     SHADER_PARAMETER_RDG_BUFFER_UAV(RWStructuredBuffer<float>, OutArrival)
@@ -51,7 +52,7 @@ IMPLEMENT_GLOBAL_SHADER(FGrowthCS, "/JFA/Growth.usf", "GrowthCS", SF_Compute);
 namespace JFA
 {
 FRDGBufferRef AddArrival(FRDGBuilder &G, FIntPoint Size, FRDGBufferRef Obstacles, TConstArrayView<FSeed> Seeds,
-                         int32 Iterations)
+                         int32 Iterations, float SeedTickCost)
 {
     const int32 N = Size.X * Size.Y;
     FSeed Dummy;
@@ -63,6 +64,7 @@ FRDGBufferRef AddArrival(FRDGBuilder &G, FIntPoint Size, FRDGBufferRef Obstacles
     auto P = G.AllocParameters<FArrivalInitCS::FParameters>();
     P->Size = Size;
     P->SeedCount = Seeds.Num();
+    P->SeedTickCost = SeedTickCost;
     P->Seeds = G.CreateSRV(S);
     P->Obstacles = G.CreateSRV(Obstacles);
     P->OutArrival = G.CreateUAV(A);
@@ -101,7 +103,7 @@ FRDGBufferRef AddGrowthStep(FRDGBuilder &G, FIntPoint Size, FRDGBufferRef Obstac
     return Out;
 }
 FGrowthResult ReadbackGrowth(FIntPoint Size, const TArray<uint32> &Obstacles, const TArray<FSeed> &Seeds,
-                             const TArray<FGrowthPhase> &Phases, int32 Iterations)
+                             const TArray<FGrowthPhase> &Phases, int32 Iterations, float SeedTickCost)
 {
     FGrowthResult R;
     if (!ValidSize(Size) || Obstacles.Num() != Size.X * Size.Y || GUsingNullRHI)
@@ -115,7 +117,7 @@ FGrowthResult ReadbackGrowth(FIntPoint Size, const TArray<uint32> &Obstacles, co
         {
             FRDGBuilder G(Cmd);
             auto O = CreateStructuredBuffer(G, TEXT("Growth.Obstacles"), Obstacles);
-            auto A = AddArrival(G, Size, O, Seeds, Iterations < 0 ? N : Iterations);
+            auto A = AddArrival(G, Size, O, Seeds, Iterations < 0 ? N : Iterations, SeedTickCost);
             G.QueueBufferExtraction(A, &Arr);
             G.QueueBufferExtraction(O, &Obs);
             G.Execute();

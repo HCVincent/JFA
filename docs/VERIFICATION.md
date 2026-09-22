@@ -41,3 +41,12 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 ## 提交与回归
 每个 feature 的 evidence 数组记录 kind、path、summary；done 必须覆盖 requiredEvidence。若失败保持 in-progress/blocked。修改相关实现后重新生成证据；发现回归可重开 feature 并写明原因。
 最终验收后提交；git status --short 应为空。不存在“只做文档/只编译就完成菌毯”的捷径。
+
+## Entity garden commands
+
+- art-assets validates selected migrated assets on actual UE.
+- art-create recreates project-owned materials and scene, waits for PCG completion and saves; source A32 is untouched.
+- art-capture records three scenarios and requires a successful GPU far-side passage assertion in scene 3.
+- art-input checks 28 assertions through UE input and actual GPU texture readback.
+- art-reopen verifies saved geometry, PCG instances/materials and camera without regeneration.
+- Full verify now runs both input/reopen suites and validates both source-fingerprinted acceptance manifests.

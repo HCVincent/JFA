@@ -25,6 +25,10 @@ int32 BuildScene(FIntPoint Grid, int32 Scenario, TArray<FSeed> &Seeds, TArray<ui
         Seed(.67f, .35f);
         Seed(.59f, .75f);
     }
+    return ArrivalIterationBound(Grid, Obstacles);
+}
+int32 ArrivalIterationBound(FIntPoint Grid, const TArray<uint32>& Obstacles)
+{
     // Every component is explored once to bound its diameter by twice a root's eccentricity.
     // This bounds GPU iterations for all seed positions; CPU does not supply the arrival field.
     TArray<int32> D;

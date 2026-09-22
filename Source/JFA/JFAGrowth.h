@@ -24,7 +24,7 @@ struct FFixedClock
     }
 };
 FRDGBufferRef AddArrival(FRDGBuilder &Graph, FIntPoint Size, FRDGBufferRef Obstacles, TConstArrayView<FSeed> Seeds,
-                         int32 Iterations);
+                         int32 Iterations, float SeedTickCost = 0);
 FRDGBufferRef AddGrowthStep(FRDGBuilder &Graph, FIntPoint Size, FRDGBufferRef Obstacles, FRDGBufferRef Arrival,
                             FRDGBufferRef Previous, float Time, float Delta, FVector4f Inhibitor, float Speed = 16.f);
 struct FGrowthPhase
@@ -40,5 +40,5 @@ struct FGrowthResult
     double ArrivalGPUUs = 0, UpdateGPUUs = 0;
 };
 FGrowthResult ReadbackGrowth(FIntPoint Size, const TArray<uint32> &Obstacles, const TArray<FSeed> &Seeds,
-                             const TArray<FGrowthPhase> &Phases, int32 Iterations = -1);
+                             const TArray<FGrowthPhase> &Phases, int32 Iterations = -1, float SeedTickCost = 0);
 } // namespace JFA

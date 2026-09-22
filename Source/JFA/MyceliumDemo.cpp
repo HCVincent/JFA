@@ -1,6 +1,9 @@
 #include "MyceliumDemo.h"
+#include "VineGarden.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
+#include "Engine/LocalPlayer.h"
+#include "SceneView.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -60,6 +63,8 @@ void AMyceliumDemo::BeginPlay()
     InputAudit = FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
     FParse::Value(FCommandLine::Get(), TEXT("JFACapture="), CaptureScenario);
     CaptureScenario = FMath::Clamp(CaptureScenario, 0, 3);
+    for(TActorIterator<AVineGarden> It(GetWorld());It;++It){Garden=*It;break;}
+    if(Garden){PlantState=NewObject<UTextureRenderTarget2D>(this);PlantState->bCanCreateUAV=true;PlantState->RenderTargetFormat=RTF_RGBA16f;PlantState->InitAutoFormat(8192,1);PlantState->UpdateResourceImmediate(true);Garden->BindState(PlantState);Surface->SetVisibility(false);}
     ResetField(CaptureScenario ? CaptureScenario : 1);
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_BEGIN scenario=%d grid=%dx%d material=%s"), Scenario, Grid.X, Grid.Y,
            *GetNameSafe(SurfaceMaterial));
@@ -80,8 +85,11 @@ void AMyceliumDemo::ResetField(int32 NewScenario)
     Agent = FVector2D(Grid.X * .5, Grid.Y * .5);
     AgentActive = false;
     ArrivalIterations = JFA::BuildScene(Grid, Scenario, Seeds, Obstacles);
+    if(Garden&&Scenario!=3){for(int Y=0;Y<Grid.Y;++Y)for(int X=0;X<Grid.X;++X){float U=float(X)/Grid.X,V=float(Y)/Grid.Y;Obstacles[Y*Grid.X+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}ArrivalIterations=JFA::ArrivalIterationBound(Grid,Obstacles);}
     Dirty = true;
+    PreserveCoverage = false;
     PartialDirty = true;
+    if(Garden)Garden->Rebuild(Grid,Seeds,Obstacles);
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_RESET scenario=%d seeds=%d arrival_bound=%d"), Scenario, Seeds.Num(),
            ArrivalIterations);
 }
@@ -99,8 +107,17 @@ bool AMyceliumDemo::MouseCell(FVector2D &Cell) const
     }
     else if (!PC->GetMousePosition(X, Y))
         return false;
-    if (!PC->DeprojectScreenPositionToWorld(X, Y, O, D) || FMath::Abs(D.Z) < .0001)
-        return false;
+    if(Garden){
+        // UE's convenience deprojection truncates fractional pixels. Preserve them for accurate perspective picking.
+        auto LP=PC->GetLocalPlayer();FSceneViewProjectionData Projection;
+        if(!LP||!LP->ViewportClient||!LP->GetProjectionData(LP->ViewportClient->Viewport,Projection))return false;
+        const auto Rect=Projection.GetConstrainedViewRect();auto Inverse=Projection.ComputeViewProjectionMatrix().Inverse();
+        double U=(double(X)-Rect.Min.X)/Rect.Width()*2-1,V=1-(double(Y)-Rect.Min.Y)/Rect.Height()*2;
+        auto Near=Inverse.TransformFVector4(FVector4(U,V,1,1)),Far=Inverse.TransformFVector4(FVector4(U,V,.01,1));
+        if(FMath::IsNearlyZero(Near.W)||FMath::IsNearlyZero(Far.W))return false;
+        O=FVector(Near)/Near.W;D=(FVector(Far)/Far.W-O).GetSafeNormal();
+    }else if(!PC->DeprojectScreenPositionToWorld(X,Y,O,D))return false;
+    if(FMath::Abs(D.Z)<.0001)return false;
     float T = -O.Z / D.Z;
     if (T < 0)
         return false;
@@ -129,6 +146,8 @@ void AMyceliumDemo::Submit(int32 Steps, FVector4f Inhibitor)
     F.PartialDirty = PartialDirty;
     F.Inhibitor = Inhibitor;
     F.WriteTimings = (Frame % 120 == 0);
+    F.PreserveCoverage=PreserveCoverage;
+    if(Garden)F.VineNodes=Garden->Nodes;
     if (Dirty)
     {
         F.Obstacles = Obstacles;
@@ -140,8 +159,10 @@ void AMyceliumDemo::Submit(int32 Steps, FVector4f Inhibitor)
     PartialDirty = false;
     auto State = RenderState;
     auto Resource = Display->GameThread_GetRenderTargetResource();
-    ENQUEUE_RENDER_COMMAND(MyceliumFrame)([State, Resource, F = MoveTemp(F)](FRHICommandListImmediate &Cmd) {
-        RenderMycelium(Cmd, *State, F, Resource->GetRenderTargetTexture());
+    auto PlantResource = PlantState ? PlantState->GameThread_GetRenderTargetResource() : nullptr;
+    PreserveCoverage=false;
+    ENQUEUE_RENDER_COMMAND(MyceliumFrame)([State, Resource, PlantResource, F = MoveTemp(F)](FRHICommandListImmediate &Cmd) {
+        RenderMycelium(Cmd, *State, F, Resource->GetRenderTargetTexture(),PlantResource?PlantResource->GetRenderTargetTexture():nullptr);
     });
 }
 void AMyceliumDemo::Tick(float DeltaSeconds)
@@ -182,13 +203,14 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         PartialDirty = true;
         Mode = 7;
     }
+    if(Garden){Surface->SetVisibility(Mode!=0);Garden->SetActorHiddenInGame(Mode!=0);}
     FVector2D Cell;
     bool Inside = MouseCell(Cell);
-    if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) && Inside && Seeds.Num() < 32 &&
+    if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) && Inside && Seeds.Num() < (Garden ? 5 : 32) &&
         !Obstacles[int32(Cell.Y) * Grid.X + int32(Cell.X)])
     {
-        Seeds.Add({int32(Cell.X), int32(Cell.Y), Seeds.Num(), 0});
-        Clock.Reset();
+        Seeds.Add({int32(Cell.X), int32(Cell.Y), Seeds.Num(), Garden ? int32(Clock.Tick) : 0});
+        if(Garden){PreserveCoverage=true;Garden->Rebuild(Grid,Seeds,Obstacles);}else Clock.Reset();
         Dirty = true;
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_SOW %d %d seeds=%d"), int32(Cell.X), int32(Cell.Y), Seeds.Num());
     }
@@ -226,16 +248,28 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
     if (CaptureScenario)
     {
         const double Times[3][4] = {{1, 3, 8, 9}, {4.9, 7.9, 11, 12}, {1, 4, 10, 11}};
-        if (CaptureIndex < 3 && Clock.Tick / 60. >= Times[CaptureScenario - 1][CaptureIndex])
+        const double ArtPassage[4]={1,7,16,17};
+        const double* CaptureTimes=(Garden&&CaptureScenario==3)?ArtPassage:Times[CaptureScenario-1];
+        if (CaptureIndex < 3 && Clock.Tick / 60. >= CaptureTimes[CaptureIndex])
         {
             FString Name = FPaths::ProjectSavedDir() /
-                           FString::Printf(TEXT("JFA/scenario-%d-%d.png"), CaptureScenario, CaptureIndex);
+                           FString::Printf(TEXT("JFA/%sscenario-%d-%d.png"), Garden ? TEXT("art-") : TEXT(""), CaptureScenario, CaptureIndex);
             IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("JFA")), true);
             FScreenshotRequest::RequestScreenshot(Name, true, false);
             UE_LOG(LogTemp, Display, TEXT("MYCELIUM_CAPTURE %s tick=%llu"), *Name, Clock.Tick);
             ++CaptureIndex;
+            if(Garden&&CaptureScenario==3&&CaptureIndex==3){
+                TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
+                bool Ready=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
+                bool Clear=true,Connected=true;int Far=0;
+                for(int I=0;I<Garden->Nodes.Num();++I){auto N=Garden->Nodes[I];int X=int(N.X),Y=int(N.Y),P=int(N.Z);Clear&=X>=0&&Y>=0&&X<Grid.X&&Y<Grid.Y&&!Obstacles[Y*Grid.X+X];
+                    if(Ready&&Pixels.Num()==8192){if(P>=0)Connected&=P<I&&Pixels[I].R<=Pixels[P].R+.002f;if(N.X>Grid.X*.7f&&Pixels[I].R>.9f)++Far;}}
+                bool Passed=Ready&&Pixels.Num()==8192&&Clear&&Connected&&Far>0;
+                UE_LOG(LogTemp,Display,TEXT("VINE_PASSAGE %s clear=%d connected=%d mature_far_nodes=%d"),Passed?TEXT("PASS"):TEXT("FAIL"),Clear,Connected,Far);
+                if(!Passed)FPlatformMisc::RequestExitWithStatus(false,1);
+            }
         }
-        if (Clock.Tick / 60. > Times[CaptureScenario - 1][3])
+        if (Clock.Tick / 60. > CaptureTimes[3])
         {
             UE_LOG(LogTemp, Display, TEXT("MYCELIUM_CAPTURE_COMPLETE"));
             FPlatformMisc::RequestExit(false);
@@ -269,7 +303,7 @@ void AMyceliumHUD::DrawHUD()
                              A->Paused ? TEXT("PAUSED") : TEXT("LIVE")),
              Muted, W - 415 * S, 65 * S, GEngine->GetSmallFont(), 1 * S);
     DrawRect(FLinearColor(.002f, .007f, .010f, .95f), 0, H - 98 * S, W, 98 * S);
-    DrawText(TEXT("LMB  Plant & restart     RMB  Suppress     Arrows  Move inhibitor     A  Toggle inhibitor"), White,
+    DrawText(A->Garden ? TEXT("LMB  Plant (5 roots max)     RMB  Suppress     Arrows  Move inhibitor     A  Toggle inhibitor") : TEXT("LMB  Plant & restart     RMB  Suppress     Arrows  Move inhibitor     A  Toggle inhibitor"), White,
              60 * S, H - 77 * S, GEngine->GetSmallFont(), 1 * S);
     DrawText(TEXT("1 / 2 / 3  Studies     SPACE  Pause     R  Reset     D  Inspect     J  JFA round     V  Grid size"),
              Muted, 60 * S, H - 48 * S, GEngine->GetSmallFont(), 1 * S);
@@ -318,7 +352,7 @@ void AMyceliumDemo::AuditFrame()
     if (Frame == 10)
     {
         PC->ProjectWorldLocationToScreen(FVector::ZeroVector, AuditScreen);
-        AuditScreen = FVector2D(FMath::RoundToInt(AuditScreen.X), FMath::RoundToInt(AuditScreen.Y));
+        if(!Garden)AuditScreen = FVector2D(FMath::RoundToInt(AuditScreen.X), FMath::RoundToInt(AuditScreen.Y));
         FVector2D Cell;
         bool Inside = MouseCell(Cell);
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_PROJECTION screen=%.6f,%.6f cell=%.6f,%.6f"), AuditScreen.X,
@@ -326,12 +360,16 @@ void AMyceliumDemo::AuditFrame()
         AuditCheck(Inside && FVector2D::Distance(Cell, FVector2D(Grid.X * .5, Grid.Y * .5)) < .01,
                    TEXT("screen/world/cell roundtrip"));
     }
-    if (Frame == 30)
+    if (Frame == 30){
+        if(Garden)AuditOriginalNodes=Garden->Nodes;
         Key(EKeys::LeftMouseButton, true);
+    }
     if (Frame == 32)
         Key(EKeys::LeftMouseButton, false);
-    if (Frame == 36)
+    if (Frame == 36){
         AuditCheck(Seeds.Num() == 4, TEXT("left button plants in live actor"));
+        if(Garden){bool Stable=Garden->Nodes.Num()>AuditOriginalNodes.Num();for(int I=0;I<AuditOriginalNodes.Num()&&Stable;++I)Stable&=Garden->Nodes[I].Equals(AuditOriginalNodes[I],.0001f);AuditCheck(Stable,TEXT("sowing preserves existing branch topology"));AuditCheck(Clock.Tick>=30&&Seeds.Last().Pad>0,TEXT("new seed keeps simulation time and records birth"));}
+    }
     if (Frame == 40)
     {
         AuditScreen = FVector2D(-10000, -10000);
@@ -345,16 +383,19 @@ void AMyceliumDemo::AuditFrame()
         PC->ProjectWorldLocationToScreen(FVector::ZeroVector, AuditScreen);
         AuditScreen = FVector2D(FMath::RoundToInt(AuditScreen.X), FMath::RoundToInt(AuditScreen.Y));
     }
-    if (Frame == 300)
-        AuditCheck(AuditCoverage() > .9f, TEXT("live GPU grown coverage"));
+    if (Frame == 300){
+        AuditCheck(AuditCoverage() > .9f, TEXT("live GPU grown coverage"));if(Garden)AuditVines(0);
+    }
     if (Frame == 310)
         Key(EKeys::RightMouseButton, true);
-    if (Frame == 450)
-        AuditCheck(AuditCoverage() < .1f, TEXT("held right button retreats live GPU state"));
+    if (Frame == 450){
+        AuditCheck(AuditCoverage() < .1f, TEXT("held right button retreats live GPU state"));if(Garden)AuditVines(1);
+    }
     if (Frame == 460)
         Key(EKeys::RightMouseButton, false);
-    if (Frame == 610)
-        AuditCheck(AuditCoverage() > .9f, TEXT("released right button recovers live GPU state"));
+    if (Frame == 610){
+        AuditCheck(AuditCoverage() > .9f, TEXT("released right button recovers live GPU state"));if(Garden)AuditVines(2);
+    }
     if (Frame == 630)
         Key(EKeys::SpaceBar, true);
     if (Frame == 632)
@@ -396,4 +437,21 @@ void AMyceliumDemo::AuditFrame()
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_INPUT_COMPLETE %s"), AuditPassed ? TEXT("PASS") : TEXT("FAIL"));
         FPlatformMisc::RequestExitWithStatus(false, AuditPassed ? 0 : 1);
     }
+}
+
+void AMyceliumDemo::AuditVines(int32 Phase)
+{
+ TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
+ bool Ready=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
+ AuditCheck(Ready&&Pixels.Num()==8192,TEXT("plant state actual GPU texture readback"));
+ if(!Ready||Pixels.Num()!=8192)return;
+ bool Connected=true,Finite=true;float Best=1.e20f;int32 Center=-1;
+ for(int I=0;I<Garden->Nodes.Num();++I){auto N=Garden->Nodes[I];int P=int(N.Z);float A=Pixels[I].R;
+ Finite&=FMath::IsFinite(A)&&A>=0&&A<=1;
+ if(P>=0)Connected&=P<I&&A<=Pixels[P].R+.002f;
+ float D=FMath::Square(N.X-Grid.X*.5f)+FMath::Square(N.Y-Grid.Y*.5f);if(D<Best){Best=D;Center=I;}}
+ AuditCheck(Finite,TEXT("plant state finite bounded"));AuditCheck(Connected,TEXT("visible vine ancestry remains connected"));
+ AuditCheck(Garden->GeneratedLeaves==Garden->LeafTransforms.Num()&&Garden->GeneratedLeaves>0,TEXT("PCG spawned exact leaf instance count"));
+ float V=Center>=0?Pixels[Center].R:-1;AuditReport+=FString::Printf(TEXT("plant phase=%d center_node=%d alive=%.6f leaves=%d nodes=%d\n"),Phase,Center,V,Garden->GeneratedLeaves,Garden->Nodes.Num());
+ AuditCheck(Phase==1?V<.1f:V>.9f,Phase==1?TEXT("plant attachment retreats"):TEXT("plant attachment grown or recovered"));
 }

@@ -33,3 +33,7 @@ JFAScene 的 BFS 只计算安全的 GPU 迭代上界。Dijkstra 和穷举最近�
 2026-09-21：新建 UE 5.8 工程；5.3 教程只读参考。理由：避免把迁移工作和自己的算法混为一体。
 2026-09-21：平面菌毯作为第一个交付物。理由：可达性与 GPU 状态可单独验证，避免任意曲面参数化抢走研究重点。
 2026-09-21：JFA 与生长求解解耦。理由：近似欧氏距离不能证明绕障碍传播正确。
+
+## Entity vine extension
+
+VineGarden generates tapered tube geometry with a per-ring attachment index in UV1. PCG consumes leaf transforms and packs StateIndex into per-instance custom data using a real Static Mesh Spawner. Vines.ConnectedState runs in the existing RDG graph and writes 8192×1 RGBA16F, restricting each node by coverage and birth time along its ancestry. The material uses this for masks and attached radial/petiole growth. Rebuilds preserve each existing seed subsequence; late seeds carry a tick offset into the GPU arrival initialization. Guide strands use CPU clearance-aware routing for geometry only; the GPU constrained arrival and state solver remains authoritative. Garden picking uses the current viewport projection matrix without integer truncation.

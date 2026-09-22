@@ -244,7 +244,7 @@
         {
           "kind": "test",
           "path": "docs/evidence/final-tests.json",
-          "summary": "Six real-D3D12 Automation tests passed."
+          "summary": "Seven real-D3D12 Automation tests passed, including late seed birth."
         },
         {
           "kind": "gpu",
@@ -264,7 +264,7 @@
         {
           "kind": "runtime",
           "path": "docs/evidence/final-verification.json",
-          "summary": "Full gate, eleven live input assertions and saved-asset reopen passed."
+          "summary": "Full gate, 11 original plus 28 garden input assertions and both saved-map reopens passed."
         }
       ]
     },
@@ -301,7 +301,7 @@
       "dependencies": [
         "feat-008"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs art-capture",
         "acceptance": [
@@ -316,7 +316,28 @@
         "runtime",
         "performance"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "visual",
+          "path": "docs/evidence/art-visual-review.md",
+          "summary": "Nine actual D3D12 images reviewed; original nine images remain byte-identical."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/art-tests.json",
+          "summary": "Seven real-RHI Automation tests passed, including seed birth times."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/art-validation.md",
+          "summary": "28 input assertions, saved PCG reopen and real GPU passage check passed."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/art-performance.md",
+          "summary": "Measured graph timestamps, raw CSV and scope documented."
+        }
+      ]
     }
   ]
 }

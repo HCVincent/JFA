@@ -28,8 +28,22 @@ class FMyceliumDisplayCS : public FGlobalShader
     END_SHADER_PARAMETER_STRUCT()
 };
 IMPLEMENT_GLOBAL_SHADER(FMyceliumDisplayCS, "/JFA/Display.usf", "DisplayCS", SF_Compute);
+class FVineStateCS : public FGlobalShader
+{
+ DECLARE_GLOBAL_SHADER(FVineStateCS);
+ SHADER_USE_PARAMETER_STRUCT(FVineStateCS,FGlobalShader);
+ BEGIN_SHADER_PARAMETER_STRUCT(FParameters,)
+ SHADER_PARAMETER(FIntPoint,Grid)
+ SHADER_PARAMETER(uint32,NodeCount)
+ SHADER_PARAMETER(float,Time)
+ SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float4>,Nodes)
+ SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>,Coverage)
+ SHADER_PARAMETER_RDG_TEXTURE_UAV(RWTexture2D<float4>,PlantOutput)
+ END_SHADER_PARAMETER_STRUCT()
+};
+IMPLEMENT_GLOBAL_SHADER(FVineStateCS,"/JFA/VineState.usf","VineStateCS",SF_Compute);
 void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, const FMyceliumFrame &F,
-                    FRHITexture *Output)
+                    FRHITexture *Output, FRHITexture *PlantOutput)
 {
     for (int32 I = S.Pending.Num() - 1; I >= 0; --I)
     {
@@ -63,12 +77,12 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
     if (F.Dirty)
     {
         O = CreateStructuredBuffer(G, TEXT("Mycelium.Obstacles"), F.Obstacles);
-        A = JFA::AddArrival(G, F.Grid, O, F.Seeds, F.IterationBound);
+        A = JFA::AddArrival(G, F.Grid, O, F.Seeds, F.IterationBound, PlantOutput ? F.Grid.X / 192.f * .4f : 0.f);
         R = JFA::AddJFA(G, F.Grid, F.Seeds, true).Resolved;
         E = CreateStructuredBuffer(G, TEXT("Mycelium.ExactDebug"), F.Exact);
         TArray<float> Z;
         Z.Init(0, F.Grid.X * F.Grid.Y);
-        C = CreateStructuredBuffer(G, TEXT("Mycelium.Reset"), Z);
+        C = F.PreserveCoverage && S.Coverage ? G.RegisterExternalBuffer(S.Coverage) : CreateStructuredBuffer(G, TEXT("Mycelium.Reset"), Z);
     }
     else
     {
@@ -110,6 +124,16 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
                                  FIntVector(FMath::DivideAndRoundUp(Params->OutputSize.X, 8),
                                             FMath::DivideAndRoundUp(Params->OutputSize.Y, 8), 1));
     G.SetTextureAccessFinal(T, ERHIAccess::SRVMask);
+    if(PlantOutput && !F.VineNodes.IsEmpty())
+    {
+      auto N=CreateStructuredBuffer(G,TEXT("Vines.Nodes"),F.VineNodes);
+      auto PT=G.RegisterExternalTexture(CreateRenderTarget(PlantOutput,TEXT("Vines.State")));
+      auto VP=G.AllocParameters<FVineStateCS::FParameters>();
+      VP->Grid=F.Grid;VP->NodeCount=F.VineNodes.Num();VP->Time=float(F.EndTick/60.);
+      VP->Nodes=G.CreateSRV(N);VP->Coverage=G.CreateSRV(C);VP->PlantOutput=G.CreateUAV(PT);
+      FComputeShaderUtils::AddPass(G,RDG_EVENT_NAME("Vines.ConnectedState"),TShaderMapRef<FVineStateCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)),VP,FIntVector(128,1,1));
+      G.SetTextureAccessFinal(PT,ERHIAccess::SRVMask);
+    }
     G.QueueBufferExtraction(O, &S.Obstacles);
     G.QueueBufferExtraction(A, &S.Arrival);
     G.QueueBufferExtraction(C, &S.Coverage);

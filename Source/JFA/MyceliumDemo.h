@@ -6,6 +6,7 @@
 #include "JFAGrowth.h"
 #include "MyceliumDemo.generated.h"
 class UTextureRenderTarget2D;
+class AVineGarden;
 class UStaticMeshComponent;
 class UMaterialInterface;
 struct FMyceliumRenderState;
@@ -21,6 +22,9 @@ class JFA_API AMyceliumDemo : public AActor
     UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Surface;
     UPROPERTY(EditAnywhere, Category = "Mycelium") TObjectPtr<UMaterialInterface> SurfaceMaterial;
     UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> Display;
+    UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> PlantState;
+    UPROPERTY(Transient) TObjectPtr<AVineGarden> Garden;
+    bool PreserveCoverage = false;
     int32 Scenario = 1, Mode = 0, IntermediateRound = 3;
     bool Paused = false;
     FIntPoint Grid = FIntPoint(192, 128);
@@ -40,10 +44,12 @@ class JFA_API AMyceliumDemo : public AActor
     bool InputAudit = false, AuditPassed = true;
     FVector2D AuditScreen;
     uint64 AuditPausedTick = 0;
+    TArray<FVector4f> AuditOriginalNodes;
     FString AuditReport;
     void AuditFrame();
     void AuditCheck(bool Value, const TCHAR *Label);
     float AuditCoverage();
+    void AuditVines(int32 Phase);
     bool MouseCell(FVector2D &Cell) const;
     void Submit(int32 Steps, FVector4f Inhibitor);
 };

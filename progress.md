@@ -1,3 +1,7 @@
 # Session Progress Log
 
-2026-09-22: baseline checkpoint 72091b3 passed its original acceptance. New user-authorized art extension active: feat-008 asset intake, then feat-009 interactive vine scene. A32 source is read-only. Previous full acceptance fingerprint will be stale after asset intake until new evidence is collected.
+2026-09-22: original planar checkpoint 72091b3 retained. User-authorized entity plant extension implemented. Asset intake feat-008 committed as 4f486c8; selected 15 A32 packages with source/hash/load evidence. A32 was not modified. No Fab download required.
+
+feat-009 completed its runtime evidence: continuous tapered stems, actual PCG leaf graph, imported leaves/bark/moss stones/floor, GPU connected visibility, birth-time-aware planting, perspective picking and saved garden. Seven Automation tests on actual D3D12 passed; 28 plant input assertions and 11 original input assertions passed; both saved maps reopened. Nine art images reviewed, nine original images regenerated and byte-identical to baseline. Current source fingerprints recorded for both acceptance manifests. Full integrated gate passed with exit 0 in .harness/art-full-verify.log. Final result: docs/evidence/final-verification.json.
+
+Development failures were resolved rather than hidden: stale large PCH required rebuilding project-generated cache; material custom inputs produced transient invalid graphs during regeneration (fixed before final art-create-10); missing instancing flag and wrong camera were corrected; simple random growth did not reach gap, so a clearance-aware guide was added; UE convenience deprojection truncates fractional pixels, so garden picking now preserves projection precision. No engine/global security configuration changed.

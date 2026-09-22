@@ -1,5 +1,5 @@
 #include "/Engine/Public/Platform.ush"
-int2 Size;uint SeedCount;float Time;
+int2 Size;uint SeedCount;float Time;float SeedTickCost;
 float Delta;
 float Speed;float4 Inhibitor;
 StructuredBuffer<int4> Seeds;
@@ -10,7 +10,7 @@ RWStructuredBuffer<float> OutArrival;
 RWStructuredBuffer<float> OutCoverage;
 [numthreads(8,8,1)]
 void ArrivalInitCS(uint3 tid:SV_DispatchThreadID){int2 p=tid.xy;if(any(p>=Size))return;uint i=p.y*Size.x+p.x;float a=1e20;
- if(!Obstacles[i])for(uint s=0;s<SeedCount;++s)if(all(Seeds[s].xy==p)&&Seeds[s].z>=0&&Seeds[s].z<16777216)a=0;
+ if(!Obstacles[i])for(uint s=0;s<SeedCount;++s)if(all(Seeds[s].xy==p)&&Seeds[s].z>=0&&Seeds[s].z<16777216)a=min(a,max(0,Seeds[s].w)*SeedTickCost);
  OutArrival[i]=a;}
 [numthreads(8,8,1)]
 void ArrivalStepCS(uint3 tid:SV_DispatchThreadID){int2 p=tid.xy;if(any(p>=Size))return;uint i=p.y*Size.x+p.x;float a=InArrival[i];

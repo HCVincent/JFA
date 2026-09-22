@@ -1,75 +1,269 @@
 {
+  "status": "passed",
   "command": "node scripts/verify.mjs",
   "exitCode": 0,
-  "engineVersion": "5.8.2",
-  "sourceFingerprint": "6171faadfca632ccbcf033ed1fedcfa8e49032dfc2edf6eeaf9eb7b53091d5bd",
-  "harnessTests": 3,
-  "automationTests": 6,
-  "liveInputAssertions": 11,
-  "savedAssetReopen": "passed",
+  "date": "2026-09-22T12:24:52.258Z",
+  "sourceFingerprint": "07ed99838451cfd4a355116529161828efd422130d1c6e9dec94f05f5ca80300",
+  "automationTests": 7,
+  "originalInputAssertions": 11,
+  "gardenInputAssertions": 28,
+  "acceptanceManifests": [
+    "docs/evidence/acceptance.json",
+    "docs/evidence/art-acceptance.json"
+  ],
+  "log": "D:/UE5_Projects/JFA/.harness/art-full-verify.log",
   "runs": [
     {
       "label": "syntax",
-      "startedAt": "2026-09-21T17:13:31.915Z",
-      "finishedAt": "2026-09-21T17:13:32.068Z",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--check",
+        "scripts/lib/harness.mjs"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:22:57.523Z",
+      "finishedAt": "2026-09-22T12:22:57.641Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-31-912Z-syntax-84575b5a\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 35132,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-22-57-521Z-syntax-12c20feb\\output.log"
     },
     {
       "label": "syntax",
-      "startedAt": "2026-09-21T17:13:32.071Z",
-      "finishedAt": "2026-09-21T17:13:32.176Z",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--check",
+        "scripts/ue.mjs"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:22:57.643Z",
+      "finishedAt": "2026-09-22T12:22:57.739Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-32-070Z-syntax-1761068a\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 40704,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-22-57-643Z-syntax-651b2912\\output.log"
     },
     {
       "label": "syntax",
-      "startedAt": "2026-09-21T17:13:32.178Z",
-      "finishedAt": "2026-09-21T17:13:32.283Z",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--check",
+        "scripts/verify.mjs"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:22:57.741Z",
+      "finishedAt": "2026-09-22T12:22:57.835Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-32-177Z-syntax-2c6daca8\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 31864,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-22-57-740Z-syntax-61620e92\\output.log"
     },
     {
       "label": "syntax",
-      "startedAt": "2026-09-21T17:13:32.285Z",
-      "finishedAt": "2026-09-21T17:13:32.390Z",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--check",
+        "scripts/harness.test.mjs"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:22:57.836Z",
+      "finishedAt": "2026-09-22T12:22:57.932Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-32-284Z-syntax-a5408324\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 32168,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-22-57-836Z-syntax-aac4c2b0\\output.log"
     },
     {
       "label": "harness-tests",
-      "startedAt": "2026-09-21T17:13:32.392Z",
-      "finishedAt": "2026-09-21T17:13:32.651Z",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "--test",
+        "scripts/harness.test.mjs"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:22:57.933Z",
+      "finishedAt": "2026-09-22T12:22:58.162Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-32-391Z-harness-tests-4b235c4a\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 39468,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-22-57-933Z-harness-tests-f602570b\\output.log"
     },
     {
       "label": "build",
-      "startedAt": "2026-09-21T17:13:32.656Z",
-      "finishedAt": "2026-09-21T17:13:34.229Z",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+      "args": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+        "JFAEditor",
+        "Win64",
+        "Development",
+        "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-WaitMutex",
+        "-NoHotReloadFromIDE",
+        "-MaxParallelActions=4",
+        "-NoUBA"
+      ],
+      "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+      "startedAt": "2026-09-22T12:22:58.166Z",
+      "finishedAt": "2026-09-22T12:23:00.689Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-32-655Z-build-844304d9\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 40860,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-22-58-165Z-build-9b95a507\\output.log"
     },
     {
       "label": "test",
-      "startedAt": "2026-09-21T17:13:34.232Z",
-      "finishedAt": "2026-09-21T17:13:55.854Z",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosplash",
+        "-nosound",
+        "-d3d12",
+        "-RenderOffscreen",
+        "-NoLiveCoding",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-ExecCmds=Automation RunTests JFA.",
+        "-TestExit=Automation Test Queue Empty",
+        "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790079780692-JFA-",
+        "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790079780692-JFA-\\UE.log"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:23:00.708Z",
+      "finishedAt": "2026-09-22T12:23:20.237Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-34-232Z-test-34d907e8\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 39380,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-23-00-708Z-test-08252372\\output.log"
     },
     {
       "label": "input-audit",
-      "startedAt": "2026-09-21T17:13:55.859Z",
-      "finishedAt": "2026-09-21T17:14:06.943Z",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/Game/Maps/Mycelium",
+        "-game",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1600",
+        "-ResY=1000",
+        "-RenderOffscreen",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-d3d12",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-JFAInputAudit"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:23:20.256Z",
+      "finishedAt": "2026-09-22T12:23:29.742Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-13-55-859Z-input-audit-ccdd86b0\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 40652,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-23-20-256Z-input-audit-fd6bedd1\\output.log"
     },
     {
       "label": "reopen",
-      "startedAt": "2026-09-21T17:14:06.947Z",
-      "finishedAt": "2026-09-21T17:14:21.530Z",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_saved.py",
+        "-RenderOffscreen",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-d3d12",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:23:29.745Z",
+      "finishedAt": "2026-09-22T12:23:42.739Z",
       "exitCode": 0,
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-21T17-14-06-946Z-reopen-01962f90\\output.log"
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 40176,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-23-29-745Z-reopen-753b098c\\output.log"
+    },
+    {
+      "label": "art-input",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/Game/Maps/VineGarden",
+        "-game",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1600",
+        "-ResY=1000",
+        "-RenderOffscreen",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-d3d12",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-JFAInputAudit"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:23:42.743Z",
+      "finishedAt": "2026-09-22T12:23:54.285Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 31052,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-23-42-742Z-art-input-bbe415dc\\output.log"
+    },
+    {
+      "label": "art-reopen",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_garden.py",
+        "-RenderOffscreen",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-d3d12",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-09-22T12:23:54.288Z",
+      "finishedAt": "2026-09-22T12:24:08.809Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 35712,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T12-23-54-287Z-art-reopen-64a155ff\\output.log"
     }
-  ]
+  ],
+  "notes": "Includes both saved-map reopen suites and both current-source evidence gates; original 9 screenshots hash-identical; 9 art screenshots reviewed."
 }

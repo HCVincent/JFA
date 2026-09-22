@@ -23,7 +23,27 @@ export async function ue(command, args=[]) {
   if(!await exists(link)) await fs.symlink(c.msvcRoot,link,'junction');
   process.env.UE_SDKS_ROOT=sdkRoot;
  }
- if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE','-MaxParallelActions=4','-NoUBA'],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE',args.includes('--serial')?'-MaxParallelActions=1':'-MaxParallelActions=4','-NoUBA',...(args.includes('--serial')?['-UBADisableWaitOnMem']:[])],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ if(command==='art-create') {
+  const result=await runLogged('art-create',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/create_garden.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('VINE_GARDEN_SAVED')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Garden creation failed');
+  return result;
+ }
+ if(command==='art-capture') {
+  for(const scenario of (args.length?[Number(args[0])]:[1,2,3])){
+   if(![1,2,3].includes(scenario))throw Error('Invalid garden scenario');
+   for(let i=0;i<3;i++)await fs.rm(path.join(root,'Saved/JFA','art-scenario-'+scenario+'-'+i+'.png'),{force:true});
+   const result=await runLogged('art-capture-'+scenario,editor,[project,'/Game/Maps/VineGarden','-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFACapture='+scenario]);
+   const log=await fs.readFile(result.logPath,'utf8');
+   const pcg=[...log.matchAll(/VINE_PCG_INSTANCES (\d+) expected=(\d+)/g)].some(m=>Number(m[1])>0&&m[1]===m[2]);
+   if(scenario===3&&!log.includes('VINE_PASSAGE PASS'))throw Error('Missing GPU passage assertion');
+   if(!log.includes('MYCELIUM_CAPTURE_COMPLETE')||!pcg||/Fatal error|Failed to compile Material|missing usage flag|LogPCG: Error|LogPython: Error/.test(log))throw Error('Garden capture failed');
+   for(let i=0;i<3;i++)if(!await exists(path.join(root,'Saved/JFA','art-scenario-'+scenario+'-'+i+'.png')))throw Error('Missing garden frame');
+   await fs.copyFile(path.join(root,'Saved/JFA/runtime-gpu.csv'),path.join(root,'Saved/JFA/art-gpu-'+scenario+'.csv'));
+  }
+  return;
+ }
  if(command==='art-assets') {
   const result=await runLogged('art-assets',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/inspect_art_assets.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
   const log=await fs.readFile(result.logPath,'utf8');
@@ -36,14 +56,14 @@ export async function ue(command, args=[]) {
   if(!log.includes('MYCELIUM_EXHIBIT_SAVED')||log.includes('LogPython: Error')) throw Error('Exhibit generation failed; inspect '+result.logPath);
   return result;
  }
- if(command==='reopen') {
-  const result=await runLogged('reopen',editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/check_saved.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+ if(command==='reopen'||command==='art-reopen') {
+  const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,command==='art-reopen'?'scripts/check_garden.py':'scripts/check_saved.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
   const log=await fs.readFile(result.logPath,'utf8');
-  if(!log.includes('MYCELIUM_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Saved exhibit reopen failed');
+  if(!log.includes(command==='art-reopen'?'VINE_REOPEN_PASS':'MYCELIUM_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Saved exhibit reopen failed');
   return result;
  }
- if(command==='input-audit') {
-  const result=await runLogged('input-audit',editor,[project,'-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFAInputAudit']);
+ if(command==='input-audit'||command==='art-input') {
+  const result=await runLogged(command,editor,[project,command==='art-input'?'/Game/Maps/VineGarden':'/Game/Maps/Mycelium','-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFAInputAudit']);
   const log=await fs.readFile(result.logPath,'utf8');
   if(!log.includes('MYCELIUM_INPUT_COMPLETE PASS')||/Fatal error|Failed to compile Material|MYCELIUM_INPUT_ASSERT .*FAIL/.test(log))throw Error('Live input audit failed');
   return result;

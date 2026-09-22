@@ -1,22 +1,23 @@
 # MYCELIUM — A study in living light
 
-UE 5.8.2 / C++ / HLSL / RDG。可播种、抑制、恢复和绕障碍的平面发光菌毯。全部 8 个阶段已完成；完整验证通过：6 项真实 D3D12 Automation 测试、11 项交互断言、9 张实机截图及保存关卡重开检查。证据见 docs/evidence/final-verification.json。
+UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯与实体藤蔓两套场景。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。最新艺术场景验证见 docs/evidence/art-validation.md。
 
 ## 运行
 
-双击 run-demo.cmd 会先构建再打开演示，无需手工配置材质。维护入口是 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
+双击 run-garden.cmd 会先构建再打开实体藤蔓；run-demo.cmd 打开原平面实验。编辑器默认打开 /Game/Maps/VineGarden，按 Play 开始。维护入口是 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
 
     node scripts/ue.mjs build
     node scripts/ue.mjs launch -game -windowed -ResX=1600 -ResY=1000
 
-打开编辑器：node scripts/ue.mjs launch，然后 Play。保存关卡 /Game/Maps/Mycelium 与材质 /Game/Materials/M_Mycelium 已包含在项目内。
+打开编辑器：node scripts/ue.mjs launch /Game/Maps/VineGarden，然后 Play。原实验保存在 /Game/Maps/Mycelium。两套地图均已包含材质、相机和可运行对象。
 
 本机存在 VC++ runtime 版本预检错误；launch 使用 -unattended 避免阻塞启动对话框，真实 D3D12 仍执行。它没有升级或修复系统运行库，详情见 docs/ENVIRONMENT.md。
 
 ## 交互
 
 - 1 / 2 / 3：生长、自动抑制恢复、障碍三组实验。
-- 左键：在有效区域增加种子并重启该组生长时间，最多 32 个种子。
+- 藤蔓场景左键：追加根系，保留已有植物和模拟时间，最多 5 处根系；R 可重新开始。
+- 平面场景左键：增加种子并重启生长时间，最多 32 个种子。
 - 右键按住：鼠标局部抑制；放开后恢复。
 - 方向键：移动抑制代理；A 开关代理。
 - Space 暂停，R 重置当前实验。
@@ -26,6 +27,9 @@ UE 5.8.2 / C++ / HLSL / RDG。可播种、抑制、恢复和绕障碍的平面�
 
 ## 复现与验证
 
+    node scripts/ue.mjs art-capture
+    node scripts/ue.mjs art-input
+    node scripts/ue.mjs art-reopen
     node scripts/ue.mjs doctor
     node scripts/ue.mjs test
     node scripts/ue.mjs capture
@@ -45,4 +49,6 @@ capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍�
 - docs/REFERENCES.md：只读参考项目与来源。
 - AGENTS.md / progress.md / session-handoff.md：后续维护入口。
 
-不包含参考项目资产，不修改 UE 引擎。默认只做本地 Git 提交。
+选择性复用 A32 的 15 个资产包，来源及 SHA256 见 docs/evidence/art-assets-manifest.json。A32 和 UE 引擎保持只读。默认只做本地 Git 提交。
+
+实体场景范围：当前是固定透视镜头的地面藤蔓样景；PCG 负责叶片装配，连续主干由 C++ 生成。交织高度采用几何避让，并非完整植物物理模拟。障碍几何来自同一模拟网格；封闭区不会凭空生长。装饰性外围石头不属于模拟障碍。5 处根系上限控制节点纹理与重建预算。
