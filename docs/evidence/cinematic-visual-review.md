@@ -1,3 +1,5 @@
+> Historical stage report: its original artifacts and measurements are preserved at tag understory-v1. Current screenshots/CSVs were regenerated for recovery controls; see recovery-visual-review.md, recovery-performance.md and recovery-validation.md for the current build.
+
 # UNDERSTORY visual review
 
 Reviewed actual UE 5.8.2 / D3D12 frames after the final material regeneration at 2026-09-22 15:04 UTC. Source captures: 15:08:52 macro, 15:09:15 growth, 15:09:36 retreat, 15:10:01 obstacle. All use the saved Understory map at 1920×1080. No image generation or paint-over was used.

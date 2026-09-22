@@ -1,3 +1,5 @@
+> Historical stage report: its original artifacts and measurements are preserved at tag understory-v1. Current screenshots/CSVs were regenerated for recovery controls; see recovery-visual-review.md, recovery-performance.md and recovery-validation.md for the current build.
+
 # Vine garden GPU measurements
 
 UE 5.8.2, D3D12 SM6, RTX 4060 Ti. Captures ran serially at 1600×1000 with a 192×128 simulation grid. The user's A32 editor remained open; these numbers are effect-graph timestamps under the current desktop workload, not isolated game FPS.

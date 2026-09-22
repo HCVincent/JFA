@@ -1,0 +1,114 @@
+{
+  "command": "node scripts/verify.mjs",
+  "exitCode": 0,
+  "sourceFingerprint": "e7e974bb71573ab08401fc6bba04ee0e5bc894fc7698ddb53de9a08b9be59656",
+  "engineVersion": "5.8.2",
+  "registeredAutomationTests": 7,
+  "integratedInputAssertions": 100,
+  "dedicatedRecoveryAssertions": {
+    "planar": 22,
+    "garden": 28,
+    "cinema": 28
+  },
+  "fixedSeedRepeatedReportIdentical": true,
+  "runs": [
+    {
+      "label": "syntax",
+      "startedAt": "2026-09-22T17:19:04.997Z",
+      "finishedAt": "2026-09-22T17:19:05.107Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-04-638Z-syntax-21e76e5e\\output.log"
+    },
+    {
+      "label": "syntax",
+      "startedAt": "2026-09-22T17:19:05.109Z",
+      "finishedAt": "2026-09-22T17:19:05.200Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-05-108Z-syntax-2f085173\\output.log"
+    },
+    {
+      "label": "syntax",
+      "startedAt": "2026-09-22T17:19:05.202Z",
+      "finishedAt": "2026-09-22T17:19:05.295Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-05-201Z-syntax-c5037cb7\\output.log"
+    },
+    {
+      "label": "syntax",
+      "startedAt": "2026-09-22T17:19:05.297Z",
+      "finishedAt": "2026-09-22T17:19:05.393Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-05-296Z-syntax-1b9faab2\\output.log"
+    },
+    {
+      "label": "harness-tests",
+      "startedAt": "2026-09-22T17:19:05.394Z",
+      "finishedAt": "2026-09-22T17:19:05.618Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-05-394Z-harness-tests-98bf73b5\\output.log"
+    },
+    {
+      "label": "build",
+      "startedAt": "2026-09-22T17:19:05.622Z",
+      "finishedAt": "2026-09-22T17:19:08.361Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-05-621Z-build-9217d4ee\\output.log"
+    },
+    {
+      "label": "test",
+      "startedAt": "2026-09-22T17:19:08.364Z",
+      "finishedAt": "2026-09-22T17:19:31.389Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-08-363Z-test-50dabbc5\\output.log"
+    },
+    {
+      "label": "input-audit",
+      "startedAt": "2026-09-22T17:19:31.411Z",
+      "finishedAt": "2026-09-22T17:19:40.891Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-31-410Z-input-audit-bd1f2722\\output.log"
+    },
+    {
+      "label": "reopen",
+      "startedAt": "2026-09-22T17:19:40.894Z",
+      "finishedAt": "2026-09-22T17:19:54.367Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-40-894Z-reopen-189e4cb9\\output.log"
+    },
+    {
+      "label": "art-input",
+      "startedAt": "2026-09-22T17:19:54.370Z",
+      "finishedAt": "2026-09-22T17:20:04.853Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-19-54-370Z-art-input-6b5b18eb\\output.log"
+    },
+    {
+      "label": "art-reopen",
+      "startedAt": "2026-09-22T17:20:04.856Z",
+      "finishedAt": "2026-09-22T17:20:18.839Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-20-04-855Z-art-reopen-9d66f3cb\\output.log"
+    },
+    {
+      "label": "cinema-input",
+      "startedAt": "2026-09-22T17:20:18.842Z",
+      "finishedAt": "2026-09-22T17:20:42.335Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-20-18-841Z-cinema-input-b7636222\\output.log"
+    },
+    {
+      "label": "cinema-reopen",
+      "startedAt": "2026-09-22T17:20:42.337Z",
+      "finishedAt": "2026-09-22T17:20:55.823Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-20-42-337Z-cinema-reopen-b6d36090\\output.log"
+    },
+    {
+      "label": "recovery-input",
+      "startedAt": "2026-09-22T17:20:55.829Z",
+      "finishedAt": "2026-09-22T17:21:35.322Z",
+      "exitCode": 0,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T17-20-55-828Z-recovery-input-d7abca44\\output.log"
+    }
+  ]
+}

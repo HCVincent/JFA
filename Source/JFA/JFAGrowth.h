@@ -26,7 +26,7 @@ struct FFixedClock
 FRDGBufferRef AddArrival(FRDGBuilder &Graph, FIntPoint Size, FRDGBufferRef Obstacles, TConstArrayView<FSeed> Seeds,
                          int32 Iterations, float SeedTickCost = 0);
 FRDGBufferRef AddGrowthStep(FRDGBuilder &Graph, FIntPoint Size, FRDGBufferRef Obstacles, FRDGBufferRef Arrival,
-                            FRDGBufferRef Previous, float Time, float Delta, FVector4f Inhibitor, float Speed = 16.f);
+                            FRDGBufferRef Previous, float Time, float Delta, FVector4f Inhibitor, float Speed = 16.f, FRDGBufferRef Recovery = nullptr);
 struct FGrowthPhase
 {
     int32 Steps = 0;

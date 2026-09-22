@@ -64,8 +64,13 @@ void AMyceliumDemo::BeginPlay()
         PC->bShowMouseCursor = true;
         PC->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false));
     }
-    InputAudit = FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
+    RecoveryAudit = FParse::Param(FCommandLine::Get(), TEXT("JFARecoveryAudit"));
+    InputAudit = RecoveryAudit || FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
     FParse::Value(FCommandLine::Get(), TEXT("JFACapture="), CaptureScenario);
+    int32 RandomSeed = InputAudit || CaptureScenario ? 1729 : int32(FPlatformTime::Cycles());
+    FParse::Value(FCommandLine::Get(), TEXT("JFARecoverySeed="), RandomSeed);
+    RecoveryRandom.Initialize(RandomSeed);
+    UE_LOG(LogTemp, Display, TEXT("MYCELIUM_RECOVERY_SEED %d"), RandomSeed);
     CaptureScenario = FMath::Clamp(CaptureScenario, 0, 3);
     for(TActorIterator<AVineGarden> It(GetWorld());It;++It){Garden=*It;break;}
     if(Garden){PlantState=NewObject<UTextureRenderTarget2D>(this);PlantState->bCanCreateUAV=true;PlantState->RenderTargetFormat=RTF_RGBA16f;PlantState->InitAutoFormat(8192,1);PlantState->UpdateResourceImmediate(true);Garden->BindState(PlantState);Surface->SetVisibility(false);}
@@ -88,6 +93,10 @@ void AMyceliumDemo::ResetField(int32 NewScenario)
     Paused = false;
     Seeds.Reset();
     Obstacles.Init(0, Grid.X * Grid.Y);
+    Recovery.Init(FVector4f(0, 0, 0, 0), Grid.X * Grid.Y);
+    RecoveryDirty = true;
+    BrushDown = PreviousBrushValid = false;
+    RootLimitUntil = 0;
     Agent = FVector2D(Grid.X * .5, Grid.Y * .5);
     AgentActive = false;
     ArrivalIterations = JFA::BuildScene(Grid, Scenario, Seeds, Obstacles);
@@ -140,6 +149,75 @@ FString AMyceliumDemo::ViewName() const
         TEXT("EXACT ERROR x50"),   TEXT("JFA INTERMEDIATE")};
     return FString(Names[Mode]) + (Mode == 7 ? FString::Printf(TEXT(" / round %d"), IntermediateRound) : TEXT(""));
 }
+float AMyceliumDemo::RecoveryNoise(int32 X, int32 Y) const
+{
+    // Coherent 4-cell patches avoid a flickering per-pixel random pattern.
+    auto Hash = [this](int32 A, int32 B) {
+        uint32 H = uint32(A)*0x8da6b343u ^ uint32(B)*0xd8163841u ^ StrokeSeed;
+        H ^= H >> 16; H *= 0x7feb352du; H ^= H >> 15; H *= 0x846ca68bu; H ^= H >> 16;
+        return float(H & 0xffffffu)/16777215.f;
+    };
+    float Scale = 4.f * Grid.X/192.f, U=X/Scale, V=Y/Scale;
+    int32 A=FMath::FloorToInt(U), B=FMath::FloorToInt(V);
+    U-=A; V-=B; U=U*U*(3-2*U); V=V*V*(3-2*V);
+    return FMath::Lerp(FMath::Lerp(Hash(A,B),Hash(A+1,B),U),FMath::Lerp(Hash(A,B+1),Hash(A+1,B+1),U),V);
+}
+void AMyceliumDemo::PaintRemoval(FVector2D Cell)
+{
+    const float Radius=Grid.X*.12f, Time=Clock.Tick/60.f;
+    const FVector2D Start=PreviousBrushValid?PreviousBrush:Cell, Segment=Cell-Start;
+    const double Length2=Segment.SizeSquared();
+    const int32 MinX=FMath::Max(0,FMath::FloorToInt(FMath::Min(Start.X,Cell.X)-Radius));
+    const int32 MaxX=FMath::Min(Grid.X-1,FMath::CeilToInt(FMath::Max(Start.X,Cell.X)+Radius));
+    const int32 MinY=FMath::Max(0,FMath::FloorToInt(FMath::Min(Start.Y,Cell.Y)-Radius));
+    const int32 MaxY=FMath::Min(Grid.Y-1,FMath::CeilToInt(FMath::Max(Start.Y,Cell.Y)+Radius));
+    for(int32 Y=MinY;Y<=MaxY;++Y)for(int32 X=MinX;X<=MaxX;++X)
+    {
+        int32 I=Y*Grid.X+X; if(Obstacles[I])continue;
+        FVector2D P(X,Y); double T=Length2>0?FMath::Clamp(FVector2D::DotProduct(P-Start,Segment)/Length2,0.,1.):0;
+        if(FVector2D::DistSquared(P,Start+Segment*T)>Radius*Radius)continue;
+        float Noise=RecoveryNoise(X,Y);
+        Recovery[I]=FVector4f(KeepCleared?1:0,Time+.05f+.4f*Noise,2.6f+2.2f*RecoveryNoise(X+71,Y+39),0);
+    }
+    RecoveryDirty=true; PreviousBrush=Cell; PreviousBrushValid=true;
+}
+void AMyceliumDemo::ToggleRecovery()
+{
+    KeepCleared=!KeepCleared;
+    if(!KeepCleared)
+    {
+        StrokeSeed=RecoveryRandom.GetUnsignedInt();
+        for(int32 I=0;I<Recovery.Num();++I)if(Recovery[I].X>0)
+        {
+            int32 X=I%Grid.X,Y=I/Grid.X;
+            Recovery[I]=FVector4f(0,Clock.Tick/60.f+.05f+.4f*RecoveryNoise(X,Y),2.6f+2.2f*RecoveryNoise(X+71,Y+39),0);
+        }
+        RecoveryDirty=true;
+    }
+    UE_LOG(LogTemp,Display,TEXT("MYCELIUM_RECOVERY_MODE %s"),KeepCleared?TEXT("KEEP_CLEARED"):TEXT("AUTO_ORGANIC"));
+}
+void AMyceliumDemo::ReplantCleared(FIntPoint Cell)
+{
+    // Unlock only the clicked connected paint region. Other cleared islands stay empty.
+    StrokeSeed=RecoveryRandom.GetUnsignedInt();
+    TArray<FIntPoint> Queue; TArray<int32> Distance;
+    Distance.Init(-1,Grid.X*Grid.Y); Queue.Add(Cell); Distance[Cell.Y*Grid.X+Cell.X]=0;
+    const FIntPoint Offsets[]={FIntPoint(1,0),FIntPoint(-1,0),FIntPoint(0,1),FIntPoint(0,-1)};
+    for(int32 Head=0;Head<Queue.Num();++Head)
+    {
+        FIntPoint P=Queue[Head]; int32 I=P.Y*Grid.X+P.X;
+        float Birth=Clock.Tick/60.f+Distance[I]/(24.f*Grid.X/192.f);
+        Recovery[I]=FVector4f(0,Birth+.15f*RecoveryNoise(P.X,P.Y),2.6f+2.2f*RecoveryNoise(P.X+71,P.Y+39),0);
+        for(FIntPoint Offset:Offsets)
+        {
+            FIntPoint Q=P+Offset; if(Q.X<0||Q.Y<0||Q.X>=Grid.X||Q.Y>=Grid.Y)continue;
+            int32 J=Q.Y*Grid.X+Q.X;
+            if(Distance[J]<0&&!Obstacles[J]&&Recovery[J].X>0){Distance[J]=Distance[I]+1;Queue.Add(Q);}
+        }
+    }
+    RecoveryDirty=true;
+    UE_LOG(LogTemp,Display,TEXT("MYCELIUM_REPLANT cleared_cells=%d stroke=%u"),Queue.Num(),StrokeSeed);
+}
 void AMyceliumDemo::Submit(int32 Steps, FVector4f Inhibitor)
 {
     FMyceliumFrame F;
@@ -152,6 +230,9 @@ void AMyceliumDemo::Submit(int32 Steps, FVector4f Inhibitor)
     F.Dirty = Dirty;
     F.PartialDirty = PartialDirty;
     F.Inhibitor = Inhibitor;
+    F.RecoveryDirty = RecoveryDirty;
+    if(RecoveryDirty) F.Recovery = Recovery;
+    RecoveryDirty = false;
     F.WriteTimings = (Frame % 120 == 0);
     F.PreserveCoverage=PreserveCoverage;
     if(Garden)F.VineNodes=Garden->Nodes;
@@ -197,6 +278,8 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         Paused = !Paused;
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_PAUSE %d tick=%llu"), Paused, Clock.Tick);
     }
+    if (PC->WasInputKeyJustPressed(EKeys::B))
+        ToggleRecovery();
     if (PC->WasInputKeyJustPressed(EKeys::R))
         ResetField(Scenario);
     if (PC->WasInputKeyJustPressed(EKeys::V))
@@ -218,13 +301,32 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
     if(Garden){Surface->SetVisibility(Mode!=0);Garden->SetActorHiddenInGame(Mode!=0);}
     FVector2D Cell;
     bool Inside = MouseCell(Cell);
-    if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) && Inside && Seeds.Num() < (Garden ? 5 : 32) &&
+    if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) && Inside &&
         !Obstacles[int32(Cell.Y) * Grid.X + int32(Cell.X)])
     {
-        Seeds.Add({int32(Cell.X), int32(Cell.Y), Seeds.Num(), Garden ? int32(Clock.Tick) : 0});
-        if(Garden){PreserveCoverage=true;Garden->Rebuild(Grid,Seeds,Obstacles);}else Clock.Reset();
-        Dirty = true;
-        UE_LOG(LogTemp, Display, TEXT("MYCELIUM_SOW %d %d seeds=%d"), int32(Cell.X), int32(Cell.Y), Seeds.Num());
+        const bool Cleared = Recovery[int32(Cell.Y)*Grid.X+int32(Cell.X)].X > 0;
+        if(Seeds.Num() < (Garden ? 5 : 32))
+        {
+            Seeds.Add({int32(Cell.X), int32(Cell.Y), Seeds.Num(), Garden ? int32(Clock.Tick) : 0});
+            if(Cleared) ReplantCleared(FIntPoint(int32(Cell.X), int32(Cell.Y)));
+            if(Garden){PreserveCoverage=true;Garden->Rebuild(Grid,Seeds,Obstacles);}
+            else if(!Cleared)
+            {
+                // The planar exhibit restarts growth on planting, but held holes must survive.
+                const float PreviousTime=Clock.Tick/60.f;
+                Clock.Reset();
+                for(FVector4f& Edit:Recovery)if(Edit.Z>0)Edit.Y-=PreviousTime;
+                RecoveryDirty=true;
+            }
+            else PreserveCoverage=true;
+            Dirty = true;
+            UE_LOG(LogTemp, Display, TEXT("MYCELIUM_SOW %d %d seeds=%d"), int32(Cell.X), int32(Cell.Y), Seeds.Num());
+        }
+        else
+        {
+            RootLimitUntil = Clock.Tick/60.f + 3;
+            UE_LOG(LogTemp, Display, TEXT("MYCELIUM_ROOT_LIMIT %d; reset with R"), Seeds.Num());
+        }
     }
     if (PC->WasInputKeyJustPressed(EKeys::RightMouseButton))
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_RMB inside=%d"), Inside);
@@ -234,8 +336,15 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         FScreenshotRequest::RequestScreenshot(Shot, true, false);
     }
     FVector4f Inhibitor(-100, -100, 0, 0);
-    if (Inside && PC->IsInputKeyDown(EKeys::RightMouseButton))
+    const bool RightDown = PC->IsInputKeyDown(EKeys::RightMouseButton);
+    if(RightDown && !BrushDown) StrokeSeed = RecoveryRandom.GetUnsignedInt();
+    if(Inside && RightDown && !Paused)
+    {
+        PaintRemoval(Cell);
         Inhibitor = FVector4f(Cell.X, Cell.Y, Grid.X * .12, 1);
+    }
+    else PreviousBrushValid = false;
+    BrushDown = RightDown;
     FVector2D Move(PC->IsInputKeyDown(EKeys::Right) - PC->IsInputKeyDown(EKeys::Left),
                    PC->IsInputKeyDown(EKeys::Up) - PC->IsInputKeyDown(EKeys::Down));
     if (!Move.IsNearlyZero())
@@ -306,11 +415,12 @@ void AMyceliumHUD::DrawHUD()
     float W = Canvas->ClipX, H = Canvas->ClipY;
     if(A->Garden&&A->Garden->Cinematic){
         if(A->HideArtHUD)return;
-        float K=W/1920.f;FLinearColor Ivory(.74,.77,.66),Muted(.36,.43,.39);
+        float K=W/1920.f;FLinearColor Ivory(.74f,.77f,.66f),Muted(.36f,.43f,.39f);
         DrawText(TEXT("U N D E R S T O R Y"),Ivory,64*K,48*K,GEngine->GetLargeFont(),1.25*K);
         DrawText(TEXT("A STUDY IN LIVING LIGHT"),Muted,66*K,84*K,GEngine->GetSmallFont(),.9*K);
         DrawText(FString::Printf(TEXT("%02d  /  %05.2f s  /  %s"),A->Scenario,A->Clock.Tick/60.,A->Paused?TEXT("PAUSED"):TEXT("LIVE")),Ivory,W-280*K,H-57*K,GEngine->GetSmallFont(),K);
-        DrawText(TEXT("LMB plant    RMB suppress    1 / 2 / 3 studies    C camera    H hide    SPACE pause    R reset"),Muted,64*K,H-55*K,GEngine->GetSmallFont(),.9*K);
+        DrawText(TEXT("LMB plant    RMB remove    B recovery mode    1 / 2 / 3 studies    C camera    H hide    SPACE pause    R reset"),Muted,64*K,H-55*K,GEngine->GetSmallFont(),.9*K);
+        DrawText(A->AtRootLimit()?TEXT("ROOT LIMIT (5)  /  R TO RESET"):A->KeepCleared?TEXT("KEEP CLEARED  /  LMB TO REPLANT"):TEXT("AUTO RECOVER  /  ORGANIC VARIATION"),Ivory,64*K,H-83*K,GEngine->GetSmallFont(),.9*K);
         return;
     }
     float S = W / 1600.f;
@@ -326,11 +436,11 @@ void AMyceliumHUD::DrawHUD()
                              A->Paused ? TEXT("PAUSED") : TEXT("LIVE")),
              Muted, W - 415 * S, 65 * S, GEngine->GetSmallFont(), 1 * S);
     DrawRect(FLinearColor(.002f, .007f, .010f, .95f), 0, H - 98 * S, W, 98 * S);
-    DrawText(A->Garden ? TEXT("LMB  Plant (5 roots max)     RMB  Suppress     Arrows  Move inhibitor     A  Toggle inhibitor") : TEXT("LMB  Plant & restart     RMB  Suppress     Arrows  Move inhibitor     A  Toggle inhibitor"), White,
+    DrawText(A->Garden ? TEXT("LMB Plant (5 roots max)    RMB Remove    B Recovery mode    Arrows Move inhibitor    A Toggle") : TEXT("LMB Plant & restart    RMB Remove    B Recovery mode    Arrows Move inhibitor    A Toggle"), White,
              60 * S, H - 77 * S, GEngine->GetSmallFont(), 1 * S);
     DrawText(TEXT("1 / 2 / 3  Studies     SPACE  Pause     R  Reset     D  Inspect     J  JFA round     V  Grid size"),
              Muted, 60 * S, H - 48 * S, GEngine->GetSmallFont(), 1 * S);
-    DrawText(A->ViewName(), Mint, W - 370 * S, H - 48 * S, GEngine->GetSmallFont(), .9 * S);
+    DrawText(A->Mode!=0?A->ViewName():A->AtRootLimit()?FString(TEXT("ROOT LIMIT / R RESET")):A->KeepCleared?FString(TEXT("KEEP CLEARED / LMB REPLANT")):FString(TEXT("AUTO / ORGANIC RECOVERY")), Mint, W - 370 * S, H - 48 * S, GEngine->GetSmallFont(), .9 * S);
 }
 
 void AMyceliumDemo::AuditCheck(bool Value, const TCHAR *Label)
@@ -339,11 +449,12 @@ void AMyceliumDemo::AuditCheck(bool Value, const TCHAR *Label)
     AuditReport += FString::Printf(TEXT("%s: %s\n"), Label, Value ? TEXT("PASS") : TEXT("FAIL"));
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_INPUT_ASSERT %s %s"), Label, Value ? TEXT("PASS") : TEXT("FAIL"));
 }
-float AMyceliumDemo::AuditCoverage()
+float AMyceliumDemo::AuditCoverage(FIntPoint Cell)
 {
     float Value = -1;
     auto State = RenderState;
-    int32 N = Grid.X * Grid.Y, Index = (Grid.Y / 2) * Grid.X + Grid.X / 2;
+    if(Cell.X<0) Cell=FIntPoint(Grid.X/2,Grid.Y/2);
+    int32 N = Grid.X * Grid.Y, Index = Cell.Y * Grid.X + Cell.X;
     ENQUEUE_RENDER_COMMAND(MyceliumAuditReadback)([State, N, Index, &Value](FRHICommandListImmediate &Cmd) {
         FRHIGPUBufferReadback Read(TEXT("Mycelium.IntegrationAudit"));
         {
@@ -366,6 +477,7 @@ float AMyceliumDemo::AuditCoverage()
 }
 void AMyceliumDemo::AuditFrame()
 {
+    if(RecoveryAudit){AuditRecoveryFrame();return;}
     auto PC = GetWorld()->GetFirstPlayerController();
     if (!PC)
         return;
@@ -470,6 +582,98 @@ void AMyceliumDemo::AuditFrame()
         FFileHelper::SaveStringToFile(AuditReport, *(FPaths::ProjectSavedDir() / TEXT("JFA/input-audit.txt")));
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_INPUT_COMPLETE %s"), AuditPassed ? TEXT("PASS") : TEXT("FAIL"));
         FPlatformMisc::RequestExitWithStatus(false, AuditPassed ? 0 : 1);
+    }
+}
+
+void AMyceliumDemo::AuditRecoveryFrame()
+{
+    auto PC=GetWorld()->GetFirstPlayerController(); if(!PC)return;
+    auto Key=[&](FKey K,bool Down){PC->InputKey(FInputKeyEventArgs::CreateSimulated(K,Down?IE_Pressed:IE_Released,Down?1.f:0.f));};
+    auto Point=[&](float U){PC->ProjectWorldLocationToScreen(FVector((U-.5f)*1200,0,0),AuditScreen);};
+    auto Shot=[&](const TCHAR* Name){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/recovery-%s.png"),Name),true,false);};
+    if(Frame==10)Point(.5f);
+    if(Frame==30||Frame==760)Key(EKeys::LeftMouseButton,true);
+    if(Frame==32||Frame==762)Key(EKeys::LeftMouseButton,false);
+    if(Frame==300){AuditCheck(AuditCoverage()>.9f,TEXT("recovery fixture mature before editing"));Shot(TEXT("before"));}
+    if(Frame==310||Frame==920||Frame==1500||Frame==1700)Key(EKeys::B,true);
+    if(Frame==312||Frame==922||Frame==1502||Frame==1702)Key(EKeys::B,false);
+    if(Frame==316)AuditCheck(KeepCleared,TEXT("B selects persistent removal"));
+    if(Frame==320||Frame==470||Frame==930||Frame==1220||Frame==1510)Key(EKeys::RightMouseButton,true);
+    if(Frame==440){AuditCheck(AuditCoverage()<.01f,TEXT("persistent brush retreats GPU coverage"));Shot(TEXT("removed"));}
+    if(Frame==450||Frame==600||Frame==1050||Frame==1340||Frame==1640)Key(EKeys::RightMouseButton,false);
+    if(Frame==460)Point(.85f);
+    if(Frame==750)
+    {
+        AuditCheck(AuditCoverage()<.001f,TEXT("released persistent region stays empty for five seconds"));
+        AuditCheck(AuditCoverage(FIntPoint(163,64))<.001f,TEXT("separate cleared island stays empty"));
+        AuditCheck(AuditCoverage(FIntPoint(32,32))>.9f,TEXT("removal leaves outside mature coverage intact"));
+        Point(.5f); Shot(TEXT("held"));
+    }
+    if(Frame==764)
+    {
+        AuditCheck(Seeds.Num()==5,TEXT("left button replants cleared region with a new root"));
+        AuditCheck(AuditCoverage()<.1f,TEXT("replant starts small instead of restoring instantly"));
+        AuditCheck(Recovery[64*Grid.X+163].X>0,TEXT("replant does not unlock disconnected cleared island"));
+        AuditCheck(Recovery[64*Grid.X+114].Y>Recovery[64*Grid.X+96].Y+.5f,TEXT("replant schedules outward growth from clicked cell"));
+    }
+    if(Frame==820)Shot(TEXT("replant-young"));
+    if(Frame==900)
+    {
+        AuditCheck(AuditCoverage()>.9f,TEXT("replanted center regrows on real GPU"));
+        AuditCheck(AuditCoverage(FIntPoint(163,64))<.001f,TEXT("other island still empty after replant matures"));
+        if(Garden)AuditVines(2); Shot(TEXT("replant-mature"));
+    }
+    if(Frame==905&&Garden){Point(.85f);Key(EKeys::LeftMouseButton,true);}
+    if(Frame==907&&Garden)Key(EKeys::LeftMouseButton,false);
+    if(Frame==915&&Garden){AuditCheck(Seeds.Num()==5&&AtRootLimit()&&Recovery[64*Grid.X+163].X>0,TEXT("root limit gives feedback without unlocking unplanted island"));Point(.5f);}
+    if(Frame==924)AuditCheck(!KeepCleared,TEXT("B returns to automatic recovery"));
+    if(Frame==1100||Frame==1390)
+    {
+        TArray<float> Samples;
+        for(int32 X=88;X<=104;X+=4)Samples.Add(AuditCoverage(FIntPoint(X,64)));
+        if(Frame==1100){FirstRecoverySamples=Samples;Shot(TEXT("organic-a"));}
+        else
+        {
+            float Difference=0,Min=1,Max=0;
+            for(int32 I=0;I<Samples.Num();++I){Difference+=FMath::Abs(Samples[I]-FirstRecoverySamples[I]);Min=FMath::Min(Min,Samples[I]);Max=FMath::Max(Max,Samples[I]);}
+            AuditReport+=FString::Printf(TEXT("organic_gpu_sample_difference=%.6f spatial_range=%.6f\n"),Difference,Max-Min);
+            AuditCheck(Difference>.01f,TEXT("successive removal strokes produce different GPU recovery"));
+            AuditCheck(Max-Min>.01f,TEXT("organic recovery has spatial timing variation"));Shot(TEXT("organic-b"));
+        }
+    }
+    if(Frame==1200||Frame==1490)AuditCheck(AuditCoverage()>.9f,TEXT("organic auto recovery still reaches maturity"));
+    if(Frame==1680){AuditCheck(AuditCoverage()<.001f,TEXT("hold mode works again after automatic recovery"));Shot(TEXT("held-again"));}
+    if(Frame==1870)AuditCheck(AuditCoverage()>.9f,TEXT("switching to auto releases previously held region"));
+    if(Frame==1880)Key(EKeys::B,true);
+    if(Frame==1882)Key(EKeys::B,false);
+    if(Frame==1890)Key(EKeys::R,true);
+    if(Frame==1892)Key(EKeys::R,false);
+    if(Frame==1896)
+    {
+        bool Clean=true;for(auto V:Recovery)Clean&=V.Equals(FVector4f(0,0,0,0));
+        AuditCheck(Clean&&Seeds.Num()==3&&Clock.Tick<20&&KeepCleared,TEXT("reset clears edits and seeds while retaining selected mode"));
+        Key(EKeys::SpaceBar,true);
+    }
+    if(Frame==1898)Key(EKeys::SpaceBar,false);
+    if(Frame==1900){AuditPausedTick=Clock.Tick;Key(EKeys::RightMouseButton,true);}
+    if(Frame==1930)
+    {
+        bool Clean=true;for(auto V:Recovery)Clean&=V.Equals(FVector4f(0,0,0,0));
+        AuditCheck(Paused&&Clock.Tick==AuditPausedTick&&Clean,TEXT("paused right brush does not alter edit state"));
+        Key(EKeys::RightMouseButton,false);
+        Key(EKeys::SpaceBar,true);
+    }
+    if(Frame==1932)Key(EKeys::SpaceBar,false);
+    if(Frame==1940){Point(.5f);Key(EKeys::RightMouseButton,true);}
+    if(Frame==1950)Key(EKeys::RightMouseButton,false);
+    if(Frame==1960){Point(.1f);Key(EKeys::LeftMouseButton,true);}
+    if(Frame==1962)Key(EKeys::LeftMouseButton,false);
+    if(Frame==1968)AuditCheck(Seeds.Num()==4&&Recovery[64*Grid.X+96].X>0,TEXT("planting outside a cleared island preserves its hold"));
+    if(Frame==1980)
+    {
+        FFileHelper::SaveStringToFile(AuditReport,*(FPaths::ProjectSavedDir()/TEXT("JFA/recovery-audit.txt")));
+        UE_LOG(LogTemp,Display,TEXT("MYCELIUM_RECOVERY_COMPLETE %s"),AuditPassed?TEXT("PASS"):TEXT("FAIL"));
+        FPlatformMisc::RequestExitWithStatus(false,AuditPassed?0:1);
     }
 }
 

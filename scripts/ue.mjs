@@ -65,6 +65,15 @@ export async function ue(command, args=[]) {
   if(!log.includes(command==='cinema-reopen'?'CINEMA_REOPEN_PASS':command==='art-reopen'?'VINE_REOPEN_PASS':'MYCELIUM_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Saved exhibit reopen failed');
   return result;
  }
+ if(command==='recovery-input') {
+  for(const name of ['before','removed','held','replant-young','replant-mature','organic-a','organic-b','held-again'])await fs.rm(path.join(root,'Saved/JFA/recovery-'+name+'.png'),{force:true});
+  const result=await runLogged(command,editor,[project,args[0]==='planar'?'/Game/Maps/Mycelium':args[0]==='garden'?'/Game/Maps/VineGarden':'/Game/Maps/Understory','-game','-windowed','-ForceRes','-ResX=1920','-ResY=1080','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFARecoveryAudit','-JFACamera=2','-JFARecoverySeed=1729']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('MYCELIUM_RECOVERY_COMPLETE PASS')||/Fatal error|Failed to compile Material|MYCELIUM_INPUT_ASSERT .*FAIL/.test(log))throw Error('Recovery input audit failed');
+  if(!/LogD3D12RHI/.test(log)||/LogRHI.*NullRHI|Using Null RHI/i.test(log))throw Error('Recovery audit requires real D3D12');
+  for(const name of ['before','removed','held','replant-young','replant-mature','organic-a','organic-b','held-again'])if(!await exists(path.join(root,'Saved/JFA/recovery-'+name+'.png')))throw Error('Missing recovery screenshot '+name);
+  return result;
+ }
  if(command==='input-audit'||command==='art-input'||command==='cinema-input') {
   const result=await runLogged(command,editor,[project,command==='cinema-input'?'/Game/Maps/Understory':command==='art-input'?'/Game/Maps/VineGarden':'/Game/Maps/Mycelium','-game','-windowed','-ForceRes','-ResX=1600','-ResY=1000','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFAInputAudit']);
   const log=await fs.readFile(result.logPath,'utf8');

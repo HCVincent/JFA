@@ -2,6 +2,8 @@
 int2 Size;uint SeedCount;float Time;float SeedTickCost;
 float Delta;
 float Speed;float4 Inhibitor;
+uint HasRecovery;
+StructuredBuffer<float4> Recovery;
 StructuredBuffer<int4> Seeds;
 StructuredBuffer<uint> Obstacles;
 StructuredBuffer<float> InArrival;
@@ -23,6 +25,14 @@ void GrowthCS(uint3 tid:SV_DispatchThreadID){int2 p=tid.xy;if(any(p>=Size))retur
  if(Obstacles[i]||InArrival[i]>1e19){OutCoverage[i]=0;return;}
  float target=saturate((Time-InArrival[i]/max(Speed,0.01))*0.9);
  float influence=Inhibitor.z>0?saturate(1-length(float2(p)-Inhibitor.xy)/Inhibitor.z)*saturate(Inhibitor.w):0;
- float old=InCoverage[i];float grown=lerp(old,target,1-exp(-Delta*2.2));
+ float rate=2.2;
+ if(HasRecovery){float4 edit=Recovery[i];
+   if(edit.z>0){
+     // Randomness is fixed for a brush stroke, never re-sampled per frame.
+     if(edit.x>0 || Time<edit.y){target=0;rate=6;}
+     else {target=min(target,saturate((Time-edit.y)*1.4));rate=edit.z;}
+   }
+ }
+ float old=InCoverage[i];float grown=lerp(old,target,1-exp(-Delta*rate));
  OutCoverage[i]=saturate(grown-Delta*influence*3.5);
 }

@@ -1,0 +1,21 @@
+{
+  "sourceFingerprint": "e7e974bb71573ab08401fc6bba04ee0e5bc894fc7698ddb53de9a08b9be59656",
+  "results": [
+    {
+      "map": "planar",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T16-53-38-115Z-recovery-input-4c9026ea",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T16-53-38-115Z-recovery-input-4c9026ea\\output.log"
+    },
+    {
+      "map": "garden",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T16-53-52-330Z-recovery-input-0a767d09",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T16-53-52-330Z-recovery-input-0a767d09\\output.log"
+    },
+    {
+      "map": "cinema",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T16-54-11-543Z-recovery-input-b54465d4",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-22T16-54-11-543Z-recovery-input-b54465d4\\output.log"
+    }
+  ],
+  "completedAt": "2026-09-22T16:57:39.164Z"
+}

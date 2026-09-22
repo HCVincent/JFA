@@ -27,6 +27,8 @@ class JFA_API AMyceliumDemo : public AActor
     bool PreserveCoverage = false;
     int32 Scenario = 1, Mode = 0, IntermediateRound = 3;
     bool Paused = false, HideArtHUD = false;
+    bool KeepCleared = false;
+    bool AtRootLimit() const { return RootLimitUntil > Clock.Tick/60.f; }
     int32 ArtCamera = 0;
     int32 PreviousVirtualShadows = -1;
     FIntPoint Grid = FIntPoint(192, 128);
@@ -43,15 +45,29 @@ class JFA_API AMyceliumDemo : public AActor
     FVector2D Agent = FVector2D(96, 64);
     bool AgentActive = false;
     int32 CaptureScenario = 0, CaptureIndex = 0, Frame = 0;
-    bool InputAudit = false, AuditPassed = true;
+    bool InputAudit = false, AuditPassed = true, RecoveryAudit = false;
+    TArray<float> FirstRecoverySamples;
+    void AuditRecoveryFrame();
     FVector2D AuditScreen;
     uint64 AuditPausedTick = 0;
     TArray<FVector4f> AuditOriginalNodes;
     FString AuditReport;
     FString CinemaFrameTimings=TEXT("frame,engine_delta_ms,gpu_frame_ms\n");
+    // Per-cell edit state: held, earliest regrowth time, regrowth rate, reserved.
+    TArray<FVector4f> Recovery;
+    bool RecoveryDirty = true, BrushDown = false;
+    FVector2D PreviousBrush;
+    bool PreviousBrushValid = false;
+    FRandomStream RecoveryRandom;
+    uint32 StrokeSeed = 0;
+    float RootLimitUntil = 0;
+    void PaintRemoval(FVector2D Cell);
+    void ToggleRecovery();
+    void ReplantCleared(FIntPoint Cell);
+    float RecoveryNoise(int32 X, int32 Y) const;
     void AuditFrame();
     void AuditCheck(bool Value, const TCHAR *Label);
-    float AuditCoverage();
+    float AuditCoverage(FIntPoint Cell = FIntPoint(-1,-1));
     void AuditVines(int32 Phase);
     bool MouseCell(FVector2D &Cell) const;
     void Submit(int32 Steps, FVector4f Inhibitor);

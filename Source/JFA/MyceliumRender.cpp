@@ -99,9 +99,12 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
     if (Measure)
         G.AddPass(RDG_EVENT_NAME("Mycelium.GrowthTimestamp"), ERDGPassFlags::None,
                   [Q = Timer.GrowthStart](FRHICommandList &RHICmd) { RHICmd.EndRenderQuery(Q); });
+    FRDGBufferRef Edit = nullptr;
+    if(F.RecoveryDirty) Edit = CreateStructuredBuffer(G, TEXT("Mycelium.Recovery"), F.Recovery);
+    else if(S.Recovery) Edit = G.RegisterExternalBuffer(S.Recovery);
     for (int32 I = 0; I < F.Steps; ++I)
         C = JFA::AddGrowthStep(G, F.Grid, O, A, C, float((F.EndTick - F.Steps + I + 1) / 60.), 1.f / 60, F.Inhibitor,
-                               24.f * F.Grid.X / 192.f);
+                               24.f * F.Grid.X / 192.f, Edit);
     if (Measure)
         G.AddPass(RDG_EVENT_NAME("Mycelium.DisplayTimestamp"), ERDGPassFlags::None,
                   [Q = Timer.DisplayStart](FRHICommandList &RHICmd) { RHICmd.EndRenderQuery(Q); });
@@ -140,6 +143,7 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
     G.QueueBufferExtraction(R, &S.Resolved);
     G.QueueBufferExtraction(E, &S.Exact);
     G.QueueBufferExtraction(P, &S.Partial);
+    if(Edit) G.QueueBufferExtraction(Edit, &S.Recovery);
     G.Execute();
     if (Measure)
     {

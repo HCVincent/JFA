@@ -1,3 +1,5 @@
+> Historical stage report: its original artifacts and measurements are preserved at tag understory-v1. Current screenshots/CSVs were regenerated for recovery controls; see recovery-visual-review.md, recovery-performance.md and recovery-validation.md for the current build.
+
 # Measured GPU costs
 
 2026-09-22, UE 5.8.2 CL 56702186, Development Editor game executable, D3D12 SM6. RTX 4060 Ti, driver 591.74 (32.0.15.9174), Ryzen 9 7900X, Windows 10 22H2. Captures execute serially, no second UE test process during profiling. Other user applications were left running; this is not an isolated hardware benchmark.

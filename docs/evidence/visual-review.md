@@ -1,3 +1,5 @@
+> Historical stage report: its original artifacts and measurements are preserved at tag understory-v1. Current screenshots/CSVs were regenerated for recovery controls; see recovery-visual-review.md, recovery-performance.md and recovery-validation.md for the current build.
+
 # Visual review — actual UE frames
 
 Reviewed all nine 1600×1000 D3D12 screenshots on 2026-09-22. Reproduce with node scripts/ue.mjs capture. Images are emitted by FScreenshotRequest from the saved /Game/Maps/Mycelium game viewport with its HUD; no image-generation or CPU renderer substitutes.

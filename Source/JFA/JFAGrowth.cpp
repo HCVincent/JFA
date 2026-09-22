@@ -40,6 +40,8 @@ class FGrowthCS : public FGlobalShader
     SHADER_PARAMETER(float, Delta)
     SHADER_PARAMETER(float, Speed)
     SHADER_PARAMETER(FVector4f, Inhibitor)
+    SHADER_PARAMETER(uint32, HasRecovery)
+    SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float4>, Recovery)
     SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<uint>, Obstacles)
     SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>, InArrival)
     SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>, InCoverage)
@@ -84,7 +86,7 @@ FRDGBufferRef AddArrival(FRDGBuilder &G, FIntPoint Size, FRDGBufferRef Obstacles
     return A;
 }
 FRDGBufferRef AddGrowthStep(FRDGBuilder &G, FIntPoint Size, FRDGBufferRef Obstacles, FRDGBufferRef Arrival,
-                            FRDGBufferRef Previous, float Time, float Delta, FVector4f Inhibitor, float Speed)
+                            FRDGBufferRef Previous, float Time, float Delta, FVector4f Inhibitor, float Speed, FRDGBufferRef Recovery)
 {
     auto Out = G.CreateBuffer(FRDGBufferDesc::CreateStructuredDesc(4, Size.X * Size.Y), TEXT("Growth.Coverage"));
     auto P = G.AllocParameters<FGrowthCS::FParameters>();
@@ -93,6 +95,9 @@ FRDGBufferRef AddGrowthStep(FRDGBuilder &G, FIntPoint Size, FRDGBufferRef Obstac
     P->Delta = Delta;
     P->Speed = Speed;
     P->Inhibitor = Inhibitor;
+    P->HasRecovery = Recovery != nullptr;
+    TArray<FVector4f> Dummy = {FVector4f(0, 0, 0, 0)};
+    P->Recovery = G.CreateSRV(Recovery ? Recovery : CreateStructuredBuffer(G, TEXT("Growth.NoEdit"), Dummy));
     P->Obstacles = G.CreateSRV(Obstacles);
     P->InArrival = G.CreateSRV(Arrival);
     P->InCoverage = G.CreateSRV(Previous);

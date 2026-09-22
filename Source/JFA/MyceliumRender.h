@@ -4,7 +4,7 @@
 #include "RenderGraphResources.h"
 struct FMyceliumRenderState
 {
-    TRefCountPtr<FRDGPooledBuffer> Obstacles, Arrival, Coverage, Resolved, Exact, Partial, VineNodes;
+    TRefCountPtr<FRDGPooledBuffer> Obstacles, Arrival, Coverage, Resolved, Exact, Partial, VineNodes, Recovery;
     struct FTimer
     {
         FRenderQueryRHIRef Start, GrowthStart, DisplayStart, End;
@@ -22,6 +22,8 @@ struct FMyceliumFrame
     uint64 EndTick = 0;
     bool Dirty = false, PartialDirty = false, WriteTimings = false, PreserveCoverage = false;
     TArray<FVector4f> VineNodes;
+    TArray<FVector4f> Recovery;
+    bool RecoveryDirty = false;
     FVector4f Inhibitor;
     TArray<uint32> Obstacles;
     TArray<JFA::FSeed> Seeds;

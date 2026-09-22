@@ -61,3 +61,7 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 - 完整 verify 仍执行原版和实体藤蔓的输入与重开，同时加入新场景验收 manifest；三个 manifest 均必须匹配当前产品指纹。
 
 性能区分：cinema-gpu-N.csv 是核心 RDG 图时戳，cinema-frames-N.csv 是 RHIGetGPUFrameCycles 得到的整帧 GPU 时间与实际 Tick DeltaSeconds。固定 60 Hz 指模拟取样时间，不能把它当作实机 60 FPS。统计排除前 120 帧预热及无效 0 值，保留截图期间的其余样本。
+
+## Persistent removal / organic recovery
+- node scripts/ue.mjs recovery-input [planar|garden]: defaults to Understory, real D3D12 controller inputs and GPU readback, fixed random seed 1729, 1980 simulation frames. Validates prolonged hold after release, two separate cleared islands, replant birth/outward timing, isolated unlock, organic variation across strokes and space, return to auto, reset, pause and root-cap feedback. Saves recovery-audit.txt and eight actual rendered frames.
+- Full verify includes recovery-input in addition to all prior tests/input/reopen checks. Capture scripts remain fixed-seed reproducible demonstrations; manual recovery randomness is exercised by recovery-input.

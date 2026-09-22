@@ -1,3 +1,5 @@
+> Historical stage report: its original artifacts and measurements are preserved at tag understory-v1. Current screenshots/CSVs were regenerated for recovery controls; see recovery-visual-review.md, recovery-performance.md and recovery-validation.md for the current build.
+
 # UNDERSTORY performance — actual D3D12
 
 UE 5.8.2, NVIDIA GeForce RTX 4060 Ti adapter 0, 1920×1080, TAA, camera-specific Lumen software GI/reflections, virtual shadow maps, volumetric fog and depth of field. Hardware ray tracing is disabled. A32 editor remained open; these are this machine's measurements, not an isolated hardware benchmark or a 60 FPS guarantee.
