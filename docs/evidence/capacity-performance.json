@@ -1,0 +1,98 @@
+{
+  "sourceFingerprint": "421d111906c7f7a786db555994952effb11d6e8980247dd69cd7964ffa770234",
+  "whole": [
+    {
+      "view": "Understory 1",
+      "file": "cinema-frames-1.csv",
+      "n": 421,
+      "median": 16.635599,
+      "p95": 18.1682
+    },
+    {
+      "view": "Understory 2",
+      "file": "cinema-frames-2.csv",
+      "n": 601,
+      "median": 16.4771,
+      "p95": 18.364901
+    },
+    {
+      "view": "Understory 3",
+      "file": "cinema-frames-3.csv",
+      "n": 901,
+      "median": 12.2976,
+      "p95": 13.8284
+    },
+    {
+      "view": "Understory macro",
+      "file": "cinema-camera-1-frames-1.csv",
+      "n": 421,
+      "median": 16.950001,
+      "p95": 18.2773
+    }
+  ],
+  "core": [
+    {
+      "view": "runtime-1",
+      "file": "runtime-gpu-1.csv",
+      "n": 359,
+      "median": 0.227,
+      "p95": 0.283
+    },
+    {
+      "view": "art-1",
+      "file": "art-gpu-1.csv",
+      "n": 359,
+      "median": 0.238,
+      "p95": 0.39
+    },
+    {
+      "view": "cinema-1",
+      "file": "cinema-gpu-1.csv",
+      "n": 359,
+      "median": 0.236,
+      "p95": 0.389
+    },
+    {
+      "view": "runtime-2",
+      "file": "runtime-gpu-2.csv",
+      "n": 598,
+      "median": 0.227,
+      "p95": 0.271
+    },
+    {
+      "view": "art-2",
+      "file": "art-gpu-2.csv",
+      "n": 598,
+      "median": 0.237,
+      "p95": 0.383
+    },
+    {
+      "view": "cinema-2",
+      "file": "cinema-gpu-2.csv",
+      "n": 598,
+      "median": 0.237,
+      "p95": 0.402
+    },
+    {
+      "view": "runtime-3",
+      "file": "runtime-gpu-3.csv",
+      "n": 479,
+      "median": 0.228,
+      "p95": 0.298
+    },
+    {
+      "view": "art-3",
+      "file": "art-gpu-3.csv",
+      "n": 838,
+      "median": 0.235,
+      "p95": 0.274
+    },
+    {
+      "view": "cinema-3",
+      "file": "cinema-gpu-3.csv",
+      "n": 838,
+      "median": 0.233,
+      "p95": 0.262
+    }
+  ]
+}

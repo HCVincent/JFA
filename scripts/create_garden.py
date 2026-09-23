@@ -40,7 +40,7 @@ def state(m,leaf):
     else:
         uv=node(m,unreal.MaterialExpressionTextureCoordinate,coordinate_index=1)
         i=node(m,unreal.MaterialExpressionComponentMask,r=True,g=False,b=False,a=False);link(uv,'',i,'')
-    code='return Texture2DSampleLevel(PlantState,PlantStateSampler,float2('+('(Index+0.5)/8192.0' if leaf else 'Index')+',0.5),0).r;'
+    code='float u='+('(Index+0.5)/8192.0' if leaf else 'Index')+'; return Texture2DSampleLevel(PlantState,PlantStateSampler,float2(frac(u),(floor(u)+0.5)/8.0),0).r;'
     s=node(m,unreal.MaterialExpressionCustom,code=code,output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT1)
     s.set_editor_property('inputs',[custom_input('PlantState'),custom_input('Index')]);link(t,'',s,'PlantState');link(i,'',s,'Index');return s
 stem=material('M_LivingVine');stem.set_editor_property('blend_mode',unreal.BlendMode.BLEND_MASKED)

@@ -263,8 +263,8 @@
         },
         {
           "kind": "runtime",
-          "path": "docs/evidence/recovery-full-verification.json",
-          "summary": "Current full gate passes seven real-RHI tests, 100 integrated input assertions, three reopens and three current-fingerprint acceptance manifests."
+          "path": "docs/evidence/capacity-full-verification.json",
+          "summary": "Current full gate passes seven real-RHI tests, 118 integrated input assertions, three reopens and three current-fingerprint acceptance manifests."
         }
       ]
     },
@@ -388,7 +388,7 @@
     {
       "id": "feat-011",
       "name": "持久清除与随机恢复",
-      "description": "B 切换右键清除是否自动恢复；左键重新播种清空区，恢复延迟和速度按每次笔划变化。",
+      "description": "B 切换右键清除是否自动恢复；左键重新播种清空区，恢复延迟和速度按每次笔划变化。 修复清除后名额回收，并暴露运行时可输入的根系上限。",
       "dependencies": [
         "feat-010"
       ],
@@ -399,7 +399,8 @@
           "保持清除模式释放右键后真实 GPU 覆盖量持续为零，其他区域保留",
           "左键只解锁点击连通空区并从点击位置逐步生长；暂停、重置、切换模式有效",
           "每次笔划随机恢复速度和延迟可复现测试且不会穿墙或破坏祖先连通",
-          "真实渲染截图、原有回归、保存地图重开全部通过"
+          "真实渲染截图、原有回归、保存地图重开全部通过",
+          "种满后保持清除释放根系名额，可连续重新种植；运行时输入上限1到32，调低不删除现存植物"
         ]
       },
       "requiredEvidence": [
@@ -410,23 +411,23 @@
       "evidence": [
         {
           "kind": "test",
-          "path": "docs/evidence/recovery-cinema-input.txt",
-          "summary": "28 actual controller/GPU assertions in Understory; companion planar/garden suites pass 22/28."
+          "path": "docs/evidence/capacity-cinema-input.txt",
+          "summary": "46 controller, Slate, actual GPU and PCG assertions pass; companion planar/garden pass 35/46. Repeated slot reclamation and live capacity 1–32 verified."
         },
         {
           "kind": "runtime",
-          "path": "docs/evidence/recovery-validation.md",
-          "summary": "Persistent erase, isolated replant, varied automatic regrowth, toggle/reset/pause and root-limit behavior validated."
+          "path": "docs/evidence/capacity-validation.md",
+          "summary": "Fixed root occupancy accounting, runtime numeric input and bounded 65,536-node atlas; actual maximum assembly verified."
         },
         {
           "kind": "visual",
-          "path": "docs/evidence/recovery-visual-review.md",
-          "summary": "Eight new interaction screenshots and all nine current Understory studies reviewed."
+          "path": "docs/evidence/capacity-visual-review.md",
+          "summary": "Ten interaction screenshots, eighteen garden/cinema frames and mature macro inspected; nine planar frames byte-identical to previous stage."
         },
         {
           "kind": "test",
-          "path": "docs/evidence/recovery-tests.json",
-          "summary": "Seven registered D3D12 Automation regressions passed in the final integrated gate."
+          "path": "docs/evidence/capacity-tests.json",
+          "summary": "Seven real-D3D12 registered Automation regressions pass in full gate."
         }
       ]
     }

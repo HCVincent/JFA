@@ -65,3 +65,6 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 ## Persistent removal / organic recovery
 - node scripts/ue.mjs recovery-input [planar|garden]: defaults to Understory, real D3D12 controller inputs and GPU readback, fixed random seed 1729, 1980 simulation frames. Validates prolonged hold after release, two separate cleared islands, replant birth/outward timing, isolated unlock, organic variation across strokes and space, return to auto, reset, pause and root-cap feedback. Saves recovery-audit.txt and eight actual rendered frames.
 - Full verify includes recovery-input in addition to all prior tests/input/reopen checks. Capture scripts remain fixed-seed reproducible demonstrations; manual recovery randomness is exercised by recovery-input.
+
+### Root capacity regression
+`node scripts/ue.mjs recovery-input` includes fill → persistent erase → replant twice in study 3, lowered-cap preservation, numeric validation, Slate Enter commit, planting eight roots and real GPU state above index 8192. Runtime LIMIT accepts 1–32; clear through a root origin to release its slot. Partial branch erasure retains its living root.

@@ -5,6 +5,8 @@
 #include "GameFramework/HUD.h"
 #include "JFAGrowth.h"
 #include "MyceliumDemo.generated.h"
+class SWidget;
+class SEditableTextBox;
 class UTextureRenderTarget2D;
 class AVineGarden;
 class UStaticMeshComponent;
@@ -28,6 +30,9 @@ class JFA_API AMyceliumDemo : public AActor
     int32 Scenario = 1, Mode = 0, IntermediateRound = 3;
     bool Paused = false, HideArtHUD = false;
     bool KeepCleared = false;
+    int32 RootLimit = 5;
+    int32 ActiveRoots() const;
+    bool SetRootLimitText(const FString& Text);
     bool AtRootLimit() const { return RootLimitUntil > Clock.Tick/60.f; }
     int32 ArtCamera = 0;
     int32 PreviousVirtualShadows = -1;
@@ -47,6 +52,7 @@ class JFA_API AMyceliumDemo : public AActor
     int32 CaptureScenario = 0, CaptureIndex = 0, Frame = 0;
     bool InputAudit = false, AuditPassed = true, RecoveryAudit = false;
     TArray<float> FirstRecoverySamples;
+    int32 AuditCycleRootId=0;
     void AuditRecoveryFrame();
     FVector2D AuditScreen;
     uint64 AuditPausedTick = 0;
@@ -61,6 +67,10 @@ class JFA_API AMyceliumDemo : public AActor
     FRandomStream RecoveryRandom;
     uint32 StrokeSeed = 0;
     float RootLimitUntil = 0;
+    int32 NextSeedId = 0;
+    TSharedPtr<SWidget> RootControls;
+    TSharedPtr<SEditableTextBox> RootLimitInput;
+    void CreateRootControls();
     void PaintRemoval(FVector2D Cell);
     void ToggleRecovery();
     void ReplantCleared(FIntPoint Cell);

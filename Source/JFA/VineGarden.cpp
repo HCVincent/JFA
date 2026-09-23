@@ -87,6 +87,7 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
  struct FBranch{FVector P;float Angle,Radius;int32 Parent,Steps,Depth;float Distance,Birth;bool Routed=false;};
  TArray<FBranch> Queue;
  for(auto S:Seeds){
+ const int32 SeedNodeEnd=Nodes.Num()+2048;
  Queue.Reset();Random.Initialize(34017+S.Id*971);
  // A clearance-aware guide strand crosses reachable passages. GPU arrival remains authoritative.
  TArray<FVector> Route;
@@ -105,10 +106,10 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
   if(Route.Num()>1)Queue.Add({Route[0],0,2.7f,-1,Route.Num(),0,0,float(S.Pad)/60.f,true});
  }
  FVector SeedPosition((float(S.X)+.5)/Grid.X*1200-600,(float(S.Y)+.5)/Grid.Y*800-400,4);for(int K=0;K<5;++K)Queue.Add({SeedPosition,float(K*2*PI/5+S.Id*.8),(Cinematic?3.8f:2.3f),-1,84,0,0,float(S.Pad)/60.f});
- for(int32 B=0;B<Queue.Num()&&Nodes.Num()<7400;++B)
+ for(int32 B=0;B<Queue.Num()&&Nodes.Num()<SeedNodeEnd-128;++B)
  {
   auto Q=Queue[B];FVector P=Q.P;float Angle=Q.Angle,Dist=Q.Distance;int32 Prev=Q.Parent,PreviousRing=-1,PreviousTwin=-1;
-  for(int32 J=0;J<Q.Steps&&Nodes.Num()<7800;++J)
+  for(int32 J=0;J<Q.Steps&&Nodes.Num()<SeedNodeEnd;++J)
   {
    if(Q.Routed){if(J)Dist+=FVector::Dist2D(P,Route[J]);P=Route[J];auto D=Route[FMath::Min(J+1,Route.Num()-1)]-Route[FMath::Max(0,J-1)];Angle=FMath::Atan2(D.Y,D.X);}
    else if(J){float Desired=Angle+.07f*FMath::Sin(J*.19f+B*2.1f)+Random.FRandRange(-.09f,.09f);bool Found=false;for(int K=0;K<17;++K){float A=Desired+(K?((K%2?1:-1)*((K+1)/2)*.18f):0);FVector N=P+FVector(cos(A)*5,sin(A)*5,0);if(Clear(N,Cinematic?Q.Radius*1.9f+3:Q.Radius+2)){P=N;Angle=A;Found=true;break;}}if(!Found)break;Dist+=5;}

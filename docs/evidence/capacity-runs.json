@@ -1,0 +1,27 @@
+{
+  "sourceFingerprint": "421d111906c7f7a786db555994952effb11d6e8980247dd69cd7964ffa770234",
+  "results": [
+    {
+      "materials": {
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-17-31-979Z-capacity-materials-29cab821",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-17-31-979Z-capacity-materials-29cab821\\output.log"
+      }
+    },
+    {
+      "map": "planar",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-17-48-675Z-recovery-input-43da67ba",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-17-48-675Z-recovery-input-43da67ba\\output.log"
+    },
+    {
+      "map": "garden",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-18-05-978Z-recovery-input-26c24775",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-18-05-978Z-recovery-input-26c24775\\output.log"
+    },
+    {
+      "map": "cinema",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-18-32-352Z-recovery-input-12937d11",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-23T02-18-32-352Z-recovery-input-12937d11\\output.log"
+    }
+  ],
+  "completedAt": "2026-09-23T02:22:17.302Z"
+}

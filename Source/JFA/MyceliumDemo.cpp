@@ -1,4 +1,10 @@
 #include "MyceliumDemo.h"
+#include "Widgets/Input/SEditableTextBox.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+#include "Framework/Application/SlateApplication.h"
 #include "VineGarden.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
@@ -73,14 +79,18 @@ void AMyceliumDemo::BeginPlay()
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_RECOVERY_SEED %d"), RandomSeed);
     CaptureScenario = FMath::Clamp(CaptureScenario, 0, 3);
     for(TActorIterator<AVineGarden> It(GetWorld());It;++It){Garden=*It;break;}
-    if(Garden){PlantState=NewObject<UTextureRenderTarget2D>(this);PlantState->bCanCreateUAV=true;PlantState->RenderTargetFormat=RTF_RGBA16f;PlantState->InitAutoFormat(8192,1);PlantState->UpdateResourceImmediate(true);Garden->BindState(PlantState);Surface->SetVisibility(false);}
+    if(Garden){PlantState=NewObject<UTextureRenderTarget2D>(this);PlantState->bCanCreateUAV=true;PlantState->RenderTargetFormat=RTF_RGBA16f;PlantState->InitAutoFormat(8192,8);PlantState->UpdateResourceImmediate(true);Garden->BindState(PlantState);Surface->SetVisibility(false);}
     if(Garden&&Garden->Cinematic){if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.Virtual.Enable"))){PreviousVirtualShadows=C->GetInt();C->SetWithCurrentPriority(1);UE_LOG(LogTemp,Display,TEXT("CINEMA_VSM %d"),C->GetInt());}}
+    RootLimit = Garden ? 5 : 32;
+    CreateRootControls();
     ResetField(CaptureScenario ? CaptureScenario : 1);
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_BEGIN scenario=%d grid=%dx%d material=%s"), Scenario, Grid.X, Grid.Y,
            *GetNameSafe(SurfaceMaterial));
 }
 void AMyceliumDemo::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if(RootControls.IsValid() && GEngine && GEngine->GameViewport)GEngine->GameViewport->RemoveViewportWidgetContent(RootControls.ToSharedRef());
+    RootControls.Reset(); RootLimitInput.Reset();
     FlushRenderingCommands();
     RenderState.Reset();
     if(PreviousVirtualShadows>=0)if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.Virtual.Enable")))C->SetWithCurrentPriority(PreviousVirtualShadows);
@@ -100,6 +110,7 @@ void AMyceliumDemo::ResetField(int32 NewScenario)
     Agent = FVector2D(Grid.X * .5, Grid.Y * .5);
     AgentActive = false;
     ArrivalIterations = JFA::BuildScene(Grid, Scenario, Seeds, Obstacles);
+    NextSeedId=Seeds.Num();
     if(Garden&&Scenario!=3){for(int Y=0;Y<Grid.Y;++Y)for(int X=0;X<Grid.X;++X){float U=float(X)/Grid.X,V=float(Y)/Grid.Y;Obstacles[Y*Grid.X+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}ArrivalIterations=JFA::ArrivalIterationBound(Grid,Obstacles);}
     Dirty = true;
     PreserveCoverage = false;
@@ -149,6 +160,46 @@ FString AMyceliumDemo::ViewName() const
         TEXT("EXACT ERROR x50"),   TEXT("JFA INTERMEDIATE")};
     return FString(Names[Mode]) + (Mode == 7 ? FString::Printf(TEXT(" / round %d"), IntermediateRound) : TEXT(""));
 }
+int32 AMyceliumDemo::ActiveRoots() const
+{
+    int32 Count=0;
+    for(const auto& Seed:Seeds)if(Recovery.IsValidIndex(Seed.Y*Grid.X+Seed.X) && Recovery[Seed.Y*Grid.X+Seed.X].X<=0)++Count;
+    return Count;
+}
+bool AMyceliumDemo::SetRootLimitText(const FString& Text)
+{
+    FString Value=Text.TrimStartAndEnd();
+    int32 Parsed=0;
+    bool Digits=!Value.IsEmpty(); for(TCHAR C:Value)Digits &= C>=TEXT('0') && C<=TEXT('9');
+    if(!Digits || !LexTryParseString(Parsed,*Value) || Parsed<1 || Parsed>32)return false;
+    RootLimit=Parsed; RootLimitUntil=0;
+    if(RootLimitInput.IsValid())RootLimitInput->SetText(FText::AsNumber(RootLimit));
+    UE_LOG(LogTemp,Display,TEXT("MYCELIUM_ROOT_CAPACITY limit=%d active=%d"),RootLimit,ActiveRoots());
+    return true;
+}
+void AMyceliumDemo::CreateRootControls()
+{
+    if(!GEngine || !GEngine->GameViewport)return;
+    RootControls=SNew(SOverlay)
+    .Visibility_Lambda([this]{return HideArtHUD || CaptureScenario ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible;})
+    +SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(24,110,24,0)
+    [SNew(SBorder).Padding(12).BorderBackgroundColor(FLinearColor(.015f,.025f,.02f,.85f))
+        [SNew(SHorizontalBox)
+        +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,12,0)
+        [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(FString::Printf(TEXT("ROOTS  %d  /  LIMIT"),ActiveRoots()));})]
+        +SHorizontalBox::Slot().AutoWidth()
+        [SAssignNew(RootLimitInput,SEditableTextBox).MinDesiredWidth(60).Text(FText::AsNumber(RootLimit))
+            .SelectAllTextWhenFocused(true).ClearKeyboardFocusOnCommit(true)
+            .ToolTipText(FText::FromString(TEXT("Enter a whole number from 1 to 32. Existing plants are kept when lowering the limit.")))
+            .OnTextCommitted_Lambda([this](const FText& Text,ETextCommit::Type Commit){
+                if(Commit!=ETextCommit::OnCleared)SetRootLimitText(Text.ToString());
+                RootLimitInput->SetText(FText::AsNumber(RootLimit));
+                if(Commit==ETextCommit::OnEnter)FSlateApplication::Get().SetAllUserFocusToGameViewport();
+            })]
+        ]
+    ];
+    GEngine->GameViewport->AddViewportWidgetContent(RootControls.ToSharedRef(),20);
+}
 float AMyceliumDemo::RecoveryNoise(int32 X, int32 Y) const
 {
     // Coherent 4-cell patches avoid a flickering per-pixel random pattern.
@@ -180,6 +231,7 @@ void AMyceliumDemo::PaintRemoval(FVector2D Cell)
         Recovery[I]=FVector4f(KeepCleared?1:0,Time+.05f+.4f*Noise,2.6f+2.2f*RecoveryNoise(X+71,Y+39),0);
     }
     RecoveryDirty=true; PreviousBrush=Cell; PreviousBrushValid=true;
+    if(ActiveRoots()<RootLimit)RootLimitUntil=0;
 }
 void AMyceliumDemo::ToggleRecovery()
 {
@@ -263,6 +315,8 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
     auto PC = GetWorld()->GetFirstPlayerController();
     if (!PC)
         return;
+    const bool EditingLimit=RootLimitInput.IsValid() && RootLimitInput->HasKeyboardFocus();
+    if(!EditingLimit){
     if(Garden&&Garden->Cinematic){
         if(PC->WasInputKeyJustPressed(EKeys::H))HideArtHUD=!HideArtHUD;
         if(PC->WasInputKeyJustPressed(EKeys::C)){ArtCamera=(ArtCamera+1)%3;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){PC->SetViewTargetWithBlend(*It,.8f);break;}}
@@ -298,16 +352,20 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         PartialDirty = true;
         Mode = 7;
     }
+    } // Numeric entry must not trigger study/reset keyboard shortcuts.
     if(Garden){Surface->SetVisibility(Mode!=0);Garden->SetActorHiddenInGame(Mode!=0);}
     FVector2D Cell;
-    bool Inside = MouseCell(Cell);
+    bool Inside = MouseCell(Cell) && !EditingLimit && !(RootLimitInput.IsValid() && RootLimitInput->IsHovered());
     if (PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) && Inside &&
         !Obstacles[int32(Cell.Y) * Grid.X + int32(Cell.X)])
     {
         const bool Cleared = Recovery[int32(Cell.Y)*Grid.X+int32(Cell.X)].X > 0;
-        if(Seeds.Num() < (Garden ? 5 : 32))
+        if(ActiveRoots() < RootLimit)
         {
-            Seeds.Add({int32(Cell.X), int32(Cell.Y), Seeds.Num(), Garden ? int32(Clock.Tick) : 0});
+            // Held roots no longer occupy capacity. Retain them until a new sow so switching
+            // back to AUTO can recover the old plant; prune before unlocking a painted island.
+            Seeds.RemoveAll([this](const JFA::FSeed& Seed){return Recovery[Seed.Y*Grid.X+Seed.X].X>0;});
+            Seeds.Add({int32(Cell.X), int32(Cell.Y), NextSeedId++, Garden ? int32(Clock.Tick) : 0});
             if(Cleared) ReplantCleared(FIntPoint(int32(Cell.X), int32(Cell.Y)));
             if(Garden){PreserveCoverage=true;Garden->Rebuild(Grid,Seeds,Obstacles);}
             else if(!Cleared)
@@ -325,7 +383,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         else
         {
             RootLimitUntil = Clock.Tick/60.f + 3;
-            UE_LOG(LogTemp, Display, TEXT("MYCELIUM_ROOT_LIMIT %d; reset with R"), Seeds.Num());
+            UE_LOG(LogTemp, Display, TEXT("MYCELIUM_ROOT_LIMIT active=%d limit=%d; clear a root or raise limit"), ActiveRoots(), RootLimit);
         }
     }
     if (PC->WasInputKeyJustPressed(EKeys::RightMouseButton))
@@ -347,14 +405,14 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
     BrushDown = RightDown;
     FVector2D Move(PC->IsInputKeyDown(EKeys::Right) - PC->IsInputKeyDown(EKeys::Left),
                    PC->IsInputKeyDown(EKeys::Up) - PC->IsInputKeyDown(EKeys::Down));
-    if (!Move.IsNearlyZero())
+    if (!EditingLimit && !Move.IsNearlyZero())
     {
         AgentActive = true;
         Agent += Move * DeltaSeconds * Grid.X * .22;
         Agent.X = FMath::Clamp(Agent.X, 0., double(Grid.X - 1));
         Agent.Y = FMath::Clamp(Agent.Y, 0., double(Grid.Y - 1));
     }
-    if (PC->WasInputKeyJustPressed(EKeys::A))
+    if (!EditingLimit && PC->WasInputKeyJustPressed(EKeys::A))
     {
         AgentActive = !AgentActive;
         UE_LOG(LogTemp, Display, TEXT("MYCELIUM_AGENT %d"), AgentActive);
@@ -385,8 +443,8 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
                 bool Ready=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
                 bool Clear=true,Connected=true;int Far=0;
                 for(int I=0;I<Garden->Nodes.Num();++I){auto N=Garden->Nodes[I];int X=int(N.X),Y=int(N.Y),P=int(N.Z);Clear&=X>=0&&Y>=0&&X<Grid.X&&Y<Grid.Y&&!Obstacles[Y*Grid.X+X];
-                    if(Ready&&Pixels.Num()==8192){if(P>=0)Connected&=P<I&&Pixels[I].R<=Pixels[P].R+.002f;if(N.X>Grid.X*.7f&&Pixels[I].R>.9f)++Far;}}
-                bool Passed=Ready&&Pixels.Num()==8192&&Clear&&Connected&&Far>0;
+                    if(Ready&&Pixels.Num()==65536){if(P>=0)Connected&=P<I&&Pixels[I].R<=Pixels[P].R+.002f;if(N.X>Grid.X*.7f&&Pixels[I].R>.9f)++Far;}}
+                bool Passed=Ready&&Pixels.Num()==65536&&Clear&&Connected&&Far>0;
                 UE_LOG(LogTemp,Display,TEXT("VINE_PASSAGE %s clear=%d connected=%d mature_far_nodes=%d"),Passed?TEXT("PASS"):TEXT("FAIL"),Clear,Connected,Far);
                 if(!Passed)FPlatformMisc::RequestExitWithStatus(false,1);
             }
@@ -420,7 +478,7 @@ void AMyceliumHUD::DrawHUD()
         DrawText(TEXT("A STUDY IN LIVING LIGHT"),Muted,66*K,84*K,GEngine->GetSmallFont(),.9*K);
         DrawText(FString::Printf(TEXT("%02d  /  %05.2f s  /  %s"),A->Scenario,A->Clock.Tick/60.,A->Paused?TEXT("PAUSED"):TEXT("LIVE")),Ivory,W-280*K,H-57*K,GEngine->GetSmallFont(),K);
         DrawText(TEXT("LMB plant    RMB remove    B recovery mode    1 / 2 / 3 studies    C camera    H hide    SPACE pause    R reset"),Muted,64*K,H-55*K,GEngine->GetSmallFont(),.9*K);
-        DrawText(A->AtRootLimit()?TEXT("ROOT LIMIT (5)  /  R TO RESET"):A->KeepCleared?TEXT("KEEP CLEARED  /  LMB TO REPLANT"):TEXT("AUTO RECOVER  /  ORGANIC VARIATION"),Ivory,64*K,H-83*K,GEngine->GetSmallFont(),.9*K);
+        DrawText(A->AtRootLimit()?TEXT("ROOT LIMIT  /  CLEAR A ROOT OR RAISE LIMIT"):A->KeepCleared?TEXT("KEEP CLEARED  /  LMB TO REPLANT"):TEXT("AUTO RECOVER  /  ORGANIC VARIATION"),Ivory,64*K,H-83*K,GEngine->GetSmallFont(),.9*K);
         return;
     }
     float S = W / 1600.f;
@@ -436,11 +494,11 @@ void AMyceliumHUD::DrawHUD()
                              A->Paused ? TEXT("PAUSED") : TEXT("LIVE")),
              Muted, W - 415 * S, 65 * S, GEngine->GetSmallFont(), 1 * S);
     DrawRect(FLinearColor(.002f, .007f, .010f, .95f), 0, H - 98 * S, W, 98 * S);
-    DrawText(A->Garden ? TEXT("LMB Plant (5 roots max)    RMB Remove    B Recovery mode    Arrows Move inhibitor    A Toggle") : TEXT("LMB Plant & restart    RMB Remove    B Recovery mode    Arrows Move inhibitor    A Toggle"), White,
+    DrawText(A->Garden ? TEXT("LMB Plant    RMB Remove    B Recovery mode    Arrows Move inhibitor    A Toggle") : TEXT("LMB Plant & restart    RMB Remove    B Recovery mode    Arrows Move inhibitor    A Toggle"), White,
              60 * S, H - 77 * S, GEngine->GetSmallFont(), 1 * S);
     DrawText(TEXT("1 / 2 / 3  Studies     SPACE  Pause     R  Reset     D  Inspect     J  JFA round     V  Grid size"),
              Muted, 60 * S, H - 48 * S, GEngine->GetSmallFont(), 1 * S);
-    DrawText(A->Mode!=0?A->ViewName():A->AtRootLimit()?FString(TEXT("ROOT LIMIT / R RESET")):A->KeepCleared?FString(TEXT("KEEP CLEARED / LMB REPLANT")):FString(TEXT("AUTO / ORGANIC RECOVERY")), Mint, W - 370 * S, H - 48 * S, GEngine->GetSmallFont(), .9 * S);
+    DrawText(A->Mode!=0?A->ViewName():A->AtRootLimit()?FString(TEXT("ROOT LIMIT / CLEAR OR RAISE")):A->KeepCleared?FString(TEXT("KEEP CLEARED / LMB REPLANT")):FString(TEXT("AUTO / ORGANIC RECOVERY")), Mint, W - 370 * S, H - 48 * S, GEngine->GetSmallFont(), .9 * S);
 }
 
 void AMyceliumDemo::AuditCheck(bool Value, const TCHAR *Label)
@@ -611,7 +669,7 @@ void AMyceliumDemo::AuditRecoveryFrame()
     }
     if(Frame==764)
     {
-        AuditCheck(Seeds.Num()==5,TEXT("left button replants cleared region with a new root"));
+        AuditCheck(Seeds.Num()==4&&ActiveRoots()==4,TEXT("left button replaces held root and reclaims its capacity"));
         AuditCheck(AuditCoverage()<.1f,TEXT("replant starts small instead of restoring instantly"));
         AuditCheck(Recovery[64*Grid.X+163].X>0,TEXT("replant does not unlock disconnected cleared island"));
         AuditCheck(Recovery[64*Grid.X+114].Y>Recovery[64*Grid.X+96].Y+.5f,TEXT("replant schedules outward growth from clicked cell"));
@@ -623,9 +681,11 @@ void AMyceliumDemo::AuditRecoveryFrame()
         AuditCheck(AuditCoverage(FIntPoint(163,64))<.001f,TEXT("other island still empty after replant matures"));
         if(Garden)AuditVines(2); Shot(TEXT("replant-mature"));
     }
+    if(Frame==904&&Garden)SetRootLimitText(TEXT("4"));
     if(Frame==905&&Garden){Point(.85f);Key(EKeys::LeftMouseButton,true);}
     if(Frame==907&&Garden)Key(EKeys::LeftMouseButton,false);
-    if(Frame==915&&Garden){AuditCheck(Seeds.Num()==5&&AtRootLimit()&&Recovery[64*Grid.X+163].X>0,TEXT("root limit gives feedback without unlocking unplanted island"));Point(.5f);}
+    if(Frame==915&&Garden){AuditCheck(Seeds.Num()==4&&AtRootLimit()&&Recovery[64*Grid.X+163].X>0,TEXT("root limit gives feedback without unlocking unplanted island"));Point(.5f);}
+    if(Frame==918)SetRootLimitText(TEXT("5"));
     if(Frame==924)AuditCheck(!KeepCleared,TEXT("B returns to automatic recovery"));
     if(Frame==1100||Frame==1390)
     {
@@ -669,7 +729,100 @@ void AMyceliumDemo::AuditRecoveryFrame()
     if(Frame==1960){Point(.1f);Key(EKeys::LeftMouseButton,true);}
     if(Frame==1962)Key(EKeys::LeftMouseButton,false);
     if(Frame==1968)AuditCheck(Seeds.Num()==4&&Recovery[64*Grid.X+96].X>0,TEXT("planting outside a cleared island preserves its hold"));
+    // The user regression: fill to the cap, erase roots, then plant again without reset.
     if(Frame==1980)
+    {
+        ResetField(3); KeepCleared=true;
+        AuditCheck(SetRootLimitText(TEXT("5")),TEXT("runtime root limit accepts integer"));
+        AuditCheck(!SetRootLimitText(TEXT("0"))&&!SetRootLimitText(TEXT("33"))&&!SetRootLimitText(TEXT("1.5"))&&!SetRootLimitText(TEXT("abc"))&&RootLimit==5,TEXT("runtime limit rejects invalid or out-of-range input"));
+        PC->ProjectWorldLocationToScreen(FVector((float(Seeds[0].X)/Grid.X-.5f)*1200,(float(Seeds[0].Y)/Grid.Y-.5f)*800,0),AuditScreen);
+    }
+    if(Frame>=1981)PC->ProjectWorldLocationToScreen(FVector((float(Seeds[0].X)+.5f)/Grid.X*1200-600,(float(Seeds[0].Y)+.5f)/Grid.Y*800-400,0),AuditScreen);
+    if(Frame==1990||Frame==2000||Frame==2010||Frame==2020||Frame==2030)Key(EKeys::LeftMouseButton,true);
+    if(Frame==1992||Frame==2002||Frame==2012||Frame==2022||Frame==2032)Key(EKeys::LeftMouseButton,false);
+    if(Frame==2040)
+    {
+        AuditCheck(ActiveRoots()==5&&AtRootLimit(),TEXT("five roots fill the configured cap and reject sixth"));
+        AuditCycleRootId=NextSeedId;
+        AuditCheck(SetRootLimitText(TEXT("2"))&&Seeds.Num()==5,TEXT("lowering limit preserves every existing root"));
+        Key(EKeys::RightMouseButton,true);
+    }
+    if(Frame==2170)Key(EKeys::RightMouseButton,false);
+    if(Frame==2180)
+    {
+        AuditCheck(ActiveRoots()==0,TEXT("erasing all root origins releases every occupied slot"));
+        AuditCheck(AuditCoverage(FIntPoint(Seeds[0].X,Seeds[0].Y))<.001f,TEXT("erased root region is empty on GPU"));
+        Key(EKeys::LeftMouseButton,true);
+    }
+    if(Frame==2182)Key(EKeys::LeftMouseButton,false);
+    if(Frame==2190)AuditCheck(Seeds.Num()==1&&ActiveRoots()==1&&Seeds[0].Id==AuditCycleRootId,TEXT("plant after full erase recycles capacity with unique root identity"));
+    if(Frame==2300)
+    {
+        AuditCheck(AuditCoverage(FIntPoint(Seeds[0].X,Seeds[0].Y))>.9f,TEXT("recycled root grows on real GPU in passage study"));
+        Key(EKeys::RightMouseButton,true);
+    }
+    if(Frame==2420)Key(EKeys::RightMouseButton,false);
+    if(Frame==2430){AuditCheck(ActiveRoots()==0,TEXT("second erase releases reused slot"));Key(EKeys::LeftMouseButton,true);}
+    if(Frame==2432)Key(EKeys::LeftMouseButton,false);
+    if(Frame==2440)
+    {
+        AuditCheck(Seeds.Num()==1&&ActiveRoots()==1&&Seeds[0].Id>AuditCycleRootId,TEXT("second replant succeeds without reset"));
+        // Exercise the same commit delegate as the visible input box.
+        RootLimitInput->SetText(FText::FromString(TEXT("8")));
+        FSlateApplication::Get().SetKeyboardFocus(RootLimitInput);
+        FSlateApplication::Get().ProcessKeyDownEvent(FKeyEvent(EKeys::Enter,FModifierKeysState(),0,false,0,0));
+    }
+    if(Frame>=2450&&Frame<=2510&&Frame%10==0)Key(EKeys::LeftMouseButton,true);
+    if(Frame>=2452&&Frame<=2512&&Frame%10==2)Key(EKeys::LeftMouseButton,false);
+    if(Frame==2520)AuditCheck(RootLimit==8&&ActiveRoots()==8,TEXT("raising runtime limit permits planting beyond old five-root cap"));
+    if(Frame==2700)
+    {
+        if(Garden)
+        {
+            TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
+            bool Read=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
+            int Roots=0,Alive=0;bool Beyond=false;
+            for(int I=0;I<Garden->Nodes.Num();++I)if(Garden->Nodes[I].Z<0){++Roots;if(Read&&Pixels.IsValidIndex(I)&&Pixels[I].R>.9f){++Alive;Beyond|=I>=8192;}}
+            AuditCheck(Roots>=8&&Alive==Roots,TEXT("all eight roots have mature GPU-connected render nodes"));
+            AuditCheck(Garden->Nodes.Num()>8192&&Beyond,TEXT("expanded atlas renders live nodes beyond old 8192 ceiling"));
+            AuditCheck(Garden->GeneratedLeaves==Garden->LeafTransforms.Num(),TEXT("expanded roots retain exact PCG instance count"));
+        }
+        AuditCheck(SetRootLimitText(TEXT("32"))&&RootLimit==32,TEXT("maximum runtime limit accepted"));
+        Shot(TEXT("capacity"));
+    }
+    if(Frame==2710)
+    {
+        // Stress the advertised maximum in one assembly; normal controller planting was
+        // already exercised above, so avoid 24 redundant expensive geometry rebuilds.
+        const auto Origin=Seeds[0];
+        while(Seeds.Num()<RootLimit)Seeds.Add({Origin.X,Origin.Y,NextSeedId++,Garden?int32(Clock.Tick)+Seeds.Num():0});
+        if(Garden)Garden->Rebuild(Grid,Seeds,Obstacles);
+        PreserveCoverage=true;Dirty=true;
+    }
+    if(Frame==3050)
+    {
+        AuditCheck(ActiveRoots()==32,TEXT("maximum capacity retains thirty-two active roots"));
+        if(Garden)
+        {
+            TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
+            bool Read=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
+            int Represented=0;bool Connected=true;
+            for(const auto& Seed:Seeds)
+            {
+                bool Found=false;
+                for(int I=0;I<Garden->Nodes.Num();++I){const auto N=Garden->Nodes[I];
+                    if(N.Z<0&&FMath::IsNearlyEqual(N.W,Seed.Pad/60.f,.001f)&&Read&&Pixels.IsValidIndex(I)&&Pixels[I].R>.9f)Found=true;
+                    if(N.Z>=0&&Read&&Pixels.IsValidIndex(I))Connected &= int(N.Z)<I&&Pixels[I].R<=Pixels[int(N.Z)].R+.002f;
+                }
+                Represented+=Found;
+            }
+            AuditCheck(Read&&Pixels.Num()==65536&&Represented==32&&Garden->Nodes.Num()<=65536,TEXT("all thirty-two roots have live GPU render nodes within atlas capacity"));
+            AuditCheck(Connected&&Garden->GeneratedLeaves==Garden->LeafTransforms.Num()&&Garden->GeneratedLeaves>0,TEXT("maximum capacity preserves ancestry and exact PCG leaf count"));
+            AuditReport+=FString::Printf(TEXT("capacity32 nodes=%d leaves=%d represented_roots=%d\n"),Garden->Nodes.Num(),Garden->GeneratedLeaves,Represented);
+        }
+        Shot(TEXT("capacity-max"));
+    }
+    if(Frame==3070)
     {
         FFileHelper::SaveStringToFile(AuditReport,*(FPaths::ProjectSavedDir()/TEXT("JFA/recovery-audit.txt")));
         UE_LOG(LogTemp,Display,TEXT("MYCELIUM_RECOVERY_COMPLETE %s"),AuditPassed?TEXT("PASS"):TEXT("FAIL"));
@@ -681,8 +834,8 @@ void AMyceliumDemo::AuditVines(int32 Phase)
 {
  TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
  bool Ready=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
- AuditCheck(Ready&&Pixels.Num()==8192,TEXT("plant state actual GPU texture readback"));
- if(!Ready||Pixels.Num()!=8192)return;
+ AuditCheck(Ready&&Pixels.Num()==65536,TEXT("plant state actual GPU texture readback"));
+ if(!Ready||Pixels.Num()!=65536)return;
  bool Connected=true,Finite=true;float Best=1.e20f;int32 Center=-1;
  for(int I=0;I<Garden->Nodes.Num();++I){auto N=Garden->Nodes[I];int P=int(N.Z);float A=Pixels[I].R;
  Finite&=FMath::IsFinite(A)&&A>=0&&A<=1;

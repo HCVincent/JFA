@@ -1,3 +1,5 @@
+> Historical stage at cb4bafc. Current capacity/reclamation evidence: capacity-validation.md, capacity-performance.md, capacity-visual-review.md. Shared capture/CSV filenames now refer to the latest stage; use the historical commit for the original files.
+
 # Recovery-controls visual review
 
 Actual UE5.8.2 D3D12 screenshots, no generated concept images. Current source: e7e974bb71573ab08401fc6bba04ee0e5bc894fc7698ddb53de9a08b9be59656. Final capture batch ended 2026-09-22T16:57:39.164Z; commands were recovery-input for each map, capture, art-capture, cinema-capture, and cinema-capture 1 1.

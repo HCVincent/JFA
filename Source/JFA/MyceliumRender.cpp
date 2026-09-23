@@ -134,7 +134,7 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
       auto VP=G.AllocParameters<FVineStateCS::FParameters>();
       VP->Grid=F.Grid;VP->NodeCount=F.VineNodes.Num();VP->Time=float(F.EndTick/60.);
       VP->Nodes=G.CreateSRV(N);VP->Coverage=G.CreateSRV(C);VP->PlantOutput=G.CreateUAV(PT);
-      FComputeShaderUtils::AddPass(G,RDG_EVENT_NAME("Vines.ConnectedState"),TShaderMapRef<FVineStateCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)),VP,FIntVector(128,1,1));
+      FComputeShaderUtils::AddPass(G,RDG_EVENT_NAME("Vines.ConnectedState"),TShaderMapRef<FVineStateCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)),VP,FIntVector(1024,1,1));
       G.SetTextureAccessFinal(PT,ERHIAccess::SRVMask);
     }
     G.QueueBufferExtraction(O, &S.Obstacles);

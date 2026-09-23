@@ -1,3 +1,5 @@
+> Historical stage at cb4bafc. Current capacity/reclamation evidence: capacity-validation.md, capacity-performance.md, capacity-visual-review.md. Shared capture/CSV filenames now refer to the latest stage; use the historical commit for the original files.
+
 # Persistent removal and organic recovery
 
 Current-build dedicated D3D12 recovery audits passed in all three maps: 22 planar + 28 garden + 28 Understory = 78 assertions. Full integrated gate also passed with exit 0; details below.

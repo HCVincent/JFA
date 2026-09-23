@@ -1,0 +1,73 @@
+frame=300 coverage=0.999759
+recovery fixture mature before editing: PASS
+B selects persistent removal: PASS
+frame=440 coverage=0.000000
+persistent brush retreats GPU coverage: PASS
+frame=750 coverage=0.000000
+released persistent region stays empty for five seconds: PASS
+frame=750 coverage=0.000000
+separate cleared island stays empty: PASS
+frame=750 coverage=0.999999
+removal leaves outside mature coverage intact: PASS
+left button replaces held root and reclaims its capacity: PASS
+frame=764 coverage=0.000000
+replant starts small instead of restoring instantly: PASS
+replant does not unlock disconnected cleared island: PASS
+replant schedules outward growth from clicked cell: PASS
+frame=900 coverage=0.997948
+replanted center regrows on real GPU: PASS
+frame=900 coverage=0.000000
+other island still empty after replant matures: PASS
+plant state actual GPU texture readback: PASS
+plant state finite bounded: PASS
+visible vine ancestry remains connected: PASS
+PCG spawned exact leaf instance count: PASS
+plant phase=2 center_node=3574 alive=0.996582 leaves=843 nodes=4317
+plant attachment grown or recovered: PASS
+root limit gives feedback without unlocking unplanted island: PASS
+B returns to automatic recovery: PASS
+frame=1100 coverage=0.382838
+frame=1100 coverage=0.485119
+frame=1100 coverage=0.575688
+frame=1100 coverage=0.620825
+frame=1100 coverage=0.575972
+frame=1200 coverage=0.998580
+organic auto recovery still reaches maturity: PASS
+frame=1390 coverage=0.276773
+frame=1390 coverage=0.671713
+frame=1390 coverage=0.694037
+frame=1390 coverage=0.322508
+frame=1390 coverage=0.394427
+organic_gpu_sample_difference=0.890870 spatial_range=0.417264
+successive removal strokes produce different GPU recovery: PASS
+organic recovery has spatial timing variation: PASS
+frame=1490 coverage=0.999758
+organic auto recovery still reaches maturity: PASS
+frame=1680 coverage=0.000000
+hold mode works again after automatic recovery: PASS
+frame=1870 coverage=0.998462
+switching to auto releases previously held region: PASS
+reset clears edits and seeds while retaining selected mode: PASS
+paused right brush does not alter edit state: PASS
+planting outside a cleared island preserves its hold: PASS
+runtime root limit accepts integer: PASS
+runtime limit rejects invalid or out-of-range input: PASS
+five roots fill the configured cap and reject sixth: PASS
+lowering limit preserves every existing root: PASS
+erasing all root origins releases every occupied slot: PASS
+frame=2180 coverage=0.000000
+erased root region is empty on GPU: PASS
+plant after full erase recycles capacity with unique root identity: PASS
+frame=2300 coverage=0.972714
+recycled root grows on real GPU in passage study: PASS
+second erase releases reused slot: PASS
+second replant succeeds without reset: PASS
+raising runtime limit permits planting beyond old five-root cap: PASS
+all eight roots have mature GPU-connected render nodes: PASS
+expanded atlas renders live nodes beyond old 8192 ceiling: PASS
+expanded roots retain exact PCG instance count: PASS
+maximum runtime limit accepted: PASS
+maximum capacity retains thirty-two active roots: PASS
+all thirty-two roots have live GPU render nodes within atlas capacity: PASS
+maximum capacity preserves ancestry and exact PCG leaf count: PASS
+capacity32 nodes=43273 leaves=7510 represented_roots=32

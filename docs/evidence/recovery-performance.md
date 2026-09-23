@@ -1,3 +1,5 @@
+> Historical stage at cb4bafc. Current capacity/reclamation evidence: capacity-validation.md, capacity-performance.md, capacity-visual-review.md. Shared capture/CSV filenames now refer to the latest stage; use the historical commit for the original files.
+
 # Current-build performance after recovery controls
 
 UE 5.8.2 / actual D3D12 / RTX 4060 Ti, A32 editor still open. Understory outputs 1920×1080; the unchanged scalability path uses 1400×788 internal rendering and TAA upsampling (previous actual GPU profile: cinematic-gpu-profile.log). This is not a native-1080 benchmark. Legacy captures output 1600×1000. All captures use a fixed 60 Hz simulation step, not a claim of 60 FPS.

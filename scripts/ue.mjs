@@ -24,6 +24,12 @@ export async function ue(command, args=[]) {
   process.env.UE_SDKS_ROOT=sdkRoot;
  }
  if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE',args.includes('--serial')?'-MaxParallelActions=1':'-MaxParallelActions=4','-NoUBA',...(args.includes('--serial')?['-UBADisableWaitOnMem']:[])],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ if(command==='capacity-materials') {
+  const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/upgrade_plant_capacity.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('PLANT_CAPACITY_MATERIALS_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Plant capacity material upgrade failed');
+  return result;
+ }
  if(command==='art-create'||command==='cinema-create') {
   const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,command==='cinema-create'?'scripts/create_understory.py':'scripts/create_garden.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
   const log=await fs.readFile(result.logPath,'utf8');
@@ -66,12 +72,12 @@ export async function ue(command, args=[]) {
   return result;
  }
  if(command==='recovery-input') {
-  for(const name of ['before','removed','held','replant-young','replant-mature','organic-a','organic-b','held-again'])await fs.rm(path.join(root,'Saved/JFA/recovery-'+name+'.png'),{force:true});
+  for(const name of ['before','removed','held','replant-young','replant-mature','organic-a','organic-b','held-again','capacity','capacity-max'])await fs.rm(path.join(root,'Saved/JFA/recovery-'+name+'.png'),{force:true});
   const result=await runLogged(command,editor,[project,args[0]==='planar'?'/Game/Maps/Mycelium':args[0]==='garden'?'/Game/Maps/VineGarden':'/Game/Maps/Understory','-game','-windowed','-ForceRes','-ResX=1920','-ResY=1080','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFARecoveryAudit','-JFACamera=2','-JFARecoverySeed=1729']);
   const log=await fs.readFile(result.logPath,'utf8');
   if(!log.includes('MYCELIUM_RECOVERY_COMPLETE PASS')||/Fatal error|Failed to compile Material|MYCELIUM_INPUT_ASSERT .*FAIL/.test(log))throw Error('Recovery input audit failed');
   if(!/LogD3D12RHI/.test(log)||/LogRHI.*NullRHI|Using Null RHI/i.test(log))throw Error('Recovery audit requires real D3D12');
-  for(const name of ['before','removed','held','replant-young','replant-mature','organic-a','organic-b','held-again'])if(!await exists(path.join(root,'Saved/JFA/recovery-'+name+'.png')))throw Error('Missing recovery screenshot '+name);
+  for(const name of ['before','removed','held','replant-young','replant-mature','organic-a','organic-b','held-again','capacity','capacity-max'])if(!await exists(path.join(root,'Saved/JFA/recovery-'+name+'.png')))throw Error('Missing recovery screenshot '+name);
   return result;
  }
  if(command==='input-audit'||command==='art-input'||command==='cinema-input') {
