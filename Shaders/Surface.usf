@@ -1,0 +1,21 @@
+#include "/Engine/Public/Platform.ush"
+struct FSurfaceLink { int Target; float Cost; };
+uint NodeCount;
+StructuredBuffer<FSurfaceLink> Links;
+StructuredBuffer<uint> Obstacles;
+StructuredBuffer<float> InArrival;
+RWStructuredBuffer<float> OutArrival;
+[numthreads(64,1,1)]
+void SurfaceArrivalCS(uint3 tid:SV_DispatchThreadID)
+{
+    uint i=tid.x;if(i>=NodeCount)return;
+    if(Obstacles[i]){OutArrival[i]=1e20;return;}
+    float a=InArrival[i];
+    [unroll]for(uint k=0;k<8;++k)
+    {
+        FSurfaceLink link=Links[i*8+k];
+        if(link.Target>=0&&uint(link.Target)<NodeCount&&link.Cost>0&&!Obstacles[link.Target])
+            a=min(a,InArrival[link.Target]+link.Cost);
+    }
+    OutArrival[i]=a;
+}

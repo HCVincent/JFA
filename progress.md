@@ -20,3 +20,7 @@ Capacity fix completed: KEEP CLEARED root origins release occupied slots; succes
 
 ## Ground stage formally closed
 User declared stage completion. On 2026-09-23 rechecked clean c1afca3, startup harness, doctor UE5.8.2 Win64 VALID and all three acceptance fingerprints. Full GPU evidence remains current. Tag understory-ground-v2 preserves the release. Corrected stale README five-root wording and verification frame/test counts. See ground-stage-closeout.json. Next authorized goal: wall and trunk surface growth.
+
+Surface stage started on codex/surface-growth. feat-012 in-progress, feat-013/014 not-started; explicit world-metric adjacency with periodic trunk seams and declared physical portals selected. Existing JFA stays Euclidean; new GPU surface arrival gets independent Dijkstra comparison. Contract docs/SURFACE-GROWTH.md.
+
+feat-012 completed: world-frame floor/wall/trunk atlas, periodic ray picking and explicit weighted graph, dedicated RDG arrival. Initial seam mismatch fixed without loosening tolerance. All 9 real-D3D12 tests pass; 8 surface GPU fixtures agree with independent double Dijkstra (<0.002). Evidence surface-foundation-validation.md / tests.json / gpu.csv. feat-013 now in-progress: actual SurfaceGarden scene and interaction integration. Full product/visual gate is not claimed current after source changes.

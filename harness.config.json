@@ -8,7 +8,8 @@
   "requiredTestGroups": [
     "JFA.CPU",
     "JFA.GPU",
-    "JFA.Growth"
+    "JFA.Growth",
+    "JFA.Surface"
   ],
   "acceptance": "docs/evidence/acceptance.json"
 }

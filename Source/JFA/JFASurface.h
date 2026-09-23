@@ -1,0 +1,43 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "JFAGrowth.h"
+
+namespace JFA
+{
+// Fixed adjacency slots keep the HLSL graph independent of atlas packing.
+struct FSurfaceLink { int32 Target=-1; float Cost=0; };
+static_assert(sizeof(FSurfaceLink)==8);
+struct FSurfaceFrame
+{
+    FVector Position=FVector::ZeroVector;
+    FVector Normal=FVector::UpVector;
+    FVector TangentU=FVector::ForwardVector;
+    FVector TangentV=FVector::RightVector;
+};
+struct FSurfaceHit
+{
+    int32 Cell=INDEX_NONE;
+    float Distance=MAX_flt;
+    FVector Position=FVector::ZeroVector;
+};
+struct FSurfaceAtlas
+{
+    static constexpr int32 MaxLinks=8;
+    FIntPoint Size=FIntPoint::ZeroValue;
+    float WorldUnitsPerCell=1;
+    TArray<FSurfaceFrame> Frames;
+    TArray<FSurfaceLink> Links;
+    TArray<FIntVector> Triangles;
+    int32 FloorPortal=INDEX_NONE, TrunkPortal=INDEX_NONE;
+    FSurfaceFrame Evaluate(int32 Chart,double U,double V) const;
+    bool Build(FIntPoint InSize,bool ConnectTrunk=true);
+    bool Raycast(FVector Origin,FVector Direction,FSurfaceHit& Hit) const;
+    bool AddPortal(int32 A,int32 B);
+    // Safe, seed-independent bound: every shortest path has at most N-1 edges.
+    int32 IterationBound() const { return FMath::Max(0,Frames.Num()-1); }
+};
+FRDGBufferRef AddSurfaceArrival(FRDGBuilder& Graph,FIntPoint Size,FRDGBufferRef Obstacles,
+    TConstArrayView<FSeed> Seeds,FRDGBufferRef Links,int32 Iterations,float SeedTickCost=0);
+FGrowthResult ReadbackSurfaceGrowth(const FSurfaceAtlas& Atlas,const TArray<uint32>& Obstacles,
+    const TArray<FSeed>& Seeds,int32 Steps,float SeedTickCost=0);
+}

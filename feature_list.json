@@ -430,6 +430,86 @@
           "summary": "Seven real-D3D12 registered Automation regressions pass in full gate."
         }
       ]
+    },
+    {
+      "id": "feat-012",
+      "name": "表面坐标与 GPU 连通传播",
+      "description": "建立地面折转墙面和周期树干的表面采样、世界坐标拾取及显式邻接；GPU 到达场对照独立最短路。",
+      "dependencies": [
+        "feat-011"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/ue.mjs test --filter JFA.Surface",
+        "acceptance": [
+          "折面世界坐标与法线正确，拾取返回最近可见表面",
+          "树干接缝周期连通，独立表面不按图集相邻关系串通",
+          "显式连接可传递，断开和障碍阻止传播，实际 D3D12 回读与独立 Dijkstra 误差≤0.002"
+        ]
+      },
+      "requiredEvidence": [
+        "test",
+        "gpu"
+      ],
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/surface-foundation-tests.json",
+          "summary": "Nine registered real-D3D12 tests pass, including surface coordinates/picking and graph GPU arrival."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/surface-foundation-validation.md",
+          "summary": "Eight actual GPU fixtures compared with independent double Dijkstra; errors under 0.002, seam/portal/obstacle reachability and coverage pass."
+        }
+      ]
+    },
+    {
+      "id": "feat-013",
+      "name": "墙面与树干可交互艺术样段",
+      "description": "新增独立 SurfaceGarden 地图，实体藤蔓和叶片依附墙面与树干，地面到墙面连续，树干环绕，支持既有播种清除及运行时上限。",
+      "dependencies": [
+        "feat-012"
+      ],
+      "status": "in-progress",
+      "verification": {
+        "command": "node scripts/ue.mjs surface-input",
+        "acceptance": [
+          "真实 UE 墙面和树干有可辨生长、退缩、保持清除与再次种植",
+          "跨墙根和树干接缝的几何/叶片连通，无穿透与图集泄漏",
+          "新地图/材质/相机保存并可重开，原三个场景回归保持"
+        ]
+      },
+      "requiredEvidence": [
+        "runtime",
+        "visual",
+        "test"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-014",
+      "name": "表面阶段视觉与集成验收",
+      "description": "审查三段真实表面生长镜头、性能与 GPU 对照，将新场景纳入完整 gate，保存可重启检查点。",
+      "dependencies": [
+        "feat-013"
+      ],
+      "status": "not-started",
+      "verification": {
+        "command": "node scripts/verify.mjs",
+        "acceptance": [
+          "新增表面 acceptance 匹配最终源码指纹",
+          "原三图和新图交互、重开、GPU/视觉/性能通过",
+          "文档记录实测成本和适用曲面范围，Git 干净"
+        ]
+      },
+      "requiredEvidence": [
+        "runtime",
+        "visual",
+        "performance",
+        "test"
+      ],
+      "evidence": []
     }
   ]
 }
