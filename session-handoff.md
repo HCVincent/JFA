@@ -17,3 +17,6 @@ Current branch codex/cinematic-understory. Preserved tags understory-v1 → cb3a
 Running interactive Understory: UnrealEditor PID32340, launched at 2026-09-23 02:30 UTC, camera 2 overview, initial study 1, default AUTO RECOVER. Press B for KEEP CLEARED. Saved/Logs/JFA.log confirms MYCELIUM_BEGIN and PCG 1207 expected=1207. A32 editor PID10468 left untouched. No unattended validation processes remain. Current user task is complete; next action is user testing via LIMIT and B/RMB/LMB.
 
 Tools: UE5.8.2 at D:/UE5/UE_5.8. PowerShell exec has CET issues; bundled Node through node_repl child_process works. Full gate log .harness/capacity-full-gate.log; capture/material batch .harness/capacity-evidence.log, exact run metadata linked in evidence. Native desktop screenshot/input had prior failures; this turn verified actual UE screenshots and Slate/controller events without relying on native automation.
+
+## Stage transition
+User declared ground stage complete and authorized next wall/trunk stage. Ground closeout recorded in docs/evidence/ground-stage-closeout.json; tag understory-ground-v2 at c1afca3. Fresh process query: JFA PID32340 has ended; only A32 PID10468 remains.

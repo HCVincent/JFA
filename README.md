@@ -1,6 +1,6 @@
 # MYCELIUM — A study in living light
 
-UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓和 UNDERSTORY 林下艺术场景三套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。最新艺术场景验证见 docs/evidence/art-validation.md。
+UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓和 UNDERSTORY 林下艺术场景三套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。当前地面阶段已验收，验证见 docs/evidence/capacity-validation.md；保留版本标签 understory-ground-v2（c1afca3）。
 
 ## 运行
 
@@ -16,7 +16,7 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 ## 交互
 
 - 1 / 2 / 3：生长、自动抑制恢复、障碍三组实验。
-- 藤蔓场景左键：追加根系，保留已有植物和模拟时间，最多 5 处根系；R 可重新开始。
+- 藤蔓场景左键：追加根系，保留已有植物和模拟时间，默认上限 5，可在运行时 LIMIT 中修改为 1–32；R 可重新开始。
 - 平面场景左键：增加种子并重启生长时间，最多 32 个种子。
 - 右键按住或拖动：清除鼠标局部藤蔓；B 切换 AUTO RECOVER（默认）/ KEEP CLEARED，当前模式显示在 HUD。
 - AUTO RECOVER：松开后自动生长，每次笔划有不同的局部延迟和恢复速度，随机参数不会逐帧闪变。

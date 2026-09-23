@@ -7,7 +7,7 @@
 - node scripts/ue.mjs test：运行 JFA.* 自动测试并读取新建的 Automation index.json；无测试、缺报告、任何失败/未运行都失败。真实 D3D12 RHI，不加 NullRHI。
 - node scripts/verify.mjs：harness → build → test → live input-audit → saved-asset reopen → curated acceptance evidence。项目尚未生成时明确失败。
 
-需要单组调试时：node scripts/ue.mjs test --filter JFA.CPU。完整 test 必须含 JFA.CPU、JFA.GPU、JFA.Growth，每组至少一个实际测试。当前共六个 Automation 测试，另有十一条 live input-audit 断言。模拟输入与真实 Windows 键盘检查的区别见 evidence/demo-validation.md。
+需要单组调试时：node scripts/ue.mjs test --filter JFA.CPU。完整 test 必须含 JFA.CPU、JFA.GPU、JFA.Growth，每组至少一个实际测试。已验收地面阶段共七个 Automation 测试，完整 gate 包含 118 条集成交互断言；独立容量套件见 capacity-full-verification.json。模拟输入与真实 Windows 键盘检查的区别见 evidence/demo-validation.md。
 
 ## 算法验收
 CPU 参考：直接枚举种子计算 squared distance；无种子、单种子、重复种子、边角种子、等距 tie、非二次幂与窄尺寸都有断言。
@@ -63,7 +63,7 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 性能区分：cinema-gpu-N.csv 是核心 RDG 图时戳，cinema-frames-N.csv 是 RHIGetGPUFrameCycles 得到的整帧 GPU 时间与实际 Tick DeltaSeconds。固定 60 Hz 指模拟取样时间，不能把它当作实机 60 FPS。统计排除前 120 帧预热及无效 0 值，保留截图期间的其余样本。
 
 ## Persistent removal / organic recovery
-- node scripts/ue.mjs recovery-input [planar|garden]: defaults to Understory, real D3D12 controller inputs and GPU readback, fixed random seed 1729, 1980 simulation frames. Validates prolonged hold after release, two separate cleared islands, replant birth/outward timing, isolated unlock, organic variation across strokes and space, return to auto, reset, pause and root-cap feedback. Saves recovery-audit.txt and eight actual rendered frames.
+- node scripts/ue.mjs recovery-input [planar|garden]: defaults to Understory, real D3D12 controller inputs and GPU readback, fixed random seed 1729, 3070 simulation frames. Validates prolonged hold after release, two separate cleared islands, replant birth/outward timing, isolated unlock, organic variation across strokes and space, return to auto, reset, pause and root-cap feedback. Saves recovery-audit.txt and ten actual rendered frames, including eight-root and 32-root capacity checks.
 - Full verify includes recovery-input in addition to all prior tests/input/reopen checks. Capture scripts remain fixed-seed reproducible demonstrations; manual recovery randomness is exercised by recovery-input.
 
 ### Root capacity regression

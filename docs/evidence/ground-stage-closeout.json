@@ -1,0 +1,13 @@
+{
+  "stage": "ground-v2",
+  "status": "complete",
+  "commit": "c1afca3",
+  "tag": "understory-ground-v2",
+  "sourceFingerprint": "421d111906c7f7a786db555994952effb11d6e8980247dd69cd7964ffa770234",
+  "checkedAt": "2026-09-23T08:13:29.944Z",
+  "startupHarness": "passed: 12 features",
+  "doctor": "passed: UE5.8.2 Win64 VALID",
+  "acceptanceManifests": 3,
+  "fullVerification": "docs/evidence/capacity-full-verification.json",
+  "note": "Existing full verification and fingerprints revalidated; no redundant GPU rerun because product source/assets unchanged. Prior JFA PID32340 no longer running; A32 PID10468 untouched."
+}
