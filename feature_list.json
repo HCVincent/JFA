@@ -511,5 +511,15 @@
       ],
       "evidence": []
     }
-  ]
+  ],
+  "planning": {
+    "updated": "2026-09-26",
+    "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
+    "review": "docs/evidence/roadmap-review.json",
+    "activeFeature": "feat-013",
+    "nextAcceptanceFeature": "feat-014",
+    "nextPlannedDirection": "完成曲面阶段后，优先方向引导与受表面约束的 Space Colonization；后续是稳定标架、发育与图信号。",
+    "priorityPolicy": "效果优先；主要效果成立后推进插件与通用支撑输入；素材授权文件整理或素材替换放在效果完成后的最低优先级收尾。",
+    "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。"
+  }
 }

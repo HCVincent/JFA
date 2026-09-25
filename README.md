@@ -50,6 +50,9 @@ capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍�
 
 ## 文档
 
+- [效果优先开发路线](docs/DEVELOPMENT-ROADMAP.md)：规划整理、技术可行性、实施顺序与后续工具化。
+- [曲面阶段合同](docs/SURFACE-GROWTH.md)：feat-012 已完成，feat-013 进行中，feat-014 待验收；尚未交付曲面可交互美术样段。
+
 - docs/PRODUCT.md：范围与行为合同。
 - docs/ALGORITHM-CONTRACT.md：oracle、tie、sentinel 与先验误差预算。
 - docs/RESEARCH.md：算法、图形资源与实现限制。

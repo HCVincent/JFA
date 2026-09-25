@@ -1,3 +1,13 @@
+# 2026-09-26 — planning review complete; surface implementation remains active
+
+Latest user request was to format the supplied review as Markdown, assess feasibility, defer asset paperwork/replacement until effects are done, and update harness/Git. Delivered docs/DEVELOPMENT-ROADMAP.md; audit in docs/evidence/roadmap-review.json. This turn changes documentation/state metadata only, not runtime code, assets or acceptance thresholds. No UE build/GPU/visual rerun claimed.
+
+Priority: finish feat-013/014 first, then surface-constrained direction fields/Space Colonization, RMF/development and graph signals. Broad plugin migration follows convincing effects; asset authorization files or replacements are the lowest-priority post-effects task. Future roadmap remains separate from the current acceptance queue; promote bounded features after the current stage closes, WIP=1. Existing ground tags and evidence stay intact.
+
+Startup harness and UE doctor passed; final checks and unchanged product fingerprint are recorded in the review evidence. Current complete product gate is still pending: feat-013/014 unfinished and old ground manifests deliberately retain historical fingerprints. Do not relabel old evidence or claim the whole branch is accepted. No build/editor process was launched by this planning turn; prior process details below are historical, recheck PIDs before any process action.
+
+## Implementation handoff retained
+
 # Surface growth — foundation complete, scene integration active
 
 User request: close the ground stage, check/update harness, then begin the next wall/trunk goal. Ground formally closed in commit 8bedbab, tag understory-ground-v2 points to accepted release c1afca3. Branch codex/surface-growth. Overall goal remains active; do not stop at the foundation.
@@ -6,7 +16,7 @@ feat-012 DONE. New files Source/JFA/JFASurface.h/.cpp, Source/JFA/Tests/JFASurfa
 
 Two new tests: JFA.Surface.CoordinatesAndPicking and JFA.Surface.MetricArrivalGPU. Eight GPU fixtures vs independent double Dijkstra; all errors <=0.002. All nine registered JFA tests passed with actual D3D12 on final source; logs/report in docs/evidence/surface-foundation-validation.md, surface-foundation-tests.json, surface-foundation-gpu.csv. JFA.Surface added to harness.config.json required groups. Foundation fingerprint 8b88ac1104a728b2457a57f4e76759813dc9f34a2aa513f2194c81ef5e14e00d. Old ground manifests intentionally retain old hash; complete gate must fail as stale until final integration regenerates evidence. Do not rewrite old hash without new captures.
 
-feat-013 IN PROGRESS; feat-014 NOT STARTED. Implement now, no further permission needed. Detailed contract docs/SURFACE-GROWTH.md. Next steps:
+feat-013 IN PROGRESS; feat-014 NOT STARTED. Resume this implementation in the next implementation turn under existing authorization. Detailed contract docs/SURFACE-GROWTH.md. Next steps:
 1. Integrate optional SurfaceAtlas into AVineGarden and render snapshot. Preserve old false/default path. Build actual support geometry with same model (matching raycast), existing project bark/stone materials; an independent SurfaceGarden map.
 2. Add surface-aware vine generation using local tangent frames (continuous stems/leaf orientations), chart seams and ground/wall transition. Existing PCG graph may be reused. GPU VineNodes remain atlas cell X/Y + parent + birth so current ancestor gate works.
 3. MyceliumDemo surface raycast replaces only its surface-mode Z=0 pick. Surface brushes use graph distances/connected sets, not naive cross-chart atlas capsules; replant flood also follows graph adjacency. Maintain KEEP CLEARED, stochastic auto, active root recycling, input LIMIT.

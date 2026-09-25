@@ -1,11 +1,11 @@
-# Surface growth — next stage contract
+# Surface growth — active stage contract
 
 Ground release: understory-ground-v2 (c1afca3), formally closed at 8bedbab. Active branch codex/surface-growth. User authorized implementation after the feasibility discussion.
 
 ## Sequence
-1. feat-012: surface atlas samples, ray picking, explicit metric adjacency and real GPU arrival vs independent Dijkstra. Only this feature is in progress.
-2. feat-013: independent SurfaceGarden artwork and interaction. Reuse existing scanned leaves, bark and forest assets; preserve original maps.
-3. feat-014: new visual/performance/reopen evidence plus complete legacy and surface gate.
+1. feat-012 DONE: surface atlas samples, ray picking, explicit metric adjacency and real GPU arrival vs independent Dijkstra. Evidence: [foundation validation](evidence/surface-foundation-validation.md).
+2. feat-013 IN PROGRESS (only active feature): independent SurfaceGarden artwork and interaction. Reuse existing scanned leaves, bark and forest assets; preserve original maps.
+3. feat-014 NOT STARTED: new visual/performance/reopen evidence plus complete legacy and surface gate.
 
 ## Geometry and propagation
 The first supported surfaces are a floor smoothly turning up a wall and a closed, tapered/leaning trunk. Both are tessellated from the same surface model used to position vines; they are actual supporting geometry. Each chart has world positions, normal and tangent frames. The atlas index does not imply spatial adjacency. Edges are explicit, metric-weighted, symmetric and nonnegative; the trunk seam wraps only within its chart. Cross-chart portals are explicit physical contacts. Obstacle cells cannot transmit or receive growth.
@@ -19,3 +19,7 @@ A ruined woodland wall with a rounded foot, broken openings and damp bark trunk 
 
 ## Acceptance
 Real UE frames for growth, removal/replant, and wall/trunk traversal; GPU arrival/coverage and ancestry checks, no roots in sealed/unconnected regions, numeric cap and repeated slot recycling; exact PCG instance counts; saved scene reopen; all ground-stage regressions. Prior evidence remains historical when source changes until current captures are regenerated. Do not rewrite old fingerprints as if new evidence already existed.
+
+## Planning update — 2026-09-26
+
+Follow the [effects-first roadmap](DEVELOPMENT-ROADMAP.md). Complete this surface stage before direction-guided branching and development effects; defer the plugin migration until the main effects are convincing. Asset authorization paperwork or replacement is a lowest-priority follow-up after effects are complete. Existing source manifests remain intact. Future research is planning backlog, not additional acceptance requirements for feat-013/014.
