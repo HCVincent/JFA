@@ -1,0 +1,97 @@
+{
+  "sourceFingerprint": "8a31379e2a9f9c68f68bf2894984dc3360e2ef1dac7aeaf1086035aa8f1c3289",
+  "wholeFrame": {
+    "surface-1": {
+      "samples": 661,
+      "median_ms": 10.9927,
+      "p95_ms": 12.2122
+    },
+    "surface-2": {
+      "samples": 721,
+      "median_ms": 10.9663,
+      "p95_ms": 12.128
+    },
+    "surface-3": {
+      "samples": 1021,
+      "median_ms": 10.2433,
+      "p95_ms": 11.3369
+    },
+    "cinema-1": {
+      "samples": 421,
+      "median_ms": 16.8235,
+      "p95_ms": 17.734301
+    },
+    "cinema-2": {
+      "samples": 601,
+      "median_ms": 15.8266,
+      "p95_ms": 16.389299
+    },
+    "cinema-3": {
+      "samples": 901,
+      "median_ms": 12.1886,
+      "p95_ms": 12.5998
+    }
+  },
+  "core": {
+    "surface-1": {
+      "samples": 599,
+      "median_ms": 0.25,
+      "p95_ms": 0.453
+    },
+    "surface-2": {
+      "samples": 718,
+      "median_ms": 0.261,
+      "p95_ms": 0.443
+    },
+    "surface-3": {
+      "samples": 958,
+      "median_ms": 0.243,
+      "p95_ms": 0.432
+    },
+    "cinema-1": {
+      "samples": 359,
+      "median_ms": 0.24,
+      "p95_ms": 0.429
+    },
+    "cinema-2": {
+      "samples": 598,
+      "median_ms": 0.241,
+      "p95_ms": 0.271
+    },
+    "cinema-3": {
+      "samples": 838,
+      "median_ms": 0.237,
+      "p95_ms": 0.246
+    },
+    "art-1": {
+      "samples": 359,
+      "median_ms": 0.241,
+      "p95_ms": 0.416
+    },
+    "art-2": {
+      "samples": 598,
+      "median_ms": 0.24,
+      "p95_ms": 0.416
+    },
+    "art-3": {
+      "samples": 838,
+      "median_ms": 0.239,
+      "p95_ms": 0.419
+    },
+    "runtime-1": {
+      "samples": 359,
+      "median_ms": 0.229,
+      "p95_ms": 0.379
+    },
+    "runtime-2": {
+      "samples": 598,
+      "median_ms": 0.229,
+      "p95_ms": 0.392
+    },
+    "runtime-3": {
+      "samples": 479,
+      "median_ms": 0.229,
+      "p95_ms": 0.399
+    }
+  }
+}

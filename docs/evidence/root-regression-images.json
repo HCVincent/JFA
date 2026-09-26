@@ -1,0 +1,140 @@
+{
+  "sourceFingerprint": "8a31379e2a9f9c68f68bf2894984dc3360e2ef1dac7aeaf1086035aa8f1c3289",
+  "comparisons": [
+    {
+      "file": "scenario-1-0.png",
+      "identical": true,
+      "sha256": "55ffaa092636863ef5f41e1c107d47ea362b9793989146bed6f7b15bd7843c30"
+    },
+    {
+      "file": "scenario-1-1.png",
+      "identical": true,
+      "sha256": "09af99787f0198fe876f6215377f11649404ed5b277667beb43d4145a89e48f0"
+    },
+    {
+      "file": "scenario-1-2.png",
+      "identical": true,
+      "sha256": "cc5b1ae8ae4468b0f1c23c0c35ee27ef294109c2467a57829b2986d885be4cd5"
+    },
+    {
+      "file": "scenario-2-0.png",
+      "identical": true,
+      "sha256": "77f94a72d3457fd5859e0867d8e03547f02cdce90ced90e6fbaa45228f4b2509"
+    },
+    {
+      "file": "scenario-2-1.png",
+      "identical": true,
+      "sha256": "45bb41ef7e6c7c3aa636ecedabaf475c2d971a1079bdde994d86e769ada9af35"
+    },
+    {
+      "file": "scenario-2-2.png",
+      "identical": true,
+      "sha256": "54aaa4175aa25502c44d17eaa77b29a762ae9196df26e4c8222c48075682b8de"
+    },
+    {
+      "file": "scenario-3-0.png",
+      "identical": true,
+      "sha256": "456e5bd957445aabbb37158df9e428e29513fe953495ebe5457b96c1cbdc42ca"
+    },
+    {
+      "file": "scenario-3-1.png",
+      "identical": true,
+      "sha256": "76e637246d11c3aff9fcdcaf7cd7d6849bb776a236f464614fb96c9b8b12e8c3"
+    },
+    {
+      "file": "scenario-3-2.png",
+      "identical": true,
+      "sha256": "91e942928a7d4b8170f0a043f15ae3b8871ad02f8d45f65f88ddc6d147fe1dd5"
+    },
+    {
+      "file": "art-scenario-1-0.png",
+      "identical": true,
+      "sha256": "8a9af8af6553a7c6abc91cc109c3a1217d713a98ba4578ba74940fa1272a9de0"
+    },
+    {
+      "file": "art-scenario-1-1.png",
+      "identical": true,
+      "sha256": "5ef3b8993fd3b760f8622164f2409fe8d804f32cc1a08eafb345bcfd2aa32beb"
+    },
+    {
+      "file": "art-scenario-1-2.png",
+      "identical": true,
+      "sha256": "d9ebec9b9cd98a58cd7836dcbc4f4e5907ee842215e1bcdf8d0b7cfd02f31544"
+    },
+    {
+      "file": "art-scenario-2-0.png",
+      "identical": true,
+      "sha256": "c6082efd9769f6748b0555514d7e1c227fa88a9e227c183b9415b9e14023acce"
+    },
+    {
+      "file": "art-scenario-2-1.png",
+      "identical": true,
+      "sha256": "91a30b86e580ba7fd7a7146959d0a5b90749b1cced2804cdfec524e1cc9a720f"
+    },
+    {
+      "file": "art-scenario-2-2.png",
+      "identical": true,
+      "sha256": "f8fa659dc158587bb6fafb2b9a7eb0bb33ac2f4ea307e885f4afdb08f3dc7c84"
+    },
+    {
+      "file": "art-scenario-3-0.png",
+      "identical": true,
+      "sha256": "05af460ef423a6e34cbff72a01a416776cdc0efb67caa624d6d594789fabec14"
+    },
+    {
+      "file": "art-scenario-3-1.png",
+      "identical": true,
+      "sha256": "2cad2701696e4fa3428aa78f46f1478a2b541e3137e7f7ae461090b1b7fac613"
+    },
+    {
+      "file": "art-scenario-3-2.png",
+      "identical": true,
+      "sha256": "ab530f7b442d26d26102e3ad2cea9b28a0cb335b2ddef85620e3213dc9806901"
+    },
+    {
+      "file": "cinema-scenario-1-0.png",
+      "identical": false,
+      "sha256": "4a2da8d1895b1bbcb1c3f846a994041888b2c3fa4a871944435c685749e751ca"
+    },
+    {
+      "file": "cinema-scenario-1-1.png",
+      "identical": false,
+      "sha256": "867845f554b6f8ba9416d62808afb060b4afe43b877e0b989e123e99adb9a218"
+    },
+    {
+      "file": "cinema-scenario-1-2.png",
+      "identical": false,
+      "sha256": "b801a90fe7cc152727c42027b1046291abc44082bb1611f0b3e86dca2fa1461a"
+    },
+    {
+      "file": "cinema-scenario-2-0.png",
+      "identical": false,
+      "sha256": "2239f8adbbb77bfe2abf1ca19334520c3a7d85cdc944ab9bd7d0d6ca2ac55986"
+    },
+    {
+      "file": "cinema-scenario-2-1.png",
+      "identical": false,
+      "sha256": "19e55336ce7635b8b6ee9ccee414505cd2ea68f15c0872006ad3985fe6bc4525"
+    },
+    {
+      "file": "cinema-scenario-2-2.png",
+      "identical": false,
+      "sha256": "85f9f247eadc750ad1f57da4bb41886fa0c5655c135055392e46e6c6b36f23e0"
+    },
+    {
+      "file": "cinema-scenario-3-0.png",
+      "identical": false,
+      "sha256": "72ce35aa9577736bd34dc8eaa6ec353dc920f2c14ba16751c82eb8dd4f66d502"
+    },
+    {
+      "file": "cinema-scenario-3-1.png",
+      "identical": false,
+      "sha256": "608d60f92375a5b80fdee973b23a5f44c617b1993f386da450aadd85afc26a0b"
+    },
+    {
+      "file": "cinema-scenario-3-2.png",
+      "identical": false,
+      "sha256": "d37c5e3e725e83330abbc084e39891febb5fdf88d4c31a12f742e253f196daa9"
+    }
+  ]
+}

@@ -25,11 +25,23 @@ export async function ue(command, args=[]) {
  }
  if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE',args.includes('--serial')?'-MaxParallelActions=1':'-MaxParallelActions=4','-NoUBA',...(args.includes('--serial')?['-UBADisableWaitOnMem']:[])],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
 
- if(command==='surface-create'||command==='surface-reopen') {
-  const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,command==='surface-create'?'scripts/create_surface.py':'scripts/check_surface.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+ if(command==='surface-create'||command==='surface-reopen'||command==='surface-refresh') {
+  const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,command==='surface-create'?'scripts/create_surface.py':command==='surface-refresh'?'scripts/refresh_surface.py':'scripts/check_surface.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
   const log=await fs.readFile(result.logPath,'utf8');
-  if(!log.includes(command==='surface-create'?'SURFACE_SAVED':'SURFACE_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Surface scene operation failed');
+  if(!log.includes(command==='surface-create'?'SURFACE_SAVED':command==='surface-refresh'?'SURFACE_ROOTS_SAVED':'SURFACE_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Surface scene operation failed');
   return result;
+ }
+ if(command==='root-input') {
+  for(const chart of (args.length?[Number(args[0])]:[1,2])) {
+   if(![1,2].includes(chart))throw Error('Root audit chart must be 1 or 2');
+   for(const stage of ['young','developing','mature','side'])await fs.rm(path.join(root,'Saved/JFA/root-'+chart+'-'+stage+'.png'),{force:true});
+   const result=await runLogged('root-input-'+chart,editor,[project,'/Game/Maps/SurfaceGarden','-game','-windowed','-ForceRes','-ResX=1920','-ResY=1080','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFARootAudit='+chart]);
+   const log=await fs.readFile(result.logPath,'utf8');
+   if(!log.includes('LogD3D12RHI'))throw Error('Root audit requires real D3D12');
+   if(!log.includes('MYCELIUM_ROOT_COMPLETE PASS')||/Fatal error|Failed to compile Material|MYCELIUM_INPUT_ASSERT .*FAIL|LogPCG: Error/.test(log))throw Error('Isolated root audit failed');
+   for(const stage of ['young','developing','mature','side'])if(!await exists(path.join(root,'Saved/JFA/root-'+chart+'-'+stage+'.png')))throw Error('Missing root image');
+  }
+  return;
  }
  if(command==='surface-input') {
   await fs.rm(path.join(root,'Saved/JFA/surface-input.txt'),{force:true});

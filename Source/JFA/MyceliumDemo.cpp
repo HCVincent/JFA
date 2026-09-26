@@ -10,6 +10,8 @@
 #include "Engine/Canvas.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "ProceduralMeshComponent.h"
 #include "SceneView.h"
 #include "DynamicRHI.h"
 #include "HAL/PlatformTime.h"
@@ -71,8 +73,9 @@ void AMyceliumDemo::BeginPlay()
         PC->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false));
     }
     RecoveryAudit = FParse::Param(FCommandLine::Get(), TEXT("JFARecoveryAudit"));
+    FParse::Value(FCommandLine::Get(),TEXT("JFARootAudit="),RootAudit);
     SurfaceAudit=FParse::Param(FCommandLine::Get(),TEXT("JFASurfaceAudit"));
-    InputAudit = SurfaceAudit || RecoveryAudit || FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
+    InputAudit = RootAudit>0 || SurfaceAudit || RecoveryAudit || FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
     FParse::Value(FCommandLine::Get(), TEXT("JFACapture="), CaptureScenario);
     int32 RandomSeed = InputAudit || CaptureScenario ? 1729 : int32(FPlatformTime::Cycles());
     FParse::Value(FCommandLine::Get(), TEXT("JFARecoverySeed="), RandomSeed);
@@ -588,6 +591,7 @@ float AMyceliumDemo::AuditCoverage(FIntPoint Cell)
 }
 void AMyceliumDemo::AuditFrame()
 {
+    if(RootAudit){AuditRootFrame();return;}
     if(SurfaceAudit){AuditSurfaceFrame();return;}
     if(RecoveryAudit){AuditRecoveryFrame();return;}
     auto PC = GetWorld()->GetFirstPlayerController();
@@ -1003,4 +1007,51 @@ void AMyceliumDemo::AuditSurfaceFrame()
         UE_LOG(LogTemp,Display,TEXT("MYCELIUM_SURFACE_COMPLETE %s"),AuditPassed?TEXT("PASS"):TEXT("FAIL"));
         FPlatformMisc::RequestExitWithStatus(false,AuditPassed?0:1);
     }
+}
+
+void AMyceliumDemo::AuditRootFrame()
+{
+    auto PC=GetWorld()->GetFirstPlayerController();if(!PC||!Garden)return;
+    const auto& A=Garden->SurfaceAtlas;int W=Grid.X/2,Chart=RootAudit==2?1:0;
+    FIntPoint Cell(Chart*W+int((Chart?.25:.43)*W),int((Chart?.52:.60)*Grid.Y));
+    const auto& F=A.Frames[Cell.Y*Grid.X+Cell.X];
+    auto Key=[&](FKey K,bool Down){PC->InputKey(FInputKeyEventArgs::CreateSimulated(K,Down?IE_Pressed:IE_Released,Down?1.f:0.f));};
+    auto Camera=[&](bool Side){auto Previous=PC->GetViewTarget()->FindComponentByClass<UCameraComponent>();auto Cam=GetWorld()->SpawnActor<ACameraActor>();if(Previous){Cam->GetCameraComponent()->PostProcessSettings=Previous->PostProcessSettings;Cam->GetCameraComponent()->PostProcessBlendWeight=Previous->PostProcessBlendWeight;}FVector Target=F.Position+F.TangentV*65;
+        Cam->SetActorLocation(Target+F.Normal*(Side?180:340)+F.TangentU*(Side?260:65)+F.TangentV*25);
+        Cam->SetActorRotation((Target-Cam->GetActorLocation()).Rotation());Cam->GetCameraComponent()->SetFieldOfView(44);PC->SetViewTarget(Cam);};
+    auto Shot=[&](const TCHAR* Stage){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/root-%d-%s.png"),RootAudit,Stage),true,false);};
+    if(Frame==10){Seeds.Reset();NextSeedId=10;Garden->Rebuild(Grid,Seeds,Obstacles);Dirty=true;PreserveCoverage=false;Camera(false);}
+    if(Frame==20){PC->ProjectWorldLocationToScreen(F.Position,AuditScreen);FVector2D Hit;
+        AuditCheck(MouseCell(Hit)&&int(Hit.X)==Cell.X&&int(Hit.Y)==Cell.Y,TEXT("isolated root camera picks intended surface"));Key(EKeys::LeftMouseButton,true);}
+    if(Frame==22)Key(EKeys::LeftMouseButton,false);
+    if(Frame==40)
+    {
+        AuditCheck(Seeds.Num()==1,TEXT("isolated specimen created through left mouse"));
+        int Roots=0;bool Ordered=true,Spaced=true;TArray<int> ChildCounts;ChildCounts.Init(0,Garden->Nodes.Num());
+        for(int I=0;I<Garden->Nodes.Num();++I){auto N=Garden->Nodes[I];int P=int(N.Z);if(P<0)++Roots;else{Ordered&=P<I&&N.W>=Garden->Nodes[P].W;if(P>=0&&P<I)++ChildCounts[P];}}
+        auto Section=Garden->Vines->GetProcMeshSection(0);
+        bool Contact=Section&&Section->ProcVertexBuffer.Num()>=13;
+        if(Contact){FVector Center=FVector::ZeroVector;for(int K=0;K<12;++K)Center+=Section->ProcVertexBuffer[K].Position;Center/=12;
+            float Radius=FVector::Distance(Section->ProcVertexBuffer[0].Position,Center);
+            float Gap=FVector::DotProduct(Center-F.Position,F.Normal)-Radius;
+            AuditReport+=FString::Printf(TEXT("root_radius_cm=%.6f root_gap_cm=%.6f nodes=%d\n"),Radius,Gap,Garden->Nodes.Num());Contact=Radius<.25&&Gap>=-.01&&Gap<.08;
+            for(int I=0;I<ChildCounts.Num();++I)if(ChildCounts[I]>1){FVector P=Section->ProcVertexBuffer[I*13].Position;Spaced&=FVector::Distance(P,F.Position)>25&&ChildCounts[I]<=2;}}
+        AuditCheck(Roots==1,TEXT("one biological root per click instead of five spokes"));
+        AuditCheck(Contact,TEXT("narrow root collar touches support within 0.08 cm"));
+        AuditCheck(Spaced,TEXT("lateral buds stagger away from root without shared fans"));
+        AuditCheck(Ordered,TEXT("all lateral descendants share ordered parent birth and ancestry"));
+    }
+    if(Frame==60)Shot(TEXT("young"));
+    if(Frame==200)Shot(TEXT("developing"));
+    if(Frame==620)
+    {
+        TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
+        bool Ready=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);int Visible=0;bool Connected=Ready&&Pixels.Num()==65536;
+        if(Connected)for(int I=0;I<Garden->Nodes.Num();++I){auto N=Garden->Nodes[I];if(Pixels[I].R>.9f)++Visible;if(N.Z>=0)Connected&=Pixels[I].R<=Pixels[int(N.Z)].R+.002f;}
+        AuditCheck(Connected&&Visible>30,TEXT("isolated root matures with real GPU ancestor connection"));Shot(TEXT("mature"));
+    }
+    if(Frame==650)Camera(true);
+    if(Frame==710)Shot(TEXT("side"));
+    if(Frame==730){FFileHelper::SaveStringToFile(AuditReport,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/root-%d-input.txt"),RootAudit)));
+        UE_LOG(LogTemp,Display,TEXT("MYCELIUM_ROOT_COMPLETE %s"),AuditPassed?TEXT("PASS"):TEXT("FAIL"));FPlatformMisc::RequestExitWithStatus(false,AuditPassed?0:1);}
 }

@@ -547,10 +547,50 @@
           "summary": "Nine real-D3D12 Automation tests pass, including independent 128x96 curved graph oracle."
         }
       ]
+    },
+    {
+      "id": "feat-015",
+      "name": "曲面萌发点与自然分枝修复",
+      "description": "去除点击起点五叉扇形，建立贴面单主茎、错位侧枝、渐变连接和延时萌发；补充孤立墙面及树干根部审查。",
+      "dependencies": [
+        "feat-014"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/ue.mjs root-input",
+        "acceptance": [
+          "每株只有一个无父节点，基部贴面，无五根等粗主枝堆叠",
+          "墙面及树干真实点击生成，幼株、成熟、侧面根部近景审看",
+          "子枝从母枝内部连续过渡并延后生长，清除/重植及障碍祖先回归",
+          "保存重开、完整真实RHI回归与当前指纹证据通过"
+        ]
+      },
+      "requiredEvidence": [
+        "runtime",
+        "visual",
+        "test"
+      ],
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/root-full-verification.json",
+          "summary": "Final full gate exit 0: nine real-D3D12 tests, 158 input assertions including 14 isolated root checks, four map reopens and four matching-fingerprint manifests."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/root-visual-review.md",
+          "summary": "Eight isolated wall/trunk frames plus nine surface frames and original-map regression images reviewed."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/root-tests.json",
+          "summary": "All nine real-D3D12 Automation tests pass; new root-input is included in full gate."
+        }
+      ]
     }
   ],
   "planning": {
-    "updated": "2026-09-26",
+    "updated": "2026-09-27",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,

@@ -46,3 +46,14 @@ Full preclose verification actually executed all product/evidence checks, 144 in
 feat-013 implementation committed at 89b945d. Final release verification completed 2026-09-26T12:57:24Z, exit 0 / PASS full product verification: nine real-D3D12 tests, 144 integrated input assertions, four saved-map reopens and all four current-fingerprint manifests. Evidence surface-full-verification.json and surface-final-tests.json; previous incomplete status check and one interrupted run remain separately recorded. No threshold or test removed.
 
 feat-000..014 done; activeFeature and nextAcceptanceFeature null. Product fingerprint 3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946. Original ground maps/materials unchanged relative to understory-ground-v2, old tags preserved. Final docs-only checkpoint records completion audit and usage; no automatic push. SurfaceGarden default full-frame GPU median 11.905 ms (p95 13.350), graph ~0.241 ms; exact scope in surface-performance.md. Next roadmap direction remains surface-constrained direction fields / Space Colonization, not silently implemented or claimed complete.
+
+## 2026-09-27 — root morphology regression
+User isolated plant screenshot exposes repeated five-spoke root fans and floating bases. Earlier surface acceptance missed isolated roots. feat-015 in-progress: single attached leader, staggered lateral buds, buried attachment transitions and birth ordering; real wall/trunk isolated closeups plus existing full regression required. surface-garden-v1 preserves prior stage.
+
+## 2026-09-27 — 曲面根部修复
+
+feat-015 实现单一主茎、贴面细根尖、错位侧枝及延后萌发。子枝前六段从母枝内部平滑引出，粗细按实际分枝点衰减；原五叉根部取消，跨表面导引也接到不同主茎节点。SurfaceGarden 保存的预览已刷新，原三图资产及材质不变，surface-garden-v1 保留。
+
+root-input 两个真实点击进程共14断言通过；新增八张幼株/发育/成熟/侧面近景。surface-input 26断言通过。四图共36张三场景捕获重做；原平面/VineGarden18张逐字节一致，Understory九张审看通过。默认三根3306节点、897叶片实例、78518三角形；主镜头整帧GPU中位10.993ms、p95 12.212ms。
+
+预关闭完整运行9项真实RHI测试、158交互断言、四图重开通过，因清单截图索引笔误退出1；修正后四清单独立验证通过。另一次旧Understory捕获退出异常已保留，正常复测通过。详见 docs/evidence/root-validation.md、root-preclose.json。最终完整gate 2026-09-26T18:28:32.300Z 退出0，9项真实D3D12测试、158交互断言、四图重开、四份清单全部通过。feat-015 DONE；详见 root-full-verification.json。

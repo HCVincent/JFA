@@ -66,13 +66,17 @@ void AVineGarden::RebuildSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,
         return true;
     };
     struct FBranch {int Chart;FVector2D UV;double Angle;float Radius;int Parent,Steps,Depth;float Distance,Birth;};
+    TArray<FVector> Directions;
+    TArray<float> Radii;
     for(const auto& Seed:Seeds)
     {
-        const int Limit=Nodes.Num()+2048,Chart=Seed.X/W;
+        const int SeedStart=Nodes.Num(),Limit=SeedStart+2048,Chart=Seed.X/W;
         FRandomStream R(7919+Seed.Id*971);
         TArray<FBranch> Branches;
         const FVector2D Origin((Seed.X%W+.5)/W,(Seed.Y+.5)/H);
-        for(int K=0;K<5;++K)Branches.Add({Chart,Origin,Chart==0?(.55+K*.46):(.35+K*.44),3.6f,-1,112,0,0,float(Seed.Pad)/60.f});
+        // One continuous leader owns the attached base. No independent root spokes.
+        const double LeaderAngle=UE_DOUBLE_PI*.5+R.FRandRange(-.24f,.24f);
+        Branches.Add({Chart,Origin,LeaderAngle,float(R.FRandRange(1.35f,1.7f)),-1,174,0,0,float(Seed.Pad)/60.f});
         auto AppendPath=[&](const TArray<FVector2D>& Path,const TArray<int32>& Charts,const FBranch& Q)
         {
             int Prev=Q.Parent,PreviousRing=-1;float Dist=Q.Distance;
@@ -81,19 +85,28 @@ void AVineGarden::RebuildSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,
                 int C=Cell(Charts[J],Path[J]);if(C<0)break;
                 auto F=SurfaceAtlas.Evaluate(Charts[J],Path[J].X,Path[J].Y);
                 float Progress=float(J)/FMath::Max(1,Path.Num()-1);
-                float Radius=Q.Radius*FMath::Pow(FMath::Max(.06f,1-Progress),.7f);
-                // Smooth outward relief varies by stable root/branch identity, never existing neighbors.
-                float Lift=Radius+1.8f+(Q.Depth?1.0f:3.0f)*FMath::Square(FMath::Sin(J*.13f+Q.Angle*4));
+                float Radius=Q.Radius*FMath::Pow(FMath::Max(.025f,1-Progress),.72f);
+                // A narrow buried tip becomes a short root collar, rather than a blunt cut tube.
+                if(Q.Parent<0)Radius*=FMath::Lerp(.10f,1.f,FMath::SmoothStep(0.f,3.f,float(J)));
+                else Radius*=FMath::Lerp(.12f,1.f,FMath::SmoothStep(0.f,5.f,float(J)));
+                float ContactFade=FMath::SmoothStep(0.f,12.f,float(J));
+                float Lift=Radius+.025f+ContactFade*.55f*FMath::Square(FMath::Sin(J*.10f+Q.Angle*3));
                 FVector P=F.Position+F.Normal*Lift;
-                if(J==0&&Prev>=0)P=Centers[Prev];
+                // The first child rings lie inside the parent; they emerge gradually as a bud.
+                if(Q.Parent>=0&&J<6)
+                {
+                    FVector Attached=Centers[Q.Parent]+Directions[Q.Parent]*(J*2.0);
+                    P=FMath::Lerp(Attached,P,double(FMath::SmoothStep(0.f,6.f,float(J))));
+                }
                 if(J)Dist+=FVector::Distance(P,Centers[Prev]);
                 auto Next=SurfaceAtlas.Evaluate(Charts[FMath::Min(J+1,Path.Num()-1)],Path[FMath::Min(J+1,Path.Num()-1)].X,Path[FMath::Min(J+1,Path.Num()-1)].Y).Position;
                 FVector Direction=(J<Path.Num()-1?Next-F.Position:(Prev>=0?P-Centers[Prev]:F.TangentV)).GetSafeNormal();
+                if(Q.Parent>=0&&J<6)Direction=FMath::Lerp(Directions[Q.Parent],Direction,double(FMath::SmoothStep(0.f,6.f,float(J)))).GetSafeNormal();
                 if(Direction.IsNearlyZero())Direction=F.TangentV;
                 FVector Side=FVector::CrossProduct(Direction,F.Normal).GetSafeNormal();
                 if(Side.IsNearlyZero())Side=F.TangentU;
                 FVector Up=FVector::CrossProduct(Side,Direction).GetSafeNormal();
-                int Id=Nodes.Num();Nodes.Add(FVector4f(C%Grid.X+.5f,C/Grid.X+.5f,float(Prev),Q.Birth+Dist/130.f));Centers.Add(P);
+                int Id=Nodes.Num();Nodes.Add(FVector4f(C%Grid.X+.5f,C/Grid.X+.5f,float(Prev),Q.Birth+Dist/100.f));Centers.Add(P);Directions.Add(Direction);Radii.Add(Radius);
                 int Ring=Vertices.Num();const int Sides=12;
                 for(int K=0;K<=Sides;++K)
                 {
@@ -103,57 +116,72 @@ void AVineGarden::RebuildSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,
                     Tangents.Add(FProcMeshTangent(-Side*sin(A)+Up*cos(A),false));
                 }
                 if(PreviousRing>=0)for(int K=0;K<Sides;++K)Triangles.Append({PreviousRing+K,PreviousRing+K+1,Ring+K,PreviousRing+K+1,Ring+K+1,Ring+K});
-                if(J>3&&J<Path.Num()-3&&J%2==0)
+                else for(int K=1;K<Sides-1;++K)Triangles.Append({Ring,Ring+K+1,Ring+K});
+                if(J>6&&J<Path.Num()-3&&J%3==0)
                 {
-                    FVector Out=(Side*((J/2)%2?1:-1)*.78+Direction*.38+F.Normal*.40).GetSafeNormal();
+                    FVector Out=(Side*((J/3)%2?1:-1)*.78+Direction*.38+F.Normal*.40).GetSafeNormal();
                     FQuat Rotation=FRotationMatrix::MakeFromXZ(Out,F.Normal).ToQuat();
-                    float Scale=R.FRandRange(.62f,.94f)*(Q.Depth?.75f:1.f);
+                    float Scale=R.FRandRange(.54f,.86f)*(Q.Depth?.78f:1.f);
                     LeafTransforms.Add(FTransform(Rotation,P,FVector(Scale)));LeafNodes.Add(Id);
                 }
-                if(Q.Depth==0&&(J==24||J==49||J==76))
-                    Branches.Add({Charts[J],Path[J],Q.Angle+(J==49?-.88:.95),Q.Radius*.46f,Id,45,1,Dist,Q.Birth});
+                const bool Bud=Q.Depth==0&&(J==12||J==29||J==49||J==74||J==103||J==139);
+                const bool Twig=Q.Depth==1&&(J==22||J==43);
+                if(Bud||Twig)
+                {
+                    double Angle=FMath::Atan2(FVector::DotProduct(Direction,F.TangentV),FVector::DotProduct(Direction,F.TangentU));
+                    double Turn=(Branches.Num()%2?1:-1)*R.FRandRange(.65f,1.12f);
+                    Branches.Add({Charts[J],Path[J],Angle+Turn,Radius*(Bud?.53f:.46f),Id,Bud?R.RandRange(62,82):34,Q.Depth+1,Dist,float(Q.Birth+R.FRandRange(.32f,.62f))});
+                }
                 PreviousRing=Ring;Prev=Id;
             }
         };
-        // Clearance-constrained guide paths make physical contact and obstacle traversal visible.
-        // This forest supplies geometry only; the GPU remains authoritative for arrival/visibility.
-        TArray<int32> Prev;Prev.Init(-2,Grid.X*H);TArray<int32> Open;
-        int Root=Seed.Y*Grid.X+Seed.X;Prev[Root]=-1;Open.Add(Root);
-        for(int Head=0;Head<Open.Num();++Head)for(int K=0;K<JFA::FSurfaceAtlas::MaxLinks;++K)
-        {
-            int I=Open[Head],Next=SurfaceAtlas.Links[I*8+K].Target;
-            if(Next>=0&&!Obstacles[Next]&&Prev[Next]==-2){Prev[Next]=I;Open.Add(Next);}
-        }
-        // A pair of slim leaders: up the wall and across the explicit base contact onto the trunk.
-        if(Seed.Id==0)for(int GoalChart=0;GoalChart<2;++GoalChart)
-        {
-            int Goal=int(.86*H)*Grid.X+GoalChart*W+int((GoalChart?.48:.63)*W);
-            if(Prev[Goal]==-2)continue;
-            TArray<int32> Route;for(int I=Goal;I>=0;I=Prev[I])Route.Insert(I,0);
-            TArray<FVector2D> Path;TArray<int32> Charts;
-            for(int I:Route){Path.Add(FVector2D((I%W+.5)/W,(I/Grid.X+.5)/H));Charts.Add((I%Grid.X)/W);}
-            FBranch Q{0,Origin,1.35,2.2f,-1,Route.Num(),1,0,float(Seed.Pad)/60.f};AppendPath(Path,Charts,Q);
-        }
         for(int B=0;B<Branches.Num()&&Nodes.Num()<Limit-48;++B)
         {
             FBranch Q=Branches[B];FVector2D P=Q.UV;double Angle=Q.Angle;
+            if(Q.Parent>=0)
+            {
+                auto F=SurfaceAtlas.Evaluate(Q.Chart,P.X,P.Y);
+                Angle=FMath::Atan2(FVector::DotProduct(Directions[Q.Parent],F.TangentV),FVector::DotProduct(Directions[Q.Parent],F.TangentU));
+            }
             TArray<FVector2D> Path;TArray<int32> Charts;
             for(int J=0;J<Q.Steps;++J)
             {
                 if(Cell(Q.Chart,P)<0)break;Path.Add(P);Charts.Add(Q.Chart);
-                double Desired=Angle+.055*sin(J*.17+B*1.7)+R.FRandRange(-.075,.075);
-                if(Q.Chart==1)Desired=FMath::Lerp(Desired,Q.Angle,.035);
+                double Desired=Angle+.035*sin(J*.17+B*1.7)+R.FRandRange(-.065,.065);
+                Desired=FMath::Lerp(Desired,Q.Angle,Q.Parent>=0&&J<12?.18:.025);
                 bool Found=false;
                 for(int K=0;K<13;++K)
                 {
                     double A=Desired+(K?(K%2?1:-1)*((K+1)/2)*.20:0);
                     double Circum=Q.Chart==0?600:2*UE_DOUBLE_PI*90*(1-.26*P.Y);
-                    FVector2D Next=P+FVector2D(cos(A)*6/Circum,sin(A)*6/(Q.Chart==0?800:720));
+                    FVector2D Next=P+FVector2D(cos(A)*4.2/Circum,sin(A)*4.2/(Q.Chart==0?800:720));
                     if(SegmentClear(Q.Chart,P,Next)){P=Next;Angle=A;Found=true;break;}
                 }
                 if(!Found)break;
             }
             AppendPath(Path,Charts,Q);
+            // Retain explicit physical-contact leaders for the single-root passage study.
+            // They emerge at DIFFERENT nodes along the common stem and share its GPU ancestry.
+            const int MainCount=Nodes.Num()-SeedStart;
+            if(B==0&&Seed.Id==0)for(int GoalChart=0;GoalChart<2;++GoalChart)
+            {
+                int Attach=SeedStart+FMath::Min(GoalChart?18:8,MainCount-1);
+                if(Attach<=SeedStart)continue;
+                int Start=int(Nodes[Attach].Y)*Grid.X+int(Nodes[Attach].X);
+                TArray<int32> RoutePrev,Open;RoutePrev.Init(-2,Grid.X*H);RoutePrev[Start]=-1;Open.Add(Start);
+                for(int Head=0;Head<Open.Num();++Head)for(int K=0;K<JFA::FSurfaceAtlas::MaxLinks;++K)
+                {
+                    int Next=SurfaceAtlas.Links[Open[Head]*8+K].Target;
+                    if(Next>=0&&!Obstacles[Next]&&RoutePrev[Next]==-2){RoutePrev[Next]=Open[Head];Open.Add(Next);}
+                }
+                int Goal=int(.86*H)*Grid.X+GoalChart*W+int((GoalChart?.48:.63)*W);
+                if(RoutePrev[Goal]==-2)continue;
+                TArray<int32> Route;for(int I=Goal;I>=0;I=RoutePrev[I])Route.Insert(I,0);
+                TArray<FVector2D> Guide;TArray<int32> GuideCharts;
+                for(int I:Route){Guide.Add(FVector2D((I%W+.5)/W,(I/Grid.X+.5)/H));GuideCharts.Add((I%Grid.X)/W);}
+                float Birth=Nodes[Attach].W+.45f;
+                FBranch G{Chart,Origin,1.35,Radii[Attach]*.52f,Attach,Route.Num(),2,0,Birth};AppendPath(Guide,GuideCharts,G);
+            }
         }
     }
     Vines->CreateMeshSection_LinearColor(0,Vertices,Triangles,Normals,UV,StateUV,RadiusUV,{},Colors,Tangents,false,false);

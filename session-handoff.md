@@ -1,25 +1,23 @@
-# SurfaceGarden — completed and verified
+# SurfaceGarden — root fix completed
 
-2026-09-26. Branch codex/surface-growth. feat-000..014 DONE; no active feature. Surface implementation commit 89b945d; final documentation/verification checkpoint follows it and is tagged surface-garden-v1. No push.
+2026-09-27，分支 codex/surface-growth。feat-000..015 DONE，无活动功能。本次根部修复已通过最终完整验收，检查点随此文档本地提交；不push。旧版本标签 surface-garden-v1（ac1b65b）保留。
 
-## Open the result
+## 修复与查看
 
-Double-click run-surface.cmd, or open /Game/Maps/SurfaceGarden and Play. SYLVA / ASCENT has an overview, wall close-up and trunk close-up (C); LMB plants directly on floor/wall/trunk; RMB clears; B toggles automatic organic recovery / keep-cleared; LIMIT accepts 1–32; clearing a root releases capacity for repeated planting. 1/2/3 select growth, removal/recovery and obstacle studies. H hides HUD, Space pauses, R resets.
+每株一个贴面的细根尖与连续主茎；侧枝分散在不同高度、从母枝内部渐变长出并延迟萌发。取消原点击点的五叉等粗扇形。跨表面导引也接在不同主茎节点，共享GPU祖先。保存的 SurfaceGarden 预览已刷新，原三图地图/材质及场景布景相机灯光保持。
 
-Original Mycelium, VineGarden and Understory maps/materials are preserved; tags understory-ground-v2 (c1afca3), understory-v1 (cb3a14e), vine-garden-v1 (4c85743) remain. New map and Surface materials are isolated. No new external asset download was needed.
+运行 run-surface.cmd 或打开 /Game/Maps/SurfaceGarden Play；LMB种植、RMB清除、B切恢复模式、LIMIT1–32、C切摄影机。查看 docs/evidence/root-visual-review.md 的墙面和树干孤立根部近景。
 
-## Authoritative validation
+## 最终验证
 
-Product fingerprint 3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946. Final node scripts/verify.mjs exit 0 at 2026-09-26T12:57:24Z: nine real D3D12 Automation tests, 144 input assertions, four map reopens, four current-fingerprint acceptance manifests. See docs/evidence/surface-full-verification.json, surface-final-tests.json and surface-final-*.txt. Full source/test/evidence scope reviewed in surface-completion-audit.json.
+指纹 8a31379e2a9f9c68f68bf2894984dc3360e2ef1dac7aeaf1086035aa8f1c3289。node scripts/verify.mjs 于 2026-09-26T18:28:32.300Z 退出0：9项真实D3D12测试、158交互断言、四图重开与四份匹配清单全部通过。root-full-verification.json、root-tests.json、root-surface-gpu-validation.csv 保存证据。最大曲面误差0.000220478，小于原预算0.002。主镜头GPU中位10.993ms/p95 12.212ms，测量范围见root-performance.md。
 
-Nine main surface frames, wall/trunk close-ups and five input frames inspected. Original planar/garden 18 images byte-identical; Understory nine regenerated and reviewed. GPU graph 128×96 max error 0.000220478 vs independent double Dijkstra (budget 0.002). Measured overview whole-frame GPU median 11.905 ms/p95 13.350 on RTX4060Ti; raw CSV and limitations in surface-performance.md. No arbitrary scanned-mesh or native-resolution performance claim.
+原三图重新采集；平面/VineGarden18张逐字节一致，复用旧图；Understory九张重采审看。新增八张孤立根部、九张曲面主镜头和五张清除专项画面均审看。
 
-Final task .harness/surface-full-release.result.json confirms completion. No task-launched UE editor remains after verification; processes named in older logs are historical. Earlier preclose exit 1 was final state check only; another final attempt was interrupted before completion (surface-final-interruption.json), neither counted as full success.
+失败记录保留：初次编译问题已修复；旧独立游戏锁DLL已正常关闭；Understory一次引擎退出异常复测正常；预关闭 gate 因截图路径索引笔误退出1，修正后最终完整通过。详情 root-validation.md，未将失败计成功。
 
-## Maintenance / next scope
+## 维护
 
-Run startup workflow before new code. Do not recreate saved SurfaceGarden merely to reopen it; surface-reopen validates saved geometry and PCG without regeneration. surface-create is an explicit scene generation operation. Camera capture 1 1 / 1 2 overwrites Saved main scenario1 outputs; archived main images under docs/evidence are authoritative.
+root-input 已纳入完整 gate，禁止用密集成熟画面替代孤立根部检查。surface-refresh只更新保存地图的植物预览；surface-reopen仍是纯检查。自动验证进程均结束，随后为用户打开的交互预览进程会在本机 .harness/root-launch.log 记录。下一次编译如DLL占用，先确认对应本项目游戏进程再正常关闭，不终止无关编辑器。
 
-Next effects-first roadmap direction: direction fields and surface-constrained Space Colonization; register a bounded feature when starting, WIP=1. Main effect improvements precede plugin migration; asset paperwork/replacement remains lowest-priority post-effects follow-up. Current task stops at the completed surface stage.
-
-Environment note: bundled Node can run UE tasks through .harness/run-task.cjs with direct-file output to avoid inactive REPL pipe stalls. Use detached runner for persistence across tool-session reset. Never restart on a mere polling timeout; confirm terminal result or process absence first.
+下一效果方向仍是受表面约束的方向引导/Space Colonization；本次请求仅修复根部，未扩大范围。素材授权整理仍为效果完成后的低优先级。

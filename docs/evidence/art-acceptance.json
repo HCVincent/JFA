@@ -1,5 +1,5 @@
 {
-  "sourceFingerprint": "3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946",
+  "sourceFingerprint": "8a31379e2a9f9c68f68bf2894984dc3360e2ef1dac7aeaf1086035aa8f1c3289",
   "engineVersion": "5.8.2",
   "scenarios": {
     "growth": {
@@ -30,8 +30,8 @@
       ]
     }
   },
-  "visualReview": "docs/evidence/surface-regression-visual-review.md",
-  "gpuValidation": "docs/evidence/surface-validation.md",
-  "performance": "docs/evidence/surface-performance.md",
-  "reopenVerification": "docs/evidence/surface-validation.md"
+  "visualReview": "docs/evidence/root-visual-review.md",
+  "gpuValidation": "docs/evidence/root-validation.md",
+  "performance": "docs/evidence/root-performance.md",
+  "reopenVerification": "docs/evidence/root-validation.md"
 }

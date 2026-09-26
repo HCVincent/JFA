@@ -1,6 +1,6 @@
 # MYCELIUM — A study in living light
 
-UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓、UNDERSTORY 林下场景及 SYLVA / ASCENT 墙面树干场景四套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。曲面阶段结果见 [实机画面](docs/evidence/surface-visual-review.md) 和 [运行验证](docs/evidence/surface-validation.md)。地面阶段保留标签 understory-ground-v2（c1afca3）。
+UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓、UNDERSTORY 林下场景及 SYLVA / ASCENT 墙面树干场景四套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。当前曲面根部修复见 [实机画面](docs/evidence/root-visual-review.md) 和 [运行验证](docs/evidence/root-validation.md)。旧曲面版本保留标签 surface-garden-v1。地面阶段保留标签 understory-ground-v2（c1afca3）。
 
 ## 运行
 
@@ -36,6 +36,7 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 
     node scripts/ue.mjs surface-capture
     node scripts/ue.mjs surface-input
+    node scripts/ue.mjs root-input
     node scripts/ue.mjs surface-reopen
     node scripts/ue.mjs cinema-capture
     node scripts/ue.mjs cinema-input

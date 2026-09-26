@@ -79,3 +79,9 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 - 完整 verify 增加 surface-input、surface-reopen 和第四份 surface-acceptance.json；原版所有 gate 保留。仅当前源码指纹的真实证据可更新 manifests。
 
 整帧表面性能来自 surface-frames-N.csv（RHIGetGPUFrameCycles）；核心来自 surface-gpu-N.csv。这两个成本不能相互替代。性能结论的范围、采样过滤与预设根数见 evidence/surface-performance.md。
+
+## 孤立曲面萌发点回归
+
+node scripts/ue.mjs root-input 分别启动墙面和树干两个真实 D3D12 进程，清除初始植株后通过实际屏幕拾取与模拟左键创建孤立植株。每株验证唯一无父节点、根尖半径 <0.25 cm、离支撑面间隙 <0.08 cm、首个侧枝距起点 >25 cm、分枝节点最多两个子节点及出生时间/真实 GPU 祖先关系。输出 root-{1,2}-{young,developing,mature,side}.png 和 root-{1,2}-input.txt。每次先删除对应旧截图，缺图、断言失败或非零退出均失败。
+
+完整 verify 已包含 root-input；视觉审查必须包含孤立点击与侧面根部，不能用满屏成熟叶片替代。surface-refresh 仅刷新保存地图中的植物预览并保存，保留布景、灯光、相机与材质；surface-reopen 保持纯检查。

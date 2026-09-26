@@ -50,6 +50,8 @@ class JFA_API AMyceliumDemo : public AActor
     FVector2D Agent = FVector2D(96, 64);
     bool AgentActive = false;
     int32 CaptureScenario = 0, CaptureIndex = 0, Frame = 0;
+    int32 RootAudit=0;
+    void AuditRootFrame();
     bool SurfaceAudit=false;
     void AuditSurfaceFrame();
     bool InputAudit = false, AuditPassed = true, RecoveryAudit = false;
