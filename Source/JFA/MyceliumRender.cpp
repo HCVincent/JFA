@@ -77,7 +77,8 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
     if (F.Dirty)
     {
         O = CreateStructuredBuffer(G, TEXT("Mycelium.Obstacles"), F.Obstacles);
-        A = JFA::AddArrival(G, F.Grid, O, F.Seeds, F.IterationBound, PlantOutput ? F.Grid.X / 192.f * .4f : 0.f);
+        A = F.SurfaceMode ? JFA::AddSurfaceArrival(G,F.Grid,O,F.Seeds,CreateStructuredBuffer(G,TEXT("Surface.Links"),F.SurfaceLinks),F.IterationBound,F.Grid.X/192.f*.4f)
+                          : JFA::AddArrival(G, F.Grid, O, F.Seeds, F.IterationBound, PlantOutput ? F.Grid.X / 192.f * .4f : 0.f);
         R = JFA::AddJFA(G, F.Grid, F.Seeds, true).Resolved;
         E = CreateStructuredBuffer(G, TEXT("Mycelium.ExactDebug"), F.Exact);
         TArray<float> Z;

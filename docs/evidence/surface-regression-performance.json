@@ -1,0 +1,91 @@
+{
+  "sourceFingerprint": "3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946",
+  "wholeFrame": [
+    {
+      "view": "Understory 1",
+      "n": 421,
+      "median": 17.047199,
+      "p95": 18.1187,
+      "max": 18.726999
+    },
+    {
+      "view": "Understory 2",
+      "n": 601,
+      "median": 16.6106,
+      "p95": 18.185699,
+      "max": 22.6315
+    },
+    {
+      "view": "Understory 3",
+      "n": 901,
+      "median": 12.9857,
+      "p95": 14.07,
+      "max": 14.7221
+    }
+  ],
+  "core": [
+    {
+      "view": "runtime-1",
+      "n": 359,
+      "median": 0.229,
+      "p95": 0.402,
+      "max": 0.524
+    },
+    {
+      "view": "art-1",
+      "n": 359,
+      "median": 0.242,
+      "p95": 0.457,
+      "max": 0.558
+    },
+    {
+      "view": "cinema-1",
+      "n": 359,
+      "median": 0.242,
+      "p95": 0.495,
+      "max": 0.527
+    },
+    {
+      "view": "runtime-2",
+      "n": 598,
+      "median": 0.228,
+      "p95": 0.401,
+      "max": 0.511
+    },
+    {
+      "view": "art-2",
+      "n": 598,
+      "median": 0.241,
+      "p95": 0.451,
+      "max": 0.549
+    },
+    {
+      "view": "cinema-2",
+      "n": 598,
+      "median": 0.241,
+      "p95": 0.495,
+      "max": 0.704
+    },
+    {
+      "view": "runtime-3",
+      "n": 479,
+      "median": 0.228,
+      "p95": 0.395,
+      "max": 0.532
+    },
+    {
+      "view": "art-3",
+      "n": 838,
+      "median": 0.239,
+      "p95": 0.445,
+      "max": 0.536
+    },
+    {
+      "view": "cinema-3",
+      "n": 838,
+      "median": 0.238,
+      "p95": 0.491,
+      "max": 0.885
+    }
+  ]
+}

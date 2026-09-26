@@ -68,3 +68,14 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 
 ### Root capacity regression
 `node scripts/ue.mjs recovery-input` includes fill → persistent erase → replant twice in study 3, lowered-cap preservation, numeric validation, Slate Enter commit, planting eight roots and real GPU state above index 8192. Runtime LIMIT accepts 1–32; clear through a root origin to release its slot. Partial branch erasure retains its living root.
+
+## SurfaceGarden 曲面阶段
+
+- surface-create：生成新图及两个独立支撑材质；等待 PCG 后保存。
+- surface-capture：主镜头三段各三帧，生长 1/4/12 秒、退缩 4.9/7.9/13 秒、绕障碍 1/7/18 秒；真实 D3D12，输出 1920×1080。surface-capture 1 1 / 1 2 拍摄墙/树近景（同时覆盖 Saved 中的场景 1 临时文件，归档主镜头后再执行）。
+- surface-input：26 条控制器/实际 GPU/几何断言；墙和树直接命中、上限、两轮回收再种、周期接缝、图集隔离、祖先连通和单根跨接触生长；2670 帧后必须输出 MYCELIUM_SURFACE_COMPLETE PASS。
+- surface-reopen：新进程载入已保存地图，检查支撑/藤蔓几何、PCG、材质、三台摄影机、Lumen 与布景对象，不重建后再保存。
+- JFA.Surface 测试包含独立 double Dijkstra 对照；运行尺寸 128×96 纳入真实 GPU 回读，误差阈值仍 0.002。完整 JFA.* 现为九项。
+- 完整 verify 增加 surface-input、surface-reopen 和第四份 surface-acceptance.json；原版所有 gate 保留。仅当前源码指纹的真实证据可更新 manifests。
+
+整帧表面性能来自 surface-frames-N.csv（RHIGetGPUFrameCycles）；核心来自 surface-gpu-N.csv。这两个成本不能相互替代。性能结论的范围、采样过滤与预设根数见 evidence/surface-performance.md。

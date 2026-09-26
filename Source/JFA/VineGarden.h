@@ -3,6 +3,7 @@
 #include "GameFramework/Actor.h"
 #include "PCGSettings.h"
 #include "JFAGPU.h"
+#include "JFASurface.h"
 #include "VineGarden.generated.h"
 class UProceduralMeshComponent;
 class UPCGComponent;
@@ -18,6 +19,14 @@ class JFA_API AVineGarden : public AActor
 public:
  AVineGarden();
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction") bool Cinematic=false;
+ UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction") bool SurfaceGrowth=false;
+ UPROPERTY(VisibleAnywhere) TObjectPtr<UProceduralMeshComponent> Support;
+ UPROPERTY(EditAnywhere) TObjectPtr<UMaterialInterface> WallMaterial;
+ UPROPERTY(EditAnywhere) TObjectPtr<UMaterialInterface> BarkMaterial;
+ JFA::FSurfaceAtlas SurfaceAtlas;
+ void RebuildSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);
+ void BuildSurfaceSupport();
+ void GenerateFoliage();
  UPROPERTY(VisibleAnywhere) TObjectPtr<UProceduralMeshComponent> Vines;
  UPROPERTY(VisibleAnywhere) TObjectPtr<UPCGComponent> Foliage;
  UPROPERTY(EditAnywhere) TObjectPtr<UMaterialInterface> StemMaterial;

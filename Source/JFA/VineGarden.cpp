@@ -40,6 +40,7 @@ AVineGarden::AVineGarden()
 {
  Vines=CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("ContinuousVines"));RootComponent=Vines;
  Vines->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+ Support=CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("LivingSupport"));Support->SetupAttachment(RootComponent);Support->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  Foliage=CreateDefaultSubobject<UPCGComponent>(TEXT("PCGLeafAssembly"));
  Foliage->GenerationTrigger=EPCGComponentGenerationTrigger::GenerateOnDemand;
 }
@@ -59,10 +60,12 @@ void AVineGarden::OnFoliageGenerated(UPCGComponent*)
 }
 void AVineGarden::PreviewGarden()
 {
+ if(SurfaceGrowth){TArray<JFA::FSeed> S;TArray<uint32> O;SurfaceAtlas.Build(FIntPoint(128,96));JFA::BuildSurfaceScene(SurfaceAtlas,1,S,O);RebuildSurface(SurfaceAtlas.Size,S,O);return;}
  TArray<JFA::FSeed> S;TArray<uint32> O;JFA::BuildScene(FIntPoint(192,128),1,S,O);for(int Y=0;Y<128;++Y)for(int X=0;X<192;++X){float U=float(X)/192,V=float(Y)/128;O[Y*192+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}Rebuild(FIntPoint(192,128),S,O);
 }
 void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles)
 {
+ if(SurfaceGrowth){RebuildSurface(Grid,Seeds,Obstacles);return;}
  Foliage->CleanupLocalImmediate(true);
  TArray<UStaticMeshComponent*> OldRocks;GetComponents(OldRocks);for(auto R:OldRocks)if(R->ComponentTags.Contains(TEXT("GardenObstacle")))R->DestroyComponent();
  // Greedy disjoint rectangles partition the exact grid mask. Rock bounds stay inside each rectangle.
@@ -145,6 +148,12 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
  } // Each seed owns a stable subsequence: appending a seed preserves existing geometry.
  Vines->CreateMeshSection_LinearColor(0,Vertices,Triangles,Normals,UV,StateUV,RadiusUV,{},Colors,Tangents,false,false);
  if(StemMID)Vines->SetMaterial(0,StemMID);else if(StemMaterial)Vines->SetMaterial(0,StemMaterial);
+ GenerateFoliage();
+ UE_LOG(LogTemp,Display,TEXT("VINE_BUILD nodes=%d leaves=%d triangles=%d"),Nodes.Num(),LeafTransforms.Num(),Triangles.Num()/3);
+}
+
+void AVineGarden::GenerateFoliage()
+{
  if(!AssemblyGraph)
  {
   AssemblyGraph=NewObject<UPCGGraph>(this,TEXT("VineLeafGraph"));
@@ -158,5 +167,4 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
  }
  Foliage->OnPCGGraphGeneratedExternal.AddUniqueDynamic(this,&AVineGarden::OnFoliageGenerated);
  Foliage->SetGraph(AssemblyGraph);Foliage->GenerateLocal(true);
- UE_LOG(LogTemp,Display,TEXT("VINE_BUILD nodes=%d leaves=%d triangles=%d"),Nodes.Num(),LeafTransforms.Num(),Triangles.Num()/3);
 }

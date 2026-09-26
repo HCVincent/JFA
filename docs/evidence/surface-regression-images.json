@@ -1,0 +1,113 @@
+{
+  "sourceFingerprint": "3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946",
+  "comparisons": [
+    {
+      "name": "scenario-1-0.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-1-1.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-1-2.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-2-0.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-2-1.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-2-2.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-3-0.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-3-1.png",
+      "identical": true
+    },
+    {
+      "name": "scenario-3-2.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-1-0.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-1-1.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-1-2.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-2-0.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-2-1.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-2-2.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-3-0.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-3-1.png",
+      "identical": true
+    },
+    {
+      "name": "art-scenario-3-2.png",
+      "identical": true
+    },
+    {
+      "name": "cinema-scenario-1-0.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-1-1.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-1-2.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-2-0.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-2-1.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-2-2.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-3-0.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-3-1.png",
+      "identical": false
+    },
+    {
+      "name": "cinema-scenario-3-2.png",
+      "identical": false
+    }
+  ]
+}

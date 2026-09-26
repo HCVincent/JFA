@@ -26,13 +26,19 @@ bool FJFASurfaceCoordinates::RunTest(const FString&)
     TestTrue(TEXT("trunk ray hits nearest side"),A.Raycast(FVector(500,-100,300),FVector(-1,0,0),H));
     TestTrue(TEXT("trunk hit belongs to trunk"),H.Cell%A.Size.X>=16&&H.Position.X>100);
     TestFalse(TEXT("outward ray does not select behind camera"),A.Raycast(FVector(500,-100,300),FVector(1,0,0),H));
+    TArray<uint32> ClearCells;ClearCells.Init(0,A.Frames.Num());
+    int SeamCell=8*A.Size.X+16;auto Dist=SurfaceEditDistances(A,SeamCell,ClearCells,3.f);
+    TestTrue(TEXT("edit brush crosses only periodic trunk seam"),Dist[8*A.Size.X+31]<2&&Dist[8*A.Size.X+15]==MAX_flt);
+    TArray<FVector4f> Held;Held.Init(FVector4f(0,0,0,0),A.Frames.Num());Held[SeamCell].X=Held[8*A.Size.X+31].X=1;Held[2].X=1;
+    auto Region=SurfaceEditDistances(A,SeamCell,ClearCells,MAX_flt,&Held);
+    TestTrue(TEXT("held flood crosses seam and leaves independent island closed"),Region[8*A.Size.X+31]<2&&Region[2]==MAX_flt);
     TestTrue(TEXT("explicit physical portal"),A.AddPortal(A.FloorPortal,A.TrunkPortal));
     TestFalse(TEXT("invalid atlas rejected"),A.Build({7,4}));return true;
 }
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FJFASurfaceGPU,"JFA.Surface.MetricArrivalGPU",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FJFASurfaceGPU::RunTest(const FString&)
 {
-    using namespace JFA;FString CSV=TEXT("case,nodes,max_error,rms_error,arrival_gpu_us,updates_gpu_us\n");
+    using namespace JFA;FString CSV=TEXT("case,nodes,iterations,max_error,rms_error,arrival_gpu_us,updates_gpu_us\n");
     auto Check=[&](const TCHAR* Name,const FSurfaceAtlas& A,const TArray<uint32>& O,const TArray<FSeed>& Seeds,int Steps,float BirthCost=0.f)
     {
         // Independent label-setting Dijkstra: double distances, no ping-pong relaxation.
@@ -48,9 +54,9 @@ bool FJFASurfaceGPU::RunTest(const FString&)
             if((D[I]>1.e19||O[I])&&R.Coverage[I]!=0)++Bad;
             if(!FMath::IsFinite(R.Coverage[I])||R.Coverage[I]<0||R.Coverage[I]>1)++Bad;}
         TestEqual(TEXT("unreachable obstacle and bounded coverage invariants"),Bad,0);TestTrue(TEXT("metric GPU arrival error <=0.002"),Max<=.002);
-        CSV+=FString::Printf(TEXT("%s,%d,%.9f,%.9f,%.3f,%.3f\n"),Name,N,Max,FMath::Sqrt(Sum/FMath::Max(1,Count)),R.ArrivalGPUUs,R.UpdateGPUUs);return R;
+        CSV+=FString::Printf(TEXT("%s,%d,%d,%.9f,%.9f,%.3f,%.3f\n"),Name,N,A.IterationBound(O,Seeds,BirthCost),Max,FMath::Sqrt(Sum/FMath::Max(1,Count)),R.ArrivalGPUUs,R.UpdateGPUUs);return R;
     };
-    FSurfaceAtlas A;A.Build({24,16},false);TArray<uint32> O;O.Init(0,A.Frames.Num());
+    TArray<FSeed> SeedsForRuntime;FSurfaceAtlas A;A.Build({24,16},false);TArray<uint32> O;O.Init(0,A.Frames.Num());
     auto Detached=Check(TEXT("disconnected_charts"),A,O,{{5,2,0,0}},240);
     if(Detached.Ready)TestTrue(TEXT("trunk unreachable without physical portal"),Detached.Arrival[A.TrunkPortal]>1.e19);
     auto Seam=Check(TEXT("periodic_trunk_seam"),A,O,{{12,8,0,0}},240);
@@ -67,6 +73,8 @@ bool FJFASurfaceGPU::RunTest(const FString&)
     Check(TEXT("no_seeds"),A,O,{},120);
     A.Build({18,10},false);O.Init(0,A.Frames.Num());auto Late=Check(TEXT("late_trunk_seed"),A,O,{{9,5,0,180}},60,16.f/60);
     if(Late.Ready)TestEqual(TEXT("unborn seed cannot grow early"),Late.Coverage[5*18+9],0.f);
+    A.Build({128,96},true);BuildSurfaceScene(A,3,SeedsForRuntime,O);
+    Check(TEXT("runtime_resolution_portal_gap"),A,O,SeedsForRuntime,1,128.f/192.f*.4f);
     IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("JFA")),true);
     FFileHelper::SaveStringToFile(CSV,*(FPaths::ProjectSavedDir()/TEXT("JFA/surface-gpu.csv")));return true;
 }

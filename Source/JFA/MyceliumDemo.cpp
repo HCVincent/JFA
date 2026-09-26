@@ -71,7 +71,8 @@ void AMyceliumDemo::BeginPlay()
         PC->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false));
     }
     RecoveryAudit = FParse::Param(FCommandLine::Get(), TEXT("JFARecoveryAudit"));
-    InputAudit = RecoveryAudit || FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
+    SurfaceAudit=FParse::Param(FCommandLine::Get(),TEXT("JFASurfaceAudit"));
+    InputAudit = SurfaceAudit || RecoveryAudit || FParse::Param(FCommandLine::Get(), TEXT("JFAInputAudit"));
     FParse::Value(FCommandLine::Get(), TEXT("JFACapture="), CaptureScenario);
     int32 RandomSeed = InputAudit || CaptureScenario ? 1729 : int32(FPlatformTime::Cycles());
     FParse::Value(FCommandLine::Get(), TEXT("JFARecoverySeed="), RandomSeed);
@@ -81,6 +82,7 @@ void AMyceliumDemo::BeginPlay()
     for(TActorIterator<AVineGarden> It(GetWorld());It;++It){Garden=*It;break;}
     if(Garden){PlantState=NewObject<UTextureRenderTarget2D>(this);PlantState->bCanCreateUAV=true;PlantState->RenderTargetFormat=RTF_RGBA16f;PlantState->InitAutoFormat(8192,8);PlantState->UpdateResourceImmediate(true);Garden->BindState(PlantState);Surface->SetVisibility(false);}
     if(Garden&&Garden->Cinematic){if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Shadow.Virtual.Enable"))){PreviousVirtualShadows=C->GetInt();C->SetWithCurrentPriority(1);UE_LOG(LogTemp,Display,TEXT("CINEMA_VSM %d"),C->GetInt());}}
+    if(Garden&&Garden->SurfaceGrowth)Grid=FIntPoint(128,96);
     RootLimit = Garden ? 5 : 32;
     CreateRootControls();
     ResetField(CaptureScenario ? CaptureScenario : 1);
@@ -110,13 +112,14 @@ void AMyceliumDemo::ResetField(int32 NewScenario)
     Agent = FVector2D(Grid.X * .5, Grid.Y * .5);
     AgentActive = false;
     ArrivalIterations = JFA::BuildScene(Grid, Scenario, Seeds, Obstacles);
+    if(Garden&&Garden->SurfaceGrowth){Garden->SurfaceAtlas.Build(Grid);JFA::BuildSurfaceScene(Garden->SurfaceAtlas,Scenario,Seeds,Obstacles);Garden->BuildSurfaceSupport();ArrivalIterations=Garden->SurfaceAtlas.IterationBound(Obstacles,Seeds,Grid.X/192.f*.4f);}
     NextSeedId=Seeds.Num();
-    if(Garden&&Scenario!=3){for(int Y=0;Y<Grid.Y;++Y)for(int X=0;X<Grid.X;++X){float U=float(X)/Grid.X,V=float(Y)/Grid.Y;Obstacles[Y*Grid.X+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}ArrivalIterations=JFA::ArrivalIterationBound(Grid,Obstacles);}
+    if(Garden&&!Garden->SurfaceGrowth&&Scenario!=3){for(int Y=0;Y<Grid.Y;++Y)for(int X=0;X<Grid.X;++X){float U=float(X)/Grid.X,V=float(Y)/Grid.Y;Obstacles[Y*Grid.X+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}ArrivalIterations=JFA::ArrivalIterationBound(Grid,Obstacles);}
     Dirty = true;
     PreserveCoverage = false;
     PartialDirty = true;
     if(Garden)Garden->Rebuild(Grid,Seeds,Obstacles);
-    if(Garden&&Garden->Cinematic&&Frame>2){ArtCamera=Scenario==3?2:0;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(*It,.8f);break;}}
+    if(Garden&&Garden->Cinematic&&Frame>2){ArtCamera=Garden->SurfaceGrowth?0:Scenario==3?2:0;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){GetWorld()->GetFirstPlayerController()->SetViewTargetWithBlend(*It,.8f);break;}}
     UE_LOG(LogTemp, Display, TEXT("MYCELIUM_RESET scenario=%d seeds=%d arrival_bound=%d"), Scenario, Seeds.Num(),
            ArrivalIterations);
 }
@@ -144,6 +147,7 @@ bool AMyceliumDemo::MouseCell(FVector2D &Cell) const
         if(FMath::IsNearlyZero(Near.W)||FMath::IsNearlyZero(Far.W))return false;
         O=FVector(Near)/Near.W;D=(FVector(Far)/Far.W-O).GetSafeNormal();
     }else if(!PC->DeprojectScreenPositionToWorld(X,Y,O,D))return false;
+    if(Garden&&Garden->SurfaceGrowth){JFA::FSurfaceHit Hit;if(!Garden->SurfaceAtlas.Raycast(O,D,Hit))return false;Cell=FVector2D(Hit.Cell%Grid.X+.5,Hit.Cell/Grid.X+.5);return true;}
     if(FMath::Abs(D.Z)<.0001)return false;
     float T = -O.Z / D.Z;
     if (T < 0)
@@ -215,6 +219,39 @@ float AMyceliumDemo::RecoveryNoise(int32 X, int32 Y) const
 }
 void AMyceliumDemo::PaintRemoval(FVector2D Cell)
 {
+    if(Garden&&Garden->SurfaceGrowth)
+    {
+        const auto& A=Garden->SurfaceAtlas;
+        const int Target=int(Cell.Y)*Grid.X+int(Cell.X);
+        TArray<int32> Stroke;Stroke.Add(Target);
+        if(PreviousBrushValid)
+        {
+            int Start=int(PreviousBrush.Y)*Grid.X+int(PreviousBrush.X);
+            auto D=JFA::SurfaceEditDistances(A,Start,Obstacles);
+            int I=Target;
+            // Walk a shortest editing path; disconnected atlas islands never receive a sweep.
+            while(I!=Start&&D[I]<MAX_flt)
+            {
+                int Best=-1;float Cost=MAX_flt;
+                for(int K=0;K<8;++K){auto L=A.Links[I*8+K];if(L.Target>=0&&D[L.Target]<D[I]&&D[L.Target]+L.Cost<Cost){Best=L.Target;Cost=D[Best]+L.Cost;}}
+                if(Best<0)break;I=Best;Stroke.Add(I);
+            }
+        }
+        const float Radius=90.f/A.WorldUnitsPerCell,Time=Clock.Tick/60.f;
+        for(int Center:Stroke)
+        {
+            auto D=JFA::SurfaceEditDistances(A,Center,Obstacles,Radius);
+            for(int I=0;I<D.Num();++I)if(D[I]<=Radius)
+            {
+                int X=I%Grid.X,Y=I/Grid.X;
+                Recovery[I]=FVector4f(KeepCleared?1:0,Time+.05f+.4f*RecoveryNoise(X,Y),2.6f+2.2f*RecoveryNoise(X+71,Y+39),0);
+            }
+        }
+        RecoveryDirty=true;PreviousBrush=Cell;PreviousBrushValid=true;
+        if(ActiveRoots()<RootLimit)RootLimitUntil=0;
+        return;
+    }
+
     const float Radius=Grid.X*.12f, Time=Clock.Tick/60.f;
     const FVector2D Start=PreviousBrushValid?PreviousBrush:Cell, Segment=Cell-Start;
     const double Length2=Segment.SizeSquared();
@@ -250,6 +287,18 @@ void AMyceliumDemo::ToggleRecovery()
 }
 void AMyceliumDemo::ReplantCleared(FIntPoint Cell)
 {
+    if(Garden&&Garden->SurfaceGrowth)
+    {
+        StrokeSeed=RecoveryRandom.GetUnsignedInt();
+        auto D=JFA::SurfaceEditDistances(Garden->SurfaceAtlas,Cell.Y*Grid.X+Cell.X,Obstacles,MAX_flt,&Recovery);
+        int Count=0;for(int I=0;I<D.Num();++I)if(D[I]<MAX_flt)
+        {
+            ++Count;int X=I%Grid.X,Y=I/Grid.X;
+            Recovery[I]=FVector4f(0,Clock.Tick/60.f+D[I]/(24.f*Grid.X/192.f)+.15f*RecoveryNoise(X,Y),2.6f+2.2f*RecoveryNoise(X+71,Y+39),0);
+        }
+        RecoveryDirty=true;UE_LOG(LogTemp,Display,TEXT("SURFACE_REPLANT cells=%d"),Count);return;
+    }
+
     // Unlock only the clicked connected paint region. Other cleared islands stay empty.
     StrokeSeed=RecoveryRandom.GetUnsignedInt();
     TArray<FIntPoint> Queue; TArray<int32> Distance;
@@ -278,6 +327,8 @@ void AMyceliumDemo::Submit(int32 Steps, FVector4f Inhibitor)
     F.EndTick = Clock.Tick;
     F.Mode = Mode;
     F.Round = IntermediateRound;
+    F.SurfaceMode=Garden&&Garden->SurfaceGrowth;
+    if(F.SurfaceMode&&Dirty){ArrivalIterations=Garden->SurfaceAtlas.IterationBound(Obstacles,Seeds,Grid.X/192.f*.4f);F.SurfaceLinks=Garden->SurfaceAtlas.Links;}
     F.IterationBound = ArrivalIterations;
     F.Dirty = Dirty;
     F.PartialDirty = PartialDirty;
@@ -309,7 +360,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     ++Frame;
-    if(Frame==2&&Garden&&Garden->Cinematic){int32 Requested=Scenario==3?2:0;FParse::Value(FCommandLine::Get(),TEXT("JFACamera="),Requested);if(Requested>0&&Requested<3){ArtCamera=Requested;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){GetWorld()->GetFirstPlayerController()->SetViewTarget(*It);break;}}}
+    if(Frame==2&&Garden&&Garden->Cinematic){int32 Requested=Garden->SurfaceGrowth?0:Scenario==3?2:0;FParse::Value(FCommandLine::Get(),TEXT("JFACamera="),Requested);if(Requested>0&&Requested<3){ArtCamera=Requested;for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(FName(*FString::Printf(TEXT("CinemaCamera%d"),ArtCamera)))){GetWorld()->GetFirstPlayerController()->SetViewTarget(*It);break;}}}
     if (InputAudit)
         AuditFrame();
     auto PC = GetWorld()->GetFirstPlayerController();
@@ -338,7 +389,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         ResetField(Scenario);
     if (PC->WasInputKeyJustPressed(EKeys::V))
     {
-        Grid = Grid.X == 192 ? FIntPoint(96, 64) : FIntPoint(192, 128);
+        Grid = Garden&&Garden->SurfaceGrowth ? (Grid.X==128?FIntPoint(96,64):FIntPoint(128,96)) : (Grid.X == 192 ? FIntPoint(96, 64) : FIntPoint(192, 128));
         ResetField(Scenario);
     }
     if (PC->WasInputKeyJustPressed(EKeys::D))
@@ -399,7 +450,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
     if(Inside && RightDown && !Paused)
     {
         PaintRemoval(Cell);
-        Inhibitor = FVector4f(Cell.X, Cell.Y, Grid.X * .12, 1);
+        if(!(Garden&&Garden->SurfaceGrowth))Inhibitor = FVector4f(Cell.X, Cell.Y, Grid.X * .12, 1);
     }
     else PreviousBrushValid = false;
     BrushDown = RightDown;
@@ -421,7 +472,8 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         Inhibitor = FVector4f(Agent.X, Agent.Y, Grid.X * .09, 1);
     double T = Clock.Tick / 60.;
     if (Scenario == 2 && T >= 5 && T < 8)
-        Inhibitor = FVector4f(Grid.X * .5, Grid.Y * .5, Grid.X * .30, 1);
+        Inhibitor = Garden&&Garden->SurfaceGrowth ? FVector4f(Grid.X*.25,Grid.Y*.62,Grid.X*.30,1) : FVector4f(Grid.X * .5, Grid.Y * .5, Grid.X * .30, 1);
+    if(Garden&&Garden->SurfaceGrowth&&Inhibitor.W>0){PreviousBrushValid=false;PaintRemoval(FVector2D(Inhibitor.X,Inhibitor.Y));PreviousBrushValid=false;Inhibitor=FVector4f(-100,-100,0,0);}
     int32 Steps = Clock.Advance((CaptureScenario || InputAudit) ? 1. / 60. : DeltaSeconds, Paused, 8);
     Submit(Steps, Inhibitor);
     if(CaptureScenario&&Garden&&Garden->Cinematic)CinemaFrameTimings+=FString::Printf(TEXT("%d,%.6f,%.6f\n"),Frame,DeltaSeconds*1000.,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()));
@@ -429,11 +481,12 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
     {
         const double Times[3][4] = {{1, 3, 8, 9}, {4.9, 7.9, 11, 12}, {1, 4, 10, 11}};
         const double ArtPassage[4]={1,7,16,17};
-        const double* CaptureTimes=(Garden&&CaptureScenario==3)?ArtPassage:Times[CaptureScenario-1];
+        const double SurfaceTimes[3][4]={{1,4,12,13},{4.9,7.9,13,14},{1,7,18,19}};
+        const double* CaptureTimes=(Garden&&Garden->SurfaceGrowth)?SurfaceTimes[CaptureScenario-1]:(Garden&&CaptureScenario==3)?ArtPassage:Times[CaptureScenario-1];
         if (CaptureIndex < 3 && Clock.Tick / 60. >= CaptureTimes[CaptureIndex])
         {
             FString Name = FPaths::ProjectSavedDir() /
-                           FString::Printf(TEXT("JFA/%sscenario-%d-%d.png"), Garden ? (Garden->Cinematic?TEXT("cinema-"):TEXT("art-")) : TEXT(""), CaptureScenario, CaptureIndex);
+                           FString::Printf(TEXT("JFA/%sscenario-%d-%d.png"), Garden ? (Garden->SurfaceGrowth?TEXT("surface-"):Garden->Cinematic?TEXT("cinema-"):TEXT("art-")) : TEXT(""), CaptureScenario, CaptureIndex);
             IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("JFA")), true);
             FScreenshotRequest::RequestScreenshot(Name, true, false);
             UE_LOG(LogTemp, Display, TEXT("MYCELIUM_CAPTURE %s tick=%llu"), *Name, Clock.Tick);
@@ -451,7 +504,7 @@ void AMyceliumDemo::Tick(float DeltaSeconds)
         }
         if (Clock.Tick / 60. > CaptureTimes[3])
         {
-            if(Garden&&Garden->Cinematic)FFileHelper::SaveStringToFile(CinemaFrameTimings,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/cinema-frames-%d.csv"),CaptureScenario)));
+            if(Garden&&Garden->Cinematic)FFileHelper::SaveStringToFile(CinemaFrameTimings,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/%sframes-%d.csv"),Garden->SurfaceGrowth?TEXT("surface-"):TEXT("cinema-"),CaptureScenario)));
             UE_LOG(LogTemp, Display, TEXT("MYCELIUM_CAPTURE_COMPLETE"));
             FPlatformMisc::RequestExit(false);
         }
@@ -474,7 +527,7 @@ void AMyceliumHUD::DrawHUD()
     if(A->Garden&&A->Garden->Cinematic){
         if(A->HideArtHUD)return;
         float K=W/1920.f;FLinearColor Ivory(.74f,.77f,.66f),Muted(.36f,.43f,.39f);
-        DrawText(TEXT("U N D E R S T O R Y"),Ivory,64*K,48*K,GEngine->GetLargeFont(),1.25*K);
+        DrawText(A->Garden->SurfaceGrowth?TEXT("S Y L V A  /  A S C E N T"):TEXT("U N D E R S T O R Y"),Ivory,64*K,48*K,GEngine->GetLargeFont(),1.25*K);
         DrawText(TEXT("A STUDY IN LIVING LIGHT"),Muted,66*K,84*K,GEngine->GetSmallFont(),.9*K);
         DrawText(FString::Printf(TEXT("%02d  /  %05.2f s  /  %s"),A->Scenario,A->Clock.Tick/60.,A->Paused?TEXT("PAUSED"):TEXT("LIVE")),Ivory,W-280*K,H-57*K,GEngine->GetSmallFont(),K);
         DrawText(TEXT("LMB plant    RMB remove    B recovery mode    1 / 2 / 3 studies    C camera    H hide    SPACE pause    R reset"),Muted,64*K,H-55*K,GEngine->GetSmallFont(),.9*K);
@@ -535,6 +588,7 @@ float AMyceliumDemo::AuditCoverage(FIntPoint Cell)
 }
 void AMyceliumDemo::AuditFrame()
 {
+    if(SurfaceAudit){AuditSurfaceFrame();return;}
     if(RecoveryAudit){AuditRecoveryFrame();return;}
     auto PC = GetWorld()->GetFirstPlayerController();
     if (!PC)
@@ -845,4 +899,108 @@ void AMyceliumDemo::AuditVines(int32 Phase)
  AuditCheck(Garden->GeneratedLeaves==Garden->LeafTransforms.Num()&&Garden->GeneratedLeaves>0,TEXT("PCG spawned exact leaf instance count"));
  float V=Center>=0?Pixels[Center].R:-1;AuditReport+=FString::Printf(TEXT("plant phase=%d center_node=%d alive=%.6f leaves=%d nodes=%d\n"),Phase,Center,V,Garden->GeneratedLeaves,Garden->Nodes.Num());
  AuditCheck(Phase==1?V<.1f:V>.9f,Phase==1?TEXT("plant attachment retreats"):TEXT("plant attachment grown or recovered"));
+}
+
+void AMyceliumDemo::AuditSurfaceFrame()
+{
+    auto PC=GetWorld()->GetFirstPlayerController();if(!PC||!Garden)return;
+    const auto& A=Garden->SurfaceAtlas;const int W=Grid.X/2;
+    auto Key=[&](FKey K,bool Down){PC->InputKey(FInputKeyEventArgs::CreateSimulated(K,Down?IE_Pressed:IE_Released,Down?1.f:0.f));};
+    auto CellAt=[&](int Chart,double U,double V){return FIntPoint(Chart*W+int(U*W),int(V*Grid.Y));};
+    auto Point=[&](FIntPoint Cell){PC->ProjectWorldLocationToScreen(A.Frames[Cell.Y*Grid.X+Cell.X].Position,AuditScreen);};
+    auto Shot=[&](const TCHAR* Name){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/FString::Printf(TEXT("JFA/surface-input-%s.png"),Name),true,false);};
+    auto Root=CellAt(0,.22,.10);
+    if(Frame==10)
+    {
+        AuditCheck(Garden->SurfaceGrowth&&A.Frames.Num()==Grid.X*Grid.Y,TEXT("surface mode has matching atlas"));
+        Point(Root);FVector2D Hit;AuditCheck(MouseCell(Hit)&&int(Hit.X)==Root.X&&int(Hit.Y)==Root.Y,TEXT("camera picks exact floor root on supporting geometry"));
+        SetRootLimitText(TEXT("3"));Key(EKeys::LeftMouseButton,true);
+    }
+    if(Frame==12)Key(EKeys::LeftMouseButton,false);
+    if(Frame==16)AuditCheck(ActiveRoots()==3&&AtRootLimit(),TEXT("surface planting respects runtime cap"));
+    if(Frame==720)
+    {
+        AuditCheck(AuditCoverage(Root)>.9f,TEXT("real GPU surface root mature"));
+        AuditCheck(AuditCoverage(CellAt(0,.45,.80))>.9f,TEXT("growth reaches vertical wall from floor"));
+        AuditCheck(Garden->GeneratedLeaves==Garden->LeafTransforms.Num()&&Garden->GeneratedLeaves>0,TEXT("surface PCG matches intended instances"));
+        Shot(TEXT("before"));Key(EKeys::B,true);
+    }
+    if(Frame==722)Key(EKeys::B,false);
+    if(Frame==730){Point(Root);Key(EKeys::RightMouseButton,true);}
+    if(Frame==820){Key(EKeys::RightMouseButton,false);Shot(TEXT("removed"));}
+    if(Frame==950)
+    {
+        AuditCheck(KeepCleared&&AuditCoverage(Root)<.001f,TEXT("surface keep-cleared survives mouse release"));
+        AuditCheck(ActiveRoots()==2,TEXT("clearing surface root releases capacity"));
+        AuditCheck(AuditCoverage(CellAt(0,.72,.70))>.9f,TEXT("independent wall remains mature"));
+        Shot(TEXT("held"));Point(Root);Key(EKeys::LeftMouseButton,true);
+    }
+    if(Frame==952)Key(EKeys::LeftMouseButton,false);
+    if(Frame==956)
+    {
+        AuditCheck(ActiveRoots()==3&&Seeds.Num()==3,TEXT("surface replant recycles slot at cap"));
+        AuditCheck(AuditCoverage(Root)<.25f,TEXT("surface replant starts locally instead of restoring instantly"));
+    }
+    if(Frame==1120)
+    {
+        AuditCheck(AuditCoverage(Root)>.9f,TEXT("replanted root matures on GPU"));Shot(TEXT("replanted"));
+        Point(Root);Key(EKeys::RightMouseButton,true);
+    }
+    if(Frame==1190)Key(EKeys::RightMouseButton,false);
+    if(Frame==1240){AuditCheck(ActiveRoots()==2,TEXT("second removal reclaims capacity again"));Key(EKeys::LeftMouseButton,true);}
+    if(Frame==1242)Key(EKeys::LeftMouseButton,false);
+    if(Frame==1260)
+    {
+        AuditCheck(ActiveRoots()==3&&Seeds.Num()==3,TEXT("second plant at cap succeeds without reset"));
+        AuditCheck(SetRootLimitText(TEXT("8"))&&!SetRootLimitText(TEXT("33")),TEXT("surface numeric limit accepts 8 rejects 33"));
+        auto Wall=CellAt(0,.38,.65);Point(Wall);FVector2D Hit;
+        AuditCheck(MouseCell(Hit)&&int(Hit.X)==Wall.X&&int(Hit.Y)==Wall.Y,TEXT("camera picks vertical wall"));
+        Key(EKeys::LeftMouseButton,true);
+    }
+    if(Frame==1262)Key(EKeys::LeftMouseButton,false);
+    if(Frame==1270)
+    {
+        AuditCheck(ActiveRoots()==4,TEXT("left mouse plants directly on vertical wall"));
+        // Explicit internal brush test exercises the hidden periodic seam, separately from camera picking.
+        auto Seam=CellAt(1,0,.45);PreviousBrushValid=false;PaintRemoval(FVector2D(Seam));
+        AuditCheck(Recovery[Seam.Y*Grid.X+Grid.X-1].X>0,TEXT("surface brush crosses trunk periodic seam"));
+        AuditCheck(Recovery[Seam.Y*Grid.X+W-1].X==0,TEXT("atlas neighboring wall does not receive trunk brush"));
+    }
+    if(Frame==1280){auto Tree=CellAt(1,.25,.55);Point(Tree);FVector2D Hit;AuditCheck(MouseCell(Hit)&&int(Hit.X)==Tree.X&&int(Hit.Y)==Tree.Y,TEXT("camera picks visible trunk surface"));Key(EKeys::LeftMouseButton,true);}
+    if(Frame==1282)Key(EKeys::LeftMouseButton,false);
+    if(Frame==1290)AuditCheck(ActiveRoots()==5,TEXT("left mouse plants directly on trunk"));
+    if(Frame==1370)
+    {
+        AuditCheck(AuditCoverage(FIntPoint(Grid.X-1,int(.45*Grid.Y)))<.001f,TEXT("seam removal reaches actual GPU state"));
+        Key(EKeys::B,true);
+    }
+    if(Frame==1372)Key(EKeys::B,false);
+    if(Frame==1500)
+    {
+        AuditCheck(!KeepCleared&&AuditCoverage(FIntPoint(Grid.X-1,int(.45*Grid.Y)))>.9f,TEXT("auto recovery restores periodic trunk region"));
+        ResetField(3);
+    }
+    if(Frame==2650)
+    {
+        TArray<FLinearColor> Pixels;FReadSurfaceDataFlags Flags(RCM_MinMax);Flags.SetLinearToGamma(false);
+        bool Ready=PlantState->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Pixels,Flags);
+        bool Connected=Ready&&Pixels.Num()==65536,Clear=true;int Wall=0,Tree=0;
+        for(int I=0;I<Garden->Nodes.Num();++I)
+        {
+            auto N=Garden->Nodes[I];int X=int(N.X),Y=int(N.Y),P=int(N.Z);Clear&=!Obstacles[Y*Grid.X+X];
+            if(Ready&&Pixels.Num()==65536){if(P>=0)Connected&=P<I&&Pixels[I].R<=Pixels[P].R+.002f;
+                if(Pixels[I].R>.9f&&Y>Grid.Y*.65){if(X<W)++Wall;else ++Tree;}}
+        }
+        AuditCheck(Clear&&Connected,TEXT("surface obstacle stems obey cells and GPU ancestor connection"));
+        AuditCheck(Wall>0&&Tree>0,TEXT("single floor seed reaches upper wall and tree through physical portal"));
+        AuditCheck(AuditCoverage(CellAt(0,.80,.81))==0,TEXT("sealed wall island stays unreachable"));
+        Shot(TEXT("passage"));
+        AuditReport+=FString::Printf(TEXT("upper_wall_nodes=%d upper_tree_nodes=%d\n"),Wall,Tree);
+    }
+    if(Frame==2670)
+    {
+        FFileHelper::SaveStringToFile(AuditReport,*(FPaths::ProjectSavedDir()/TEXT("JFA/surface-input.txt")));
+        UE_LOG(LogTemp,Display,TEXT("MYCELIUM_SURFACE_COMPLETE %s"),AuditPassed?TEXT("PASS"):TEXT("FAIL"));
+        FPlatformMisc::RequestExitWithStatus(false,AuditPassed?0:1);
+    }
 }

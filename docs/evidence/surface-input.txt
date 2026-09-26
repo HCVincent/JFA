@@ -1,0 +1,36 @@
+surface mode has matching atlas: PASS
+camera picks exact floor root on supporting geometry: PASS
+surface planting respects runtime cap: PASS
+frame=720 coverage=0.999999
+real GPU surface root mature: PASS
+frame=720 coverage=0.999999
+growth reaches vertical wall from floor: PASS
+surface PCG matches intended instances: PASS
+frame=950 coverage=0.000000
+surface keep-cleared survives mouse release: PASS
+clearing surface root releases capacity: PASS
+frame=950 coverage=0.999999
+independent wall remains mature: PASS
+surface replant recycles slot at cap: PASS
+frame=956 coverage=0.000000
+surface replant starts locally instead of restoring instantly: PASS
+frame=1120 coverage=0.999059
+replanted root matures on GPU: PASS
+second removal reclaims capacity again: PASS
+second plant at cap succeeds without reset: PASS
+surface numeric limit accepts 8 rejects 33: PASS
+camera picks vertical wall: PASS
+left mouse plants directly on vertical wall: PASS
+surface brush crosses trunk periodic seam: PASS
+atlas neighboring wall does not receive trunk brush: PASS
+camera picks visible trunk surface: PASS
+left mouse plants directly on trunk: PASS
+frame=1370 coverage=0.000045
+seam removal reaches actual GPU state: PASS
+frame=1500 coverage=0.997853
+auto recovery restores periodic trunk region: PASS
+surface obstacle stems obey cells and GPU ancestor connection: PASS
+single floor seed reaches upper wall and tree through physical portal: PASS
+frame=2650 coverage=0.000000
+sealed wall island stays unreachable: PASS
+upper_wall_nodes=177 upper_tree_nodes=50

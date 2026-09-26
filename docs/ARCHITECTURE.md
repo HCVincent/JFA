@@ -45,3 +45,15 @@ A stroke samples one FRandomStream seed; a bilinearly interpolated smooth hash a
 
 ## Surface extension — foundation
 JFASurface introduces explicit weighted graph adjacency independent of atlas layout, local position/normal/tangent frames, a rounded floor/wall and periodic tapered leaning trunk, and nearest ray/triangle picking. Surface.usf uses read/write-separated RDG relaxation, seeded through existing arrival initialization; coverage still uses the fixed-time GPU growth step. Surface graph costs are world-space chord lengths normalized by chart cell scale. CPU double-precision Dijkstra is test-only. This is the discrete surface graph distance, not exact continuous geodesic distance. Geometry/interaction integration is the next feature.
+
+## SurfaceGarden 运行集成（2026-09-26）
+
+AVineGarden.SurfaceGrowth 默认 false，原三图继续既有实现。新图使用 128×96 atlas；FSurfaceAtlas 同时提供支撑网格、最近射线命中与显式度量邻接。MyceliumRender 的 dirty 分支通过 AddSurfaceArrival 执行真实 GPU 加权松弛，覆盖量、恢复与祖先可见性继续复用既有 RDG 管线。
+
+IterationBound 的新重载先构造 BFS 可行路径森林，用最大可行代价减最早种子代价、除最小正边权，求最短路径边数的保守上界，并与 N−1 取小；CPU 不提供最终 arrival。默认三根 135 轮、单根绕障碍 225 轮，代替 12,287 轮。独立 double Dijkstra 只用于自动测试，误差合同不变。
+
+VineSurface.cpp 负责局部法线/切向的连续枝条、分枝与 PCG 叶片；引导路径只定义几何，显示仍受 GPU arrival、根系出生、父子祖先与清除状态限制。显式底部连接使单一地面根系可爬上树干；图集相邻不构成物理连接。每根最多 2,048 节点，状态纹理 8,192×8。
+
+SurfaceEditDistances 用表面邻接计算编辑距离与保持清除区的连通性。右键笔划沿图上的有效路径插值，树干周期接缝连续；左键仅释放点击连通空区，保留根系容量回收及 1–32 输入。它属于编辑权限，不代替 GPU 生长求解。
+
+新 Content/Surface 材质与 SurfaceGarden 地图隔离存储，原 Content 材质/地图不改。create_surface.py 可再生成并等待 PCG 后保存；check_surface.py 只重开检查，不能用再生成冒充持久化。

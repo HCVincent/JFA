@@ -1,15 +1,15 @@
 # MYCELIUM — A study in living light
 
-UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓和 UNDERSTORY 林下艺术场景三套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。当前地面阶段已验收，验证见 docs/evidence/capacity-validation.md；保留版本标签 understory-ground-v2（c1afca3）。
+UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓、UNDERSTORY 林下场景及 SYLVA / ASCENT 墙面树干场景四套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。当前地面阶段已验收，验证见 docs/evidence/capacity-validation.md；保留版本标签 understory-ground-v2（c1afca3）。
 
 ## 运行
 
-双击 run-understory.cmd 构建并打开新版林下场景（1920×1080，三组摄影机）；run-garden.cmd 会先构建再打开实体藤蔓；run-demo.cmd 打开原平面实验。编辑器默认打开 /Game/Maps/VineGarden，按 Play 开始。维护入口是 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
+双击 run-surface.cmd 构建并打开曲面场景（SurfaceGarden）；run-understory.cmd 构建并打开新版林下场景（1920×1080，三组摄影机）；run-garden.cmd 会先构建再打开实体藤蔓；run-demo.cmd 打开原平面实验。编辑器默认打开 /Game/Maps/VineGarden，按 Play 开始。维护入口是 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
 
     node scripts/ue.mjs build
     node scripts/ue.mjs launch -game -windowed -ResX=1600 -ResY=1000
 
-打开编辑器：node scripts/ue.mjs launch /Game/Maps/VineGarden，然后 Play。原实验保存在 /Game/Maps/Mycelium。三套地图均包含材质、相机和可运行对象。新版地图为 /Game/Maps/Understory；原版本标签 vine-garden-v1 指向 4c85743。
+打开编辑器：node scripts/ue.mjs launch /Game/Maps/VineGarden，然后 Play。原实验保存在 /Game/Maps/Mycelium。四套地图均包含材质、相机和可运行对象。新版地图为 /Game/Maps/Understory；原版本标签 vine-garden-v1 指向 4c85743。
 
 本机存在 VC++ runtime 版本预检错误；launch 使用 -unattended 避免阻塞启动对话框，真实 D3D12 仍执行。它没有升级或修复系统运行库，详情见 docs/ENVIRONMENT.md。
 
@@ -26,6 +26,7 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 - 清除针对模拟藤蔓和叶片；蕨类、蘑菇、苔藓等外围布景仍是静态美术资产。
 - 方向键：移动抑制代理；A 开关代理。
 - Space 暂停，R 重置当前实验。
+- SYLVA / ASCENT：C 切换全景 / 墙面近景 / 树干近景；可直接在墙面、树干和墙脚种植、清除。V 切换 128×96 / 96×64 曲面网格。
 - UNDERSTORY：C 切换全景 / 微距 / 俯视镜头，H 隐藏或恢复界面；3 自动切到障碍总览。
 - D：最终画面、种子 ID、欧氏距离、梯度、障碍/可达性、覆盖量、精确距离误差、中间轮次。
 - J：选择 JFA 中间轮次 0–8；V：192×128 / 96×64 状态网格切换并重置。
@@ -33,6 +34,9 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 
 ## 复现与验证
 
+    node scripts/ue.mjs surface-capture
+    node scripts/ue.mjs surface-input
+    node scripts/ue.mjs surface-reopen
     node scripts/ue.mjs cinema-capture
     node scripts/ue.mjs cinema-input
     node scripts/ue.mjs cinema-reopen
@@ -51,7 +55,7 @@ capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍�
 ## 文档
 
 - [效果优先开发路线](docs/DEVELOPMENT-ROADMAP.md)：规划整理、技术可行性、实施顺序与后续工具化。
-- [曲面阶段合同](docs/SURFACE-GROWTH.md)：feat-012 已完成，feat-013 进行中，feat-014 待验收；尚未交付曲面可交互美术样段。
+- [曲面阶段合同](docs/SURFACE-GROWTH.md)：曲面拓扑、交互、美术及验收范围。新场景图像见 [曲面视觉审查](docs/evidence/surface-visual-review.md)。
 
 - docs/PRODUCT.md：范围与行为合同。
 - docs/ALGORITHM-CONTRACT.md：oracle、tie、sentinel 与先验误差预算。
@@ -63,6 +67,6 @@ capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍�
 
 资产均从 A32 选择性复制，原版及新增资产来源与 SHA256 分别见 docs/evidence/art-assets-manifest.json、cinematic-assets-manifest.json。A32 和 UE 引擎保持只读。默认只做本地 Git 提交。
 
-实体场景范围：当前是固定透视镜头的地面藤蔓样景；PCG 负责叶片装配，连续主干由 C++ 生成。交织高度采用几何避让，并非完整植物物理模拟。障碍几何来自同一模拟网格；封闭区不会凭空生长。装饰性外围石头不属于模拟障碍。运行时根系上限为 1–32，状态纹理为 8192×8，每根最多 2048 个节点。增大上限会增加生成和绘制成本。
+实体场景范围：前三图保留地面版本；SurfaceGarden 增加参数化折转墙面与倾斜树干；PCG 负责叶片装配，连续主干由 C++ 生成。交织高度采用几何避让，并非完整植物物理模拟。障碍几何来自同一模拟网格；封闭区不会凭空生长。装饰性外围石头不属于模拟障碍。运行时根系上限为 1–32，状态纹理为 8192×8，每根最多 2048 个节点。增大上限会增加生成和绘制成本。
 
 UNDERSTORY 在独立材质和地图中增加扫描蕨类、苔藓、倒木、菌菇、双股交织主干、浅景深、Lumen 间接光及运行时虚拟阴影。离开该场景会恢复原阴影开关。摄影机表现仍是可交互实时渲染，不是离线路径追踪电影成片；外围生态布景与孢子属于装饰，GPU 状态只驱动活动藤蔓和叶片。详见 docs/CINEMATIC-DIRECTION.md。

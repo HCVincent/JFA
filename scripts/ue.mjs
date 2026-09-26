@@ -24,6 +24,40 @@ export async function ue(command, args=[]) {
   process.env.UE_SDKS_ROOT=sdkRoot;
  }
  if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE',args.includes('--serial')?'-MaxParallelActions=1':'-MaxParallelActions=4','-NoUBA',...(args.includes('--serial')?['-UBADisableWaitOnMem']:[])],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+
+ if(command==='surface-create'||command==='surface-reopen') {
+  const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,command==='surface-create'?'scripts/create_surface.py':'scripts/check_surface.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes(command==='surface-create'?'SURFACE_SAVED':'SURFACE_REOPEN_PASS')||/LogPython: Error|Failed to compile Material/.test(log))throw Error('Surface scene operation failed');
+  return result;
+ }
+ if(command==='surface-input') {
+  await fs.rm(path.join(root,'Saved/JFA/surface-input.txt'),{force:true});
+  const result=await runLogged(command,editor,[project,'/Game/Maps/SurfaceGarden','-game','-windowed','-ForceRes','-ResX=1920','-ResY=1080','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFASurfaceAudit']);
+  const log=await fs.readFile(result.logPath,'utf8');
+  if(!log.includes('MYCELIUM_SURFACE_COMPLETE PASS')||/Fatal error|Failed to compile Material|MYCELIUM_INPUT_ASSERT .*FAIL|LogPCG: Error/.test(log))throw Error('Surface input audit failed');
+  if(!log.includes('LogD3D12RHI'))throw Error('Surface input requires actual D3D12');
+  if(!await exists(path.join(root,'Saved/JFA/surface-input.txt')))throw Error('Missing surface input report');
+  return result;
+ }
+ if(command==='surface-capture') {
+  for(const scenario of (args.length?[Number(args[0])]:[1,2,3])) {
+   if(![1,2,3].includes(scenario))throw Error('Invalid surface scenario');
+   for(let i=0;i<3;i++)await fs.rm(path.join(root,'Saved/JFA/surface-scenario-'+scenario+'-'+i+'.png'),{force:true});
+   const result=await runLogged(command+'-'+scenario,editor,[project,'/Game/Maps/SurfaceGarden','-game','-windowed','-ForceRes','-ResX=1920','-ResY=1080','-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput','-JFACapture='+scenario,...(args[1]?['-JFACamera='+Number(args[1])]:[])]);
+   const log=await fs.readFile(result.logPath,'utf8');
+   if(!log.includes('MYCELIUM_CAPTURE_COMPLETE')||/Fatal error|Failed to compile Material|LogPCG: Error/.test(log))throw Error('Surface capture failed');
+   if(![...log.matchAll(/VINE_PCG_INSTANCES (\d+) expected=(\d+)/g)].some(m=>+m[1]>0&&m[1]===m[2]))throw Error('Surface PCG mismatch');
+   if(scenario===3&&!log.includes('VINE_PASSAGE PASS'))throw Error('Missing surface GPU passage');
+   for(let i=0;i<3;i++) {
+    const file=path.join(root,'Saved/JFA/surface-scenario-'+scenario+'-'+i+'.png');
+    if(!await exists(file))throw Error('Missing surface image');
+    if(args[1])await fs.copyFile(file,path.join(root,'Saved/JFA/surface-camera-'+args[1]+'-'+scenario+'-'+i+'.png'));
+   }
+   await fs.copyFile(path.join(root,'Saved/JFA/runtime-gpu.csv'),path.join(root,'Saved/JFA/surface-gpu-'+scenario+'.csv'));
+  }
+  return;
+ }
  if(command==='capacity-materials') {
   const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,'scripts/upgrade_plant_capacity.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);
   const log=await fs.readFile(result.logPath,'utf8');

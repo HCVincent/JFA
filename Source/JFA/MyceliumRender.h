@@ -1,5 +1,6 @@
 #pragma once
 #include "JFAGrowth.h"
+#include "JFASurface.h"
 #include "RHIResources.h"
 #include "RenderGraphResources.h"
 struct FMyceliumRenderState
@@ -21,6 +22,8 @@ struct FMyceliumFrame
     int32 Steps = 0, IterationBound = 0, Mode = 0, Round = 3;
     uint64 EndTick = 0;
     bool Dirty = false, PartialDirty = false, WriteTimings = false, PreserveCoverage = false;
+    TArray<JFA::FSurfaceLink> SurfaceLinks;
+    bool SurfaceMode=false;
     TArray<FVector4f> VineNodes;
     TArray<FVector4f> Recovery;
     bool RecoveryDirty = false;

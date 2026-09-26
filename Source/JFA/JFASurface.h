@@ -34,8 +34,11 @@ struct FSurfaceAtlas
     bool Raycast(FVector Origin,FVector Direction,FSurfaceHit& Hit) const;
     bool AddPortal(int32 A,int32 B);
     // Safe, seed-independent bound: every shortest path has at most N-1 edges.
+    int32 IterationBound(const TArray<uint32>& Obstacles,const TArray<FSeed>& Seeds,float SeedTickCost) const;
     int32 IterationBound() const { return FMath::Max(0,Frames.Num()-1); }
 };
+void BuildSurfaceScene(const FSurfaceAtlas& Atlas,int32 Scenario,TArray<FSeed>& Seeds,TArray<uint32>& Obstacles);
+TArray<float> SurfaceEditDistances(const FSurfaceAtlas& Atlas,int32 Start,const TArray<uint32>& Obstacles,float Limit=MAX_flt,const TArray<FVector4f>* Held=nullptr);
 FRDGBufferRef AddSurfaceArrival(FRDGBuilder& Graph,FIntPoint Size,FRDGBufferRef Obstacles,
     TConstArrayView<FSeed> Seeds,FRDGBufferRef Links,int32 Iterations,float SeedTickCost=0);
 FGrowthResult ReadbackSurfaceGrowth(const FSurfaceAtlas& Atlas,const TArray<uint32>& Obstacles,

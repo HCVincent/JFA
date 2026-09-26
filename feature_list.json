@@ -471,7 +471,7 @@
       "dependencies": [
         "feat-012"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/ue.mjs surface-input",
         "acceptance": [
@@ -485,7 +485,23 @@
         "visual",
         "test"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/surface-validation.md",
+          "summary": "26 surface input assertions and saved-map reopen; full preclose product checks include all original input/reopen regressions."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/surface-visual-review.md",
+          "summary": "Nine main frames, wall/trunk close-ups and five input frames inspected in actual D3D12."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/surface-tests.json",
+          "summary": "All nine real-RHI JFA Automation tests pass, including 128x96 surface GPU oracle."
+        }
+      ]
     },
     {
       "id": "feat-014",
@@ -494,7 +510,7 @@
       "dependencies": [
         "feat-013"
       ],
-      "status": "not-started",
+      "status": "in-progress",
       "verification": {
         "command": "node scripts/verify.mjs",
         "acceptance": [
@@ -516,7 +532,7 @@
     "updated": "2026-09-26",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
-    "activeFeature": "feat-013",
+    "activeFeature": "feat-014",
     "nextAcceptanceFeature": "feat-014",
     "nextPlannedDirection": "完成曲面阶段后，优先方向引导与受表面约束的 Space Colonization；后续是稳定标架、发育与图信号。",
     "priorityPolicy": "效果优先；主要效果成立后推进插件与通用支撑输入；素材授权文件整理或素材替换放在效果完成后的最低优先级收尾。",

@@ -13,11 +13,12 @@ try {
   await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs']);
   console.log('PASS harness: '+count+' features. This is NOT product acceptance.');
   if(!args.includes('--harness')) {
-   await ue('build'); await ue('test'); await ue('input-audit'); await ue('reopen'); await ue('art-input'); await ue('art-reopen'); await ue('cinema-input'); await ue('cinema-reopen'); await ue('recovery-input');
+   await ue('build'); await ue('test'); await ue('input-audit'); await ue('reopen'); await ue('art-input'); await ue('art-reopen'); await ue('cinema-input'); await ue('cinema-reopen'); await ue('recovery-input'); await ue('surface-input'); await ue('surface-reopen');
    const c=await readJson(path.join(root,'harness.config.json'));
    await validateAcceptance(await readJson(path.join(root,c.acceptance)));
    await validateAcceptance(await readJson(path.join(root,'docs/evidence/art-acceptance.json')));
    await validateAcceptance(await readJson(path.join(root,'docs/evidence/cinematic-acceptance.json')));
+   await validateAcceptance(await readJson(path.join(root,'docs/evidence/surface-acceptance.json')));
    const state=await readJson(path.join(root,'feature_list.json'));
    if(state.features.some(f=>f.id!=='feat-007'&&f.status!=='done')) throw Error('Product features remain incomplete');
    console.log('PASS full product verification');

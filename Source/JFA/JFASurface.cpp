@@ -1,4 +1,5 @@
 #include "JFASurface.h"
+#include <queue>
 #include "GlobalShader.h"
 #include "ShaderParameterStruct.h"
 #include "RenderGraphBuilder.h"
@@ -136,7 +137,7 @@ FGrowthResult ReadbackSurfaceGrowth(const FSurfaceAtlas& Atlas,const TArray<uint
         TRefCountPtr<FRDGPooledBuffer> Arr,Obs;Cmd.EndRenderQuery(Q0);
         {FRDGBuilder G(Cmd);auto O=CreateStructuredBuffer(G,TEXT("Surface.Obstacles"),Obstacles);
         auto L=CreateStructuredBuffer(G,TEXT("Surface.Links"),Atlas.Links);
-        auto A=AddSurfaceArrival(G,Atlas.Size,O,Seeds,L,Atlas.IterationBound(),SeedTickCost);
+        auto A=AddSurfaceArrival(G,Atlas.Size,O,Seeds,L,Atlas.IterationBound(Obstacles,Seeds,SeedTickCost),SeedTickCost);
         G.QueueBufferExtraction(A,&Arr);G.QueueBufferExtraction(O,&Obs);G.Execute();}
         Cmd.EndRenderQuery(Q1);
         {FRDGBuilder G(Cmd);auto A=G.RegisterExternalBuffer(Arr),O=G.RegisterExternalBuffer(Obs);
@@ -147,5 +148,71 @@ FGrowthResult ReadbackSurfaceGrowth(const FSurfaceAtlas& Atlas,const TArray<uint
         if(R.Ready){R.Arrival.SetNum(N);R.Coverage.SetNum(N);FMemory::Memcpy(R.Arrival.GetData(),RA.Lock(N*4),N*4);RA.Unlock();FMemory::Memcpy(R.Coverage.GetData(),RC.Lock(N*4),N*4);RC.Unlock();}
         uint64 A=0,B=0,C=0;if(RHIGetRenderQueryResult(Q0,A,true)&&RHIGetRenderQueryResult(Q1,B,true)&&RHIGetRenderQueryResult(Q2,C,true)){R.ArrivalGPUUs=B-A;R.UpdateGPUUs=C-B;}
     });FlushRenderingCommands();return R;
+}
+}
+
+namespace JFA
+{
+int32 FSurfaceAtlas::IterationBound(const TArray<uint32>& Obstacles,const TArray<FSeed>& Seeds,float SeedTickCost) const
+{
+    // A BFS forest supplies feasible paths, never the shortest-path solution.
+    // Any optimal path costs no more than a feasible one. Positive edge costs
+    // therefore bound its edge count by (max feasible cost - min seed cost)/min edge.
+    const int32 N=Frames.Num();
+    TArray<double> Cost;Cost.Init(-1,N);TArray<int32> Queue;
+    double MinBirth=DBL_MAX,MinEdge=DBL_MAX,MaxCost=0;
+    for(const FSeed& S:Seeds)
+    {
+        int32 I=S.Y*Size.X+S.X;if(!Cost.IsValidIndex(I)||Obstacles[I])continue;
+        double Birth=double(S.Pad)*SeedTickCost;MinBirth=FMath::Min(MinBirth,Birth);
+        if(Cost[I]<0){Cost[I]=Birth;Queue.Add(I);}else Cost[I]=FMath::Min(Cost[I],Birth);
+    }
+    for(int32 Head=0;Head<Queue.Num();++Head)
+    {
+        int32 I=Queue[Head];MaxCost=FMath::Max(MaxCost,Cost[I]);
+        for(int K=0;K<MaxLinks;++K)
+        {
+            const auto& L=Links[I*MaxLinks+K];if(L.Target<0||Obstacles[L.Target])continue;
+            MinEdge=FMath::Min(MinEdge,double(L.Cost));
+            if(Cost[L.Target]<0){Cost[L.Target]=Cost[I]+L.Cost;Queue.Add(L.Target);}
+        }
+    }
+    if(Queue.IsEmpty()||MinEdge==DBL_MAX)return 0;
+    return FMath::Min(N-1,FMath::CeilToInt((MaxCost-MinBirth)/MinEdge)+1);
+}
+void BuildSurfaceScene(const FSurfaceAtlas& A,int32 Scenario,TArray<FSeed>& Seeds,TArray<uint32>& O)
+{
+    const int W=A.Size.X/2,H=A.Size.Y;O.Init(0,A.Frames.Num());Seeds.Reset();
+    auto Seed=[&](int Chart,float U,float V){Seeds.Add({Chart*W+FMath::Clamp(int(U*W),0,W-1),FMath::Clamp(int(V*H),0,H-1),Seeds.Num(),0});};
+    if(Scenario==3)
+    {
+        Seed(0,.22f,.12f);
+        for(int Y=0;Y<H;++Y)for(int X=0;X<W;++X)
+        {
+            float U=(X+.5f)/W,V=(Y+.5f)/H;
+            bool Wall=V>.52&&V<.56&&U>.12&&U<.88&&!(U>.47&&U<.60);
+            bool Ring=U>.70&&U<.92&&V>.72&&V<.91&&!(U>.74&&U<.88&&V>.76&&V<.87);
+            O[Y*A.Size.X+X]=Wall||Ring;
+        }
+    }
+    else {Seed(0,.22f,.10f);Seed(0,.72f,.17f);Seed(1,.30f,.08f);}
+}
+TArray<float> SurfaceEditDistances(const FSurfaceAtlas& A,int32 Start,const TArray<uint32>& O,float Limit,const TArray<FVector4f>* Held)
+{
+    TArray<float> D;D.Init(MAX_flt,A.Frames.Num());
+    if(!D.IsValidIndex(Start)||O[Start])return D;
+    using Item=std::pair<float,int32>;
+    std::priority_queue<Item,std::vector<Item>,std::greater<Item>> Open;D[Start]=0;Open.emplace(0,Start);
+    while(!Open.empty())
+    {
+        auto [Cost,I]=Open.top();Open.pop();if(Cost>D[I]||Cost>Limit)continue;
+        for(int K=0;K<A.MaxLinks;++K)
+        {
+            auto L=A.Links[I*A.MaxLinks+K];if(L.Target<0||O[L.Target]||(Held&&(*Held)[L.Target].X<=0))continue;
+            float Next=Cost+L.Cost;
+            if(Next<=Limit&&Next<D[L.Target]){D[L.Target]=Next;Open.emplace(Next,L.Target);}
+        }
+    }
+    return D; // Editing permissions only; GPU still computes authoritative growth arrival.
 }
 }
