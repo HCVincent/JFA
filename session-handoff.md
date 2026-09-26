@@ -1,13 +1,25 @@
-# SurfaceGarden — implementation complete, final acceptance closing
+# SurfaceGarden — completed and verified
 
-2026-09-26; branch codex/surface-growth. feat-000..013 done, feat-014 alone in-progress. Product fingerprint 3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946.
+2026-09-26. Branch codex/surface-growth. feat-000..014 DONE; no active feature. Surface implementation commit 89b945d; final documentation/verification checkpoint follows it and is tagged surface-garden-v1. No push.
 
-New map /Game/Maps/SurfaceGarden (SYLVA / ASCENT), run-surface.cmd builds and opens it; C overview/wall/tree, B recovery mode, LMB plant/RMB clear, LIMIT 1–32. Original three maps and ground tags preserved. Code in VineSurface.cpp, JFASurface, MyceliumDemo/Render; new Surface material assets.
+## Open the result
 
-All product checks already executed: build, 9 actual D3D12 tests, 144 input assertions across full gate, 4 saved-map reopens; nine surface main frames plus wall/tree closeups; 27 old-scene captures. 18 old planar/garden PNGs byte-identical, Understory current images reviewed. Current 4 manifests created from actual captures. surface-preclose-verification.json records exit 1 at ONLY final feature-state check (013/014 still open then), not a product failure or full PASS.
+Double-click run-surface.cmd, or open /Game/Maps/SurfaceGarden and Play. SYLVA / ASCENT has an overview, wall close-up and trunk close-up (C); LMB plants directly on floor/wall/trunk; RMB clears; B toggles automatic organic recovery / keep-cleared; LIMIT accepts 1–32; clearing a root releases capacity for repeated planting. 1/2/3 select growth, removal/recovery and obstacle studies. H hides HUD, Space pauses, R resets.
 
-Next: commit feat-013 checkpoint with feat-014 in-progress; add complete required evidence for 014, close status and rerun node scripts/verify.mjs without lowering checks. Record final full result, update state/docs to complete, commit final checkpoint and verify clean status. Goal remains active until finished. Current task processes have ended; check any later run result/PID before rerunning.
+Original Mycelium, VineGarden and Understory maps/materials are preserved; tags understory-ground-v2 (c1afca3), understory-v1 (cb3a14e), vine-garden-v1 (4c85743) remain. New map and Surface materials are isolated. No new external asset download was needed.
 
-Use bundled Node via node_repl. Long task runner .harness/run-task.cjs redirects logs to file, avoids inactive REPL pipe stalls. Current preclose result .harness/surface-full-preclose.result.json. Main camera files preserved in Saved/JFA/final-surface-main; surface-capture 1 1 or 1 2 overwrites temporary main scene1 output, use docs/evidence archived main images.
+## Authoritative validation
 
-Read surface-validation.md, surface-visual-review.md, surface-performance.md and surface-run-index.json for evidence and exact run paths. Future direction field / surface-constrained Space Colonization remains roadmap backlog after this bounded stage; no extra feature silently marked complete.
+Product fingerprint 3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946. Final node scripts/verify.mjs exit 0 at 2026-09-26T12:57:24Z: nine real D3D12 Automation tests, 144 input assertions, four map reopens, four current-fingerprint acceptance manifests. See docs/evidence/surface-full-verification.json, surface-final-tests.json and surface-final-*.txt. Full source/test/evidence scope reviewed in surface-completion-audit.json.
+
+Nine main surface frames, wall/trunk close-ups and five input frames inspected. Original planar/garden 18 images byte-identical; Understory nine regenerated and reviewed. GPU graph 128×96 max error 0.000220478 vs independent double Dijkstra (budget 0.002). Measured overview whole-frame GPU median 11.905 ms/p95 13.350 on RTX4060Ti; raw CSV and limitations in surface-performance.md. No arbitrary scanned-mesh or native-resolution performance claim.
+
+Final task .harness/surface-full-release.result.json confirms completion. No task-launched UE editor remains after verification; processes named in older logs are historical. Earlier preclose exit 1 was final state check only; another final attempt was interrupted before completion (surface-final-interruption.json), neither counted as full success.
+
+## Maintenance / next scope
+
+Run startup workflow before new code. Do not recreate saved SurfaceGarden merely to reopen it; surface-reopen validates saved geometry and PCG without regeneration. surface-create is an explicit scene generation operation. Camera capture 1 1 / 1 2 overwrites Saved main scenario1 outputs; archived main images under docs/evidence are authoritative.
+
+Next effects-first roadmap direction: direction fields and surface-constrained Space Colonization; register a bounded feature when starting, WIP=1. Main effect improvements precede plugin migration; asset paperwork/replacement remains lowest-priority post-effects follow-up. Current task stops at the completed surface stage.
+
+Environment note: bundled Node can run UE tasks through .harness/run-task.cjs with direct-file output to avoid inactive REPL pipe stalls. Use detached runner for persistence across tool-session reset. Never restart on a mere polling timeout; confirm terminal result or process absence first.

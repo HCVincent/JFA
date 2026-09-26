@@ -263,8 +263,8 @@
         },
         {
           "kind": "runtime",
-          "path": "docs/evidence/capacity-full-verification.json",
-          "summary": "Current full gate passes seven real-RHI tests, 118 integrated input assertions, three reopens and three current-fingerprint acceptance manifests."
+          "path": "docs/evidence/surface-full-verification.json",
+          "summary": "Final full gate exit 0: nine real-D3D12 Automation tests, 144 integrated input assertions, four saved-map reopens and four current-fingerprint acceptance manifests."
         }
       ]
     },
@@ -510,7 +510,7 @@
       "dependencies": [
         "feat-013"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/verify.mjs",
         "acceptance": [
@@ -525,15 +525,36 @@
         "performance",
         "test"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/surface-full-verification.json",
+          "summary": "Final full gate exit 0: nine real-D3D12 Automation tests, 144 integrated input assertions, four saved-map reopens and four current-fingerprint acceptance manifests."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/surface-visual-review.md",
+          "summary": "Surface growth, retreat/recovery, obstacle studies plus wall and trunk close-ups reviewed; original scene regressions preserved."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/surface-performance.md",
+          "summary": "Measured whole-frame GPU, core RDG and CPU assembly costs with raw CSV; scale and resolution limits recorded."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/surface-final-tests.json",
+          "summary": "Nine real-D3D12 Automation tests pass, including independent 128x96 curved graph oracle."
+        }
+      ]
     }
   ],
   "planning": {
     "updated": "2026-09-26",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
-    "activeFeature": "feat-014",
-    "nextAcceptanceFeature": "feat-014",
+    "activeFeature": null,
+    "nextAcceptanceFeature": null,
     "nextPlannedDirection": "完成曲面阶段后，优先方向引导与受表面约束的 Space Colonization；后续是稳定标架、发育与图信号。",
     "priorityPolicy": "效果优先；主要效果成立后推进插件与通用支撑输入；素材授权文件整理或素材替换放在效果完成后的最低优先级收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。"

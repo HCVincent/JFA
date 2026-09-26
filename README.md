@@ -1,6 +1,6 @@
 # MYCELIUM — A study in living light
 
-UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓、UNDERSTORY 林下场景及 SYLVA / ASCENT 墙面树干场景四套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。当前地面阶段已验收，验证见 docs/evidence/capacity-validation.md；保留版本标签 understory-ground-v2（c1afca3）。
+UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓、UNDERSTORY 林下场景及 SYLVA / ASCENT 墙面树干场景四套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。曲面阶段结果见 [实机画面](docs/evidence/surface-visual-review.md) 和 [运行验证](docs/evidence/surface-validation.md)。地面阶段保留标签 understory-ground-v2（c1afca3）。
 
 ## 运行
 
@@ -29,7 +29,7 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 - SYLVA / ASCENT：C 切换全景 / 墙面近景 / 树干近景；可直接在墙面、树干和墙脚种植、清除。V 切换 128×96 / 96×64 曲面网格。
 - UNDERSTORY：C 切换全景 / 微距 / 俯视镜头，H 隐藏或恢复界面；3 自动切到障碍总览。
 - D：最终画面、种子 ID、欧氏距离、梯度、障碍/可达性、覆盖量、精确距离误差、中间轮次。
-- J：选择 JFA 中间轮次 0–8；V：192×128 / 96×64 状态网格切换并重置。
+- J：选择 JFA 中间轮次 0–8；V：原三图 192×128 / 96×64，曲面图 128×96 / 96×64 状态网格切换并重置。
 - F9：保存当前画面至 Saved/JFA。时间、种子数与视图显示在 HUD。
 
 ## 复现与验证

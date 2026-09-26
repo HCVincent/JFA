@@ -26,7 +26,7 @@ CPU 的 BFS 森林只求可行路径成本上界，减少安全松弛轮数，�
 
 ## 当前集成进度
 
-原三图捕获已完成；平面与 VineGarden 18 张图逐字节一致，Understory 九张新图审看通过。完整预关闭 gate 的所有 build/test/input/reopen 与四份当前指纹 manifests 检查均通过；共 144 条集成交互断言、九项自动测试、四图重开。仅最后 feature-state 检查因 feat-013/014 尚未关闭而退出 1；原始记录 surface-preclose-verification.json。阶段关闭后的最终完整执行记录另见 surface-full-verification.json，未用该退出 1 冒充全流程成功。
+原三图捕获已完成；平面与 VineGarden 18 张图逐字节一致，Understory 九张新图审看通过。完整预关闭 gate 的所有 build/test/input/reopen 与四份当前指纹 manifests 检查均通过；共 144 条集成交互断言、九项自动测试、四图重开。仅最后 feature-state 检查因 feat-013/014 尚未关闭而退出 1；原始记录 surface-preclose-verification.json。阶段关闭后的最终完整执行 **退出 0 / PASS full product verification**，2026-09-26T12:57:24Z 完成。证据 surface-full-verification.json：九项真实 D3D12 测试、144 条集成交互断言、四图重开、四份当前指纹 manifests 全通过。surface-final-tests.json 和 surface-final-*-input.txt / surface-final-input-audit.txt 保存本轮报告与关键断言。未用预关闭退出 1 冒充成功；中途被环境中断的一次运行亦单列 surface-final-interruption.json。
 
 ## 支持边界
 

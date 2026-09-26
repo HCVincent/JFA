@@ -1,0 +1,64 @@
+{
+  "objective": "feat-013/014 interactive cinematic wall and trunk stage",
+  "sourceFingerprint": "3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946",
+  "reviewedAt": "2026-09-26T13:17:03.664Z",
+  "requirements": [
+    {
+      "requirement": "Preserve ground versions and original scenes",
+      "evidence": [
+        "git diff understory-ground-v2 HEAD -- Content/Maps/Mycelium.umap Content/Maps/VineGarden.umap Content/Maps/Understory.umap Content/Cinematic Content/Materials: empty",
+        "docs/evidence/surface-regression-images.json"
+      ],
+      "result": "verified; 18 planar/garden captures byte-identical, nine Understory captures separately inspected"
+    },
+    {
+      "requirement": "Independent saved artwork with attached stems/leaves and wall/trunk cameras",
+      "evidence": [
+        "Content/Maps/SurfaceGarden.umap",
+        "Content/Surface/M_Rainstone.uasset",
+        "Content/Surface/M_AncientBark.uasset",
+        "docs/evidence/surface-reopen.log",
+        "docs/evidence/surface-visual-review.md"
+      ],
+      "result": "verified; saved PCG 1745 instances, three cameras, real growth/retreat/obstacle images and wall/trunk closeups"
+    },
+    {
+      "requirement": "Surface pick/plant, hold-cleared, automatic recovery, cap reuse and runtime limit",
+      "evidence": [
+        "Source/JFA/MyceliumDemo.cpp:AuditSurfaceFrame",
+        "docs/evidence/surface-input.txt"
+      ],
+      "result": "verified; 26 assertions, exact wall and trunk picks and direct planting, two cap reclamation cycles, GPU seam removal/recovery"
+    },
+    {
+      "requirement": "Continuous wall root and periodic trunk, no atlas leakage, actual GPU connectivity and obstacle protection",
+      "evidence": [
+        "Source/JFA/Tests/JFASurfaceTests.cpp",
+        "docs/evidence/surface-tests.json",
+        "docs/evidence/surface-gpu-validation.csv",
+        "docs/evidence/surface-input.txt"
+      ],
+      "result": "verified; independent double Dijkstra with original 0.002 budget, runtime max error 0.000220478, ancestor and sealed-island assertions, visual attachment review"
+    },
+    {
+      "requirement": "Document real performance and supported-surface scope",
+      "evidence": [
+        "docs/evidence/surface-performance.md",
+        "docs/evidence/surface-performance.json",
+        "docs/SURFACE-GROWTH.md",
+        "docs/ARCHITECTURE.md"
+      ],
+      "result": "verified; whole-frame RHI timings, RDG timings, assembly measurements and raw CSV; no claim of arbitrary scanned-mesh support or native internal resolution"
+    },
+    {
+      "requirement": "Current full integrated gate and clean restartable Git checkpoint",
+      "evidence": [
+        "docs/evidence/surface-full-verification.json",
+        "docs/evidence/surface-final-tests.json",
+        "implementation checkpoint 89b945d: git status --short empty before documentation closeout",
+        "surface-garden-v1: final documentation checkpoint; post-commit git status checked by delivery workflow"
+      ],
+      "result": "full integrated gate verified exit 0 with 9 Automation tests, 144 input assertions, 4 reopens and 4 current manifests; product checkpoint clean and preserved; final documentation commit does not change product fingerprint"
+    }
+  ]
+}

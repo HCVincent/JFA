@@ -27,3 +27,5 @@
 ![墙面近景](surface-camera-1-1-2.png)
 
 ![树干近景](surface-camera-2-1-2.png)
+
+另已逐张审看五张 surface-input-{before,removed,held,replanted,passage}.png：根数 3→2→3 的 HUD 与空区保持、重新局部生长对应；单根通过图中封闭区域保持空白。图像与 surface-input.txt 的实际 GPU 数值互相补充。

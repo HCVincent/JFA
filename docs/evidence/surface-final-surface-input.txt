@@ -1,0 +1,40 @@
+[2026.09.26-12.56.26:127][  0]LogTemp: Display: VINE_PCG_INSTANCES 1745 expected=0
+[2026.09.26-12.56.26:160][  0]LogTemp: Display: SURFACE_BUILD nodes=3903 leaves=1745 triangles=92184 cpu_ms=16.280
+[2026.09.26-12.56.26:586][  1]LogTemp: Display: VINE_PCG_INSTANCES 1745 expected=1745
+[2026.09.26-12.56.26:713][ 10]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface mode has matching atlas PASS
+[2026.09.26-12.56.26:713][ 10]LogTemp: Display: MYCELIUM_INPUT_ASSERT camera picks exact floor root on supporting geometry PASS
+[2026.09.26-12.56.26:787][ 16]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface planting respects runtime cap PASS
+[2026.09.26-12.56.36:360][720]LogTemp: Display: MYCELIUM_INPUT_ASSERT real GPU surface root mature PASS
+[2026.09.26-12.56.36:361][720]LogTemp: Display: MYCELIUM_INPUT_ASSERT growth reaches vertical wall from floor PASS
+[2026.09.26-12.56.36:361][720]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface PCG matches intended instances PASS
+[2026.09.26-12.56.40:224][950]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface keep-cleared survives mouse release PASS
+[2026.09.26-12.56.40:224][950]LogTemp: Display: MYCELIUM_INPUT_ASSERT clearing surface root releases capacity PASS
+[2026.09.26-12.56.40:224][950]LogTemp: Display: MYCELIUM_INPUT_ASSERT independent wall remains mature PASS
+[2026.09.26-12.56.40:445][951]LogTemp: Display: SURFACE_BUILD nodes=3587 leaves=1596 triangles=84648 cpu_ms=7.406
+[2026.09.26-12.56.40:456][952]LogTemp: Display: VINE_PCG_INSTANCES 1596 expected=1596
+[2026.09.26-12.56.40:491][956]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface replant recycles slot at cap PASS
+[2026.09.26-12.56.40:528][956]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface replant starts locally instead of restoring instantly PASS
+[2026.09.26-12.56.42:740][120]LogTemp: Display: MYCELIUM_INPUT_ASSERT replanted root matures on GPU PASS
+[2026.09.26-12.56.44:548][240]LogTemp: Display: MYCELIUM_INPUT_ASSERT second removal reclaims capacity again PASS
+[2026.09.26-12.56.44:573][241]LogTemp: Display: SURFACE_BUILD nodes=3630 leaves=1615 triangles=85680 cpu_ms=10.122
+[2026.09.26-12.56.44:576][241]LogTemp: Display: VINE_PCG_INSTANCES 1615 expected=1615
+[2026.09.26-12.56.44:819][260]LogTemp: Display: MYCELIUM_INPUT_ASSERT second plant at cap succeeds without reset PASS
+[2026.09.26-12.56.44:820][260]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface numeric limit accepts 8 rejects 33 PASS
+[2026.09.26-12.56.44:820][260]LogTemp: Display: MYCELIUM_INPUT_ASSERT camera picks vertical wall PASS
+[2026.09.26-12.56.44:845][261]LogTemp: Display: SURFACE_BUILD nodes=4812 leaves=2142 triangles=113568 cpu_ms=11.895
+[2026.09.26-12.56.44:849][261]LogTemp: Display: VINE_PCG_INSTANCES 2142 expected=2142
+[2026.09.26-12.56.44:962][270]LogTemp: Display: MYCELIUM_INPUT_ASSERT left mouse plants directly on vertical wall PASS
+[2026.09.26-12.56.44:962][270]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface brush crosses trunk periodic seam PASS
+[2026.09.26-12.56.44:963][270]LogTemp: Display: MYCELIUM_INPUT_ASSERT atlas neighboring wall does not receive trunk brush PASS
+[2026.09.26-12.56.45:098][280]LogTemp: Display: MYCELIUM_INPUT_ASSERT camera picks visible trunk surface PASS
+[2026.09.26-12.56.45:127][281]LogTemp: Display: SURFACE_BUILD nodes=6043 leaves=2690 triangles=142632 cpu_ms=15.048
+[2026.09.26-12.56.45:139][282]LogTemp: Display: VINE_PCG_INSTANCES 2690 expected=2690
+[2026.09.26-12.56.45:245][290]LogTemp: Display: MYCELIUM_INPUT_ASSERT left mouse plants directly on trunk PASS
+[2026.09.26-12.56.46:381][370]LogTemp: Display: MYCELIUM_INPUT_ASSERT seam removal reaches actual GPU state PASS
+[2026.09.26-12.56.48:225][500]LogTemp: Display: MYCELIUM_INPUT_ASSERT auto recovery restores periodic trunk region PASS
+[2026.09.26-12.56.48:232][500]LogTemp: Display: SURFACE_BUILD nodes=1504 leaves=678 triangles=35568 cpu_ms=3.209
+[2026.09.26-12.56.48:238][501]LogTemp: Display: VINE_PCG_INSTANCES 678 expected=678
+[2026.09.26-12.57.02:971][650]LogTemp: Display: MYCELIUM_INPUT_ASSERT surface obstacle stems obey cells and GPU ancestor connection PASS
+[2026.09.26-12.57.02:972][650]LogTemp: Display: MYCELIUM_INPUT_ASSERT single floor seed reaches upper wall and tree through physical portal PASS
+[2026.09.26-12.57.02:972][650]LogTemp: Display: MYCELIUM_INPUT_ASSERT sealed wall island stays unreachable PASS
+[2026.09.26-12.57.03:400][670]LogTemp: Display: MYCELIUM_SURFACE_COMPLETE PASS

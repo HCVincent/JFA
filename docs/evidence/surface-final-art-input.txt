@@ -1,0 +1,35 @@
+[2026.09.26-12.54.05:858][  0]LogTemp: Display: VINE_PCG_INSTANCES 631 expected=0
+[2026.09.26-12.54.06:239][  1]LogTemp: Display: VINE_PCG_INSTANCES 631 expected=631
+[2026.09.26-12.54.06:297][ 10]LogTemp: Display: MYCELIUM_INPUT_ASSERT screen/world/cell roundtrip PASS
+[2026.09.26-12.54.06:414][ 32]LogTemp: Display: VINE_PCG_INSTANCES 853 expected=853
+[2026.09.26-12.54.06:428][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT left button plants in live actor PASS
+[2026.09.26-12.54.06:429][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT sowing preserves existing branch topology PASS
+[2026.09.26-12.54.06:429][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT new seed keeps simulation time and records birth PASS
+[2026.09.26-12.54.06:472][ 46]LogTemp: Display: MYCELIUM_INPUT_ASSERT outside click rejected without wrapping PASS
+[2026.09.26-12.54.07:519][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT live GPU grown coverage PASS
+[2026.09.26-12.54.07:521][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state actual GPU texture readback PASS
+[2026.09.26-12.54.07:521][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state finite bounded PASS
+[2026.09.26-12.54.07:521][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT visible vine ancestry remains connected PASS
+[2026.09.26-12.54.07:521][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT PCG spawned exact leaf instance count PASS
+[2026.09.26-12.54.07:521][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant attachment grown or recovered PASS
+[2026.09.26-12.54.08:137][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT held right button retreats live GPU state PASS
+[2026.09.26-12.54.08:138][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state actual GPU texture readback PASS
+[2026.09.26-12.54.08:138][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state finite bounded PASS
+[2026.09.26-12.54.08:138][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT visible vine ancestry remains connected PASS
+[2026.09.26-12.54.08:138][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT PCG spawned exact leaf instance count PASS
+[2026.09.26-12.54.08:138][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant attachment retreats PASS
+[2026.09.26-12.54.08:793][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT released right button recovers live GPU state PASS
+[2026.09.26-12.54.08:794][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state actual GPU texture readback PASS
+[2026.09.26-12.54.08:794][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state finite bounded PASS
+[2026.09.26-12.54.08:794][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT visible vine ancestry remains connected PASS
+[2026.09.26-12.54.08:794][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT PCG spawned exact leaf instance count PASS
+[2026.09.26-12.54.08:794][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant attachment grown or recovered PASS
+[2026.09.26-12.54.08:971][655]LogTemp: Display: MYCELIUM_INPUT_ASSERT pause preserves simulation tick PASS
+[2026.09.26-12.54.09:056][672]LogTemp: Display: VINE_PCG_INSTANCES 631 expected=631
+[2026.09.26-12.54.09:069][676]LogTemp: Display: MYCELIUM_INPUT_ASSERT reset restores preset and time PASS
+[2026.09.26-12.54.09:151][696]LogTemp: Display: MYCELIUM_INPUT_ASSERT debug view input PASS
+[2026.09.26-12.54.09:185][702]LogTemp: Display: VINE_PCG_INSTANCES 612 expected=612
+[2026.09.26-12.54.09:198][706]LogTemp: Display: MYCELIUM_INPUT_ASSERT live resize reconstructs resources PASS
+[2026.09.26-12.54.09:233][712]LogTemp: Display: VINE_PCG_INSTANCES 631 expected=631
+[2026.09.26-12.54.09:261][720]LogTemp: Display: MYCELIUM_INPUT_ASSERT resize restored PASS
+[2026.09.26-12.54.09:262][720]LogTemp: Display: MYCELIUM_INPUT_COMPLETE PASS

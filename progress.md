@@ -40,3 +40,9 @@ Implemented independent SYLVA / ASCENT SurfaceGarden: actual floor/wall/trunk su
 Main nine frames, two close-ups and five input frames reviewed. Original planar and garden 18 frames byte-identical; Understory nine regenerated and inspected. Whole-frame surface overview median 11.905 ms, p95 13.350 on RTX4060Ti; report separates core GPU and CPU rebuild costs. Original maps/materials unchanged.
 
 Full preclose verification actually executed all product/evidence checks, 144 input assertions, four reopens, nine tests. It exits 1 only at final feature-status check because feat-013/014 were open. Record surface-preclose-verification.json retains that failure honestly. feat-013 now done; feat-014 alone active for final state/gate/clean Git checkpoint. No push.
+
+## 2026-09-26 — surface stage delivered
+
+feat-013 implementation committed at 89b945d. Final release verification completed 2026-09-26T12:57:24Z, exit 0 / PASS full product verification: nine real-D3D12 tests, 144 integrated input assertions, four saved-map reopens and all four current-fingerprint manifests. Evidence surface-full-verification.json and surface-final-tests.json; previous incomplete status check and one interrupted run remain separately recorded. No threshold or test removed.
+
+feat-000..014 done; activeFeature and nextAcceptanceFeature null. Product fingerprint 3c2f69eb79af274bcff8c97e12549628feb5c4e518fcfe5d95b1edb7079a2946. Original ground maps/materials unchanged relative to understory-ground-v2, old tags preserved. Final docs-only checkpoint records completion audit and usage; no automatic push. SurfaceGarden default full-frame GPU median 11.905 ms (p95 13.350), graph ~0.241 ms; exact scope in surface-performance.md. Next roadmap direction remains surface-constrained direction fields / Space Colonization, not silently implemented or claimed complete.

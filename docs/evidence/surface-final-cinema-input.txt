@@ -1,0 +1,40 @@
+[2026.09.26-12.54.33:697][  0]LogTemp: Display: VINE_PCG_INSTANCES 1207 expected=0
+[2026.09.26-12.54.34:161][  1]LogTemp: Display: VINE_PCG_INSTANCES 1207 expected=1207
+[2026.09.26-12.54.34:324][ 10]LogTemp: Display: MYCELIUM_INPUT_ASSERT screen/world/cell roundtrip PASS
+[2026.09.26-12.54.34:700][ 32]LogTemp: Display: VINE_PCG_INSTANCES 1644 expected=1644
+[2026.09.26-12.54.34:747][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT left button plants in live actor PASS
+[2026.09.26-12.54.34:747][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT sowing preserves existing branch topology PASS
+[2026.09.26-12.54.34:747][ 36]LogTemp: Display: MYCELIUM_INPUT_ASSERT new seed keeps simulation time and records birth PASS
+[2026.09.26-12.54.34:904][ 46]LogTemp: Display: MYCELIUM_INPUT_ASSERT outside click rejected without wrapping PASS
+[2026.09.26-12.54.39:429][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT live GPU grown coverage PASS
+[2026.09.26-12.54.39:430][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state actual GPU texture readback PASS
+[2026.09.26-12.54.39:430][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state finite bounded PASS
+[2026.09.26-12.54.39:430][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT visible vine ancestry remains connected PASS
+[2026.09.26-12.54.39:430][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT PCG spawned exact leaf instance count PASS
+[2026.09.26-12.54.39:430][300]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant attachment grown or recovered PASS
+[2026.09.26-12.54.42:095][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT held right button retreats live GPU state PASS
+[2026.09.26-12.54.42:097][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state actual GPU texture readback PASS
+[2026.09.26-12.54.42:097][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state finite bounded PASS
+[2026.09.26-12.54.42:097][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT visible vine ancestry remains connected PASS
+[2026.09.26-12.54.42:097][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT PCG spawned exact leaf instance count PASS
+[2026.09.26-12.54.42:097][450]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant attachment retreats PASS
+[2026.09.26-12.54.45:046][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT released right button recovers live GPU state PASS
+[2026.09.26-12.54.45:047][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state actual GPU texture readback PASS
+[2026.09.26-12.54.45:048][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant state finite bounded PASS
+[2026.09.26-12.54.45:048][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT visible vine ancestry remains connected PASS
+[2026.09.26-12.54.45:048][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT PCG spawned exact leaf instance count PASS
+[2026.09.26-12.54.45:048][610]LogTemp: Display: MYCELIUM_INPUT_ASSERT plant attachment grown or recovered PASS
+[2026.09.26-12.54.45:849][655]LogTemp: Display: MYCELIUM_INPUT_ASSERT pause preserves simulation tick PASS
+[2026.09.26-12.54.46:186][672]LogTemp: Display: VINE_PCG_INSTANCES 1207 expected=1207
+[2026.09.26-12.54.46:249][676]LogTemp: Display: MYCELIUM_INPUT_ASSERT reset restores preset and time PASS
+[2026.09.26-12.54.46:557][696]LogTemp: Display: MYCELIUM_INPUT_ASSERT debug view input PASS
+[2026.09.26-12.54.46:645][702]LogTemp: Display: VINE_PCG_INSTANCES 1171 expected=1171
+[2026.09.26-12.54.46:675][706]LogTemp: Display: MYCELIUM_INPUT_ASSERT live resize reconstructs resources PASS
+[2026.09.26-12.54.46:759][712]LogTemp: Display: VINE_PCG_INSTANCES 1207 expected=1207
+[2026.09.26-12.54.46:835][720]LogTemp: Display: MYCELIUM_INPUT_ASSERT resize restored PASS
+[2026.09.26-12.54.47:822][795]LogTemp: Display: MYCELIUM_INPUT_ASSERT cinematic camera transition reaches tagged lens PASS
+[2026.09.26-12.54.48:904][875]LogTemp: Display: MYCELIUM_INPUT_ASSERT cinematic camera transition reaches tagged lens PASS
+[2026.09.26-12.54.49:820][955]LogTemp: Display: MYCELIUM_INPUT_ASSERT cinematic camera transition reaches tagged lens PASS
+[2026.09.26-12.54.49:951][965]LogTemp: Display: MYCELIUM_INPUT_ASSERT cinematic HUD hides for clean viewing PASS
+[2026.09.26-12.54.50:074][976]LogTemp: Display: MYCELIUM_INPUT_ASSERT cinematic HUD returns PASS
+[2026.09.26-12.54.50:120][980]LogTemp: Display: MYCELIUM_INPUT_COMPLETE PASS
