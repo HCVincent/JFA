@@ -1,11 +1,11 @@
-#include "Misc/Paths.h"
 #include "Modules/ModuleManager.h"
-#include "ShaderCore.h"
-class FJFAModule : public FDefaultGameModuleImpl
-{
-    virtual void StartupModule() override
-    {
-        AddShaderSourceDirectoryMapping(TEXT("/JFA"), FPaths::Combine(FPaths::ProjectDir(), TEXT("Shaders")));
-    }
+#include "Engine/World.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "LivingVinesAudit.h"
+class FJFAModule : public FDefaultGameModuleImpl {
+ FDelegateHandle Handle;
+ void StartupModule() override {Handle=FWorldDelegates::OnPostWorldInitialization.AddLambda([](UWorld* World,const UWorld::InitializationValues){if(World->IsGameWorld()&&FParse::Param(FCommandLine::Get(),TEXT("LivingVinesAudit")))World->OnWorldBeginPlay.AddLambda([World](){World->SpawnActor<ALivingVinesAudit>();});});}
+ void ShutdownModule() override {FWorldDelegates::OnPostWorldInitialization.Remove(Handle);}
 };
-IMPLEMENT_PRIMARY_GAME_MODULE(FJFAModule, JFA, "JFA");
+IMPLEMENT_PRIMARY_GAME_MODULE(FJFAModule,JFA,"JFA");

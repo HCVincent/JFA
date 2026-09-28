@@ -74,7 +74,7 @@ def spawn(cls,pos,rot=(0,0,0),label=''):
 field=spawn(unreal.load_class(None,'/Script/JFA.MyceliumDemo'),(0,0,0),label='Garden / GPU simulation')
 field.set_editor_property('surface_material',unreal.load_asset('/Game/Materials/M_Mycelium'))
 field.get_editor_property('surface').set_visibility(False)
-garden=spawn(unreal.load_class(None,'/Script/JFA.VineGarden'),(0,0,0),label='Garden / Continuous vines + PCG leaves')
+garden=spawn(unreal.load_class(None,'/Script/LivingVinesRuntime.VineGarden'),(0,0,0),label='Garden / Continuous vines + PCG leaves')
 garden.set_editor_property('stem_material',stem);garden.set_editor_property('leaf_material',leaf)
 garden.set_editor_property('leaf_mesh',unreal.load_asset('/Game/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf01'))
 garden.set_editor_property('leaf_mesh_b',unreal.load_asset('/Game/Environments/SceneRP/04Environment/PostSovietWorld/Meshes/SM_VineLeaf02'))

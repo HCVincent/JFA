@@ -33,3 +33,9 @@ UE 5.8 always uses the UBA executor; -NoUBA only disables detouring. Source insp
 Runtime findings: RTX 4060 Ti, 16107 MB dedicated VRAM, driver 591.74. Default Zen loopback service was unreachable; scripts use InstalledNoZenLocalFallback DDC graph. UE reports installed VC redistributable 14.44.35211.0 below required 14.50.35719.0. Bundled installer attempts (quiet, no restart, including explicit local TEMP) returned 0x80070003 before creating a log. This is unresolved. Python saved the baseline map successfully, but commandlet exit was 1 because the preflight redist error is counted. Do not describe that commandlet run as passed.
 
 Final launch behavior: scripts/ue.mjs launch uses -unattended to avoid the unresolved prerequisite dialog, and windowsHide:false so the intended interactive window is visible. Background tests/captures remain hidden. Normal Editor Python execution now saves/reopens assets with explicit script success assertions and exit 0; this supersedes the baseline commandlet route without concealing its historical failure. Windows Graphics Capture cannot provide screenshots (SetIsBorderRequired 0x80004002); engine screenshot output and accessibility keyboard input were used.
+
+## 2026-09-28 插件打包环境修复
+
+首次独立 BuildCookRun 在 ZenStore 连接失败处终止。验收宿主的 ProjectPackagingSettings 设 bUseZenStore=False，保持 IoStore/Pak 输出，使用本地 Cook 文件，不修改全局 Zen 服务。第二次 Cook 完成资源处理，但旧 VC++ 14.44.35211 预检错误导致 exit 1。
+
+本次发现 installer 的 /log 路径使用 Windows 反斜杠后能正常运行；直接执行 UE 随附 vc_redist.x64.exe /install /quiet /norestart /log D:\UE5_Projects\JFA\.harness\vc-redist-upgrade.log，安装14.50.35719.0成功，exit3010（建议重启），未自动重启。旧 forward-slash 路径尝试仍返回0x80070003，保留失败记录。后续新进程的 Cook/运行结果决定当前验证状态，不把安装成功代替产品通过。

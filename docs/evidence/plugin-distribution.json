@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "engine": "5.8.2",
+  "platform": "Win64",
+  "sourceFingerprint": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba",
+  "archive": ".harness/LivingVines-0.1.0-UE5.8-Win64.zip",
+  "bytes": 52591139,
+  "sha256": "f8e75f5dbfb04a9100730249b4448ebfbc7011042692dd8ad6aff17679080d35",
+  "buildPlugin": "docs/evidence/plugin-buildPlugin.log",
+  "readme": "Plugins/LivingVines/README.md",
+  "contains": [
+    "Source",
+    "Shaders",
+    "Content",
+    "Binaries",
+    "Intermediate/precompiled manifests",
+    "LivingVines.uplugin",
+    "README.md"
+  ],
+  "note": "Generated distributable is ignored by Git; source and assets are versioned."
+}

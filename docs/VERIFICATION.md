@@ -85,3 +85,11 @@ JFA 是近似算法，不要求所有任意输入严格等于 exact。实现前�
 node scripts/ue.mjs root-input 分别启动墙面和树干两个真实 D3D12 进程，清除初始植株后通过实际屏幕拾取与模拟左键创建孤立植株。每株验证唯一无父节点、根尖半径 <0.25 cm、离支撑面间隙 <0.08 cm、首个侧枝距起点 >25 cm、分枝节点最多两个子节点及出生时间/真实 GPU 祖先关系。输出 root-{1,2}-{young,developing,mature,side}.png 和 root-{1,2}-input.txt。每次先删除对应旧截图，缺图、断言失败或非零退出均失败。
 
 完整 verify 已包含 root-input；视觉审查必须包含孤立点击与侧面根部，不能用满屏成熟叶片替代。surface-refresh 仅刷新保存地图中的植物预览并保存，保留布景、灯光、相机与材质；surface-reopen 保持纯检查。
+
+## 独立插件验证
+
+依次执行 node scripts/plugin.mjs 的 assets、audit、build-plugin、prepare-host、host-build、reopen、host-audit、package-host、package-audit、verify 子命令。assets 需要先构建 JFAEditor。生成文件与宿主工程放在 .harness，记录见 .harness/plugin-state.json；产品文件仅位于 Plugins/LivingVines。
+
+audit 实际运行保存的 Blueprint 图表，读取 D3D12 RGBA16F 状态，核对不同位置/旋转/缩放区域的 PCG 实例，验证清除释放名额、再次种植、暂停隔离与销毁邻区后的资源独立性。fresh host 不含原 JFA 模块和 /Game 美术资产；reopen 检查插件资产依赖。package-audit 必须运行 BuildCookRun 产生的 Development 可执行程序。verify 要求每项真实退出码、至少 29 条运行断言和相同产品源码指纹；不能以编辑器编译代替打包运行。完整 verify.mjs 同时保留原四图所有回归门槛。
+
+C++消费者若直接包含公开的VineGarden/LivingVineField头，Build.cs除了LivingVinesRuntime还应直接声明PCG依赖，避免PCG公共头模板实例化的链接符号缺失；纯蓝图使用不需要写Build.cs。独立验收宿主明确声明该依赖。

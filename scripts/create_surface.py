@@ -82,7 +82,7 @@ fern=load('/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5lebcqx/S_Silvery_Glad
 moss=load('/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01')
 field=spawn(unreal.load_class(None,'/Script/JFA.MyceliumDemo'),(0,0,0),label='GPU surface field')
 field.set_editor_property('surface_material',load('/Game/Materials/M_Mycelium'));field.get_editor_property('surface').set_visibility(False)
-garden=spawn(unreal.load_class(None,'/Script/JFA.VineGarden'),(0,0,0),label='Living wall and tree / PCG')
+garden=spawn(unreal.load_class(None,'/Script/LivingVinesRuntime.VineGarden'),(0,0,0),label='Living wall and tree / PCG')
 for k,v in [('cinematic',True),('surface_growth',True),('stem_material',stem),('leaf_material',leaf),('leaf_mesh',leaf1),('leaf_mesh_b',leaf1),('rock_mesh',rock),('wall_material',stone),('bark_material',trunk)]:garden.set_editor_property(k,v)
 g=mesh(load('/Engine/BasicShapes/Plane'),(0,0,-.25),(100,100,1),label='Wet forest floor');g.static_mesh_component.set_material(0,ground)
 # Rugged stone edges frame a quiet, readable wall face.

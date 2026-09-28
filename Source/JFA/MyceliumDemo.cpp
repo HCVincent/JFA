@@ -1,3 +1,5 @@
+#include "TextureResource.h"
+#include "Engine/StaticMesh.h"
 #include "MyceliumDemo.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Layout/SBorder.h"

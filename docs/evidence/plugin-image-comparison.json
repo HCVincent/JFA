@@ -1,0 +1,222 @@
+{
+  "baseline": "081cf03",
+  "sourceFingerprint": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba",
+  "frames": [
+    {
+      "scene": "planar",
+      "scenario": "growth",
+      "frame": 0,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "growth",
+      "frame": 1,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "growth",
+      "frame": 2,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "retreat",
+      "frame": 0,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "retreat",
+      "frame": 1,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "retreat",
+      "frame": 2,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "obstacle",
+      "frame": 0,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "obstacle",
+      "frame": 1,
+      "byteIdentical": true
+    },
+    {
+      "scene": "planar",
+      "scenario": "obstacle",
+      "frame": 2,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "growth",
+      "frame": 0,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "growth",
+      "frame": 1,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "growth",
+      "frame": 2,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "retreat",
+      "frame": 0,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "retreat",
+      "frame": 1,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "retreat",
+      "frame": 2,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "obstacle",
+      "frame": 0,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "obstacle",
+      "frame": 1,
+      "byteIdentical": true
+    },
+    {
+      "scene": "art-",
+      "scenario": "obstacle",
+      "frame": 2,
+      "byteIdentical": true
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "growth",
+      "frame": 0,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "growth",
+      "frame": 1,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "growth",
+      "frame": 2,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "retreat",
+      "frame": 0,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "retreat",
+      "frame": 1,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "retreat",
+      "frame": 2,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "obstacle",
+      "frame": 0,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "obstacle",
+      "frame": 1,
+      "byteIdentical": false
+    },
+    {
+      "scene": "cinema-",
+      "scenario": "obstacle",
+      "frame": 2,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "growth",
+      "frame": 0,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "growth",
+      "frame": 1,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "growth",
+      "frame": 2,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "retreat",
+      "frame": 0,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "retreat",
+      "frame": 1,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "retreat",
+      "frame": 2,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "obstacle",
+      "frame": 0,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "obstacle",
+      "frame": 1,
+      "byteIdentical": false
+    },
+    {
+      "scene": "surface-",
+      "scenario": "obstacle",
+      "frame": 2,
+      "byteIdentical": false
+    }
+  ]
+}

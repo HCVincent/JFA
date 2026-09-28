@@ -57,3 +57,11 @@ VineSurface.cpp 负责局部法线/切向的连续枝条、分枝与 PCG 叶片�
 SurfaceEditDistances 用表面邻接计算编辑距离与保持清除区的连通性。右键笔划沿图上的有效路径插值，树干周期接缝连续；左键仅释放点击连通空区，保留根系容量回收及 1–32 输入。它属于编辑权限，不代替 GPU 生长求解。
 
 新 Content/Surface 材质与 SurfaceGarden 地图隔离存储，原 Content 材质/地图不改。create_surface.py 可再生成并等待 PCG 后保存；check_surface.py 只重开检查，不能用再生成冒充持久化。
+
+## LivingVines runtime plugin（feat-016）
+
+核心文件迁移到 Plugins/LivingVines/Source/LivingVinesRuntime，HLSL 位于该插件的 Shaders。PostConfigInit 注册原 /JFA 虚拟着色器路径，算法主体不变。JFA 项目模块保留演示 HUD、相机、输入、资产制作工具与 Automation；CoreRedirects 保持旧四张地图中的 VineGarden / VinePointsSettings 类引用。
+
+ALivingVineField 继承 AVineGarden，独立拥有固定步长时钟、种子、清除恢复图、随机流、RDG 跨帧资源及动态材质纹理。它只接受世界坐标操作，不读取鼠标、不修改全局渲染开关。PCG 输入从局部叶片变换转换到 Actor 世界变换，支撑几何保持局部坐标。EndPlay 清理该 Actor 的 PCG 资源并等待其排队渲染命令完成。
+
+插件包的示例 Blueprint 实际调用 PlantAtWorldPosition / ClearAtWorldPosition。可选 LivingVinesExampleInput Actor 负责拾取和按键，LivingVinesExampleGameMode 不生成默认 Pawn。示例包使用自包含程序化植物材质与 Engine Plane；高精度森林展示资产仍属于原工程。当前支持参数化墙面和树干，不宣称任意网格自动贴附。

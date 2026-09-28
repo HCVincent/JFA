@@ -1,23 +1,33 @@
-# SurfaceGarden — root fix completed
+# LivingVines 0.1.0 — 插件阶段完成
 
-2026-09-27，分支 codex/surface-growth。feat-000..015 DONE，无活动功能。本次根部修复已通过最终完整验收，检查点随此文档本地提交；不push。旧版本标签 surface-garden-v1（ac1b65b）保留。
+2026-09-29，分支 codex/living-vines-plugin。feat-000..016 全部 done，没有 in-progress；activeFeature=null。迁移前版本 081cf03 由 surface-roots-v1 标签保留。原四张地图及美术 Content 未修改。
 
-## 修复与查看
+## 可用成果
 
-每株一个贴面的细根尖与连续主茎；侧枝分散在不同高度、从母枝内部渐变长出并延迟萌发。取消原点击点的五叉等粗扇形。跨表面导引也接在不同主茎节点，共享GPU祖先。保存的 SurfaceGarden 预览已刷新，原三图地图/材质及场景布景相机灯光保持。
-
-运行 run-surface.cmd 或打开 /Game/Maps/SurfaceGarden Play；LMB种植、RMB清除、B切恢复模式、LIMIT1–32、C切摄影机。查看 docs/evidence/root-visual-review.md 的墙面和树干孤立根部近景。
+- Plugins/LivingVines：独立 Runtime 模块、C++/HLSL/RDG、PCG 叶片、蓝图 BP_LivingVineField、材质和 LV_Example。
+- run-plugin.cmd：编译后直接运行插件示例；也可在 UE 中打开 /LivingVines/Examples/LV_Example，Play 测试。左键种植、右键清除、B 恢复模式、Space 暂停、R 重置。
+- .harness/LivingVines-0.1.0-UE5.8-Win64.zip：已生成的 BuildPlugin 分发包，校验值见 docs/evidence/plugin-distribution.json。复制到目标工程 Plugins/LivingVines，启用并显示插件内容。
+- .harness/LivingVines-game-1790605028062/Windows/LivingVinesHost.exe：已经实测的独立 Development 游戏。
+- Plugins/LivingVines/README.md：安装、蓝图接口、美术替换约定、支持范围。
 
 ## 最终验证
 
-指纹 8a31379e2a9f9c68f68bf2894984dc3360e2ef1dac7aeaf1086035aa8f1c3289。node scripts/verify.mjs 于 2026-09-26T18:28:32.300Z 退出0：9项真实D3D12测试、158交互断言、四图重开与四份匹配清单全部通过。root-full-verification.json、root-tests.json、root-surface-gpu-validation.csv 保存证据。最大曲面误差0.000220478，小于原预算0.002。主镜头GPU中位10.993ms/p95 12.212ms，测量范围见root-performance.md。
+node scripts/verify.mjs 于 2026-09-28T14:31:48.217Z 完成，exit 0 / PASS full product verification。9 项真实 D3D12 Automation、158 项交互断言、4 图重开、4 份当前源码指纹清单、插件安装 gate 均通过。主日志 .harness/plugin-full-final.log，结果 .harness/plugin-full-final.result.json，归档 docs/evidence/plugin-full-verification.json。
 
-原三图重新采集；平面/VineGarden18张逐字节一致，复用旧图；Understory九张重采审看。新增八张孤立根部、九张曲面主镜头和五张清除专项画面均审看。
+BuildPlugin 的 Editor Development / Game Development / Shipping 全部通过。全新宿主编辑器编译、5 项资产重开检查及 BuildCookRun Development 通过；原工程、宿主、实际打包程序各 29 项蓝图/GPU 断言通过。Shipping 只验证编译，不声称实测 Shipping 运行。36 张原场景、8 张孤立根部、宿主与打包截图审看完成。
 
-失败记录保留：初次编译问题已修复；旧独立游戏锁DLL已正常关闭；Understory一次引擎退出异常复测正常；预关闭 gate 因截图路径索引笔误退出1，修正后最终完整通过。详情 root-validation.md，未将失败计成功。
+源码指纹：43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba。原平面与 VineGarden 的 18 张回归图与前版逐字节一致。完整证据入口 docs/evidence/plugin-validation.md；性能不是 32 根压力测试。
 
-## 维护
+## 范围和下一步
 
-root-input 已纳入完整 gate，禁止用密集成熟画面替代孤立根部检查。surface-refresh只更新保存地图的植物预览；surface-reopen仍是纯检查。自动验证进程均结束，随后为用户打开的交互预览进程会在本机 .harness/root-launch.log 记录。下一次编译如DLL占用，先确认对应本项目游戏进程再正常关闭，不终止无关编辑器。
+插件 Beta 支持平面与内置墙面/圆柱树干表面，静态平移、旋转、正数均匀缩放、多区域独立模拟。没有任意 Static Mesh 自动贴附、网络同步和存档 API。原影视美术留在原展示工程，插件示例为自包含接入演示。Fab 发布尚未执行。
 
-下一效果方向仍是受表面约束的方向引导/Space Colonization；本次请求仅修复根部，未扩大范围。素材授权整理仍为效果完成后的低优先级。
+本阶段没有剩余实现或验收任务，不要重复迁移、重建证据或虚构未完成状态。后续可按用户优先级登记下一功能：通用支撑网格输入，或 roadmap 的方向场 / Space Colonization；一次一个 in-progress。发布前整理素材清单仍为效果完成后的低优先级收尾。当前仅本地提交，不 push。
+
+## 本机与进程
+
+当前阶段的编译、渲染、验收均已退出。不要操作其他工程编辑器；此前观察到 A32 的 UE5.6 编辑器是用户独立会话。
+
+UE 5.8.2 / D3D12 / Win64，RTX4060Ti16GB。VC++ 运行库已用 UE 随附安装器升级至 14.50.35719.0；安装返回 3010（建议重启），未自动重启，随后完整 Cook 与打包实测成功。宿主 Cook 禁用 ZenStore，使用本地存储；不更改原工程此设置。
+
+exec_command 曾因 CET 不可用；备用 Node REPL child_process.execFile。长任务包装器 .harness/run-task.cjs 会保存日志及结果；windowsHide，避免遗留阻塞管道。旧 UHT Category、PCH、PCG 依赖、Python API、ZenStore 和运行库失败均保留历史，最终通过记录单独归档。

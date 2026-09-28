@@ -101,7 +101,7 @@ fern_small=unreal.load_asset('/Game/Megascans/3D_Plants/Silvery_Glade_Fern_xf5le
 moss=unreal.load_asset('/Game/Environments/SceneRP/04Environment/NordicConiferBiome/Meshes/Scatter/Moss_Clump_01/SM_Moss_Clump_01')
 field=spawn(unreal.load_class(None,'/Script/JFA.MyceliumDemo'),(0,0,0),label='GPU living field')
 field.set_editor_property('surface_material',unreal.load_asset('/Game/Materials/M_Mycelium'));field.get_editor_property('surface').set_visibility(False)
-garden=spawn(unreal.load_class(None,'/Script/JFA.VineGarden'),(0,0,0),label='Interwoven living stems / PCG leaves')
+garden=spawn(unreal.load_class(None,'/Script/LivingVinesRuntime.VineGarden'),(0,0,0),label='Interwoven living stems / PCG leaves')
 for k,v in [('cinematic',True),('stem_material',stem),('leaf_material',leaf),('leaf_mesh',leaf1),('leaf_mesh_b',leaf2),('rock_mesh',rock)]:garden.set_editor_property(k,v)
 g=mesh(unreal.load_asset('/Engine/BasicShapes/Plane'),(0,0,-3),(100,100,1),label='Forest substrate');g.static_mesh_component.set_material(0,ground)
 # The open living stage is framed by asymmetrical rock shelves, deadwood and layered understory.

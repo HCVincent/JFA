@@ -1,0 +1,139 @@
+Starting AutomationTool...
+Parsing command line: BuildPlugin -Plugin=D:\UE5_Projects\JFA\Plugins\LivingVines\LivingVines.uplugin -Package=D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444 -TargetPlatforms=Win64 -HostPlatforms=Win64 -unattended
+Initializing script modules...
+Total script module initialization time: 0.29 s.
+Using C:\Program Files\dotnet\dotnet.exe
+Executing commands...
+Copying 129 file(s) using max 64 thread(s)
+Reading plugin from D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Plugins\LivingVines\LivingVines.uplugin...
+Building plugin for host platforms: Win64
+Running: D:\UE5\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "D:\UE5\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnrealEditor Win64 Development -Project="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\HostProject.uproject" -plugin="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Plugins\LivingVines\LivingVines.uplugin" -noubtmakefiles -manifest="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Saved\Manifest-UnrealEditor-Win64-Development.xml" -nohotreload -log="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-UnrealEditor-Win64-Development.txt"
+C:\Users\hc1449\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml(4): warning: The element 'ParallelExecutor' in namespace 'https://www.unrealengine.com/BuildConfiguration' has invalid child element 'MaxProcessorCount' in namespace 'https://www.unrealengine.com/BuildConfiguration'. List of possible elements expected: 'ProcessorCountMultiplier, MemoryPerActionBytes, ProcessPriority, bStopCompilationAfterErrors, StopCompilationAfterNumErrors, bShowCompilationTimes, bShowPerActionCompilationTimes, bLogActionCommandLines, bPrintActionTargetNames, bShowCPUUtilization' in namespace 'https://www.unrealengine.com/BuildConfiguration'.
+Log file: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-UnrealEditor-Win64-Development.txt
+Determining max actions to execute in parallel (12 physical cores, 24 logical cores)
+  Executing up to 12 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for UnrealEditor (no existing makefile)
+UHT compiled-in object format Default
+Writing manifest to D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Saved\Manifest-UnrealEditor-Win64-Development.xml
+Building UnrealEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LivingVinesRuntime unity file: JFAGPU.cpp, JFAGrowth.cpp, JFAReference.cpp, JFAScene.cpp, JFASurface.cpp, LivingVineField.cpp, LivingVinesExampleInput.cpp, LivingVinesRuntime.cpp, MyceliumRender.cpp, VineGarden.cpp, VineSurface.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 17 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 76.08 GB/86.83 GB committed
+  UBA Storage capacity 40 GB
+[1/17] Compile [x64] PCH.LivingVinesRuntime.cpp
+[2/17] Compile [x64] JFAGPU.cpp
+[3/17] Compile [x64] JFAGrowth.cpp
+[4/17] Compile [x64] JFAReference.cpp
+[5/17] Compile [x64] JFAScene.cpp
+[6/17] Compile [x64] JFASurface.cpp
+[7/17] Compile Resource [x64] Default.rc2
+[8/17] Compile [x64] LivingVineField.cpp
+[9/17] Compile [x64] LivingVinesExampleInput.cpp
+[10/17] Compile [x64] LivingVinesRuntime.cpp
+[11/17] Compile [x64] MyceliumRender.cpp
+[12/17] Compile [x64] Module.LivingVinesRuntime.cpp
+[13/17] Compile [x64] VineGarden.cpp
+[14/17] Compile [x64] VineSurface.cpp
+[15/17] Link [x64] UnrealEditor-LivingVinesRuntime.lib
+[16/17] Link [x64] UnrealEditor-LivingVinesRuntime.dll
+[17/17] WriteMetadata UnrealEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 74.73 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 87.94 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 16.5kb
+Took 88.25s to run dotnet.exe, ExitCode=0
+Building plugin for target platforms: Win64
+Running: D:\UE5\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "D:\UE5\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnrealGame Win64 Development -Project="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\HostProject.uproject" -plugin="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Plugins\LivingVines\LivingVines.uplugin" -noubtmakefiles -manifest="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Saved\Manifest-UnrealGame-Win64-Development.xml" -nohotreload -log="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-UnrealGame-Win64-Development.txt"
+Log file: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-UnrealGame-Win64-Development.txt
+Determining max actions to execute in parallel (12 physical cores, 24 logical cores)
+  Executing up to 12 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for UnrealGame (no existing makefile)
+UHT compiled-in object format Default
+Writing manifest to D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Saved\Manifest-UnrealGame-Win64-Development.xml
+Building UnrealGame...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LivingVinesRuntime unity file: JFAGPU.cpp, JFAGrowth.cpp, JFAReference.cpp, JFAScene.cpp, JFASurface.cpp, LivingVineField.cpp, LivingVinesExampleInput.cpp, LivingVinesRuntime.cpp, MyceliumRender.cpp, VineGarden.cpp, VineSurface.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 13 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 77.58 GB/89.86 GB committed
+  UBA Storage capacity 40 GB
+[1/13] Compile [x64] PCH.LivingVinesRuntime.cpp
+[2/13] Compile [x64] JFAGPU.cpp
+[3/13] Compile [x64] JFAScene.cpp
+[4/13] Compile [x64] JFAReference.cpp
+[5/13] Compile [x64] LivingVinesRuntime.cpp
+[6/13] Compile [x64] MyceliumRender.cpp
+[7/13] Compile [x64] JFAGrowth.cpp
+[8/13] Compile [x64] JFASurface.cpp
+[9/13] Compile [x64] Module.LivingVinesRuntime.cpp
+[10/13] Compile [x64] LivingVinesExampleInput.cpp
+[11/13] Compile [x64] LivingVineField.cpp
+[12/13] Compile [x64] VineSurface.cpp
+[13/13] Compile [x64] VineGarden.cpp
+
+Total time in Unreal Build Accelerator local executor: 22.96 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealGame.exe
+
+Result: Succeeded
+Total execution time: 27.53 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 9.9kb
+Took 27.77s to run dotnet.exe, ExitCode=0
+Running: D:\UE5\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "D:\UE5\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnrealGame Win64 Shipping -Project="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\HostProject.uproject" -plugin="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Plugins\LivingVines\LivingVines.uplugin" -noubtmakefiles -manifest="D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Saved\Manifest-UnrealGame-Win64-Shipping.xml" -nohotreload -log="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-UnrealGame-Win64-Shipping.txt"
+Log file: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-UnrealGame-Win64-Shipping.txt
+Determining max actions to execute in parallel (12 physical cores, 24 logical cores)
+  Executing up to 12 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for UnrealGame (no existing makefile)
+Writing manifest to D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Saved\Manifest-UnrealGame-Win64-Shipping.xml
+Building UnrealGame...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LivingVinesRuntime unity file: JFAGPU.cpp, JFAGrowth.cpp, JFAReference.cpp, JFAScene.cpp, JFASurface.cpp, LivingVineField.cpp, LivingVinesExampleInput.cpp, LivingVinesRuntime.cpp, MyceliumRender.cpp, VineGarden.cpp, VineSurface.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 13 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 70.69 GB/87.32 GB committed
+  UBA Storage capacity 40 GB
+[1/13] Compile [x64] PCH.LivingVinesRuntime.cpp
+[2/13] Compile [x64] JFAScene.cpp
+[3/13] Compile [x64] JFAReference.cpp
+[4/13] Compile [x64] LivingVinesRuntime.cpp
+[5/13] Compile [x64] MyceliumRender.cpp
+[6/13] Compile [x64] JFAGPU.cpp
+[7/13] Compile [x64] JFAGrowth.cpp
+[8/13] Compile [x64] JFASurface.cpp
+[9/13] Compile [x64] Module.LivingVinesRuntime.cpp
+[10/13] Compile [x64] LivingVinesExampleInput.cpp
+[11/13] Compile [x64] VineSurface.cpp
+[12/13] Compile [x64] LivingVineField.cpp
+[13/13] Compile [x64] VineGarden.cpp
+
+Total time in Unreal Build Accelerator local executor: 16.17 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealGame-Win64-Shipping.exe
+
+Result: Succeeded
+Total execution time: 18.58 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 9.0kb
+Took 18.78s to run dotnet.exe, ExitCode=0
+Reading filter rules from D:\UE5_Projects\JFA\.harness\LivingVines-package-1790598689444\HostProject\Plugins\LivingVines\Config\FilterPlugin.ini
+Loading FilterPluginWin64.ini
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 2m 27s
+AutomationTool exiting with ExitCode=0 (Success)

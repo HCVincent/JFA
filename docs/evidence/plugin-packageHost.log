@@ -1,0 +1,769 @@
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject -noP4 -unattended -platform=Win64 -clientconfig=Development -build -cook -stage -pak -iostore -archive -archivedirectory=D:\UE5_Projects\JFA\.harness\LivingVines-game-1790605028062 -map=/LivingVines/Examples/LV_Example -ddc=InstalledNoZenLocalFallback -utf8output -UbtArgs="-MaxParallelActions=4 -NoUBA"
+Initializing script modules...
+Total script module initialization time: 0.29 s.
+Using C:\Program Files\dotnet\dotnet.exe
+Executing commands...
+Setting up ProjectParams for D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject
+********** BUILD COMMAND STARTED **********
+Running: D:\UE5\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "D:\UE5\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Target="LivingVinesHostEditor Win64 Development -Project=D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject" -Target="LivingVinesHost Win64 Development -Project=D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject  -remoteini=\"D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\"  -MaxParallelActions=4 -NoUBA " -log="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-LivingVinesHostEditor-Win64-Development.txt"
+Log file: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\UBA-LivingVinesHostEditor-Win64-Development.txt
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.07 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+Output binary: D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Binaries\Win64\LivingVinesHost.exe
+
+Result: Succeeded
+Total execution time: 1.34 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 3.1kb
+Took 1.54s to run dotnet.exe, ExitCode=0
+No build products were made
+Build command time: 1.55 s
+********** BUILD COMMAND COMPLETED **********
+********** COOK COMMAND STARTED **********
+HasMapsToCook /LivingVines/Examples/LV_Example
+Params.HasMapsToCook /LivingVines/Examples/LV_Example
+Running UnrealEditor Cook for project D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject
+Commandlet log file is D:\UE5\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.09.28-22.17.11.txt
+Running: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe "D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject" -run=Cook -Map=/LivingVines/Examples/LV_Example -TargetPlatform=Windows  -ddc=InstalledNoZenLocalFallback -unversioned -fileopenlog -abslog="D:\UE5\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.09.28-22.17.11.txt" -stdout -CrashForUAT -unattended -NoLogTimes
+LogInit: Display: Running engine for game: LivingVinesHost
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 36237
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-56702186"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.2-56702186+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.2"
+LogCsvProfiler: Display: Metadata set : os="Windows 10 (22H2) [10.0.19045.2006] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 9 7900X 12-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject -run=Cook -Map=/LivingVines/Examples/LV_Example -TargetPlatform=Windows -ddc=InstalledNoZenLocalFallback -unversioned -fileopenlog -abslog=D:\UE5\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.09.28-22.17.11.txt -stdout -CrashForUAT -unattended -NoLogTimes""
+LogCsvProfiler: Display: Metadata set : loginid="d520cf36469eb4af3e0e5b9a13d187ed"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_0BAE44604F4A3F378D9351978852CBE2.bin: deleted (orphaned, unreferenced by any .ref)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 1 orphans deleted, 0 orphans locked (kept)
+LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+LogConfig: Display: Loading IOS ini files took 0.05 seconds
+LogConfig: Display: Loading Android ini files took 0.05 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.06 seconds
+LogAssetRegistry: Display: Asset registry cache read as 118.6 MiB from ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_8B32061042D0C5CB66F90EB22BFC49C9.bin (memory-mapped=yes)
+LogConfig: Display: Loading Windows ini files took 0.09 seconds
+LogConfig: Display: Loading Unix ini files took 0.10 seconds
+LogConfig: Display: Loading Mac ini files took 0.10 seconds
+LogConfig: Display: Loading VulkanPC ini files took 0.11 seconds
+LogConfig: Display: Loading TVOS ini files took 0.11 seconds
+LogConfig: Display: Loading Linux ini files took 0.13 seconds
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=353MiB, MaxMemoryAvailable=86591MiB
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogHAL: Display: Platform has ~ 64 GB [68413755392 / 68719476736 / 64], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOS'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'IOSClient'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Mac'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacEditor'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacServer'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'MacClient'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOS'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'TVOSClient'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+LogTargetPlatformManager: Display: Building Assets For Windows
+LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+LogCsvProfiler: Display: Metadata set : gpu=""
+LogCsvProfiler: Display: Metadata set : gpudriver=""
+LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1679 MiB)
+LogDerivedDataCache: Display: C:/Users/hc1449/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.06ms. RandomReadSpeed=338.09MBs, RandomWriteSpeed=62.18MBs. Assigned SpeedClass 'Local'
+LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+LogShaderCompilers: Display: No distributed shader compiler controller found
+LogShaderCompilers: Display: Using 4 local workers for shader compilation
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogEditorDomain: Display: EditorDomain is Disabled
+LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches from ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Intermediate/CachedAssetRegistry.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+LogMeshReduction: Display: No distributed automatic mesh merging module available
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 1.804 ms
+LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+LogAudio: Display: Registering Engine Module Parameter Interfaces...
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+LogCsvProfiler: Display: Metadata set : raytracing="0"
+LogCook: Display: CookProcessCount=1. CookMultiprocess is disabled and the cooker is running as a single process.
+LogCook: Display: CookSettings for Memory:
+	MemoryMaxUsedVirtual 0MiB
+	MemoryMaxUsedPhysical 0MiB
+	MemoryMinFreeVirtual 2048MiB
+	MemoryMinFreePhysical 2048MiB
+	MemoryTriggerGCAtPressureLevel None
+	SoftGCMemoryUseTrigger disabled
+	SoftGCTimeBudgetTrigger enabled (0.05 budget, 30s min period)
+LogCook: Display: SkipOnlyEditorOnly is enabled, unsolicited packages will not be cooked unless they are referenced from the cooked version of the instigator package.
+LogCook: Display: ---- Pre Content Initialisation: End ----
+LogCook: Display: ---- Post Content Initialisation: Start ----
+LogEditorDomain: Display: Cycle detected in parents of class /Script/RigVMDeveloper.RigVMUnitNode. Allow flags for editordomain and incremental cooking will be invalid.
+LogZenServiceInstance: Display: Launching zen utility 'D:/UE5/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogEditorDomain: Display: Failed to connect to ZenServer; EditorDomain oplog is unavailable.
+LogCook: Display: Waiting for Asset Registry
+LogAssetRegistry: Display: Starting OnFilesLoaded.Broadcast
+LogAssetRegistry: Display: Completed OnFilesLoaded.Broadcast: 0.013s
+LogAssetRegistry: Display: Asset registry cache written as 118.6 MiB to ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Intermediate/CachedAssetRegistry/CachedAssetRegistry_*.ref
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_8B32061042D0C5CB66F90EB22BFC49C9.bin: delete failed (orphaned but still in use)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 1 orphans locked (kept)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_8B32061042D0C5CB66F90EB22BFC49C9.bin: delete failed (orphaned but still in use)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 1 orphans locked (kept)
+LogCook: Display: INCREMENTAL COOK DEPENDENCIES: Disabled. Incremental Cook Dependencies are disabled because the cooker is not using ZenStore, and we do not yet support storage of Incremental Cook dependency data with loose cooked packages. Falling back to legacy iterative cook mode.
+LogCook: Display: CalculateGlobalDependenciesHash(Windows):
+LogCook: Display: 	FGuid CookIncrementalVersion = ffa12fdc-c822-1fe2-7757-627a12f1d3a7
+LogCook: Display: 	[Editor]:CookSettings.ProjectCookIncrementalVersion = 00000000-0000-0000-0000-000000000000
+LogCook: Display: 	[Engine]:Core.System.CanStripEditorOnlyExportsAndImports = True
+LogCook: Display: 	[Engine]:Core.System.CanSkipEditorReferencedPackagesWhenCooking = False
+LogCook: Display: 	CanUseUnversionedPropertySerialization = True
+LogCook: Display: 	[Editor]:CookSettings.AutomaticOptionalInclusionAssetType = /Script/Niagara.NiagaraScript, /Script/Niagara.NiagaraEmitter, /Script/Niagara.NiagaraSystem, /Script/NiagaraEditor.NiagaraParameterDefinitions, /Script/Niagara.NiagaraEffectType, /Script/Niagara.NiagaraValidationRuleSet, /Script/OptimusCore.OptimusDeformer
+LogCook: Display: 	IsCookFlagSet(ECookInitializationFlags::Unversioned) = True
+LogCook: Display: 	FCoreRedirects::AppendHashOfGlobalRedirects = 02c9fd35aac3c00095df0219fc925d7070b41f449d3b97578d818a4016ee6805
+LogCook: Display: 	GlobalDependenciesHash(Windows) = 2de5b37f143f8e25d634acd39f60ca4c07ed1761ed763f60105e89ce30e27192
+LogCook: Display: FULL COOK: Incremental Cook Dependencies are disabled, and -legacyiterative was not specified. Deleting previously cooked packages for platform Windows and recooking all packages discovered in the current cook.
+LogCook: Display: Sandbox cleanup took 0.097 seconds for platforms Windows
+LogCook: Display: Compiling global changed shaders for platform 'Windows'
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'Global' (PCD3D_SM5-PCD3D_SM5) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 1, Unique Shadermaps: 350 (35000.00%)
+LogShaderLibrary: Display: Total Shaders: 3949, Unique Shaders: 3935 (99.65%)
+LogShaderLibrary: Display: Total Shader Size: 11.62mb, Unique Shaders Size: 11.62mb (99.96%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 3
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 309
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     3, 3, 3, 2, 2, 2, 2, 2, 2, 2
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 1751 shaders (44.50%), compressed size: 6.68 MB (3.91 KB avg per shader), uncompressed size: 31.68 MB (18.53 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 2067 shaders (52.53%), compressed size: 4.86 MB (2.41 KB avg per shader), uncompressed size: 19.61 MB (9.72 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 115 shaders (2.92%), compressed size: 0.07 MB (0.61 KB avg per shader), uncompressed size: 0.15 MB (1.31 KB avg per shader)
+LogShaderLibrary: Display: SF_Geometry: 2 shaders (0.05%), compressed size: 0.00 MB (0.49 KB avg per shader), uncompressed size: 0.00 MB (1.55 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Shaders/PCD3D_SM5-PCD3D_SM5/ShaderDebug-Global-PCD3D_SM5-PCD3D_SM5/Dump.txt'
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'Global' (PCD3D_SM6-PCD3D_SM6) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 1, Unique Shadermaps: 466 (46600.00%)
+LogShaderLibrary: Display: Total Shaders: 8106, Unique Shaders: 8104 (99.98%)
+LogShaderLibrary: Display: Total Shader Size: 97.05mb, Unique Shaders Size: 97.04mb (100.00%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 3
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 530
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     2, 2, 1, 1, 1, 1, 1, 1, 1, 1
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Compute: 5940 shaders (73.30%), compressed size: 74.47 MB (12.84 KB avg per shader), uncompressed size: 98.50 MB (16.98 KB avg per shader)
+LogShaderLibrary: Display: SF_Pixel: 2025 shaders (24.99%), compressed size: 22.21 MB (11.23 KB avg per shader), uncompressed size: 29.19 MB (14.76 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 135 shaders (1.67%), compressed size: 0.35 MB (2.69 KB avg per shader), uncompressed size: 0.44 MB (3.35 KB avg per shader)
+LogShaderLibrary: Display: SF_Geometry: 3 shaders (0.04%), compressed size: 0.01 MB (2.15 KB avg per shader), uncompressed size: 0.01 MB (3.31 KB avg per shader)
+LogShaderLibrary: Display: SF_WorkGraphComputeNode: 1 shaders (0.01%), compressed size: 0.00 MB (2.75 KB avg per shader), uncompressed size: 0.00 MB (3.35 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Shaders/PCD3D_SM6-PCD3D_SM6/ShaderDebug-Global-PCD3D_SM6-PCD3D_SM6/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Discovering localized assets for cultures: en
+LogCook: Display: Found 0 localized assets
+LogCook: Display: ---- Post Content Initialisation: End ----
+LogCook: Display: Cooked packages 0 Packages Remain 447 Total 447
+LogCook: Display: Cook Diagnostics: OpenFileHandles=275, VirtualMemory=1614MiB, VirtualMemoryAvailable=15016MiB
+LogCook: Display: Garbage collection triggered (Soft). Triggered by conditions:
+  CookSettings.SoftGCTimeTrigger: Periodic triggering of SoftGC: No duration data.
+LogCookCommandlet: Display: GarbageCollection... (Periodic GC)
+LogCook: Display: Cooked packages 80 Packages Remain 425 Total 505
+LogCook: Display: Cooked packages 320 Packages Remain 185 Total 505
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.11.dll
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.12.dll
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.15.dll
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.13.dll
+LogCook: Display: Cooked packages 505 Packages Remain 0 Total 505
+LogCook: Display: Cook Diagnostics: OpenFileHandles=4610, VirtualMemory=2177MiB, VirtualMemoryAvailable=14403MiB
+LogCook: Display: ---- Finalisation: Start ----
+LogAssetRegistryGenerator: Display: Saving asset registry v24.
+LogAssetRegistryGenerator: Display: Generated development asset registry D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Cooked/Windows/LivingVinesHost/Metadata/DevelopmentAssetRegistry.bin num assets 508, size is 387.27kb, XxHash64[LE] = 0xC7157AE453CA8642, waited on hash 0.00 seconds
+LogAssetRegistryGenerator: Display: Generated asset registry num assets 501, size is 141.98kb
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'LivingVinesHost' (PCD3D_SM5-PCD3D_SM5) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 105, Unique Shadermaps: 103 (98.10%)
+LogShaderLibrary: Display: Total Shaders: 1918, Unique Shaders: 1296 (67.57%)
+LogShaderLibrary: Display: Total Shader Size: 4.94mb, Unique Shaders Size: 3.56mb (72.19%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 10
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 476
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     19, 18, 18, 16, 16, 16, 15, 15, 14, 10
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 750 shaders (57.87%), compressed size: 2.21 MB (3.01 KB avg per shader), uncompressed size: 8.02 MB (10.94 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 497 shaders (38.35%), compressed size: 1.26 MB (2.59 KB avg per shader), uncompressed size: 3.79 MB (7.82 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 49 shaders (3.78%), compressed size: 0.10 MB (2.06 KB avg per shader), uncompressed size: 0.36 MB (7.47 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Shaders/PCD3D_SM5-PCD3D_SM5/ShaderDebug-LivingVinesHost-PCD3D_SM5-PCD3D_SM5/Dump.txt'
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'LivingVinesHost' (PCD3D_SM6-PCD3D_SM6) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 105, Unique Shadermaps: 104 (99.05%)
+LogShaderLibrary: Display: Total Shaders: 2881, Unique Shaders: 2118 (73.52%)
+LogShaderLibrary: Display: Total Shader Size: 24.80mb, Unique Shaders Size: 19.96mb (80.51%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 13
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 984
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     26, 26, 18, 17, 17, 17, 16, 16, 15, 14
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 966 shaders (45.61%), compressed size: 7.91 MB (8.39 KB avg per shader), uncompressed size: 10.41 MB (11.04 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 431 shaders (20.35%), compressed size: 6.69 MB (15.89 KB avg per shader), uncompressed size: 8.93 MB (21.21 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 600 shaders (28.33%), compressed size: 4.23 MB (7.21 KB avg per shader), uncompressed size: 5.58 MB (9.52 KB avg per shader)
+LogShaderLibrary: Display: SF_Mesh: 121 shaders (5.71%), compressed size: 1.14 MB (9.62 KB avg per shader), uncompressed size: 1.37 MB (11.62 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Shaders/PCD3D_SM6-PCD3D_SM6/ShaderDebug-LivingVinesHost-PCD3D_SM6-PCD3D_SM6/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Dependent plugin "UAF" referenced by "IK Rig" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Dependent plugin "UAFAnimGraph" referenced by "IK Rig" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Dependent plugin "SteamShared" referenced by "EOS Shared" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Finalize package store(s)...
+LogCook: Display: Cook by the book total time in tick 4.427645s total time 8.831312
+LogCook: Display: Peak Used virtual 2222 MiB Peak Used physical 2342 MiB
+LogCook: Display: Packages Cooked: 498, Packages Incrementally Skipped: 0, Packages Skipped by Platform: 7, Total Packages: 505
+LogCookStats: Display: Hierarchy Timer Information:
+LogCookStats: Display:   Root: 0.000s (0)
+LogCookStats: Display:     CleanSandbox: 0.097s (1)
+LogCookStats: Display:     CollectFilesToCook: 0.004s (1)
+LogCookStats: Display:       CookModificationDelegate: 0.000s (1)
+LogCookStats: Display:     GenerateLongPackageName: 0.000s (1)
+LogCookStats: Display:     TickMainCookLoop: 4.428s (2)
+LogCookStats: Display:       PumpPollables: 0.000s (2)
+LogCookStats: Display:       PumpRequests: 0.017s (16)
+LogCookStats: Display:       LoadPackageForCooking: 2.005s (3608)
+LogCookStats: Display:       ValidateSourcePackage: 0.000s (505)
+LogCookStats: Display:       SavingPackages: 2.281s (62)
+LogCookStats: Display:         PollPendingCookedPlatformDatas: 0.102s (2140)
+LogCookStats: Display:         PrepareSave: 0.279s (1692)
+LogCookStats: Display:         PrecachePlatformDataForNextPackage: 0.382s (504)
+LogCookStats: Display:           PrepareSave: 0.381s (638)
+LogCookStats: Display:         SaveCookedPackage: 1.511s (505)
+LogCookStats: Display:           GEditorSavePackage: 1.488s (505)
+LogCookStats: Display:             VerifyCanCookPackage: 0.001s (498)
+LogCookStats: Display:         ClearAllCachedCookedPlatformData: 0.005s (505)
+LogCookStats: Display:       PostLoadPackageFixup: 0.000s (2)
+LogCookStats: Display:       WaitForAsync: 0.041s (988)
+LogCookStats: Display:     CookByTheBookFinished: 1.008s (1)
+LogCookStats: Display:       SavingCurrentIniSettings: 0.027s (1)
+LogCookStats: Display:         ProcessingAccessedStrings: 0.003s (1)
+LogCookStats: Display:       ChunkGeneration: 0.009s (1)
+LogCookStats: Display:       FinishPopulateShaderLibrary: 0.001s (1)
+LogCookStats: Display:       CalculateReferencedSet: 0.000s (1)
+LogCookStats: Display:       CookArtifacts.UpdateOplogPackages: 0.002s (1)
+LogCookStats: Display:       GeneratorPreSave: 0.000s (1)
+LogCookStats: Display:       BuildChunkManifest: 0.009s (1)
+LogCookStats: Display:         FixupPackageDependenciesForChunks: 0.004s (1)
+LogCookStats: Display:       SaveManifests: 0.000s (1)
+LogCookStats: Display:       SaveAssetRegistry: 0.024s (1)
+LogCookStats: Display:       WriteCookerOpenOrder: 0.019s (1)
+LogCookStats: Display:       WriteCookMetadata: 0.001s (1)
+LogCookStats: Display:       WriteReferencedSet: 0.001s (1)
+LogCookStats: Display:       FinalizePackageStore: 0.002s (1)
+LogCookStats: Display: Misc Cook Stats
+LogCookStats: Display: ===============
+LogCookStats: Display: Niagara
+LogCookStats: Display:     NiagaraScriptTranslationCount=0
+LogCookStats: Display:     NiagaraCpuScriptCompileCount=0
+LogCookStats: Display:     NiagaraCpuScriptDdcCacheHitCount=0
+LogCookStats: Display:     NiagaraCpuScriptDdcCacheMissCount=0
+LogCookStats: Display:     NiagaraGpuScriptCompileCount=0
+LogCookStats: Display:     NiagaraGpuScriptDdcCacheHitCount=0
+LogCookStats: Display:     NiagaraGpuScriptDdcCacheMissCount=0
+LogCookStats: Display:     NiagaraSystemWaitForCompilationCompleteTime=0.000000
+LogCookStats: Display: Validation
+LogCookStats: Display:     Stats=[]
+LogCookStats: Display: ComputeKernelShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: NiagaraShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: ShaderCompiler
+LogCookStats: Display:     BlockingTimeSec=0.000109
+LogCookStats: Display:     AsyncCompileTimeSec=0.000000
+LogCookStats: Display:     GlobalBeginCompileShaderTimeSec=0.000000
+LogCookStats: Display:     GlobalBeginCompileShaderCalls=0
+LogCookStats: Display:     ProcessAsyncResultsTimeSec=0.000125
+LogCookStats: Display: GlobalShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: Material
+LogCookStats: Display:     FinishCacheShadersSec=0.171142
+LogCookStats: Display: Cook.Profile.Params
+LogCookStats: Display:     CookProject=LivingVinesHost
+LogCookStats: Display:     CookCultures=
+LogCookStats: Display:     CookLabel=
+LogCookStats: Display:     TargetPlatforms=Windows
+LogCookStats: Display:     IsCookAll=false
+LogCookStats: Display:     IsCookOnTheFly=false
+LogCookStats: Display:     IsIncrementalCook=false
+LogCookStats: Display:     IsIterativeCook=false
+LogCookStats: Display:     IsFastCook=false
+LogCookStats: Display:     IsUnversioned=true
+LogCookStats: Display: CookOnTheFlyServer.Package.Load
+LogCookStats: Display:     NumRequestedLoads=3255
+LogCookStats: Display:     NumPackagesLoaded=3319
+LogCookStats: Display:     NumInlineLoads=64
+LogCookStats: Display: CookOnTheFlyServer.Package.Save
+LogCookStats: Display:     NumPackagesIncrementallySkipped=0
+LogCookStats: Display: CookOnTheFlyServer.QueueSize
+LogCookStats: Display:     PeakRequest=504
+LogCookStats: Display:     PeakLoad=64
+LogCookStats: Display:     PeakSave=114
+LogCookStats: Display: Package.Load
+LogCookStats: Display:     LoadPackageTimeSec=2.167997
+LogCookStats: Display: Package.Save
+LogCookStats: Display:     NumPackagesSaved=505
+LogCookStats: Display:     SavePackageTimeSec=1.480061
+LogCookStats: Display:     TagPackageExportsPresaveTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsTimeSec=0.000000
+LogCookStats: Display:     FullyLoadLoadersTimeSec=0.000000
+LogCookStats: Display:     ResetLoadersTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithOuter=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithMarks=0.000000
+LogCookStats: Display:     SerializeImportsTimeSec=0.000000
+LogCookStats: Display:     SortExportsSeekfreeInnerTimeSec=0.000000
+LogCookStats: Display:     SerializeExportsTimeSec=0.000000
+LogCookStats: Display:     SerializeBulkDataTimeSec=0.001273
+LogCookStats: Display:     AsyncWriteTimeSec=0.000000
+LogCookStats: Display:     MBWritten=0.000000
+LogCookStats: Display: Package.DifferentPackagesSizeMBPerAsset
+LogCookStats: Display: Package.NumberOfDifferencesInPackagesPerAsset
+LogCookStats: Display: Package.PackageDifferencesSizeMBPerAsset
+LogCookStats: Display: Package.DiffTotal
+LogCookStats: Display:     NumberOfDifferentPackages=0
+LogCookStats: Display:     DifferentPackagesSizeMB=0.000000
+LogCookStats: Display:     NumberOfDifferencesInPackages=0
+LogCookStats: Display:     PackageDifferencesSizeMB=0.000000
+LogCookStats: Display: UnversionedProperties
+LogCookStats: Display:     SavedStructs=0
+LogCookStats: Display:     SavedMB=0
+LogCookStats: Display:     EquivalentTaggedMB=0
+LogCookStats: Display:     CompressionRatio=-nan(ind)
+LogCookStats: Display:     BitfieldWasteKB=0
+LogCookStats: Display:
+LogCookStats: Display: Cook Profile
+LogCookStats: Display: ============
+LogCookStats: Display:  0.CookWallTimeSec=14.321107
+LogCookStats: Display:  0. 0.StartupWallTimeSec=4.033112
+LogCookStats: Display:  0. 1.CookProcessingTime=10.287995
+LogCookStats: Display:  0. 1. 1.StartCookByTheBookTimeSec=4.814516
+LogCookStats: Display:  0. 1. 1. 0.BlockOnAssetRegistryTimeSec=1.292567
+LogCookStats: Display:  0. 1. 1. 1.GameCookModificationDelegateTimeSec=0.000022
+LogCookStats: Display:  0. 1. 2.TickCookOnTheSideTimeSec=0.165017
+LogCookStats: Display:  0. 1. 2. 0.TickCookOnTheSideLoadPackagesTimeSec=2.005609
+LogCookStats: Display:  0. 1. 2. 1.TickCookOnTheSideSaveCookedPackageTimeSec=1.511367
+LogCookStats: Display:  0. 1. 2. 1. 0.TickCookOnTheSideResolveRedirectorsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 2. 2.TickCookOnTheSidePrepareSaveTimeSec=0.660257
+LogCookStats: Display:  0. 1. 3.TickLoopGCTimeSec=0.034290
+LogCookStats: Display:  0. 1. 4.TickLoopRecompileShaderRequestsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 5.TickLoopShaderProcessAsyncResultsTimeSec=0.000004
+LogCookStats: Display:  0. 1. 6.TickLoopProcessDeferredCommandsTimeSec=0.000001
+LogCookStats: Display:  0. 1. 7.TickLoopTickCommandletStatsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 8.TickLoopFlushRenderingCommandsTimeSec=0.000076
+LogCookStats: Display:  0. 1. 9.ShaderFlushTimeSec=0.000000
+LogCookStats: Display:  0. 1. 10.ValidationTimeSec=0.000059
+LogCookStats: Display:
+LogCookStats: Display: DDC Summary Stats
+LogCookStats: Display: =================
+LogCookStats: Display: BackEnd         =InstalledNoZenLocalFallback
+LogCookStats: Display: HasLocalCache   =      true
+LogCookStats: Display: HasSharedCache  =     false
+LogCookStats: Display: HasCloudCache   =     false
+LogCookStats: Display: HasZenCache     =     false
+LogCookStats: Display: TotalGetHits    =      4584
+LogCookStats: Display: TotalGetMisses  =         0
+LogCookStats: Display: TotalGets       =      4584
+LogCookStats: Display: TotalGetHitPct  =  1.000000
+LogCookStats: Display: GetMissPct      =  0.000000
+LogCookStats: Display: TotalPutHits    =         0
+LogCookStats: Display: TotalPutMisses  =         0
+LogCookStats: Display: TotalPuts       =         0
+LogCookStats: Display: TotalPutHitPct  =  0.000000
+LogCookStats: Display: PutMissPct      =  0.000000
+LogCookStats: Display: LocalGetHits    =      3323
+LogCookStats: Display: LocalGetMisses  =         0
+LogCookStats: Display: LocalGetTotal   =      3323
+LogCookStats: Display: LocalGetHitPct  =  1.000000
+LogCookStats: Display: SharedGetHits   =         0
+LogCookStats: Display: SharedGetTotal  =         0
+LogCookStats: Display: SharedGetHitPct =  0.000000
+LogCookStats: Display: ZenLocalGetHits =         0
+LogCookStats: Display: ZenLocalGetTotal=         0
+LogCookStats: Display: ZenLocalGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteGetHits=         0
+LogCookStats: Display: ZenRemoteGetTotal=         0
+LogCookStats: Display: ZenRemoteGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteReadSpeed=  0.000000
+LogCookStats: Display: ZenRemoteWriteSpeed=  0.000000
+LogCookStats: Display: ZenRemoteLatency=  0.000000
+LogCookStats: Display: CloudGetHits    =         0
+LogCookStats: Display: CloudGetTotal   =         0
+LogCookStats: Display: CloudGetHitPct  =  0.000000
+LogCookStats: Display: LocalLatency    =  0.127992
+LogCookStats: Display: LocalReadSpeed  = 31.578141
+LogCookStats: Display: LocalWriteSpeed =  0.000000
+LogCookStats: Display: SharedLatency   =  0.000000
+LogCookStats: Display: SharedReadSpeed =  0.000000
+LogCookStats: Display: SharedWriteSpeed=  0.000000
+LogCookStats: Display: CloudLatency    =  0.000000
+LogCookStats: Display: CloudReadSpeed  =  0.000000
+LogCookStats: Display: CloudWriteSpeed =  0.000000
+LogCookStats: Display:
+LogCookStats: Display: DDC Resource Stats
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: Asset Type                          Total Time (Sec)  GameThread Time (Sec)  Assets Built  MB Processed
+LogCookStats: Display: ----------------------------------  ----------------  ---------------------  ------------  ------------
+LogCookStats: Display: BulkDataList                                    1.54                   0.00             0          1.10
+LogCookStats: Display: MaterialShader                                  0.61                   0.14             0         32.41
+LogCookStats: Display: GlobalShader                                    0.22                   0.22             0        108.21
+LogCookStats: Display: Texture                                         0.03                   0.00             0          8.82
+LogCookStats: Display: StaticMesh                                      0.01                   0.00             0          0.85
+LogCookStats: Display: STREAMEDAUDIO                                   0.00                   0.00             0          0.09
+LogCookStats: Display: NavCollision                                    0.00                   0.00             0          0.03
+LogCookStats: Display: CardRepresentation                              0.00                   0.00             0          0.02
+LogCookStats: Display: Audio                                           0.00                   0.00             0          0.08
+LogCookStats: Display: CKERSM                                          0.00                   0.00             0          0.16
+LogCookStats: Display: BodySetup                                       0.00                   0.00             0          0.31
+LogCookStats: Display:
+LogCookStats: Display: Accumulated DDC Resource Stats Per Asset Type
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: AnimationSequence                               0.00                   0.00             0          0.00
+LogCookStats: Display: Audio                                           0.00                   0.00             0          0.08
+LogCookStats: Display: CardRepresentation                              0.00                   0.00             0          0.02
+LogCookStats: Display: DistanceField                                   0.00                   0.00             0          0.00
+LogCookStats: Display: MaterialShader                                  0.61                   0.14             0         32.41
+LogCookStats: Display: MaterialTranslation                             0.00                   0.00             0          0.00
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.00
+LogCookStats: Display: SkeletalMesh                                    0.00                   0.00             0          0.00
+LogCookStats: Display: StaticMesh                                      0.01                   0.00             0          0.85
+LogCookStats: Display: Texture                                         0.03                   0.00             0          8.82
+LogCookStats: Display: Other                                           1.77                   0.22             0        109.89
+LogPackageBuildDependencyTracker: Display: Package Accesses (232 referencing packages with a total of 1791 unique accesses)
+LogConfigBuildDependencyTracker: Display: Config Accesses (299 referencing packages with a total of 648 unique accesses). 1772 unique accesses that were not associated with a package.
+LogCook: Display: ---- Finalisation: End ----
+LogCook: Display: Done!
+LogSavePackage: Display: Took 0.000596s to verify the EDL loading graph.
+LogInit: Display:
+LogInit: Display: Success - 0 error(s), 0 warning(s)
+LogInit: Display:
+
+Execution of commandlet took:  10.29 seconds, PeakPhysMemoryMB=2342 MB, PeakVirtMemoryMB=2222 MB
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_8B32061042D0C5CB66F90EB22BFC49C9.bin: delete failed (orphaned but still in use)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 1 orphans locked (kept)
+LogStreaming: Display: ============ Loader Stats ============
+LogStreaming: Display: Unique Partial Flushes: 0
+LogStreaming: Display: ============ Loader Stats End ============
+LogShaderCompilers: Display: Exiting ShaderCompilingThread
+Took 17.13s to run UnrealEditor-Cmd.exe, ExitCode=0
+Cook command time: 17.18 s
+********** COOK COMMAND COMPLETED **********
+********** STAGE COMMAND STARTED **********
+Creating Staging Manifest...
+Patching bootstrap executable; D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Intermediate\Staging\LivingVinesHost.exe
+Begin update resource 'D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Intermediate\Staging\LivingVinesHost.exe' (0)
+Add resource 101, length 104 (True)
+Add resource 1, length 1996 (True)
+Add resource 2, length 2447 (True)
+Add resource 3, length 2535 (True)
+Add resource 4, length 3037 (True)
+Add resource 5, length 3244 (True)
+Add resource 6, length 3531 (True)
+Add resource 7, length 6931 (True)
+Add resource 201, length 102 (True)
+Add resource 202, length 32 (True)
+Add resource 205, length 2 (True)
+End update resource (True/0)
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\Keywords.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\PortableObjectImport.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\Editor.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseSourceControlSettings.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\RepairData.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\Category.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\WordCount.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseEditorKeyBindings.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Windows\WindowsEditorPerProjectUserSettings.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BasePakFileRules.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Windows\WindowsEditorSettings.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseEditorSettings.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseLightmass.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseEditor.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\PortableObjectExport.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\PropertyNames.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\Engine.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseUnrealInsightsSettings.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\Localization\ToolTips.ini
+Excluding config file D:\UE5\UE_5.8\Engine\Config\BaseEditorPerProjectUserSettings.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseEngine.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\VulkanPC\DataDrivenPlatformInfo.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseDeviceProfiles.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseInstallBundle.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Windows\WindowsGame.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseGameUserSettings.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseGame.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseMaterialExpressions.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Windows\BaseWindowsGame.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Windows\BaseWindowsEngine.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Windows\DataDrivenPlatformInfo.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Windows\BaseWindowsInput.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseCompat.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Base.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Windows\WindowsInput.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseScalability.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseRuntimeOptions.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseInput.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\BaseHardware.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Layouts\UE4ClassicLayout.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\Layouts\DefaultLayout.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\PluginBase.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\ConsoleVariables.ini
+Including config file D:\UE5\UE_5.8\Engine\Config\ConfigRedirects.ini
+Including config file D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Config\DefaultInput.ini
+Including config file D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Config\DefaultGame.ini
+Including config file D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Config\DefaultEngine.ini
+Cleaning Stage Directory: D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\StagedBuilds\Windows
+Creating pak using staging manifest.
+DumpManifest: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\PrePak_Windows_NonUFSFiles.txt, NumItems: 34
+DumpManifest: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\PrePak_Windows_NonUFSFilesDebug.txt, NumItems: 6
+DumpManifest: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\PrePak_Windows_UFSFiles.txt, NumItems: 2775
+No matching platform for PakFileRules for Section ExcludeContentForMobile : Windows
+Using 0 pak order files:
+Running UnrealPak with arguments: "D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject"  -cryptokeys="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\Crypto.json" -unattended -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Windows  -CreateMultiple="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\PakCommands.txt"
+Running: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject"  -cryptokeys="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\Crypto.json" -unattended -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Windows  -CreateMultiple="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\PakCommands.txt"
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/
+LogPakFile: Display: Parsing crypto keys from a crypto key cache file
+LogPakFile: Display: CompressionFormats in priority order: Oodle, Zlib
+LogPakFile: Display: Oodle enabled on 'NoPluginCompression' files
+LogPakFile: Display: Loading response file D:\UE5\UE_5.8\Engine\Programs\AutomationTool\Saved\ResponseFiles\PakList_LivingVinesHost-Windows.txt
+LogPakFile: Display: Added 1741 entries to add to pak file.
+LogPakFile: Display: Collecting files to add to pak file...
+LogPakFile: Display: Collected 1741 files in 0.00s.
+LogPakFile: Display: Creating pak D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/StagedBuilds/Windows/LivingVinesHost/Content/Paks/LivingVinesHost-Windows.pak.
+LogPakFile: Display: Created pak file: D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/StagedBuilds/Windows/LivingVinesHost/Content/Paks/LivingVinesHost-Windows.pak
+LogPakFile: Display: CompressionFormat 0 [Oodle] : 401 files, 27468708 -> 9696716 bytes
+LogPakFile: Display: CompressionFormat 2 [None] : 1340 files, 785768 -> 785768 bytes
+LogPakFile: Display: Added 1741 files, 11155713 bytes total
+LogPakFile: Display: PrimaryIndex size: 24198 bytes
+LogPakFile: Display: PathHashIndex size: 54700 bytes
+LogPakFile: Display: FullDirectoryIndex size: 57936 bytes
+LogPakFile: Display: Compression summary: 35.30% of original size. Compressed Size 9696716 bytes, Original Size 27468708 bytes.
+LogPakFile: Display: Encryption - DISABLED
+LogPakFile: Display:
+LogPakFile: Display: Writer and Compression Threads exited.
+LogPakFile: Display: UnrealPak executed in 1.222026 seconds
+Took 6.51s to run UnrealPak.exe, ExitCode=0
+Running UnrealPak with arguments: "D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject" D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject -CreateGlobalContainer="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\StagedBuilds\Windows\LivingVinesHost\Content\Paks\global.utoc" -PackageStoreManifest="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\packagestore.manifest" -CookedDirectory="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows" -Commands="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\IoStoreCommands.txt" -ScriptObjects="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\scriptobjects.bin" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows  -unattended
+Running: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject" D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\LivingVinesHost.uproject -CreateGlobalContainer="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\StagedBuilds\Windows\LivingVinesHost\Content\Paks\global.utoc" -PackageStoreManifest="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\packagestore.manifest" -CookedDirectory="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows" -Commands="C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\IoStoreCommands.txt" -ScriptObjects="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\scriptobjects.bin" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows  -unattended
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/
+LogIoStore: Display: ==================== IoStore Utils ====================
+LogIoStore: Display: Parsing crypto keys from a crypto key cache file 'D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows\LivingVinesHost\Metadata\Crypto.json'
+LogIoStore: Display: Container signing - DISABLED
+LogIoStore: Display: Directory index - ENABLED
+LogIoStore: Display: Using compression format 'Oodle'
+LogConfig: Display: Read in platform Windows ini files took 0.02 seconds
+LogIoStore: Display: Using memory mapping alignment '16384'
+LogIoStore: Display: Using compression block size '65536'
+LogIoStore: Display: Using compression block alignment '2048'
+LogIoStore: Display: Using compression min bytes saved '1024'
+LogIoStore: Display: Using compression min percent saved '5'
+LogIoStore: Display: Using max partition size '0'
+LogIoStore: Display: Not using DDC for compression
+LogIoStore: Display: Container metadata disabled
+LogIoStore: Display: Using command list file: 'C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\IoStoreCommands.txt'
+LogIoStore: Display: Selected Oodle level 4 (Normal) from command line for shaders
+LogIoStore: Display: Fetched 505 oplog items from Manifest in 0.00 seconds
+LogIoStore: Display: Parsed 505 oplog items 0.00 seconds, 532 chunks
+LogIoStore: Display: Using input asset registry: D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Cooked/Windows/LivingVinesHost/Metadata/DevelopmentAssetRegistry.bin
+LogIoStore: Display: Loaded 34 chunk hashes from AssetRegistry in 0.07 seconds, 34 hashes updated in 0.00 seconds
+LogIoStore: Display: Searching for cooked assets in folder 'D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\Cooked\Windows'
+LogIoStore: Display: Found '1038' files
+LogIoStore: Display: Creating container targets...
+LogIoStore: Display: Parsing packages...
+LogIoStore: Display: Reading package assets...
+LogIoStore: Display: Packages read 498 files in 0.02 seconds, 763,567 total bytes, 34,189,615 bytes per second
+LogIoStore: Display: Processing shader libraries, compressing with Oodle Mermaid, level 4 (Normal)
+LogIoStore: Display: Shader library chunk override is disabled
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 558 groups (185 of them didn't need new indices), average uncompressed size 240790 bytes, min 1249 bytes, max 1036717 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: Global-PCD3D_SM6(PCD3D_SM6): Recompressed 8104 shaders as 558 groups. Library size changed from 99372 KB (1.32 : 1 ratio) to 59013 KB (2.22 : 1 ratio), 59.39% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-PCD3D_SM6-PCD3D_SM6' with ChunkId '1680bae1ae38d5b900000008' for target file 'D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Cooked/Windows/LivingVinesHost/Content/ShaderArchive-Global-PCD3D_SM6-PCD3D_SM6.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 387 groups (163 of them didn't need new indices), average uncompressed size 139394 bytes, min 249 bytes, max 1038208 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: Global-PCD3D_SM5(PCD3D_SM5): Recompressed 3935 shaders as 387 groups. Library size changed from 11897 KB (4.43 : 1 ratio) to 5231 KB (10.07 : 1 ratio), 43.97% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-PCD3D_SM5-PCD3D_SM5' with ChunkId 'c3fad98e7ca0cc3100000008' for target file 'D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Cooked/Windows/LivingVinesHost/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 171 groups (73 of them didn't need new indices), average uncompressed size 74607 bytes, min 502 bytes, max 953692 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: LivingVinesHost-PCD3D_SM5(PCD3D_SM5): Recompressed 1296 shaders as 171 groups. Library size changed from 3650 KB (3.41 : 1 ratio) to 1504 KB (8.28 : 1 ratio), 41.23% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'LivingVinesHost-PCD3D_SM5-PCD3D_SM5' with ChunkId 'e6d61640749b18e800000008' for target file 'D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Cooked/Windows/LivingVinesHost/Content/ShaderArchive-LivingVinesHost-PCD3D_SM5-PCD3D_SM5.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 203 groups (63 of them didn't need new indices), average uncompressed size 135818 bytes, min 2378 bytes, max 1028225 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: LivingVinesHost-PCD3D_SM6(PCD3D_SM6): Recompressed 2118 shaders as 203 groups. Library size changed from 20442 KB (1.32 : 1 ratio) to 12965 KB (2.08 : 1 ratio), 63.42% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'LivingVinesHost-PCD3D_SM6-PCD3D_SM6' with ChunkId '6d4e1da3e146912200000008' for target file 'D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790598868842/Saved/Cooked/Windows/LivingVinesHost/Content/ShaderArchive-LivingVinesHost-PCD3D_SM6-PCD3D_SM6.ushaderbytecode'
+LogIoStore: Display: Shaders processed in 0.69 seconds
+LogIoStore: Display: Initialized WriteRequestManager with MaxConcurrentSourceReads=12 (24 cores), MaxSourceBufferMemory=3072MiB
+LogIoStore: Display: Processing redirects...
+LogIoStore: Display: Creating disk layout...
+LogIoStore: Display: Ordered 498 packages using fallback bundle order
+LogIoStore: Display: Disabled WriteRequestManager memory throttling, MaxConcurrentSourceReads=12 (24 cores)
+LogIoStore: Display: Writing container(s)...
+LogIoStore: Display: Writing and compressing took 0.20 seconds, writes to disk took 0.19 seconds for 206,323,632 bytes @ 1,062,989,094 bytes per second.
+LogIoStore: Display: global: Found perfect hashmap for 1 items.
+LogIoStore: Display: LivingVinesHost-Windows: Found perfect hashmap for 1856 items.
+LogIoStore: Display: Finalize took 0.4 seconds for 2 writers to write 184,007 bytes, 459,433 bytes per second
+LogIoStore: Display: Writing tocs... [Physical: 808 MiB, Virtual: 3539 MiB]
+LogIoStore: Display: 34 / 1,857 hashes were loaded from the hash database, by type:
+LogIoStore: Display:     BulkData                   34
+LogIoStore: Display: 532 / 1,857 chunks attempted to compress, by type:
+LogIoStore: Display:     ExportBundleData           498 / 498
+LogIoStore: Display:     BulkData                   34 / 34
+LogIoStore: Display:     ScriptObjects              0 / 1
+LogIoStore: Display:     ContainerHeader            0 / 1
+LogIoStore: Display:     ShaderCodeLibrary          0 / 4
+LogIoStore: Display:     ShaderCode                 0 / 1,319
+LogIoStore: Display: Source bytes read:
+LogIoStore: Display:     Zen:                                  0
+LogIoStore: Display:     Loose File:                 360,143,620
+LogIoStore: Display:         ExportBundleData        352,401,088 bytes over 996 reads
+LogIoStore: Display:         BulkData                  7,742,532 bytes over 34 reads
+LogIoStore: Display:     Memory:                     162,064,306
+LogIoStore: Display:         ShaderCodeLibrary           854,976 bytes over 8 reads
+LogIoStore: Display:         ShaderCode              161,209,330 bytes over 2,638 reads
+LogIoStore: Display: Calculating stats...
+LogIoStore: Display:
+LogIoStore: Display: Container Summary
+LogIoStore: Display: ==================
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Flags      Chunk(s) #       TOC (KiB)       Raw Size (MiB)           Size (MiB)
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                         global  -/-/-/-/-               1            0.76                 3.06                 3.06 -
+LogIoStore: Display:        LivingVinesHost-Windows  C/-/-/I/-            1856          178.93               254.49               193.70 (23.88% Oodle)
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                          Total                       1857          179.69               257.55               196.77
+LogIoStore: Display:
+LogIoStore: Display: ** Flags: (C)ompressed / (E)ncrypted / (S)igned) / (I)ndexed) / (O)nDemand **
+LogIoStore: Display:
+LogIoStore: Display: Compression block padding:     1.34 MiB
+LogIoStore: Display:
+LogIoStore: Display: Container Directory Index
+LogIoStore: Display: ==========================
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Size (KiB)
+LogIoStore: Display: ----------------------------------------------
+LogIoStore: Display:                         global            0.00
+LogIoStore: Display:        LivingVinesHost-Windows           27.05
+LogIoStore: Display:
+LogIoStore: Display: Container Patch Report
+LogIoStore: Display: ========================
+LogIoStore: Display:
+LogIoStore: Display:                      Container          Total #       Modified #          Added #   Modified (MiB)      Added (MiB)
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                         global                1                0                0             0.00             0.00
+LogIoStore: Display:        LivingVinesHost-Windows             1856                0             1856             0.00           192.37
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:
+LogIoStore: Display: PackageStore
+LogIoStore: Display: =============
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Size (KiB)      Packages #     Localized #
+LogIoStore: Display: ------------------------------------------------------------------------------
+LogIoStore: Display:        LivingVinesHost-Windows              13             498               0
+LogIoStore: Display: ------------------------------------------------------------------------------
+LogIoStore: Display:                          Total              13             498               0
+LogIoStore: Display:
+LogIoStore: Display:
+LogIoStore: Display: Input:       498 Packages
+LogIoStore: Display: Input:    168.04 MiB UExp
+LogIoStore: Display: Input:    745.67 KiB UAsset
+LogIoStore: Display: Input:      7.38 MiB UBulk
+LogIoStore: Display: Input:     62.74 MiB for 945 Global shaders
+LogIoStore: Display: Input:      1.55 MiB for 172 Shared shaders
+LogIoStore: Display: Input:         0   B for 0 Unique shaders
+LogIoStore: Display: Input:     12.58 MiB for 202 Inline shaders
+LogIoStore: Display:
+LogIoStore: Display: Output:     4414 Name map entries
+LogIoStore: Display: Output:      512 Imported package entries
+LogIoStore: Display: Output:      312 Packages without imports
+LogIoStore: Display: Output:        0 Public runtime script objects
+LogIoStore: Display: Output:   445.07 KiB HeaderData
+LogIoStore: Display: Output:     3.06 MiB InitialLoadData
+LogIoStore: Display:
+LogIoStore: Display: Success
+LogPakFile: Display: UnrealPak executed in 1.511588 seconds
+Took 2.57s to run UnrealPak.exe, ExitCode=0
+DumpManifest: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\FinalCopyWin64_UFSFiles.txt, NumItems: 2776
+DumpManifest: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\FinalCopyWin64_NonUFSFiles.txt, NumItems: 34
+DumpManifest: C:\Users\hc1449\AppData\Roaming\Unreal Engine\AutomationTool\Logs\D+UE5+UE_5.8\FinalCopyWin64_NonUFSFilesDebug.txt, NumItems: 6
+Copying NonUFSFiles to staging directory: D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\StagedBuilds\Windows
+Copying DebugFiles to staging directory: D:\UE5_Projects\JFA\.harness\LivingVinesHost-1790598868842\Saved\StagedBuilds\Windows
+Stage command time: 13.36 s
+********** STAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to D:\UE5_Projects\JFA\.harness\LivingVines-game-1790605028062
+Archive command time: 2.15 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 35.12 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 0m 35s
+AutomationTool exiting with ExitCode=0 (Success)

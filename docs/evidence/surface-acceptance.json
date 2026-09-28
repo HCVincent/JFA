@@ -1,37 +1,37 @@
 {
-  "sourceFingerprint": "8a31379e2a9f9c68f68bf2894984dc3360e2ef1dac7aeaf1086035aa8f1c3289",
+  "sourceFingerprint": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba",
   "engineVersion": "5.8.2",
   "scenarios": {
     "growth": {
       "status": "passed",
       "steps": "node scripts/ue.mjs surface-capture 1; saved SurfaceGarden, real D3D12 1920x1080, fixed 60Hz simulation; times 1/4/12 seconds.",
       "artifacts": [
-        "docs/evidence/rootfix-surface-scenario-1-0.png",
-        "docs/evidence/rootfix-surface-scenario-1-1.png",
-        "docs/evidence/rootfix-surface-scenario-1-2.png"
+        "docs/evidence/plugin-regression-surface-scenario-1-0.png",
+        "docs/evidence/plugin-regression-surface-scenario-1-1.png",
+        "docs/evidence/plugin-regression-surface-scenario-1-2.png"
       ]
     },
     "retreat": {
       "status": "passed",
       "steps": "node scripts/ue.mjs surface-capture 2; saved SurfaceGarden, real D3D12 1920x1080, fixed 60Hz simulation; times 4.9/7.9/13 seconds.",
       "artifacts": [
-        "docs/evidence/rootfix-surface-scenario-2-0.png",
-        "docs/evidence/rootfix-surface-scenario-2-1.png",
-        "docs/evidence/rootfix-surface-scenario-2-2.png"
+        "docs/evidence/plugin-regression-surface-scenario-2-0.png",
+        "docs/evidence/plugin-regression-surface-scenario-2-1.png",
+        "docs/evidence/plugin-regression-surface-scenario-2-2.png"
       ]
     },
     "obstacle": {
       "status": "passed",
       "steps": "node scripts/ue.mjs surface-capture 3; saved SurfaceGarden, real D3D12 1920x1080, fixed 60Hz simulation; times 1/7/18 seconds.",
       "artifacts": [
-        "docs/evidence/rootfix-surface-scenario-3-0.png",
-        "docs/evidence/rootfix-surface-scenario-3-1.png",
-        "docs/evidence/rootfix-surface-scenario-3-2.png"
+        "docs/evidence/plugin-regression-surface-scenario-3-0.png",
+        "docs/evidence/plugin-regression-surface-scenario-3-1.png",
+        "docs/evidence/plugin-regression-surface-scenario-3-2.png"
       ]
     }
   },
-  "visualReview": "docs/evidence/root-visual-review.md",
-  "gpuValidation": "docs/evidence/root-validation.md",
-  "performance": "docs/evidence/root-performance.md",
-  "reopenVerification": "docs/evidence/root-validation.md"
+  "visualReview": "docs/evidence/plugin-visual-review.md",
+  "gpuValidation": "docs/evidence/plugin-validation.md",
+  "performance": "docs/evidence/plugin-performance.md",
+  "reopenVerification": "docs/evidence/plugin-validation.md"
 }

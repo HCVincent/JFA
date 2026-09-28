@@ -587,10 +587,57 @@
           "summary": "All nine real-D3D12 Automation tests pass; new root-input is included in full gate."
         }
       ]
+    },
+    {
+      "id": "feat-016",
+      "name": "独立植物生长插件与蓝图入口",
+      "description": "将现有C++/HLSL/RDG及PCG表现抽取为LivingVines插件，提供独立多区域蓝图Actor和自包含示例，在新工程及打包游戏实测。",
+      "dependencies": [
+        "feat-015"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/plugin.mjs verify",
+        "acceptance": [
+          "核心位于独立插件，原四图及真实GPU回归不退化",
+          "蓝图可种植、清除、恢复、暂停、重置、调上限；两个变换不同区域互不干扰",
+          "自包含材质/叶片/蓝图示例安装到空白UE5.8.2工程，重开并实际运行",
+          "BuildPlugin及新工程Development打包成功，打包程序真实D3D12交互/GPU状态验证",
+          "文档与当前指纹证据完整，本地Git可恢复"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "runtime",
+        "visual",
+        "test"
+      ],
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/plugin-installation.json",
+          "summary": "BuildPlugin Editor/Development/Shipping; independent host editor and Development BuildCookRun exit0."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/plugin-installation.json",
+          "summary": "Original project, fresh host and packaged executable each pass29 realD3D12 Blueprint/GPU assertions; no original /Game assets required."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/plugin-visual-review.md",
+          "summary": "36original scene frames, 8isolated root frames, independent host and packaged screenshots reviewed."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/plugin-full-verification.json",
+          "summary": "Final full gate exit 0: 9 real-D3D12 Automation tests, 158 input assertions, 4 saved-map reopens, independent plugin acceptance and 4 current-fingerprint manifests."
+        }
+      ]
     }
   ],
   "planning": {
-    "updated": "2026-09-27",
+    "updated": "2026-09-29",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,

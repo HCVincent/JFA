@@ -1,0 +1,115 @@
+{
+  "sourceFingerprint": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba",
+  "frame": [
+    {
+      "scene": "surface-1",
+      "samples": 661,
+      "median": 10.7446,
+      "p95": 11.95
+    },
+    {
+      "scene": "surface-2",
+      "samples": 721,
+      "median": 10.7248,
+      "p95": 11.8676
+    },
+    {
+      "scene": "surface-3",
+      "samples": 1021,
+      "median": 10.3707,
+      "p95": 11.5374
+    },
+    {
+      "scene": "cinema-1",
+      "samples": 421,
+      "median": 16.2777,
+      "p95": 17.584101
+    },
+    {
+      "scene": "cinema-2",
+      "samples": 601,
+      "median": 16.0979,
+      "p95": 17.392
+    },
+    {
+      "scene": "cinema-3",
+      "samples": 901,
+      "median": 12.4415,
+      "p95": 13.6389
+    }
+  ],
+  "rdg": [
+    {
+      "scene": "surface-1",
+      "samples": 599,
+      "median": 0.247,
+      "p95": 0.414
+    },
+    {
+      "scene": "surface-2",
+      "samples": 718,
+      "median": 0.249,
+      "p95": 0.403
+    },
+    {
+      "scene": "surface-3",
+      "samples": 958,
+      "median": 0.239,
+      "p95": 0.428
+    },
+    {
+      "scene": "cinema-1",
+      "samples": 359,
+      "median": 0.238,
+      "p95": 0.421
+    },
+    {
+      "scene": "cinema-2",
+      "samples": 598,
+      "median": 0.237,
+      "p95": 0.406
+    },
+    {
+      "scene": "cinema-3",
+      "samples": 838,
+      "median": 0.234,
+      "p95": 0.414
+    },
+    {
+      "scene": "art-1",
+      "samples": 359,
+      "median": 0.239,
+      "p95": 0.406
+    },
+    {
+      "scene": "art-2",
+      "samples": 598,
+      "median": 0.239,
+      "p95": 0.398
+    },
+    {
+      "scene": "art-3",
+      "samples": 838,
+      "median": 0.237,
+      "p95": 0.383
+    },
+    {
+      "scene": "runtime-1",
+      "samples": 359,
+      "median": 0.228,
+      "p95": 0.299
+    },
+    {
+      "scene": "runtime-2",
+      "samples": 598,
+      "median": 0.228,
+      "p95": 0.288
+    },
+    {
+      "scene": "runtime-3",
+      "samples": 479,
+      "median": 0.228,
+      "p95": 0.36
+    }
+  ]
+}

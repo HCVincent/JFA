@@ -57,3 +57,14 @@ feat-015 实现单一主茎、贴面细根尖、错位侧枝及延后萌发。�
 root-input 两个真实点击进程共14断言通过；新增八张幼株/发育/成熟/侧面近景。surface-input 26断言通过。四图共36张三场景捕获重做；原平面/VineGarden18张逐字节一致，Understory九张审看通过。默认三根3306节点、897叶片实例、78518三角形；主镜头整帧GPU中位10.993ms、p95 12.212ms。
 
 预关闭完整运行9项真实RHI测试、158交互断言、四图重开通过，因清单截图索引笔误退出1；修正后四清单独立验证通过。另一次旧Understory捕获退出异常已保留，正常复测通过。详见 docs/evidence/root-validation.md、root-preclose.json。最终完整gate 2026-09-26T18:28:32.300Z 退出0，9项真实D3D12测试、158交互断言、四图重开、四份清单全部通过。feat-015 DONE；详见 root-full-verification.json。
+
+## 2026-09-28 — plugin productization
+User authorized independent UE plugin with Blueprint controls, multi-instance and fresh-project packaged validation. Preserved surface-roots-v1 at 081cf03; branch codex/living-vines-plugin. feat-016 active; original evidence is historical once code moves. Startup harness and UE5.8.2 doctor pass.
+
+2026-09-28 feat-016 行为与分发验证完成：独立LivingVines插件/蓝图，BuildPlugin三目标通过，freshhost与Development打包实测各29项；原工程29项，原9GPU+158交互+4重开通过。预关闭仅因in-progress状态退出1，最终关闭验收正在执行。未push；旧版本surface-roots-v1保留。
+
+## 2026-09-29 — LivingVines 0.1.0 插件阶段交付
+
+最终完整 gate 于 2026-09-28T14:31:48.217Z 退出 0，9 项真实 D3D12 Automation、158 项交互断言、4 图重开、4 份当前指纹视觉/性能清单及插件安装验证通过，证据 plugin-full-verification.json。BuildPlugin Editor/Development/Shipping 编译通过；独立宿主与 Development 打包游戏均实测 29 项，原工程另 29 项。完成 36 张场景与 8 张孤立根部回归审看。feat-000..016 全部 done，activeFeature=null。
+
+交付 Plugins/LivingVines 源码、蓝图和自包含示例；生成 .harness/LivingVines-0.1.0-UE5.8-Win64.zip（校验见 plugin-distribution.json）。原 Content 未改动，旧版本 surface-roots-v1 保留。插件为 Beta，支持内置平面/墙面/树干，任意网格贴附和 Fab 发布未声称完成。本机 VC++ 运行库升级到 UE 随附 14.50.35719.0，安装退出 3010；未重启，随后 Cook 和程序实测成功。无待完成验收进程；本地提交，不 push。

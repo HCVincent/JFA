@@ -2,6 +2,10 @@
 
 UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤蔓、UNDERSTORY 林下场景及 SYLVA / ASCENT 墙面树干场景四套地图。藤蔓采用连续枝条几何、真实叶片网格、树皮贴图、苔藓石和地表材质；生长、抑制和恢复由真实 GPU 状态驱动。当前曲面根部修复见 [实机画面](docs/evidence/root-visual-review.md) 和 [运行验证](docs/evidence/root-validation.md)。旧曲面版本保留标签 surface-garden-v1。地面阶段保留标签 understory-ground-v2（c1afca3）。
 
+## 插件与蓝图
+
+LivingVines 位于 [Plugins/LivingVines](Plugins/LivingVines/README.md)，提供独立的 BP_LivingVineField 和示例地图 /LivingVines/Examples/LV_Example。双击 run-plugin.cmd 可启动交互示例。插件核心不接管相机或玩家输入；多个区域分别维护模拟与 GPU 资源。原森林展示场景保留，原根部修复检查点为 surface-roots-v1。当前插件阶段的真实验证状态以 feature_list.json 与 session-handoff.md 为准。
+
 ## 运行
 
 双击 run-surface.cmd 构建并打开曲面场景（SurfaceGarden）；run-understory.cmd 构建并打开新版林下场景（1920×1080，三组摄影机）；run-garden.cmd 会先构建再打开实体藤蔓；run-demo.cmd 打开原平面实验。编辑器默认打开 /Game/Maps/VineGarden，按 Play 开始。维护入口是 init.cmd。Node 不在 PATH 时，入口会寻找已安装的 bundled runtime；本机路径见 docs/ENVIRONMENT.md。
@@ -11,7 +15,7 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 
 打开编辑器：node scripts/ue.mjs launch /Game/Maps/VineGarden，然后 Play。原实验保存在 /Game/Maps/Mycelium。四套地图均包含材质、相机和可运行对象。新版地图为 /Game/Maps/Understory；原版本标签 vine-garden-v1 指向 4c85743。
 
-本机存在 VC++ runtime 版本预检错误；launch 使用 -unattended 避免阻塞启动对话框，真实 D3D12 仍执行。它没有升级或修复系统运行库，详情见 docs/ENVIRONMENT.md。
+本机的旧 VC++ runtime 预检问题已在插件打包阶段处理，升级至 UE 随附的14.50.35719，安装器建议重启但未自动重启；详情及失败历史见 docs/ENVIRONMENT.md。
 
 ## 交互
 
