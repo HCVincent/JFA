@@ -1,0 +1,20 @@
+[
+  {
+    "stage": 0,
+    "changedFraction": 0.020259452160493827,
+    "maxDelta": 28,
+    "meanDelta": 0.024928988233024692
+  },
+  {
+    "stage": 1,
+    "changedFraction": 0.01835467303240741,
+    "maxDelta": 79,
+    "meanDelta": 0.022636477623456792
+  },
+  {
+    "stage": 2,
+    "changedFraction": 0.018300178433641977,
+    "maxDelta": 65,
+    "meanDelta": 0.0221875
+  }
+]

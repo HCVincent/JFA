@@ -1,37 +1,37 @@
 {
-  "sourceFingerprint": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba",
+  "sourceFingerprint": "8417d713e3f982ce63f53d2b75da1c08e5a499b925179ae9016a828f9d9794d7",
   "engineVersion": "5.8.2",
   "scenarios": {
     "growth": {
       "status": "passed",
       "steps": "node scripts/ue.mjs surface-capture 1; saved SurfaceGarden, real D3D12 1920x1080, fixed 60Hz simulation; times 1/4/12 seconds.",
       "artifacts": [
-        "docs/evidence/plugin-regression-surface-scenario-1-0.png",
-        "docs/evidence/plugin-regression-surface-scenario-1-1.png",
-        "docs/evidence/plugin-regression-surface-scenario-1-2.png"
+        "docs/evidence/support/regression-surface-scenario-1-0.png",
+        "docs/evidence/support/regression-surface-scenario-1-1.png",
+        "docs/evidence/support/regression-surface-scenario-1-2.png"
       ]
     },
     "retreat": {
       "status": "passed",
       "steps": "node scripts/ue.mjs surface-capture 2; saved SurfaceGarden, real D3D12 1920x1080, fixed 60Hz simulation; times 4.9/7.9/13 seconds.",
       "artifacts": [
-        "docs/evidence/plugin-regression-surface-scenario-2-0.png",
-        "docs/evidence/plugin-regression-surface-scenario-2-1.png",
-        "docs/evidence/plugin-regression-surface-scenario-2-2.png"
+        "docs/evidence/support/regression-surface-scenario-2-0.png",
+        "docs/evidence/support/regression-surface-scenario-2-1.png",
+        "docs/evidence/support/regression-surface-scenario-2-2.png"
       ]
     },
     "obstacle": {
       "status": "passed",
       "steps": "node scripts/ue.mjs surface-capture 3; saved SurfaceGarden, real D3D12 1920x1080, fixed 60Hz simulation; times 1/7/18 seconds.",
       "artifacts": [
-        "docs/evidence/plugin-regression-surface-scenario-3-0.png",
-        "docs/evidence/plugin-regression-surface-scenario-3-1.png",
-        "docs/evidence/plugin-regression-surface-scenario-3-2.png"
+        "docs/evidence/support/regression-surface-scenario-3-0.png",
+        "docs/evidence/support/regression-surface-scenario-3-1.png",
+        "docs/evidence/support/regression-surface-scenario-3-2.png"
       ]
     }
   },
-  "visualReview": "docs/evidence/plugin-visual-review.md",
-  "gpuValidation": "docs/evidence/plugin-validation.md",
-  "performance": "docs/evidence/plugin-performance.md",
-  "reopenVerification": "docs/evidence/plugin-validation.md"
+  "visualReview": "docs/evidence/support-visual-review.md",
+  "gpuValidation": "docs/evidence/support-validation.md",
+  "performance": "docs/evidence/support-performance.md",
+  "reopenVerification": "docs/evidence/support-validation.md"
 }

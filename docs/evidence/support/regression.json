@@ -1,0 +1,361 @@
+{
+  "sourceFingerprint": "8417d713e3f982ce63f53d2b75da1c08e5a499b925179ae9016a828f9d9794d7",
+  "results": [
+    {
+      "command": "input-audit",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-00-537Z-input-audit-7c3f0e02",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-00-537Z-input-audit-7c3f0e02\\output.log",
+      "execution": {
+        "label": "input-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/Mycelium",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1600",
+          "-ResY=1000",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFAInputAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:53:00.539Z",
+        "finishedAt": "2026-09-30T12:53:11.564Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 13316,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-00-537Z-input-audit-7c3f0e02\\output.log"
+      },
+      "inputChecks": 11
+    },
+    {
+      "command": "reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-12-474Z-reopen-15109bea",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-12-474Z-reopen-15109bea\\output.log",
+      "execution": {
+        "label": "reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_saved.py",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:53:12.475Z",
+        "finishedAt": "2026-09-30T12:53:27.456Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 19776,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-12-474Z-reopen-15109bea\\output.log"
+      },
+      "inputChecks": 0
+    },
+    {
+      "command": "art-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-28-385Z-art-input-2abe4ef7",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-28-385Z-art-input-2abe4ef7\\output.log",
+      "execution": {
+        "label": "art-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/VineGarden",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1600",
+          "-ResY=1000",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFAInputAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:53:28.386Z",
+        "finishedAt": "2026-09-30T12:53:40.874Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 30632,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-28-385Z-art-input-2abe4ef7\\output.log"
+      },
+      "inputChecks": 28
+    },
+    {
+      "command": "art-reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-41-784Z-art-reopen-7e9b4754",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-41-784Z-art-reopen-7e9b4754\\output.log",
+      "execution": {
+        "label": "art-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_garden.py",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:53:41.785Z",
+        "finishedAt": "2026-09-30T12:53:56.769Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 56152,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-41-784Z-art-reopen-7e9b4754\\output.log"
+      },
+      "inputChecks": 0
+    },
+    {
+      "command": "cinema-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-57-689Z-cinema-input-f6ea0c76",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-57-689Z-cinema-input-f6ea0c76\\output.log",
+      "execution": {
+        "label": "cinema-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/Understory",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1600",
+          "-ResY=1000",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFAInputAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:53:57.689Z",
+        "finishedAt": "2026-09-30T12:54:23.210Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 60100,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-53-57-689Z-cinema-input-f6ea0c76\\output.log"
+      },
+      "inputChecks": 33
+    },
+    {
+      "command": "cinema-reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-54-24-111Z-cinema-reopen-97f7c867",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-54-24-111Z-cinema-reopen-97f7c867\\output.log",
+      "execution": {
+        "label": "cinema-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_understory.py",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:54:24.112Z",
+        "finishedAt": "2026-09-30T12:54:40.602Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 25272,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-54-24-111Z-cinema-reopen-97f7c867\\output.log"
+      },
+      "inputChecks": 0
+    },
+    {
+      "command": "recovery-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-54-41-530Z-recovery-input-df378696",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-54-41-530Z-recovery-input-df378696\\output.log",
+      "execution": {
+        "label": "recovery-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/Understory",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFARecoveryAudit",
+          "-JFACamera=2",
+          "-JFARecoverySeed=1729"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:54:41.530Z",
+        "finishedAt": "2026-09-30T12:55:48.076Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 46180,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-54-41-530Z-recovery-input-df378696\\output.log"
+      },
+      "inputChecks": 46
+    },
+    {
+      "command": "surface-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-55-48-989Z-surface-input-a5dc87a9",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-55-48-989Z-surface-input-a5dc87a9\\output.log",
+      "execution": {
+        "label": "surface-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/SurfaceGarden",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFASurfaceAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:55:48.989Z",
+        "finishedAt": "2026-09-30T12:56:31.527Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 42116,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-55-48-989Z-surface-input-a5dc87a9\\output.log"
+      },
+      "inputChecks": 26
+    },
+    {
+      "command": "root-input"
+    },
+    {
+      "command": "surface-reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-57-11-386Z-surface-reopen-98532c1d",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-57-11-386Z-surface-reopen-98532c1d\\output.log",
+      "execution": {
+        "label": "surface-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_surface.py",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:57:11.386Z",
+        "finishedAt": "2026-09-30T12:57:26.899Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 56992,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-57-11-386Z-surface-reopen-98532c1d\\output.log"
+      },
+      "inputChecks": 0
+    },
+    {
+      "command": "capture"
+    },
+    {
+      "command": "art-capture"
+    },
+    {
+      "command": "cinema-capture"
+    },
+    {
+      "command": "surface-capture"
+    }
+  ],
+  "rootChecks": 14,
+  "executedInputChecks": 158,
+  "suite": {
+    "label": "support-regression-suite",
+    "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      ".harness/support-regression.mjs"
+    ],
+    "cwd": "D:\\UE5_Projects\\JFA",
+    "startedAt": "2026-09-30T12:52:59.390Z",
+    "finishedAt": "2026-09-30T13:01:02.573Z",
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "spawnError": null,
+    "pid": 47248,
+    "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-52-59-388Z-support-regression-suite-0dae56a2\\output.log"
+  },
+  "wrapper": {
+    "code": 0,
+    "signal": null,
+    "pid": 31664,
+    "completed": "2026-09-30T13:01:02.584Z"
+  },
+  "repeat": {
+    "code": 0,
+    "signal": null,
+    "pid": 36020,
+    "completed": "2026-09-30T13:13:01.878Z"
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "name": "scenario-1-0.png",
+    "identical": true,
+    "oldHash": "55ffaa092636863ef5f41e1c107d47ea362b9793989146bed6f7b15bd7843c30",
+    "newHash": "55ffaa092636863ef5f41e1c107d47ea362b9793989146bed6f7b15bd7843c30"
+  },
+  {
+    "name": "scenario-1-1.png",
+    "identical": true,
+    "oldHash": "09af99787f0198fe876f6215377f11649404ed5b277667beb43d4145a89e48f0",
+    "newHash": "09af99787f0198fe876f6215377f11649404ed5b277667beb43d4145a89e48f0"
+  },
+  {
+    "name": "scenario-1-2.png",
+    "identical": true,
+    "oldHash": "cc5b1ae8ae4468b0f1c23c0c35ee27ef294109c2467a57829b2986d885be4cd5",
+    "newHash": "cc5b1ae8ae4468b0f1c23c0c35ee27ef294109c2467a57829b2986d885be4cd5"
+  },
+  {
+    "name": "scenario-2-0.png",
+    "identical": true,
+    "oldHash": "77f94a72d3457fd5859e0867d8e03547f02cdce90ced90e6fbaa45228f4b2509",
+    "newHash": "77f94a72d3457fd5859e0867d8e03547f02cdce90ced90e6fbaa45228f4b2509"
+  },
+  {
+    "name": "scenario-2-1.png",
+    "identical": true,
+    "oldHash": "45bb41ef7e6c7c3aa636ecedabaf475c2d971a1079bdde994d86e769ada9af35",
+    "newHash": "45bb41ef7e6c7c3aa636ecedabaf475c2d971a1079bdde994d86e769ada9af35"
+  },
+  {
+    "name": "scenario-2-2.png",
+    "identical": true,
+    "oldHash": "54aaa4175aa25502c44d17eaa77b29a762ae9196df26e4c8222c48075682b8de",
+    "newHash": "54aaa4175aa25502c44d17eaa77b29a762ae9196df26e4c8222c48075682b8de"
+  },
+  {
+    "name": "scenario-3-0.png",
+    "identical": true,
+    "oldHash": "456e5bd957445aabbb37158df9e428e29513fe953495ebe5457b96c1cbdc42ca",
+    "newHash": "456e5bd957445aabbb37158df9e428e29513fe953495ebe5457b96c1cbdc42ca"
+  },
+  {
+    "name": "scenario-3-1.png",
+    "identical": true,
+    "oldHash": "76e637246d11c3aff9fcdcaf7cd7d6849bb776a236f464614fb96c9b8b12e8c3",
+    "newHash": "76e637246d11c3aff9fcdcaf7cd7d6849bb776a236f464614fb96c9b8b12e8c3"
+  },
+  {
+    "name": "scenario-3-2.png",
+    "identical": true,
+    "oldHash": "91e942928a7d4b8170f0a043f15ae3b8871ad02f8d45f65f88ddc6d147fe1dd5",
+    "newHash": "91e942928a7d4b8170f0a043f15ae3b8871ad02f8d45f65f88ddc6d147fe1dd5"
+  },
+  {
+    "name": "art-scenario-1-0.png",
+    "identical": false,
+    "oldHash": "8a9af8af6553a7c6abc91cc109c3a1217d713a98ba4578ba74940fa1272a9de0",
+    "newHash": "5a5c8b14c7b15d29b0464ea947a0fed2ca4d57aabc23b02ece0ea92311884f6e",
+    "changedFraction": 0.00054328125,
+    "maxDelta": 15,
+    "meanDelta": 0.0006878125
+  },
+  {
+    "name": "art-scenario-1-1.png",
+    "identical": false,
+    "oldHash": "5ef3b8993fd3b760f8622164f2409fe8d804f32cc1a08eafb345bcfd2aa32beb",
+    "newHash": "4960777efec98295b5eb4d96619e2522a2fd6a74f525d2450b62ae26e8715648",
+    "changedFraction": 0.00017859375,
+    "maxDelta": 15,
+    "meanDelta": 0.00026578125
+  },
+  {
+    "name": "art-scenario-1-2.png",
+    "identical": false,
+    "oldHash": "d9ebec9b9cd98a58cd7836dcbc4f4e5907ee842215e1bcdf8d0b7cfd02f31544",
+    "newHash": "942a4bb54d63e22016889686096ebbdd65a9790ebf5524f5def0b48ee260d7d1",
+    "changedFraction": 0.00012671875,
+    "maxDelta": 15,
+    "meanDelta": 0.00020359375
+  },
+  {
+    "name": "art-scenario-2-0.png",
+    "identical": true,
+    "oldHash": "c6082efd9769f6748b0555514d7e1c227fa88a9e227c183b9415b9e14023acce",
+    "newHash": "c6082efd9769f6748b0555514d7e1c227fa88a9e227c183b9415b9e14023acce"
+  },
+  {
+    "name": "art-scenario-2-1.png",
+    "identical": true,
+    "oldHash": "91a30b86e580ba7fd7a7146959d0a5b90749b1cced2804cdfec524e1cc9a720f",
+    "newHash": "91a30b86e580ba7fd7a7146959d0a5b90749b1cced2804cdfec524e1cc9a720f"
+  },
+  {
+    "name": "art-scenario-2-2.png",
+    "identical": true,
+    "oldHash": "f8fa659dc158587bb6fafb2b9a7eb0bb33ac2f4ea307e885f4afdb08f3dc7c84",
+    "newHash": "f8fa659dc158587bb6fafb2b9a7eb0bb33ac2f4ea307e885f4afdb08f3dc7c84"
+  },
+  {
+    "name": "art-scenario-3-0.png",
+    "identical": false,
+    "oldHash": "05af460ef423a6e34cbff72a01a416776cdc0efb67caa624d6d594789fabec14",
+    "newHash": "72094eb43dedf24ca445eb699f98a2d46c5a2240a32dc32962bfaacdaf30d7e1",
+    "changedFraction": 0.0013725,
+    "maxDelta": 19,
+    "meanDelta": 0.0017740625
+  },
+  {
+    "name": "art-scenario-3-1.png",
+    "identical": false,
+    "oldHash": "2cad2701696e4fa3428aa78f46f1478a2b541e3137e7f7ae461090b1b7fac613",
+    "newHash": "e65517eb64be321be99a3f40b76bae452652629d8d9bc8886878b0ab8854e182",
+    "changedFraction": 0.000454375,
+    "maxDelta": 29,
+    "meanDelta": 0.0007121875
+  },
+  {
+    "name": "art-scenario-3-2.png",
+    "identical": false,
+    "oldHash": "ab530f7b442d26d26102e3ad2cea9b28a0cb335b2ddef85620e3213dc9806901",
+    "newHash": "340bcf5061d9954ce998e7e8151b3d6b0f63b6ffb432f397b16c7a59f545f2f3",
+    "changedFraction": 0.00041015625,
+    "maxDelta": 29,
+    "meanDelta": 0.0006534375
+  },
+  {
+    "name": "cinema-scenario-1-0.png",
+    "identical": false,
+    "oldHash": "14a7242f793d5c22ae9aaab9a2f31a7b61a3986286932880a46a8192a5d21d13",
+    "newHash": "f4f941df08254d12c73652cb93b9d7176f82e8ad7ca80ba524088081941ea7d4",
+    "changedFraction": 0.014243947723765433,
+    "maxDelta": 198,
+    "meanDelta": 0.020085599922839505
+  },
+  {
+    "name": "cinema-scenario-1-1.png",
+    "identical": false,
+    "oldHash": "057ecdb8b898f09c5ff04a3dfd2cb921250f3bc2b6636fb6fcaf23d058046850",
+    "newHash": "ed3dd1c466f2be7bffb1a5a113c264d5b5c659d110a5e1ba4f65d1200298eea8",
+    "changedFraction": 0.012751494984567902,
+    "maxDelta": 214,
+    "meanDelta": 0.022494333526234568
+  },
+  {
+    "name": "cinema-scenario-1-2.png",
+    "identical": false,
+    "oldHash": "ca6535a1f10383aa07571400fc54ba4f24933fca5d766de186d280b8c55d6bcc",
+    "newHash": "11d34f24fc252c084719ff6bf6d2088257c9a52aaca77a469ea212da2ad2d82b",
+    "changedFraction": 0.012183641975308641,
+    "maxDelta": 222,
+    "meanDelta": 0.02525462962962963
+  },
+  {
+    "name": "cinema-scenario-2-0.png",
+    "identical": false,
+    "oldHash": "b38a3846f90b18e67bdc12e81fbe913ff5ed046a6adede7e44c285f968a3dd8d",
+    "newHash": "414ba6b2d2b96d87934aa491b2151e33d4db700f415b49ad2cb5c02b4e6f7446",
+    "changedFraction": 0.011489197530864198,
+    "maxDelta": 209,
+    "meanDelta": 0.01924587673611111
+  },
+  {
+    "name": "cinema-scenario-2-1.png",
+    "identical": false,
+    "oldHash": "a9fc348e5cf741fba75f6b6aa9a7c8b560bed92f4a01fde135e7fd0c1f21b3f6",
+    "newHash": "14e62ef578a57d83520590e92cfe550f841f4e92dadc0ab3c15ef564ad759602",
+    "changedFraction": 0.014191623263888889,
+    "maxDelta": 211,
+    "meanDelta": 0.024750916280864198
+  },
+  {
+    "name": "cinema-scenario-2-2.png",
+    "identical": false,
+    "oldHash": "c64a63c80084eec75d738d3690843402ec834b52d430c8e708a976a457c72cf1",
+    "newHash": "74e3f46a7a8ab33912660a63fedb9ad0c52455dcef93760a3613f567d230ebeb",
+    "changedFraction": 0.011957344714506173,
+    "maxDelta": 218,
+    "meanDelta": 0.023890576774691356
+  },
+  {
+    "name": "cinema-scenario-3-0.png",
+    "identical": false,
+    "oldHash": "2be9e11a6e38fac005f65538219193ea61cca1fbf37d56ba68ec393e1ebd542a",
+    "newHash": "3e455e2e45ba9e03df001c35e439148b3b00093e2152f78db7956780b22550ca",
+    "changedFraction": 0.009486279899691358,
+    "maxDelta": 48,
+    "meanDelta": 0.010631389853395061
+  },
+  {
+    "name": "cinema-scenario-3-1.png",
+    "identical": false,
+    "oldHash": "30fededfccaea34ec93ed5b0f12ff2dada5b29dc22a89a4d4d55955edf940091",
+    "newHash": "f18a227af90f689c133b0282534f9ed62269316dcb1f5e82e5ecb790ba4b2e12",
+    "changedFraction": 0.008698157793209876,
+    "maxDelta": 41,
+    "meanDelta": 0.009744164737654321
+  },
+  {
+    "name": "cinema-scenario-3-2.png",
+    "identical": false,
+    "oldHash": "912b90c3dbfc8cfad451496b36956e1b6f12f0dbc9c250cec7e84618cb425497",
+    "newHash": "eb6beac36348549e9f4522a139ef132f7d556b763f90d7e44b892933707bc6ca",
+    "changedFraction": 0.008735894097222223,
+    "maxDelta": 48,
+    "meanDelta": 0.009888720100308642
+  },
+  {
+    "name": "surface-scenario-1-0.png",
+    "identical": false,
+    "oldHash": "49bdeca5dc424fe91995a6528df5fffe9043037ba7ab48b7ef83a8ddf82748e5",
+    "newHash": "ad98434b29db51ddd2e85e7e5db479d7e9af4d0cc6f4964fe2437d01a1a4151d",
+    "changedFraction": 0.055786554783950615,
+    "maxDelta": 46,
+    "meanDelta": 0.09788857542438271
+  },
+  {
+    "name": "surface-scenario-1-1.png",
+    "identical": false,
+    "oldHash": "9a587b3adac1f558a5491e2c7d5ce45f58be415b249149dc82d81134fdd63227",
+    "newHash": "1af9167bafb9c3ec92d417402fc0b9b26ba5df78b1a8c266cf6be929af60bd62",
+    "changedFraction": 0.01826859085648148,
+    "maxDelta": 85,
+    "meanDelta": 0.022351948302469136
+  },
+  {
+    "name": "surface-scenario-1-2.png",
+    "identical": false,
+    "oldHash": "43e81b81d8ae0599558935c9fd39eeea34683eafe77c33e3cbd859a7c8723b9d",
+    "newHash": "a3c77f95c8fb8057dbf18e371e23993bef8c46bc029ba64be3f5d8f042eff7fb",
+    "changedFraction": 0.018214699074074074,
+    "maxDelta": 50,
+    "meanDelta": 0.022088276427469137
+  },
+  {
+    "name": "surface-scenario-2-0.png",
+    "identical": false,
+    "oldHash": "2aadb2732f940283936c83a02f8d4fee9adda3c111bb249da5214f71ecb64a68",
+    "newHash": "32d6f05bdb1bd5bfbc867f71e0a1078ee07113c51e1db7b623da6e42339d2650",
+    "changedFraction": 0.018319950810185184,
+    "maxDelta": 61,
+    "meanDelta": 0.022443696952160495
+  },
+  {
+    "name": "surface-scenario-2-1.png",
+    "identical": false,
+    "oldHash": "2b7b1d4267234f5828e8d1c6fff8d33727fc2fcea200c5e69bf76b752ec42101",
+    "newHash": "fcc79f7af622bcf146a9fdb7d7f25eb116d51d81fe1f0cd854ba6ca99f3d961f",
+    "changedFraction": 0.018403380594135803,
+    "maxDelta": 111,
+    "meanDelta": 0.022421513310185184
+  },
+  {
+    "name": "surface-scenario-2-2.png",
+    "identical": false,
+    "oldHash": "42d4bf2cd4e1f5ec74aa9f9078c574ff21e8333b6345fb341574137c21130cf2",
+    "newHash": "7af8014d17d4243b6585f14581ac2dc399b0d698a0cae0b18ffb67f8f4defcb8",
+    "changedFraction": 0.018128858024691358,
+    "maxDelta": 56,
+    "meanDelta": 0.02211202739197531
+  },
+  {
+    "name": "surface-scenario-3-0.png",
+    "identical": false,
+    "oldHash": "162ee3697c7a2014663b586115bd5cc5e563ffdd130611ca213767ab02017048",
+    "newHash": "819df90a6ec4b96bfda36a21cbec2e09c94fcba48813db0c50edeab3b98e2c4e",
+    "changedFraction": 0.020092954282407406,
+    "maxDelta": 56,
+    "meanDelta": 0.024722101658950616
+  },
+  {
+    "name": "surface-scenario-3-1.png",
+    "identical": false,
+    "oldHash": "1b4820dca9fddd3452bf0fefa670ec50461dac2742dd70a92c76f3a10bba47a1",
+    "newHash": "5e094700a52054c70b0825bcdfbac27c8db00ea792dd3908e0242b9237b06ba4",
+    "changedFraction": 0.017721715856481482,
+    "maxDelta": 75,
+    "meanDelta": 0.0218285831404321
+  },
+  {
+    "name": "surface-scenario-3-2.png",
+    "identical": false,
+    "oldHash": "34802c0a9125ad412e8d5a9893abc10a4e08c67a4e12c8d6e8ac5d464956230b",
+    "newHash": "8ad2be53aaabc9d438d5cabaf54264308afdabd01acd60497bccc968383c4c7c",
+    "changedFraction": 0.017957899305555556,
+    "maxDelta": 60,
+    "meanDelta": 0.02207561728395062
+  }
+]

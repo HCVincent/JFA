@@ -9,7 +9,8 @@
     "JFA.CPU",
     "JFA.GPU",
     "JFA.Growth",
-    "JFA.Surface"
+    "JFA.Surface",
+    "JFA.Support"
   ],
   "acceptance": "docs/evidence/acceptance.json"
 }

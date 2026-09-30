@@ -642,7 +642,7 @@
       "dependencies": [
         "feat-016"
       ],
-      "status": "in-progress",
+      "status": "done",
       "verification": {
         "command": "node scripts/support.mjs verify",
         "acceptance": [
@@ -661,7 +661,38 @@
         "visual",
         "performance"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/support/installation.json",
+          "summary": "UE5.8.2 Editor, BuildPlugin, fresh host and Development cook/build/archive exit0."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/support/automation-tests.json",
+          "summary": "11/11 real D3D12 tests pass; original tests and topology/asset/GPU support tests."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/support-validation.md",
+          "summary": "Independent double Dijkstra comparisons under fixed0.002 budget; close shells and barriers remain unreachable."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/support/installation.json",
+          "summary": "Three environments each33 generic support and29 existing plugin GPU/Blueprint/PCG assertions; cold authoring/reopen pass."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/support-visual-review.md",
+          "summary": "Actual support lifecycle images plus36 old-scene and8 root frames reviewed; pixel differences quantified and repeat sampled."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/support-performance.md",
+          "summary": "True core RDG and whole-frame RHI timings with raw CSV and measured scope."
+        }
+      ]
     },
     {
       "id": "feat-018",
@@ -771,8 +802,8 @@
     "updated": "2026-09-30",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
-    "activeFeature": "feat-017",
-    "nextAcceptanceFeature": "feat-017",
+    "activeFeature": null,
+    "nextAcceptanceFeature": "feat-018",
     "nextPlannedDirection": "完成 feat-017 通用静态支撑面后，依次推进：美术预设/方向密度引导/禁入区域；默认枝叶品质/自然根部/叶片展开；静态烘焙；Sequencer/保存/重演。",
     "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",

@@ -15,7 +15,7 @@
 ## 使用方法
 
 1. 在 Content Browser 启用 Show Plugin Content，打开 /LivingVines/Examples/LV_Support。场景中的曲墙和树干是普通 Static Mesh；旧 /LivingVines/Examples/LV_Example 和原四个 /Game/Maps 场景保留。
-2. 放置 LivingVinesSupportAuthoring（编辑器助手），选择 Source Mesh、目标 LivingVineField、Target Edge Length，以及新的 Asset Path（例如 /Game/Vines/Support_Ruin）。点击 Bake Support。结果和错误显示在 Details 的 Result；已有资产不覆写。
+2. 放置 LivingVinesSupportAuthoring（编辑器助手），选择 Source Mesh、目标 BP_LivingVineField（或已配置材质和叶片的 Field）、Target Edge Length，以及新的 Asset Path（例如 /Game/Vines/Support_Ruin）。点击 Bake Support。结果和错误显示在 Details 的 Result；已有资产不覆写。
 3. 也可直接调用编辑器蓝图函数 LivingVinesSupportBaker.BakeStaticMesh。输出 LivingVineSupportData，放到 Field 的 Support Data 属性。预览使用 Preview Garden。
 4. Field 默认显示数据记录的 Source Mesh。Display Mesh 可替换为同一局部坐标下的高精度可视模型，生长仍贴代理；代理必须匹配可视模型表面，本阶段不自动向高精度模型二次投射。Field 负责整体平移、旋转和正均匀缩放，组件局部变换保持一致。
 5. 放置可选 LivingVinesExampleInput 后，LMB plant、RMB clear、B recovery、Space pause、R reset 沿用原行为。项目也可直接通过 PlantAtWorldPosition / RaycastSurface / ClearAtWorldPosition 蓝图 API 驱动，不需要示例输入或相机。通用曲面用世界位置或 SupportNodeToWorld，原 SurfacePointToWorld 的 chart/UV 只适用于原参数曲面。

@@ -1,0 +1,33 @@
+two baked fields loaded: PASS
+independent cooked support data: PASS
+valid generic topology initialized: PASS
+baked fields start empty: PASS
+graph samples transform to world: PASS
+invalid chart and sample queries rejected: PASS
+off surface plant rejected: PASS
+capacity range enforced: PASS
+compiled Blueprint graph present: PASS
+compiled Blueprint graph present: PASS
+Blueprint plants on arbitrary proxies: PASS
+occupied root rejected: PASS
+GPU textures remain independent: PASS
+generic mesh roots mature on GPU: PASS
+generic PCG leaf counts match: PASS
+single attached root and bounded GPU ancestry: PASS
+generic leaf pivots remain close to source surface: PASS
+baked leaves follow rotated scaled actor: PASS
+compiled Blueprint graph present: PASS
+generic keep-cleared frees capacity: PASS
+other baked field is unaffected: PASS
+compiled Blueprint graph present: PASS
+generic replant succeeds at capacity: PASS
+generic replant grows progressively: PASS
+generic replanted root matures: PASS
+paused generic clear rejected: PASS
+second generic clear retires root: PASS
+generic auto mode recovers held root: PASS
+generic growth speed range: PASS
+destroyed generic peer leaves GPU state live: PASS
+generic reset clears roots: PASS
+compiled Blueprint graph present: PASS
+generic reset then plant works: PASS
