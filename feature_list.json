@@ -717,8 +717,34 @@
         "runtime",
         "visual"
       ],
-      "status": "not-started",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/art-direction/installation.json",
+          "summary": "BuildPlugin、独立宿主及Development打包退出0，运行时无编辑器依赖。"
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/art-direction/automation-tests.json",
+          "summary": "13/13真实D3D12 Automation测试及158原场景输入回归通过。"
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/art-direction-validation.md",
+          "summary": "薄隔断/旋转盒/可绕行缺口实际GPU与独立Dijkstra对照，最大误差0.000002921小于固定0.002。"
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/art-direction/installation.json",
+          "summary": "原工程、独立宿主、打包各33项预设/引导/生命周期断言，冷重开通过。"
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/art-direction-visual-review.md",
+          "summary": "实际生命周期图、36旧场景及8根部图审看和逐图像素差量化。"
+        }
+      ]
     },
     {
       "id": "feat-019",
@@ -803,7 +829,7 @@
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,
-    "nextAcceptanceFeature": "feat-018",
+    "nextAcceptanceFeature": "feat-019",
     "nextPlannedDirection": "完成 feat-017 通用静态支撑面后，依次推进：美术预设/方向密度引导/禁入区域；默认枝叶品质/自然根部/叶片展开；静态烘焙；Sequencer/保存/重演。",
     "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",

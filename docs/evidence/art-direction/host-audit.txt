@@ -1,0 +1,33 @@
+saved art fields loaded: PASS
+saved independent morphology presets: PASS
+runtime resolves preset snapshots: PASS
+scene guide actors target explicit field: PASS
+art support roots transform to world: PASS
+Blueprint preset setter applies valid morphology: PASS
+dense preset replants after explicit reset: PASS
+leaf density changes actual PCG source count: PASS
+zero-density volume leaves stems but suppresses all leaves: PASS
+fixed seed regenerates identical nodes and leaf transforms: PASS
+preferred direction changes actual stem trajectory: PASS
+invalid preset does not discard existing shape: PASS
+zero-density volume suppresses lateral branches too: PASS
+direction volume turns generated stem trajectory: PASS
+guide positions and vectors survive rotated scaled field conversion: PASS
+restoring saved preset succeeds: PASS
+compiled Blueprint graph present: PASS
+compiled Blueprint graph present: PASS
+art root count stays independent: PASS
+plant and clear inside exclusions rejected: PASS
+art roots establish on real GPU: PASS
+art PCG assembly completes: PASS
+stem capsules and complete leaf bounds avoid excluded volume: PASS
+art preserves single root and bounded ancestral chain: PASS
+longer art study remains live before removal: PASS
+art keep-cleared releases root capacity: PASS
+art clearing leaves other field live: PASS
+art replant after capacity recovery: PASS
+art replant is progressive: PASS
+art replanted root matures: PASS
+art pause preserves time and rejects edits: PASS
+art second held removal retires root: PASS
+art automatic recovery restores root: PASS

@@ -84,3 +84,7 @@ feat-017 in-progress，分支 codex/generic-support-mesh；0.1.0 标签保留。
 feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通用输入 audit 33/33；原插件 audit 29/29；自包含资产和冷重开通过。独立 BuildPlugin/host/Cook 验收正在运行，阶段仍 in-progress。新增用户持续目标已登记 feat-018..021 not-started；完整产品目标尚未完成。Windows 自动生成的 3 个缓存 db 已验证路径并保留在 .harness/support-windows-cache-*，不提交。
 
 2026-09-30 phase017 accepted: generic static mesh / proxy topology baked to persistent support data; independent Editor-only authoring and runtime sample. Current fingerprint8417d713e3f982ce63f53d2b75da1c08e5a499b925179ae9016a828f9d9794d7, 11 realD3D12 Automation tests;3×33 generic and3×29 legacy plugin assertions; original four scenes158 assertions and4 reopens. BuildPlugin Development/Shipping compiled, Development executable actually run.36 standard+8 root images archived;12 byte-identical, others small measured differences; unchanged-build repeat confirms non-bit-stable rendering. No test thresholds weakened. See support-validation/visual-review/performance and support/installation.json. Full user goal remains active:018..021 pending, no overall-completion claim.
+
+2026-09-30: phase018 implementation ongoing on codex/art-direction. Thin/rotated no-entry realGPU oracle and first29 runtime shape/preset/PCG/interaction assertions plus savedmap reopen passed. Final strengthened audit and independent install/package/oldmap regression pending; no phase completion claim.
+
+2026-09-30 feat-018 passed：预设、方向/密度、禁入区域在原工程/空白宿主/打包各33检查，13真实D3D12测试、158旧图输入、4重开和44对照图审看。证据docs/evidence/art-direction-*.md。继续019默认枝叶、展开和影视样段。

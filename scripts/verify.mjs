@@ -9,13 +9,14 @@ try {
   for(const file of ['AGENTS.md','README.md','progress.md','session-handoff.md','init.cmd','docs/PRODUCT.md','docs/ARCHITECTURE.md','docs/VERIFICATION.md']) await artifact(root,file);
   for(const file of ['harness.config.json','harness.local.example.json']) await readJson(path.join(root,file));
   const count=await validateState(await readJson(path.join(root,'feature_list.json')),root);
-  for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs','scripts/plugin.mjs','scripts/support.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
+  for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs','scripts/plugin.mjs','scripts/support.mjs','scripts/art-direction.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
   await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs']);
   console.log('PASS harness: '+count+' features. This is NOT product acceptance.');
   if(!args.includes('--harness')) {
    await ue('build'); await ue('test'); await ue('input-audit'); await ue('reopen'); await ue('art-input'); await ue('art-reopen'); await ue('cinema-input'); await ue('cinema-reopen'); await ue('recovery-input'); await ue('surface-input'); await ue('root-input'); await ue('surface-reopen');
    await runLogged('plugin-acceptance',process.execPath,['scripts/plugin.mjs','verify']);
    await runLogged('support-acceptance',process.execPath,['scripts/support.mjs','verify']);
+   await runLogged('art-direction-acceptance',process.execPath,['scripts/art-direction.mjs','verify']);
    const c=await readJson(path.join(root,'harness.config.json'));
    await validateAcceptance(await readJson(path.join(root,c.acceptance)));
    await validateAcceptance(await readJson(path.join(root,'docs/evidence/art-acceptance.json')));

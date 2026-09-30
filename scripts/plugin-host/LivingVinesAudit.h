@@ -16,6 +16,7 @@ private:
  FString Report;
  FString FrameTimings=TEXT("frame,gpu_ms\n");
  void SupportTick();
+ void ArtDirectionTick();
  void Check(bool Condition,const TCHAR* Message);
  float RootLife(ALivingVineField* Field);
  void BlueprintCall(ALivingVineField* Field,const TCHAR* Name,FVector Point);

@@ -1,0 +1,8 @@
+isolated root camera picks intended surface: PASS
+isolated specimen created through left mouse: PASS
+root_radius_cm=0.138268 root_gap_cm=0.025000 nodes=1011
+one biological root per click instead of five spokes: PASS
+narrow root collar touches support within 0.08 cm: PASS
+lateral buds stagger away from root without shared fans: PASS
+all lateral descendants share ordered parent birth and ancestry: PASS
+isolated root matures with real GPU ancestor connection: PASS

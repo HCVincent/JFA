@@ -1,0 +1,274 @@
+[
+  {
+    "name": "regression-art-scenario-1-0.png",
+    "identical": false,
+    "changedFraction": 0.00054328125,
+    "maxDelta": 15,
+    "meanDelta": 0.0006878125
+  },
+  {
+    "name": "regression-art-scenario-1-1.png",
+    "identical": false,
+    "changedFraction": 0.00017859375,
+    "maxDelta": 15,
+    "meanDelta": 0.00026578125
+  },
+  {
+    "name": "regression-art-scenario-1-2.png",
+    "identical": false,
+    "changedFraction": 0.00012671875,
+    "maxDelta": 15,
+    "meanDelta": 0.00020359375
+  },
+  {
+    "name": "regression-art-scenario-2-0.png",
+    "identical": true
+  },
+  {
+    "name": "regression-art-scenario-2-1.png",
+    "identical": true
+  },
+  {
+    "name": "regression-art-scenario-2-2.png",
+    "identical": true
+  },
+  {
+    "name": "regression-art-scenario-3-0.png",
+    "identical": false,
+    "changedFraction": 0.0013725,
+    "maxDelta": 19,
+    "meanDelta": 0.0017740625
+  },
+  {
+    "name": "regression-art-scenario-3-1.png",
+    "identical": false,
+    "changedFraction": 0.000454375,
+    "maxDelta": 29,
+    "meanDelta": 0.0007121875
+  },
+  {
+    "name": "regression-art-scenario-3-2.png",
+    "identical": false,
+    "changedFraction": 0.00041015625,
+    "maxDelta": 29,
+    "meanDelta": 0.0006534375
+  },
+  {
+    "name": "regression-cinema-scenario-1-0.png",
+    "identical": false,
+    "changedFraction": 0.014380666473765432,
+    "maxDelta": 183,
+    "meanDelta": 0.0208545524691358
+  },
+  {
+    "name": "regression-cinema-scenario-1-1.png",
+    "identical": false,
+    "changedFraction": 0.012214144483024691,
+    "maxDelta": 163,
+    "meanDelta": 0.01734471450617284
+  },
+  {
+    "name": "regression-cinema-scenario-1-2.png",
+    "identical": false,
+    "changedFraction": 0.010051480516975308,
+    "maxDelta": 152,
+    "meanDelta": 0.013123914930555555
+  },
+  {
+    "name": "regression-cinema-scenario-2-0.png",
+    "identical": false,
+    "changedFraction": 0.011012490354938271,
+    "maxDelta": 164,
+    "meanDelta": 0.016099175347222223
+  },
+  {
+    "name": "regression-cinema-scenario-2-1.png",
+    "identical": false,
+    "changedFraction": 0.013650294174382717,
+    "maxDelta": 192,
+    "meanDelta": 0.02125638985339506
+  },
+  {
+    "name": "regression-cinema-scenario-2-2.png",
+    "identical": false,
+    "changedFraction": 0.011572989004629629,
+    "maxDelta": 214,
+    "meanDelta": 0.020920259452160493
+  },
+  {
+    "name": "regression-cinema-scenario-3-0.png",
+    "identical": false,
+    "changedFraction": 0.009949242862654322,
+    "maxDelta": 47,
+    "meanDelta": 0.011219859182098765
+  },
+  {
+    "name": "regression-cinema-scenario-3-1.png",
+    "identical": false,
+    "changedFraction": 0.008420982831790123,
+    "maxDelta": 40,
+    "meanDelta": 0.009424430941358026
+  },
+  {
+    "name": "regression-cinema-scenario-3-2.png",
+    "identical": false,
+    "changedFraction": 0.008642939814814815,
+    "maxDelta": 43,
+    "meanDelta": 0.009728370949074075
+  },
+  {
+    "name": "regression-scenario-1-0.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-1-1.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-1-2.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-2-0.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-2-1.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-2-2.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-3-0.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-3-1.png",
+    "identical": true
+  },
+  {
+    "name": "regression-scenario-3-2.png",
+    "identical": true
+  },
+  {
+    "name": "regression-surface-scenario-1-0.png",
+    "identical": false,
+    "changedFraction": 0.02111328125,
+    "maxDelta": 46,
+    "meanDelta": 0.02564718364197531
+  },
+  {
+    "name": "regression-surface-scenario-1-1.png",
+    "identical": false,
+    "changedFraction": 0.01807930652006173,
+    "maxDelta": 84,
+    "meanDelta": 0.02225706500771605
+  },
+  {
+    "name": "regression-surface-scenario-1-2.png",
+    "identical": false,
+    "changedFraction": 0.018302469135802468,
+    "maxDelta": 46,
+    "meanDelta": 0.022056447723765433
+  },
+  {
+    "name": "regression-surface-scenario-2-0.png",
+    "identical": false,
+    "changedFraction": 0.01830885898919753,
+    "maxDelta": 61,
+    "meanDelta": 0.022543643904320988
+  },
+  {
+    "name": "regression-surface-scenario-2-1.png",
+    "identical": false,
+    "changedFraction": 0.018137538580246915,
+    "maxDelta": 33,
+    "meanDelta": 0.022052469135802468
+  },
+  {
+    "name": "regression-surface-scenario-2-2.png",
+    "identical": false,
+    "changedFraction": 0.01776198398919753,
+    "maxDelta": 44,
+    "meanDelta": 0.021411434220679013
+  },
+  {
+    "name": "regression-surface-scenario-3-0.png",
+    "identical": false,
+    "changedFraction": 0.021156804591049384,
+    "maxDelta": 51,
+    "meanDelta": 0.026083140432098764
+  },
+  {
+    "name": "regression-surface-scenario-3-1.png",
+    "identical": false,
+    "changedFraction": 0.017040171682098766,
+    "maxDelta": 58,
+    "meanDelta": 0.021059148341049383
+  },
+  {
+    "name": "regression-surface-scenario-3-2.png",
+    "identical": false,
+    "changedFraction": 0.01803831500771605,
+    "maxDelta": 52,
+    "meanDelta": 0.02222535686728395
+  },
+  {
+    "name": "root-1-developing.png",
+    "identical": false,
+    "changedFraction": 0.007838662229938271,
+    "maxDelta": 9,
+    "meanDelta": 0.007865547839506173
+  },
+  {
+    "name": "root-1-mature.png",
+    "identical": false,
+    "changedFraction": 0.007710141782407407,
+    "maxDelta": 6,
+    "meanDelta": 0.0077242476851851856
+  },
+  {
+    "name": "root-1-side.png",
+    "identical": false,
+    "changedFraction": 0.009028139467592592,
+    "maxDelta": 4,
+    "meanDelta": 0.00904417438271605
+  },
+  {
+    "name": "root-1-young.png",
+    "identical": false,
+    "changedFraction": 0.007322892554012346,
+    "maxDelta": 2,
+    "meanDelta": 0.007323615933641976
+  },
+  {
+    "name": "root-2-developing.png",
+    "identical": false,
+    "changedFraction": 0.01408203125,
+    "maxDelta": 102,
+    "meanDelta": 0.015033154899691358
+  },
+  {
+    "name": "root-2-mature.png",
+    "identical": false,
+    "changedFraction": 0.014070457175925926,
+    "maxDelta": 133,
+    "meanDelta": 0.016646653163580247
+  },
+  {
+    "name": "root-2-side.png",
+    "identical": false,
+    "changedFraction": 0.010974512924382717,
+    "maxDelta": 210,
+    "meanDelta": 0.016265432098765433
+  },
+  {
+    "name": "root-2-young.png",
+    "identical": false,
+    "changedFraction": 0.015127797067901235,
+    "maxDelta": 163,
+    "meanDelta": 0.016980854552469136
+  }
+]

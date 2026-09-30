@@ -18,6 +18,8 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "JFAScene.h"
 #include "LivingVineSupportData.h"
+#include "LivingVineGuideVolume.h"
+#include "EngineUtils.h"
 
 class FVinePointsElement : public IPCGElement
 {
@@ -62,7 +64,7 @@ void AVineGarden::OnFoliageGenerated(UPCGComponent*)
 }
 void AVineGarden::PreviewGarden()
 {
- if(SupportData){if(!LoadSupportSurface())return;TArray<JFA::FSeed> S;TArray<uint32> O;O.Init(0,SurfaceAtlas.Frames.Num());int Best=0;for(int I=0;I<SurfaceAtlas.MeshTriangles.Num();++I)if(SurfaceAtlas.Frames[I].Position.Z+FMath::Abs(SurfaceAtlas.Frames[I].Position.X)*.4<SurfaceAtlas.Frames[Best].Position.Z+FMath::Abs(SurfaceAtlas.Frames[Best].Position.X)*.4)Best=I;S.Add({Best%128,Best/128,0,0});RebuildMeshSurface(SurfaceAtlas.Size,S,O);return;}
+ if(SupportData){if(!RefreshArtDirection()||!LoadSupportSurface())return;TArray<JFA::FSeed> S;TArray<uint32> O;O.Init(0,SurfaceAtlas.Frames.Num());int Best=0;for(int I=0;I<SurfaceAtlas.MeshTriangles.Num();++I)if(SurfaceAtlas.Frames[I].Position.Z+FMath::Abs(SurfaceAtlas.Frames[I].Position.X)*.4<SurfaceAtlas.Frames[Best].Position.Z+FMath::Abs(SurfaceAtlas.Frames[Best].Position.X)*.4)Best=I;if(ResolvedArt)LivingVinesArt::ConstrainSupport(SurfaceAtlas,O,ActiveGuides);if(O[Best]){for(int I=0;I<SurfaceAtlas.MeshTriangles.Num();++I)if(!O[I]){Best=I;break;}}S.Add({Best%128,Best/128,0,0});RebuildMeshSurface(SurfaceAtlas.Size,S,O);return;}
  if(SurfaceGrowth){TArray<JFA::FSeed> S;TArray<uint32> O;SurfaceAtlas.Build(FIntPoint(128,96));JFA::BuildSurfaceScene(SurfaceAtlas,1,S,O);RebuildSurface(SurfaceAtlas.Size,S,O);return;}
  TArray<JFA::FSeed> S;TArray<uint32> O;JFA::BuildScene(FIntPoint(192,128),1,S,O);for(int Y=0;Y<128;++Y)for(int X=0;X<192;++X){float U=float(X)/192,V=float(Y)/128;O[Y*192+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}Rebuild(FIntPoint(192,128),S,O);
 }
@@ -177,4 +179,17 @@ bool AVineGarden::LoadSupportSurface()
  if(!SupportData)return false;
  if(!SupportData->LoadAtlas(SurfaceAtlas,SupportError)){UE_LOG(LogTemp,Error,TEXT("LIVING_SUPPORT_INVALID %s"),*SupportError);return false;}
  SurfaceGrowth=true;BuildSurfaceSupport();return true;
+}
+
+bool AVineGarden::RefreshArtDirection()
+{
+ TArray<FLivingVineGuide> NewGuides=LocalGuides;ArtDirectionError.Reset();
+ TArray<ALivingVineGuideVolume*> Volumes;if(GetWorld())for(TActorIterator<ALivingVineGuideVolume> It(GetWorld());It;++It)if(It->TargetField==this)Volumes.Add(*It);
+ Volumes.Sort([](const ALivingVineGuideVolume& A,const ALivingVineGuideVolume& B){return A.GetPathName()<B.GetPathName();});
+ for(auto V:Volumes){FLivingVineGuide G;if(!V->Resolve(*this,G,ArtDirectionError))return false;NewGuides.Add(G);}
+ for(const auto& G:NewGuides)if(!G.Validate(ArtDirectionError))return false;
+ if(!ArtPreset&&NewGuides.IsEmpty()){ActiveGuides.Reset();ResolvedArt=nullptr;return true;}
+ if(!SupportData){ArtDirectionError=TEXT("Art presets and guides require baked static support data. Legacy studies retain their original generation.");return false;}
+ auto* NewArt=ArtPreset?DuplicateObject<ULivingVineArtPreset>(ArtPreset,this):NewObject<ULivingVineArtPreset>(this);
+ if(!NewArt->Validate(ArtDirectionError))return false;ResolvedArt=NewArt;ActiveGuides=MoveTemp(NewGuides);return true;
 }

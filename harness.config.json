@@ -10,7 +10,8 @@
     "JFA.GPU",
     "JFA.Growth",
     "JFA.Surface",
-    "JFA.Support"
+    "JFA.Support",
+    "JFA.ArtDirection"
   ],
   "acceptance": "docs/evidence/acceptance.json"
 }

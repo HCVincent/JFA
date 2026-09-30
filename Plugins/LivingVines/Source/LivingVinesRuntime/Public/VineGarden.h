@@ -4,6 +4,7 @@
 #include "PCGSettings.h"
 #include "JFAGPU.h"
 #include "JFASurface.h"
+#include "LivingVineArt.h"
 #include "VineGarden.generated.h"
 class UProceduralMeshComponent;
 class UPCGComponent;
@@ -33,6 +34,13 @@ public:
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Support") TObjectPtr<UStaticMesh> DisplayMesh;
  UPROPERTY(VisibleAnywhere,Category="Living Vines|Generated") TObjectPtr<UStaticMeshComponent> StaticSupport;
  UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Living Vines|Diagnostics") FString SupportError;
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Art Direction") TObjectPtr<ULivingVineArtPreset> ArtPreset;
+ /** Local boxes. Scene GuideVolume actors targeting this field are collected too. */
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Art Direction") TArray<FLivingVineGuide> LocalGuides;
+ UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Living Vines|Diagnostics") FString ArtDirectionError;
+ UPROPERTY(Transient) TObjectPtr<ULivingVineArtPreset> ResolvedArt;
+ TArray<FLivingVineGuide> ActiveGuides;
+ bool RefreshArtDirection();
  bool LoadSupportSurface();
  void RebuildMeshSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);
  JFA::FSurfaceAtlas SurfaceAtlas;

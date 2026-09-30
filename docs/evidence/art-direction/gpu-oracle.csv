@@ -1,0 +1,4 @@
+case,nodes,blocked_nodes,removed_edges,max_error,unreachable_nodes,arrival_gpu_us
+0,336,0,32,0.000002742,181,2243.000
+1,336,0,28,0.000001788,188,1078.000
+2,336,0,24,0.000002921,1,1348.000

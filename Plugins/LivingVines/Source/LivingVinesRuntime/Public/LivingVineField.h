@@ -32,6 +32,9 @@ public:
  UFUNCTION(BlueprintCallable,Category="Living Vines") void SetPaused(bool bPaused);
  /** Clear all simulation state, retaining selected configuration. */
  UFUNCTION(BlueprintCallable,Category="Living Vines") void ResetSimulation();
+ /** Snapshot preset/guide edits, reset simulation and plant configured initial locations. */
+ UFUNCTION(CallInEditor,BlueprintCallable,Category="Living Vines|Art Direction") bool ApplyArtDirection();
+ UFUNCTION(BlueprintCallable,Category="Living Vines|Art Direction") bool SetArtPreset(ULivingVineArtPreset* Preset);
  UFUNCTION(BlueprintPure,Category="Living Vines") int32 GetActiveRootCount() const;
  UFUNCTION(BlueprintPure,Category="Living Vines") float GetSimulationTime() const;
  UFUNCTION(BlueprintPure,Category="Living Vines") bool IsSimulationPaused() const {return Paused;}

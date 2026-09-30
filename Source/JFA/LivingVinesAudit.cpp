@@ -20,6 +20,7 @@ void ALivingVinesAudit::BlueprintCall(ALivingVineField* Field,const TCHAR* Name,
 void ALivingVinesAudit::Tick(float Delta)
 {
  Super::Tick(Delta);++Frame;
+ if(FParse::Param(FCommandLine::Get(),TEXT("LivingVinesArtAudit"))){ArtDirectionTick();return;}
  if(FParse::Param(FCommandLine::Get(),TEXT("LivingVinesSupportAudit"))){SupportTick();return;}
  auto Shot=[&](const TCHAR* Stage){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/FString::Printf(TEXT("LivingVines/%s.png"),Stage),false,false);};
  if(Frame==10){for(TActorIterator<ALivingVineField> It(GetWorld());It;++It){if(It->ActorHasTag(TEXT("AreaA")))A=*It;if(It->ActorHasTag(TEXT("AreaB")))B=*It;}Check(A&&B,TEXT("two saved Blueprint fields loaded"));if(!A||!B){FPlatformMisc::RequestExitWithStatus(false,1);return;}A->ResetSimulation();B->ResetSimulation();

@@ -1,0 +1,272 @@
+{
+  "sourceFingerprint": "8710e251053669f029448e3ce6cb9b266ac915d218a3d84c3414ec3d7e7a2103",
+  "metrics": {
+    "art-gpu-1.csv": {
+      "steadyGraphMs": {
+        "n": 478,
+        "mean": 0.2724916317991636,
+        "median": 0.239,
+        "p95": 0.287,
+        "max": 2.157
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 13.321,
+        "median": 13.321,
+        "p95": 13.321,
+        "max": 13.321
+      }
+    },
+    "art-gpu-2.csv": {
+      "steadyGraphMs": {
+        "n": 717,
+        "mean": 0.2672147838214775,
+        "median": 0.238,
+        "p95": 0.291,
+        "max": 1.263
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 9.589,
+        "median": 9.589,
+        "p95": 9.589,
+        "max": 9.589
+      }
+    },
+    "art-gpu-3.csv": {
+      "steadyGraphMs": {
+        "n": 957,
+        "mean": 0.2587711598746088,
+        "median": 0.236,
+        "p95": 0.281,
+        "max": 1.858
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 9.553,
+        "median": 9.553,
+        "p95": 9.553,
+        "max": 9.553
+      }
+    },
+    "cinema-gpu-1.csv": {
+      "steadyGraphMs": {
+        "n": 478,
+        "mean": 0.2399602510460252,
+        "median": 0.237,
+        "p95": 0.27,
+        "max": 0.416
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 2.536,
+        "median": 2.536,
+        "p95": 2.536,
+        "max": 2.536
+      }
+    },
+    "cinema-gpu-2.csv": {
+      "steadyGraphMs": {
+        "n": 717,
+        "mean": 0.24046582984658266,
+        "median": 0.238,
+        "p95": 0.262,
+        "max": 0.403
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 2.53,
+        "median": 2.53,
+        "p95": 2.53,
+        "max": 2.53
+      }
+    },
+    "cinema-gpu-3.csv": {
+      "steadyGraphMs": {
+        "n": 957,
+        "mean": 0.23475548589341752,
+        "median": 0.233,
+        "p95": 0.242,
+        "max": 0.45
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 2.525,
+        "median": 2.525,
+        "p95": 2.525,
+        "max": 2.525
+      }
+    },
+    "host-core-gpu.csv": {
+      "steadyGraphMs": {
+        "n": 1935,
+        "mean": 0.06484392764857771,
+        "median": 0.061,
+        "p95": 0.077,
+        "max": 0.335
+      },
+      "dirtyGraphMs": {
+        "n": 3,
+        "mean": 3.3826666666666667,
+        "median": 0.967,
+        "p95": 8.394,
+        "max": 8.394
+      }
+    },
+    "host-frame-gpu.csv": {
+      "frameMs": {
+        "n": 1179,
+        "mean": 1.5697763358778627,
+        "median": 1.554,
+        "p95": 1.6971,
+        "max": 2.3225
+      }
+    },
+    "original-core-gpu.csv": {
+      "steadyGraphMs": {
+        "n": 1935,
+        "mean": 0.06696950904392696,
+        "median": 0.062,
+        "p95": 0.088,
+        "max": 0.36
+      },
+      "dirtyGraphMs": {
+        "n": 3,
+        "mean": 2.4979999999999998,
+        "median": 0.954,
+        "p95": 5.618,
+        "max": 5.618
+      }
+    },
+    "original-frame-gpu.csv": {
+      "frameMs": {
+        "n": 1179,
+        "mean": 1.6940824427480932,
+        "median": 1.6485,
+        "p95": 1.8096,
+        "max": 13.6329
+      }
+    },
+    "packaged-core-gpu.csv": {
+      "steadyGraphMs": {
+        "n": 1935,
+        "mean": 0.0638186046511618,
+        "median": 0.06,
+        "p95": 0.078,
+        "max": 0.551
+      },
+      "dirtyGraphMs": {
+        "n": 3,
+        "mean": 1.2943333333333333,
+        "median": 1.126,
+        "p95": 1.737,
+        "max": 1.737
+      }
+    },
+    "packaged-frame-gpu.csv": {
+      "frameMs": {
+        "n": 1179,
+        "mean": 1.5691149279050043,
+        "median": 1.5477,
+        "p95": 1.7185,
+        "max": 2.3438
+      }
+    },
+    "runtime-gpu-1.csv": {
+      "steadyGraphMs": {
+        "n": 478,
+        "mean": 0.3337426778242674,
+        "median": 0.229,
+        "p95": 1.689,
+        "max": 3.521
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 17.654,
+        "median": 17.654,
+        "p95": 17.654,
+        "max": 17.654
+      }
+    },
+    "runtime-gpu-2.csv": {
+      "steadyGraphMs": {
+        "n": 717,
+        "mean": 0.28128870292886937,
+        "median": 0.229,
+        "p95": 0.294,
+        "max": 2.856
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 11.618,
+        "median": 11.618,
+        "p95": 11.618,
+        "max": 11.618
+      }
+    },
+    "runtime-gpu-3.csv": {
+      "steadyGraphMs": {
+        "n": 598,
+        "mean": 0.31025418060200627,
+        "median": 0.229,
+        "p95": 1.481,
+        "max": 3.295
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 15.11,
+        "median": 15.11,
+        "p95": 15.11,
+        "max": 15.11
+      }
+    },
+    "surface-gpu-1.csv": {
+      "steadyGraphMs": {
+        "n": 718,
+        "mean": 0.24832033426183747,
+        "median": 0.246,
+        "p95": 0.263,
+        "max": 0.34
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 1.039,
+        "median": 1.039,
+        "p95": 1.039,
+        "max": 1.039
+      }
+    },
+    "surface-gpu-2.csv": {
+      "steadyGraphMs": {
+        "n": 837,
+        "mean": 0.2514611708482665,
+        "median": 0.247,
+        "p95": 0.265,
+        "max": 0.472
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 1.008,
+        "median": 1.008,
+        "p95": 1.008,
+        "max": 1.008
+      }
+    },
+    "surface-gpu-3.csv": {
+      "steadyGraphMs": {
+        "n": 1077,
+        "mean": 0.23833797585886765,
+        "median": 0.236,
+        "p95": 0.245,
+        "max": 0.451
+      },
+      "dirtyGraphMs": {
+        "n": 1,
+        "mean": 1.447,
+        "median": 1.447,
+        "p95": 1.447,
+        "max": 1.447
+      }
+    }
+  }
+}
