@@ -3,277 +3,313 @@
 #include "Math/RotationMatrix.h"
 #include "PCGComponent.h"
 #include "ProceduralMeshComponent.h"
+#include "VineDevelopment.h"
 #include "VineGarden.h"
-void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &Seeds,
-                                     const TArray<uint32> &Obstacles)
-{
-    const auto *Art = ResolvedArt.Get();
-    const double Started = FPlatformTime::Seconds();
-    Foliage->CleanupLocalImmediate(true);
-    Nodes.Reset();
-    DevelopmentKeys.Reset();
-    LeafTransforms.Reset();
-    LeafNodes.Reset();
-    TArray<FVector> P, N, Centers, Directions;
-    TArray<float> Radii;
-    TArray<FVector2D> UV, StateUV, RadiusUV;
-    TArray<int> Tri;
-    TArray<FProcMeshTangent> Tangents;
-    TArray<FLinearColor> Colors;
-    struct FBranch
-    {
-        int Cell, Parent, Steps, Depth;
-        FVector Direction;
-        float Radius, Birth, Length;
-    };
-    for (const auto &Seed : Seeds)
-    {
-        const int Start = Seed.Y * Grid.X + Seed.X;
-        if (Start < 0 || Start >= SurfaceAtlas.ActiveNodes || Obstacles[Start])
-            continue;
-        const int RootBase=Nodes.Num();
-        const int Limit = Nodes.Num() + 2048;
-        FRandomStream Random(7919 + Seed.Id * 971 + ArtSeed);
-        TArray<FBranch> Branches;
-        const auto SF = SurfaceAtlas.Frames[Start];
-        FVector Up = FVector::VectorPlaneProject(FVector::UpVector, SF.Normal).GetSafeNormal();
-        if (Up.IsNearlyZero())
-            Up = SF.TangentU;
-        if (Art)
-        {
-            FVector Preferred =
-                FVector::VectorPlaneProject(Art->PreferredDirection, SF.Normal).GetSafeNormal();
-            if (!Preferred.IsNearlyZero())
-                Up = Preferred;
-            Up = LivingVinesArt::GuideDirection(SF.Position, SF.Normal, Up, Art, ActiveGuides);
-        }
-        Branches.Add({Start, -1, Art ? 2048 : 180, 0, Up,
-                      Art ? float(Art->StemRadius * Random.FRandRange(.9f, 1.13f))
-                          : float(Random.FRandRange(1.35f, 1.7f)),
-                      float(Seed.Pad) / 60, Art ? Art->MainLength : 0});
-        for (int B = 0; B < Branches.Num() && Nodes.Num() < Limit - 16; ++B)
-        {
-            const auto Q = Branches[B];
-            TArray<int> Route;
-            TSet<int> Used;
-            int Cell = Q.Cell, Previous = INDEX_NONE;
-            FVector Desired = Q.Direction;
-            float Travel = 0;
-            for (int J = 0; J < Q.Steps; ++J)
-            {
-                Route.Add(Cell);
-                Used.Add(Cell);
-                if (Art && Travel >= Q.Length)
-                    break;
-                int Best = INDEX_NONE;
-                double Score = -DBL_MAX;
-                const auto &F = SurfaceAtlas.Frames[Cell];
-                FVector LocalUp = FVector::VectorPlaneProject(FVector::UpVector, F.Normal).GetSafeNormal();
-                FVector Side = FVector::CrossProduct(Desired, F.Normal).GetSafeNormal();
-                FVector Aim =
-                    (Desired + Side * (.08 * sin(J * .14 + B * 1.8) + Random.FRandRange(-.06f, .06f)) +
-                     LocalUp * .025)
-                        .GetSafeNormal();
-                if (Art)
-                {
-                    FVector Noise = Side * (Art->Meander * sin(J * .14 + B * 1.8));
-                    Aim = LivingVinesArt::GuideDirection(
-                        F.Position, F.Normal, (Desired + Noise).GetSafeNormal(), Art, ActiveGuides);
-                }
-                if(PlantDevelopment&&Q.Parent>=0&&J<8)Aim=FMath::Lerp(Directions[Q.Parent],Aim,FMath::SmoothStep(0.f,8.f,float(J))).GetSafeNormal();
-                for (int K = 0; K < 8; ++K)
-                {
-                    int Next = SurfaceAtlas.Links[Cell * 8 + K].Target;
-                    if (Next < 0 || Next == Previous || Used.Contains(Next) || Obstacles[Next] ||
-                        (Next >= SurfaceAtlas.MeshTriangles.Num() && SurfaceAtlas.NodeTriangles[Next].Y < 0))
-                        continue;
-                    if (Art && !LivingVinesArt::SegmentAllowed(F.Position, SurfaceAtlas.Frames[Next].Position,
-                                                               Q.Radius + .025f, ActiveGuides))
-                        continue;
-                    FVector D = (SurfaceAtlas.Frames[Next].Position - F.Position).GetSafeNormal();
-                    double Value = FVector::DotProduct(D, Aim);
-                    if (Value > Score)
-                    {
-                        Score = Value;
-                        Best = Next;
-                    }
-                }
-                if (Best < 0 || (PlantDevelopment && Route.Num()>12 && Score<.02))
-                    break;
-                Desired =
-                    (Desired * .8 + (SurfaceAtlas.Frames[Best].Position - F.Position).GetSafeNormal() * .2)
-                        .GetSafeNormal();
-                Travel += FVector::Distance(F.Position, SurfaceAtlas.Frames[Best].Position);
-                Previous = Cell;
-                Cell = Best;
-            }
-            if (Route.Num() < 2)
-                continue;
-            TArray<FVector> Path;
-            for (int I : Route)
-                Path.Add(SurfaceAtlas.Frames[I].Position);
-            if (Q.Parent < 0)
-                if (const FVector *Root = RootPositions.Find(Seed.Id))
-                    Path[0] = *Root;
-            // Each smoothed point is reprojected only onto faces incident to its graph sample.
-            // This prevents smoothing from jumping onto an unrelated nearby shell.
-            for (int Pass = 0; Pass < 5; ++Pass)
-            {
-                auto Old = Path;
-                for (int J = 1; J < Path.Num() - 1; ++J)
-                {
-                    JFA::FSurfaceHit Hit;
-                    if (SurfaceAtlas.ClosestPoint((Old[J - 1] + Old[J] * 2 + Old[J + 1]) * .25, Hit,
-                                                  Route[J]))
-                        if (!Art || (LivingVinesArt::SegmentAllowed(Old[J - 1], Hit.Position,
-                                                                    Q.Radius + .025f, ActiveGuides) &&
-                                     LivingVinesArt::SegmentAllowed(Hit.Position, Old[J + 1],
-                                                                    Q.Radius + .025f, ActiveGuides)))
-                            Path[J] = Hit.Position;
-                }
-            }
-            if (Art)
-            {
-                TArray<FVector> Sample;
-                TArray<int> Cells;
-                Sample.Add(Path[0]);
-                Cells.Add(Route[0]);
-                double Arc = 0, NextSample = Art->InternodeLength;
-                for (int J = 1; J < Path.Num(); ++J)
-                {
-                    double Len = FVector::Distance(Path[J - 1], Path[J]);
-                    while (Len > 1.e-6 && NextSample <= Arc + Len && NextSample <= Q.Length &&
-                           Sample.Num() < 320)
-                    {
-                        FVector Point = FMath::Lerp(Path[J - 1], Path[J], (NextSample - Arc) / Len);
-                        JFA::FSurfaceHit H;
-                        if (SurfaceAtlas.ClosestPoint(Point, H, Route[J]))
-                        {
-                            Sample.Add(H.Position);
-                            Cells.Add(H.Cell);
-                        }
-                        NextSample += Art->InternodeLength;
-                    }
-                    Arc += Len;
-                }
-                Path = MoveTemp(Sample);
-                Route = MoveTemp(Cells);
-            }
-            int Prev = Q.Parent, RingBefore = INDEX_NONE;
-            float Distance = 0, LastLeaf = 0, LastBud = 0;
-            for (int J = 0; J < Path.Num() && Nodes.Num() < Limit; ++J)
-            {
-                JFA::FSurfaceHit Hit;
-                if (!SurfaceAtlas.ClosestPoint(Path[J], Hit, Route[J]))
-                    break;
-                const auto F = SurfaceAtlas.Frames[Hit.Cell];
-                float Progress = float(J) / FMath::Max(1, Path.Num() - 1);
-                float Radius = Q.Radius * FMath::Pow(FMath::Max(.025f, 1 - Progress), .72f);
-                Radius *= FMath::Lerp(Q.Parent < 0 ? .10f : .12f, 1.f,
-                                      FMath::SmoothStep(0.f, Q.Parent < 0 ? 3.f : 5.f, float(J)));
-                FVector Center = Hit.Position + F.Normal * (Radius + .025f);
-                if (Q.Parent >= 0 && J == 0)
-                    Center = Centers[Q.Parent];
-                FVector Direction =
-                    (J + 1 < Path.Num() ? Path[J + 1] - Path[J] : (J ? Path[J] - Path[J - 1] : Q.Direction))
-                        .GetSafeNormal();
-                if (Direction.IsNearlyZero())
-                    Direction = Q.Direction;
-                if(PlantDevelopment&&Q.Parent>=0&&J<6)Direction=FMath::Lerp(Directions[Q.Parent],Direction,FMath::SmoothStep(0.f,6.f,float(J))).GetSafeNormal();
-                FVector Side = FVector::CrossProduct(Direction, F.Normal).GetSafeNormal();
-                if (Side.IsNearlyZero())
-                    Side = F.TangentU;
-                FVector UpAxis = FVector::CrossProduct(Side, Direction).GetSafeNormal();
-                if (Art && !LivingVinesArt::SegmentAllowed(Prev >= 0 ? Centers[Prev] : Center, Center, Radius,
-                                                           ActiveGuides))
-                    break;
-                if (J && Prev >= 0)
-                    Distance += FVector::Distance(Center, Centers[Prev]);
-                int Id = Nodes.Num();
-                Nodes.Add(FVector4f(Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f, float(Prev),
-                                    Q.Birth + Distance / 100));
-                DevelopmentKeys.Add(FVector2f(float(Seed.Id),float(Id-RootBase)));
-                Centers.Add(Center);
-                Directions.Add(Direction);
-                Radii.Add(Radius);
-                const int Ring = P.Num(), Sides = 12;
-                for (int K = 0; K <= Sides; ++K)
-                {
-                    double A = K * UE_DOUBLE_PI * 2 / Sides;
-                    FVector Normal = Side * cos(A) + UpAxis * sin(A);
-                    P.Add(Center + Normal * Radius);
-                    N.Add(Normal);
-                    UV.Add(FVector2D(double(K) / Sides, Distance / 36));
-                    StateUV.Add(FVector2D((Id + .5) / 8192., .5));
-                    RadiusUV.Add(FVector2D(Radius, 0));
-                    Tangents.Add(FProcMeshTangent(-Side * sin(A) + UpAxis * cos(A), false));
-                    Colors.Add(FLinearColor::White);
-                }
-                if (RingBefore >= 0)
-                    for (int K = 0; K < Sides; ++K)
-                        Tri.Append({RingBefore + K, RingBefore + K + 1, Ring + K, RingBefore + K + 1,
-                                    Ring + K + 1, Ring + K});
-                else
-                    for (int K = 1; K < Sides - 1; ++K)
-                        Tri.Append({Ring, Ring + K + 1, Ring + K});
-                const float Density = Art ? LivingVinesArt::GuideDensity(Hit.Position, ActiveGuides) : 1;
-                const bool Leaf = Art ? (J > 6 && J < Path.Num() - 3 && Art->LeafDensity * Density > 0 &&
-                                         Distance - LastLeaf >=
-                                             Art->LeafSpacing / FMath::Max(.01f, Art->LeafDensity * Density))
-                                      : (J > 6 && J < Path.Num() - 3 && J % 3 == 0);
-                if (Leaf)
-                {
-                    FVector Out = (Side * ((J / 3) % 2 ? 1 : -1) * .78 + Direction * .38 + F.Normal * .4)
-                                      .GetSafeNormal();
-                    float Scale = Random.FRandRange(.54f, .86f) * (Q.Depth ? .78f : 1.f);
-                    if (Art)
-                        Scale *= Art->LeafScale;
-                    if(PlantDevelopment)Out=(Out+Direction*Random.FRandRange(-.18f,.18f)+F.Normal*Random.FRandRange(-.08f,.16f)).GetSafeNormal();
-                    FTransform LeafTransform(FRotationMatrix::MakeFromXZ(Out, F.Normal).ToQuat(), Center,
-                                             FVector(Scale));
-                    float MeshBound = LeafMesh ? LeafMesh->GetBounds().Origin.Size() +
-                                                     LeafMesh->GetBounds().BoxExtent.Size()
-                                               : 72;
-                    if (LeafMeshB)
-                        MeshBound = FMath::Max(MeshBound, float(LeafMeshB->GetBounds().Origin.Size() +
-                                                                LeafMeshB->GetBounds().BoxExtent.Size()));
-                    float Bound = (MeshBound+(PlantDevelopment?2.2f+LeafWindAmplitude:0.f)) * Scale * LeafScaleMultiplier;
-                    if (!Art || LivingVinesArt::SegmentAllowed(Center, Center, Bound, ActiveGuides))
-                    {
-                        LeafTransforms.Add(LeafTransform);
-                        LeafNodes.Add(Id);
-                    }
-                    LastLeaf = Distance;
-                }
-                const bool Bud =
-                    Art ? (Q.Depth == 0 && J > 8 && Art->BranchDensity * Density > 0 &&
-                           Distance - LastBud >= 110 / FMath::Max(.05f, Art->BranchDensity * Density))
-                        : (Q.Depth == 0 &&
-                           (J == 14 || J == 33 || J == 57 || J == 88 || J == 124 || J == 157));
-                const bool Twig =
-                    Art ? (Q.Depth == 1 && J > 8 && Art->BranchDensity * Density > 0 &&
-                           Distance - LastBud >= 90 / FMath::Max(.05f, Art->BranchDensity * Density))
-                        : (Q.Depth == 1 && (J == 22 || J == 43));
-                if (Bud || Twig)
-                {
-                    FVector Heading =
-                        (Direction + Side * ((Branches.Num() % 2 ? 1 : -1) * Random.FRandRange(.9f, 1.6f)))
-                            .GetSafeNormal();
-                    Branches.Add({Hit.Cell, Id, Art ? 2048 : (Bud ? Random.RandRange(62, 82) : 34),
-                                  Q.Depth + 1, Heading, Radius * (Bud ? .53f : .46f),
-                                  float(Nodes[Id].W + (Art ? Art->BudDelay : Random.FRandRange(.32f, .62f))),
-                                  Art ? (Bud ? Art->SideLength : Art->TwigLength) : 0});
-                    LastBud = Distance;
-                }
-                Prev = Id;
-                RingBefore = Ring;
-            }
-        }
+void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
+                                     const TArray<JFA::FSeed> &Seeds,
+                                     const TArray<uint32> &Obstacles) {
+  const auto *Art = ResolvedArt.Get();
+  const double Started = FPlatformTime::Seconds();
+  Foliage->CleanupLocalImmediate(true);
+  Nodes.Reset();
+  DevelopmentKeys.Reset();
+  LeafTransforms.Reset();
+  LeafNodes.Reset();
+  TArray<FVector> P, N, Centers, Directions;
+  TArray<float> Radii;
+  TArray<FVector2D> UV, StateUV, RadiusUV;
+  TArray<int> Tri;
+  TArray<FProcMeshTangent> Tangents;
+  TArray<FLinearColor> Colors;
+  struct FBranch {
+    int Cell, Parent, Steps, Depth;
+    FVector Direction;
+    float Radius, Birth, Length;
+  };
+  for (const auto &Seed : Seeds) {
+    const int Start = Seed.Y * Grid.X + Seed.X;
+    if (Start < 0 || Start >= SurfaceAtlas.ActiveNodes || Obstacles[Start])
+      continue;
+    const int RootBase = Nodes.Num();
+    const int Limit = Nodes.Num() + 2048;
+    FRandomStream Random(7919 + Seed.Id * 971 + ArtSeed);
+    TArray<FBranch> Branches;
+    const auto SF = SurfaceAtlas.Frames[Start];
+    FVector Up = FVector::VectorPlaneProject(FVector::UpVector, SF.Normal)
+                     .GetSafeNormal();
+    if (Up.IsNearlyZero())
+      Up = SF.TangentU;
+    if (Art) {
+      FVector Preferred =
+          FVector::VectorPlaneProject(Art->PreferredDirection, SF.Normal)
+              .GetSafeNormal();
+      if (!Preferred.IsNearlyZero())
+        Up = Preferred;
+      Up = LivingVinesArt::GuideDirection(SF.Position, SF.Normal, Up, Art,
+                                          ActiveGuides);
     }
-    Vines->CreateMeshSection_LinearColor(0, P, Tri, N, UV, StateUV, RadiusUV, {}, Colors, Tangents, false,
-                                         false);
-    Vines->SetMaterial(0, StemMID ? static_cast<UMaterialInterface *>(StemMID.Get()) : StemMaterial.Get());
-    GenerateFoliage();
-    UE_LOG(LogTemp, Display, TEXT("MESH_SURFACE_BUILD nodes=%d leaves=%d triangles=%d cpu_ms=%.3f"),
-           Nodes.Num(), LeafTransforms.Num(), Tri.Num() / 3, (FPlatformTime::Seconds() - Started) * 1000);
+    Branches.Add({Start, -1, Art ? 2048 : 180, 0, Up,
+                  Art ? float(Art->StemRadius * Random.FRandRange(.9f, 1.13f))
+                      : float(Random.FRandRange(1.35f, 1.7f)),
+                  float(Seed.Pad) / 60, Art ? Art->MainLength : 0});
+    for (int B = 0; B < Branches.Num() && Nodes.Num() < Limit - 16; ++B) {
+      const auto Q = Branches[B];
+      TArray<int> Route;
+      TSet<int> Used;
+      int Cell = Q.Cell, Previous = INDEX_NONE;
+      FVector Desired = Q.Direction;
+      float Travel = 0;
+      for (int J = 0; J < Q.Steps; ++J) {
+        Route.Add(Cell);
+        Used.Add(Cell);
+        if (Art && Travel >= Q.Length)
+          break;
+        int Best = INDEX_NONE;
+        double Score = -DBL_MAX;
+        const auto &F = SurfaceAtlas.Frames[Cell];
+        FVector LocalUp =
+            FVector::VectorPlaneProject(FVector::UpVector, F.Normal)
+                .GetSafeNormal();
+        FVector Side = FVector::CrossProduct(Desired, F.Normal).GetSafeNormal();
+        FVector Aim = (Desired +
+                       Side * (.08 * sin(J * .14 + B * 1.8) +
+                               Random.FRandRange(-.06f, .06f)) +
+                       LocalUp * .025)
+                          .GetSafeNormal();
+        if (Art) {
+          FVector Noise = Side * (Art->Meander * sin(J * .14 + B * 1.8));
+          Aim = LivingVinesArt::GuideDirection(
+              F.Position, F.Normal, (Desired + Noise).GetSafeNormal(), Art,
+              ActiveGuides);
+        }
+        if (PlantDevelopment && Q.Parent >= 0 && J < 8)
+          Aim = FMath::Lerp(Directions[Q.Parent], Aim,
+                            FMath::SmoothStep(0.f, 8.f, float(J)))
+                    .GetSafeNormal();
+        for (int K = 0; K < 8; ++K) {
+          int Next = SurfaceAtlas.Links[Cell * 8 + K].Target;
+          if (Next < 0 || Next == Previous || Used.Contains(Next) ||
+              Obstacles[Next] ||
+              (Next >= SurfaceAtlas.MeshTriangles.Num() &&
+               SurfaceAtlas.NodeTriangles[Next].Y < 0))
+            continue;
+          if (Art && !LivingVinesArt::SegmentAllowed(
+                         F.Position, SurfaceAtlas.Frames[Next].Position,
+                         Q.Radius + .025f, ActiveGuides))
+            continue;
+          FVector D =
+              (SurfaceAtlas.Frames[Next].Position - F.Position).GetSafeNormal();
+          double Value = FVector::DotProduct(D, Aim);
+          if (Value > Score) {
+            Score = Value;
+            Best = Next;
+          }
+        }
+        if (Best < 0 || (PlantDevelopment && Route.Num() > 12 && Score < .02))
+          break;
+        Desired =
+            (Desired * .8 +
+             (SurfaceAtlas.Frames[Best].Position - F.Position).GetSafeNormal() *
+                 .2)
+                .GetSafeNormal();
+        Travel +=
+            FVector::Distance(F.Position, SurfaceAtlas.Frames[Best].Position);
+        Previous = Cell;
+        Cell = Best;
+      }
+      if (Route.Num() < 2)
+        continue;
+      TArray<FVector> Path;
+      for (int I : Route)
+        Path.Add(SurfaceAtlas.Frames[I].Position);
+      if (Q.Parent < 0)
+        if (const FVector *Root = RootPositions.Find(Seed.Id))
+          Path[0] = *Root;
+      // Each smoothed point is reprojected only onto faces incident to its
+      // graph sample. This prevents smoothing from jumping onto an unrelated
+      // nearby shell.
+      for (int Pass = 0; Pass < 5; ++Pass) {
+        auto Old = Path;
+        for (int J = 1; J < Path.Num() - 1; ++J) {
+          JFA::FSurfaceHit Hit;
+          if (SurfaceAtlas.ClosestPoint(
+                  (Old[J - 1] + Old[J] * 2 + Old[J + 1]) * .25, Hit, Route[J]))
+            if (!Art ||
+                (LivingVinesArt::SegmentAllowed(Old[J - 1], Hit.Position,
+                                                Q.Radius + .025f,
+                                                ActiveGuides) &&
+                 LivingVinesArt::SegmentAllowed(
+                     Hit.Position, Old[J + 1], Q.Radius + .025f, ActiveGuides)))
+              Path[J] = Hit.Position;
+        }
+      }
+      if (Art) {
+        TArray<FVector> Sample;
+        TArray<int> Cells;
+        Sample.Add(Path[0]);
+        Cells.Add(Route[0]);
+        double Arc = 0, NextSample = Art->InternodeLength;
+        for (int J = 1; J < Path.Num(); ++J) {
+          double Len = FVector::Distance(Path[J - 1], Path[J]);
+          while (Len > 1.e-6 && NextSample <= Arc + Len &&
+                 NextSample <= Q.Length && Sample.Num() < 320) {
+            FVector Point =
+                FMath::Lerp(Path[J - 1], Path[J], (NextSample - Arc) / Len);
+            JFA::FSurfaceHit H;
+            if (SurfaceAtlas.ClosestPoint(Point, H, Route[J])) {
+              Sample.Add(H.Position);
+              Cells.Add(H.Cell);
+            }
+            NextSample += Art->InternodeLength;
+          }
+          Arc += Len;
+        }
+        Path = MoveTemp(Sample);
+        Route = MoveTemp(Cells);
+      }
+      int Prev = Q.Parent, RingBefore = INDEX_NONE;
+      float Distance = 0, LastLeaf = 0, LastBud = 0;
+      for (int J = 0; J < Path.Num() && Nodes.Num() < Limit; ++J) {
+        JFA::FSurfaceHit Hit;
+        if (!SurfaceAtlas.ClosestPoint(Path[J], Hit, Route[J]))
+          break;
+        const auto F = SurfaceAtlas.Frames[Hit.Cell];
+        float Progress = float(J) / FMath::Max(1, Path.Num() - 1);
+        float Radius =
+            Q.Radius * FMath::Pow(FMath::Max(.025f, 1 - Progress), .72f);
+        Radius *= FMath::Lerp(
+            Q.Parent < 0 ? .10f : .12f, 1.f,
+            FMath::SmoothStep(0.f, Q.Parent < 0 ? 3.f : 5.f, float(J)));
+        FVector Center = Hit.Position + F.Normal * (Radius + .025f);
+        if (Q.Parent >= 0 && J == 0)
+          Center = Centers[Q.Parent];
+        FVector Direction =
+            (J + 1 < Path.Num() ? Path[J + 1] - Path[J]
+                                : (J ? Path[J] - Path[J - 1] : Q.Direction))
+                .GetSafeNormal();
+        if (Direction.IsNearlyZero())
+          Direction = Q.Direction;
+        if (PlantDevelopment && Q.Parent >= 0 && J < 6)
+          Direction = FMath::Lerp(Directions[Q.Parent], Direction,
+                                  FMath::SmoothStep(0.f, 6.f, float(J)))
+                          .GetSafeNormal();
+        FVector Side =
+            FVector::CrossProduct(Direction, F.Normal).GetSafeNormal();
+        if (Side.IsNearlyZero())
+          Side = F.TangentU;
+        FVector UpAxis = FVector::CrossProduct(Side, Direction).GetSafeNormal();
+        if (Art &&
+            !LivingVinesArt::SegmentAllowed(Prev >= 0 ? Centers[Prev] : Center,
+                                            Center, Radius, ActiveGuides))
+          break;
+        if (J && Prev >= 0)
+          Distance += FVector::Distance(Center, Centers[Prev]);
+        int Id = Nodes.Num();
+        Nodes.Add(FVector4f(Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
+                            float(Prev), Q.Birth + Distance / 100));
+        DevelopmentKeys.Add(FVector2f(float(Seed.Id), float(Id - RootBase)));
+        Centers.Add(Center);
+        Directions.Add(Direction);
+        Radii.Add(Radius);
+        const int Ring = P.Num(), Sides = 12;
+        for (int K = 0; K <= Sides; ++K) {
+          double A = K * UE_DOUBLE_PI * 2 / Sides;
+          FVector Normal = Side * cos(A) + UpAxis * sin(A);
+          P.Add(Center + Normal * Radius);
+          N.Add(Normal);
+          UV.Add(FVector2D(double(K) / Sides, Distance / 36));
+          StateUV.Add(PlantDevelopment
+                          ? LivingVinesDevelopment::EncodeStemStateIndex(Id)
+                          : FVector2D((Id + .5) / 8192., .5));
+          RadiusUV.Add(FVector2D(Radius, 0));
+          Tangents.Add(
+              FProcMeshTangent(-Side * sin(A) + UpAxis * cos(A), false));
+          Colors.Add(FLinearColor::White);
+        }
+        if (RingBefore >= 0)
+          for (int K = 0; K < Sides; ++K)
+            Tri.Append({RingBefore + K, RingBefore + K + 1, Ring + K,
+                        RingBefore + K + 1, Ring + K + 1, Ring + K});
+        else
+          for (int K = 1; K < Sides - 1; ++K)
+            Tri.Append({Ring, Ring + K + 1, Ring + K});
+        const float Density =
+            Art ? LivingVinesArt::GuideDensity(Hit.Position, ActiveGuides) : 1;
+        const bool Leaf =
+            Art ? (J > 6 && J < Path.Num() - 3 &&
+                   Art->LeafDensity * Density > 0 &&
+                   Distance - LastLeaf >=
+                       Art->LeafSpacing /
+                           FMath::Max(.01f, Art->LeafDensity * Density))
+                : (J > 6 && J < Path.Num() - 3 && J % 3 == 0);
+        if (Leaf) {
+          FVector Out = (Side * ((J / 3) % 2 ? 1 : -1) * .78 + Direction * .38 +
+                         F.Normal * .4)
+                            .GetSafeNormal();
+          float Scale = Random.FRandRange(.54f, .86f) * (Q.Depth ? .78f : 1.f);
+          if (Art)
+            Scale *= Art->LeafScale;
+          if (PlantDevelopment)
+            Out = (Out + Direction * Random.FRandRange(-.18f, .18f) +
+                   F.Normal * Random.FRandRange(-.08f, .16f))
+                      .GetSafeNormal();
+          FTransform LeafTransform(
+              FRotationMatrix::MakeFromXZ(Out, F.Normal).ToQuat(), Center,
+              FVector(Scale));
+          float MeshBound = LeafMesh
+                                ? LeafMesh->GetBounds().Origin.Size() +
+                                      LeafMesh->GetBounds().BoxExtent.Size()
+                                : 72;
+          if (LeafMeshB)
+            MeshBound = FMath::Max(
+                MeshBound, float(LeafMeshB->GetBounds().Origin.Size() +
+                                 LeafMeshB->GetBounds().BoxExtent.Size()));
+          float Bound = (MeshBound +
+                         (PlantDevelopment ? 2.2f + LeafWindAmplitude : 0.f)) *
+                        Scale * LeafScaleMultiplier;
+          if (!Art || LivingVinesArt::SegmentAllowed(Center, Center, Bound,
+                                                     ActiveGuides)) {
+            LeafTransforms.Add(LeafTransform);
+            LeafNodes.Add(Id);
+          }
+          LastLeaf = Distance;
+        }
+        const bool Bud =
+            Art ? (Q.Depth == 0 && J > 8 && Art->BranchDensity * Density > 0 &&
+                   Distance - LastBud >=
+                       110 / FMath::Max(.05f, Art->BranchDensity * Density))
+                : (Q.Depth == 0 && (J == 14 || J == 33 || J == 57 || J == 88 ||
+                                    J == 124 || J == 157));
+        const bool Twig =
+            Art ? (Q.Depth == 1 && J > 8 && Art->BranchDensity * Density > 0 &&
+                   Distance - LastBud >=
+                       90 / FMath::Max(.05f, Art->BranchDensity * Density))
+                : (Q.Depth == 1 && (J == 22 || J == 43));
+        if (Bud || Twig) {
+          FVector Heading = (Direction + Side * ((Branches.Num() % 2 ? 1 : -1) *
+                                                 Random.FRandRange(.9f, 1.6f)))
+                                .GetSafeNormal();
+          Branches.Add(
+              {Hit.Cell, Id, Art ? 2048 : (Bud ? Random.RandRange(62, 82) : 34),
+               Q.Depth + 1, Heading, Radius * (Bud ? .53f : .46f),
+               float(Nodes[Id].W +
+                     (Art ? Art->BudDelay : Random.FRandRange(.32f, .62f))),
+               Art ? (Bud ? Art->SideLength : Art->TwigLength) : 0});
+          LastBud = Distance;
+        }
+        Prev = Id;
+        RingBefore = Ring;
+      }
+    }
+  }
+  Vines->CreateMeshSection_LinearColor(0, P, Tri, N, UV, StateUV, RadiusUV, {},
+                                       Colors, Tangents, false, false);
+  Vines->SetMaterial(0, StemMID
+                            ? static_cast<UMaterialInterface *>(StemMID.Get())
+                            : StemMaterial.Get());
+  GenerateFoliage();
+  UE_LOG(LogTemp, Display,
+         TEXT("MESH_SURFACE_BUILD nodes=%d leaves=%d triangles=%d cpu_ms=%.3f"),
+         Nodes.Num(), LeafTransforms.Num(), Tri.Num() / 3,
+         (FPlatformTime::Seconds() - Started) * 1000);
 }

@@ -1,7 +1,9 @@
 #include "HAL/FileManager.h"
+#include "Math/Float16.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Rendering/StaticMeshVertexBuffer.h"
 #include "VineDevelopment.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPlantDevelopmentGPU,
                                  "JFA.Development.BirthAgeAndPoseGPU",
@@ -61,5 +63,50 @@ bool FPlantDevelopmentGPU::RunTest(const FString &) {
                                     true);
   FFileHelper::SaveStringToFile(
       CSV, *(FPaths::ProjectSavedDir() / TEXT("JFA/development-gpu.csv")));
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPackedStemIdentityGPU,
+                                 "JFA.Development.PackedStemIdentityGPU",
+                                 EAutomationTestFlags::EditorContext |
+                                     EAutomationTestFlags::EngineFilter)
+bool FPackedStemIdentityGPU::RunTest(const FString &) {
+  using namespace LivingVinesDevelopment;
+  FStaticMeshVertexBuffer Buffer;
+  Buffer.Init(65536, 2);
+  TestFalse(TEXT("same half precision UV storage as ProceduralMeshComponent"),
+            Buffer.GetUseFullPrecisionUVs());
+  TArray<FVector2f> UVs;
+  int Aliases = 0;
+  for (int I = 0; I < 65536; ++I) {
+    Buffer.SetVertexUV(I, 1, FVector2f(EncodeStemStateIndex(I)));
+    UVs.Add(Buffer.GetVertexUV(I, 1));
+    float Legacy = FFloat16((I + .5f) / 8192.f).GetFloat();
+    Aliases += FMath::Abs(Legacy * 8192 - (I + .5f)) > .01f;
+  }
+  TestTrue(TEXT("legacy normalized UV loses texel centers at scale"),
+           Aliases > 50000);
+  auto R = ReadbackPackedIndices(UVs);
+  TestEqual(TEXT("real GPU decoded complete 65536 node atlas"), R.Num(), 65536);
+  if (R.Num() != 65536)
+    return false;
+  int Errors = 0;
+  float MaxUVError = 0;
+  for (int I = 0; I < 65536; ++I) {
+    Errors += R[I].X != I;
+    MaxUVError =
+        FMath::Max(MaxUVError, FMath::Abs(R[I].Y - (I % 8192 + .5f) / 8192.f));
+    MaxUVError =
+        FMath::Max(MaxUVError, FMath::Abs(R[I].Z - (I / 8192 + .5f) / 8.f));
+  }
+  TestEqual(TEXT("no GPU identity alias across rows and byte boundaries"),
+            Errors, 0);
+  TestEqual(TEXT("exact texel centers after half precision storage"),
+            MaxUVError, 0.f);
+  FFileHelper::SaveStringToFile(
+      FString::Printf(TEXT("count,legacy_center_aliases,packed_identity_errors,"
+                           "max_uv_error\n65536,%d,%d,%.9f\n"),
+                      Aliases, Errors, MaxUVError),
+      *(FPaths::ProjectSavedDir() / TEXT("JFA/packed-stem-gpu.csv")));
   return true;
 }

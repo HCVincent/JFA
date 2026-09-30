@@ -12,7 +12,8 @@
     "JFA.Surface",
     "JFA.Support",
     "JFA.ArtDirection",
-    "JFA.Development"
+    "JFA.Development",
+    "JFA.Bake"
   ],
   "acceptance": "docs/evidence/acceptance.json"
 }

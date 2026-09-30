@@ -186,3 +186,49 @@ void LivingVinesDevelopment::AddProbeUpload(FRDGBuilder &G,
                                    GetGlobalShaderMap(GMaxRHIFeatureLevel)),
                                P, FIntVector(1024, 1, 1));
 }
+
+class FVineDecodeCS : public FGlobalShader {
+  DECLARE_GLOBAL_SHADER(FVineDecodeCS);
+  SHADER_USE_PARAMETER_STRUCT(FVineDecodeCS, FGlobalShader);
+  BEGIN_SHADER_PARAMETER_STRUCT(FParameters, )
+  SHADER_PARAMETER(uint32, Count)
+  SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float2>, PackedUVs)
+  SHADER_PARAMETER_RDG_BUFFER_UAV(RWStructuredBuffer<float4>, DecodedIndices)
+  END_SHADER_PARAMETER_STRUCT()
+};
+IMPLEMENT_GLOBAL_SHADER(FVineDecodeCS, "/JFA/VineDevelopment.usf", "DecodeCS",
+                        SF_Compute);
+TArray<FVector4f>
+LivingVinesDevelopment::ReadbackPackedIndices(const TArray<FVector2f> &UVs) {
+  TArray<FVector4f> Result;
+  if (UVs.IsEmpty() || UVs.Num() > 65536)
+    return Result;
+  ENQUEUE_RENDER_COMMAND(
+      VinePackedIndexProbe)([&](FRHICommandListImmediate &Cmd) {
+    FRDGBuilder G(Cmd);
+    auto Input = CreateStructuredBuffer(G, TEXT("Vines.PackedUVs"), UVs);
+    auto Output = G.CreateBuffer(
+        FRDGBufferDesc::CreateStructuredDesc(sizeof(FVector4f), UVs.Num()),
+        TEXT("Vines.DecodedIndices"));
+    auto P = G.AllocParameters<FVineDecodeCS::FParameters>();
+    P->Count = UVs.Num();
+    P->PackedUVs = G.CreateSRV(Input);
+    P->DecodedIndices = G.CreateUAV(Output);
+    FComputeShaderUtils::AddPass(
+        G, RDG_EVENT_NAME("Vines.PackedIdentity"),
+        TShaderMapRef<FVineDecodeCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)),
+        P, FIntVector(FMath::DivideAndRoundUp(UVs.Num(), 64), 1, 1));
+    FRHIGPUBufferReadback Readback(TEXT("Vines.DecodedIdentityReadback"));
+    AddEnqueueCopyPass(G, &Readback, Output, UVs.Num() * sizeof(FVector4f));
+    G.Execute();
+    Cmd.SubmitAndBlockUntilGPUIdle();
+    if (!Readback.IsReady())
+      return;
+    Result.Append(static_cast<const FVector4f *>(
+                      Readback.Lock(UVs.Num() * sizeof(FVector4f))),
+                  UVs.Num());
+    Readback.Unlock();
+  });
+  FlushRenderingCommands();
+  return Result;
+}

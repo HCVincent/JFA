@@ -1,7 +1,7 @@
-# LivingVines 阶段检查点（2026-10-01）
+# Session handoff
 
-feat-019完成，证据docs/evidence/plant-quality/与三份plant-quality报告；产品指纹274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93。14真实RHI测试，原工程/空白宿主/打包各41检查，158旧输入/4冷重开/44图回归。quality-final2和quality-regression后台均退出0，当前无正在运行的验证进程。
+Current branch codex/static-bake; previous checkpoints preserved main/c7ce82d and v0.4.0. feat019 reaccepted and020 done; next021.
 
-提交本阶段后立即启用feat-020（WIP=1），分支codex/static-bake。烘焙头/源与Details工具草稿暂存.harness/LivingVinesStaticBaker.*和LivingVinesBakeTool.*，尚未进入产品源码。需复制、编译、完成静态材质和真GPU快照、冷重开/独立打包对照；随后feat-021 Sequencer/保存/重演。不得把草稿称为可用。
+Static build/authoring16 and bake-complete both exit0; no active pipeline. Final source fingerprint d4375b3e8bfb0e3413d178bd46049c1a3082c48509b83752b5f6312bc9f11e38. Evidence docs/evidence/static-bake/installation.json (36 integration+14 regression commands);2×29 snapshot checks,3×11 static checks,3×41 quality checks;16 actual D3D12 tests. Old44 frames reviewed/quantified,158 inputs,4 cold reopens. Sourceindex half-UV precision fixed via byte pairs;GPU65536 indices errors0. Fixed pixel gates retained .96IoU/4MAE;oracle2KCSM RadiusThreshold0 followsUE cinematic culling. Failed trials in .harness/failed-bake-assets-* and associated logs, not accepted.
 
-保留旧地图与tags；不自动push。固定UE D:/UE5/UE_5.8 5.8.2；shell工具历史CET失败，Node REPL/fs/cp为可用执行方式；不得以NullRHI替代功能验收。完整产品gate待020/021完成后执行。
+Host .harness/LivingVinesHost-1790798957345; current distributable/archive paths .harness/plugin-state.json. Assets /LivingVines/Art/Baked/Study (3), examples LV_BakedStudy and LV_BakeWorkflow. No automatic push. Begin next feature on codex/timeline after local checkpoint. Need exact one-tick age when recording/replay (batch age currently sees last life only), Sequencer float setter checked local TrackInstancePropertyBindings.cpp; add recorded snapshot/events savedDataAsset and time seek forward/back with trueGPU and cold reopen/cook proof. Freeze product during final reaccept and redo stale plugin/image hashes when necessary.

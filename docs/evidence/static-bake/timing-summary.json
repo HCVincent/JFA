@@ -1,0 +1,50 @@
+{
+  "sourceFingerprint": "d4375b3e8bfb0e3413d178bd46049c1a3082c48509b83752b5f6312bc9f11e38",
+  "unit": "ms",
+  "scopes": {
+    "core": "Field A RDG graph, including development; unmodified frames only",
+    "wholeFrame": "Full 1920x1080 forest, both fields, fixed frames421..1199; includes illumination, shadows, translucency and PCG geometry"
+  },
+  "original": {
+    "core": {
+      "count": 1995,
+      "mean": 0.06669674185463548,
+      "p95": 0.073,
+      "max": 0.277
+    },
+    "wholeFrame": {
+      "count": 779,
+      "mean": 7.901886521181001,
+      "p95": 8.2979,
+      "max": 8.9285
+    }
+  },
+  "host": {
+    "core": {
+      "count": 1995,
+      "mean": 0.06734486215538761,
+      "p95": 0.074,
+      "max": 0.473
+    },
+    "wholeFrame": {
+      "count": 779,
+      "mean": 4.350626700898591,
+      "p95": 4.7298,
+      "max": 5.139
+    }
+  },
+  "packaged": {
+    "core": {
+      "count": 1995,
+      "mean": 0.0677388471177937,
+      "p95": 0.075,
+      "max": 0.283
+    },
+    "wholeFrame": {
+      "count": 779,
+      "mean": 4.35201668806162,
+      "p95": 4.7386,
+      "max": 4.8803
+    }
+  }
+}

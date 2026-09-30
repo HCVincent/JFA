@@ -1,0 +1,11 @@
+baked map has no simulation field: PASS
+saved baked mesh loaded with real render geometry: PASS
+baked material slots carry no runtime state texture: PASS
+saved field transform retained: PASS
+saved baked mesh loaded with real render geometry: PASS
+baked material slots carry no runtime state texture: PASS
+saved field transform retained: PASS
+saved baked mesh loaded with real render geometry: PASS
+baked material slots carry no runtime state texture: PASS
+saved field transform retained: PASS
+early mature and partly cleared snapshots load independently: PASS

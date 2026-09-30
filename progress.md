@@ -92,3 +92,11 @@ feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通�
 2026-09-30 开始019：立体叶片与叶柄、自包含近景材质、GPU实际萌发年龄驱动展开、模拟时钟风动、平滑根/侧枝和独立影视构图。保留原4图和原示例配置。
 
 2026-10-01 feat-019通过：插件自包含曲面分叶/心形叶、自然侧枝/根部、真GPU年龄展开和模拟风动；14实际D3D12测试、三环境各41断言、158旧输入/4冷重开/44图回归。指纹274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93，29步独立安装/打包管线退出0。SRV读取修复Cook失败，失败日志保留。下一阶段静态烘焙继续，未自动push。
+
+2026-10-01 开始feat-020静态植物烘焙，唯一WIP；已保留c7ce82d / living-vines-v0.4.0。读取暂停时真实GPU状态和实际PCG叶片，烘焙可见枝干及展开/风动姿态，静态材质无运行时状态依赖。
+
+2026-10-01 feat-020：静态Baker和Details工具已实现/编译，真D3D12三阶段快照26行为断言通过。近景对照通过，整株包含阴影对照尚未达到固定IoU>=0.96，保留各轮失败和恢复备份；正在检查阴影材质生命周期及固定时序采样。不得标记阶段done。当前后台bake-authoring8，日志.harness/bake-authoring8.log。
+
+2026-10-01: Reopened feat-019 while baking exposed ProceduralMeshComponent half-UV stem index aliasing. Byte-pair encoding and real-RHI 65,536-node probe implemented, pending runtime verification. feat-020 retained as recoverable unaccepted work; one active feature.
+
+2026-10-01: feat019 precision regression reaccepted and feat020 static bake done at d4375b3e. 36 integration steps and14 original-map commands exit0;16 real D3D12 tests success (one existing baseline warning),158 old input assertions. Original/host snapshots29 each;3 static runtimes11 each;all five image comparisons pass independently. New workflow/static maps and own static materials saved. Next feat021 absolute Sequencer time, recording Data Asset and deterministic replay; full product verify pending021.

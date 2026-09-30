@@ -1,0 +1,65 @@
+{
+  "sourceFingerprint": "d4375b3e8bfb0e3413d178bd46049c1a3082c48509b83752b5f6312bc9f11e38",
+  "results": [
+    {
+      "command": "input-audit",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-17-34-090Z-input-audit-b606dba1",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-17-34-090Z-input-audit-b606dba1\\output.log"
+    },
+    {
+      "command": "reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-17-46-669Z-reopen-c5c6451d",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-17-46-669Z-reopen-c5c6451d\\output.log"
+    },
+    {
+      "command": "art-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-01-757Z-art-input-bf4a93af",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-01-757Z-art-input-bf4a93af\\output.log"
+    },
+    {
+      "command": "art-reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-15-377Z-art-reopen-c9ca5e35",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-15-377Z-art-reopen-c9ca5e35\\output.log"
+    },
+    {
+      "command": "cinema-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-30-423Z-cinema-input-64504f57",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-30-423Z-cinema-input-64504f57\\output.log"
+    },
+    {
+      "command": "cinema-reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-57-057Z-cinema-reopen-f15a1e6d",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-18-57-057Z-cinema-reopen-f15a1e6d\\output.log"
+    },
+    {
+      "command": "recovery-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-19-13-077Z-recovery-input-3e111ee5",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-19-13-077Z-recovery-input-3e111ee5\\output.log"
+    },
+    {
+      "command": "surface-input",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-20-18-766Z-surface-input-1525ccb7",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-20-18-766Z-surface-input-1525ccb7\\output.log"
+    },
+    {
+      "command": "root-input"
+    },
+    {
+      "command": "surface-reopen",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-21-39-897Z-surface-reopen-9e4214ed",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T20-21-39-897Z-surface-reopen-9e4214ed\\output.log"
+    },
+    {
+      "command": "capture"
+    },
+    {
+      "command": "art-capture"
+    },
+    {
+      "command": "cinema-capture"
+    },
+    {
+      "command": "surface-capture"
+    }
+  ]
+}

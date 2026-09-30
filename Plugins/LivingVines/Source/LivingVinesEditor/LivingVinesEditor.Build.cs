@@ -4,6 +4,6 @@ public class LivingVinesEditor : ModuleRules {
   PCHUsage=PCHUsageMode.NoSharedPCHs;
   PrivatePCHHeaderFile="Private/LivingVinesEditorPCH.h";
   PublicDependencyModuleNames.AddRange(new[]{"Core","CoreUObject","Engine","LivingVinesRuntime"});
-  PrivateDependencyModuleNames.AddRange(new[]{"MeshDescription","StaticMeshDescription","UnrealEd","AssetRegistry","PCG"});
+  PrivateDependencyModuleNames.AddRange(new[]{"MeshDescription","StaticMeshDescription","UnrealEd","AssetRegistry","PCG","ProceduralMeshComponent","RenderCore","RHI"});
  }
 }

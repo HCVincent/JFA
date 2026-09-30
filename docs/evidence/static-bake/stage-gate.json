@@ -1,0 +1,16 @@
+{
+  "sourceFingerprint": "d4375b3e8bfb0e3413d178bd46049c1a3082c48509b83752b5f6312bc9f11e38",
+  "status": "passed",
+  "engineVersion": "5.8.2",
+  "commands": [
+    "bake-complete:36 integration steps + 14 original-map commands",
+    "static-bake verify",
+    "plant-quality verify",
+    "art-direction verify",
+    "support verify",
+    "plugin verify",
+    "16 actual D3D12 Automation tests"
+  ],
+  "fullProductGate": "pending feat021",
+  "originalInputChecks": 158
+}

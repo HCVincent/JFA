@@ -1,0 +1,5 @@
+#ifndef LIVING_VINES_STEM_INDEX
+#define LIVING_VINES_STEM_INDEX
+float LivingStemIndex(float2 UV) { return UV.x + 256 * UV.y; }
+float2 LivingStemStateUV(float2 UV) { float u=(LivingStemIndex(UV)+.5)/8192; return float2(frac(u),(floor(u)+.5)/8); }
+#endif

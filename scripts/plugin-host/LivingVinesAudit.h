@@ -19,6 +19,9 @@ private:
  void SupportTick();
  void ArtDirectionTick();
  void QualityTick();
+ void BakeTick();
+ UPROPERTY() TObjectPtr<AActor> BakeView;
+ int32 BakeEarlyLeaves=0,BakeMatureLeaves=0,BakePartialLeaves=0;
  TArray<FFloat16Color> QualityPauseState;
  FVector2f QualityRetainedKey=FVector2f(-1,-1);float QualityRetainedAge=0;
  void Check(bool Condition,const TCHAR* Message);

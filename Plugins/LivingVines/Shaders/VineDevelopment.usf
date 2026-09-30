@@ -31,3 +31,9 @@ void PoseCS(uint3 id:SV_DispatchThreadID)
 }
 StructuredBuffer<float4> Upload;
 [numthreads(64,1,1)]void UploadCS(uint3 id:SV_DispatchThreadID){uint i=id.x;if(i<65536)Plant[int2(i%8192,i/8192)]=Upload[i];}
+
+#include "/JFA/VineStemIndex.ush"
+StructuredBuffer<float2> PackedUVs;
+RWStructuredBuffer<float4> DecodedIndices;
+[numthreads(64,1,1)]
+void DecodeCS(uint3 Tid : SV_DispatchThreadID) { uint i=Tid.x; if(i>=Count)return; float2 uv=LivingStemStateUV(PackedUVs[i]); DecodedIndices[i]=float4(LivingStemIndex(PackedUVs[i]),uv,float(i)); }

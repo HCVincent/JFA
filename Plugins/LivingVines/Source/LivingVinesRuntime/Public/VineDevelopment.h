@@ -2,6 +2,16 @@
 #include "CoreMinimal.h"
 #include "RenderGraphResources.h"
 namespace LivingVinesDevelopment {
+/** Integer byte pairs survive ProceduralMeshComponent half precision UV
+ * storage. */
+inline FVector2D EncodeStemStateIndex(int32 Index) {
+  return FVector2D(Index & 255, Index >> 8);
+}
+inline int32 DecodeStemStateIndex(FVector2D UV) {
+  return FMath::RoundToInt(UV.X) + 256 * FMath::RoundToInt(UV.Y);
+}
+LIVINGVINESRUNTIME_API TArray<FVector4f>
+ReadbackPackedIndices(const TArray<FVector2f> &UVs);
 /** Leaf geometry is authored in local cm, with X along its petiole and UV.x
  * from base to tip. */
 LIVINGVINESRUNTIME_API FVector LeafPosition(FVector Position, FVector2D UV,

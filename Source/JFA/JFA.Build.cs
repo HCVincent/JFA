@@ -4,7 +4,7 @@ public class JFA : ModuleRules {
   PrivateIncludePaths.Add(ModuleDirectory);
   PCHUsage = PCHUsageMode.NoSharedPCHs;
   PrivatePCHHeaderFile = "JFAPCH.h";
-  if(Target.bBuildEditor) PrivateDependencyModuleNames.AddRange(new[]{"UnrealEd","BlueprintGraph","KismetCompiler","AssetRegistry"});
+  if(Target.bBuildEditor) PrivateDependencyModuleNames.AddRange(new[]{"UnrealEd","BlueprintGraph","KismetCompiler","AssetRegistry","LivingVinesEditor"});
   PublicDependencyModuleNames.AddRange(new[]{"LivingVinesRuntime","Core","CoreUObject","Engine","InputCore","RHI","RenderCore","Renderer","PCG","ProceduralMeshComponent","Slate","SlateCore"});
  }
 }

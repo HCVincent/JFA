@@ -30,9 +30,10 @@ def state(m,leaf):
     if leaf:i=node(m,unreal.MaterialExpressionPerInstanceCustomData,data_index=0,const_default_value=0)
     else:
         uv=node(m,unreal.MaterialExpressionTextureCoordinate,coordinate_index=1)
-        i=node(m,unreal.MaterialExpressionComponentMask,r=True,g=False,b=False,a=False);link(uv,'',i,'')
-    code='float u='+('(Index+0.5)/8192.0' if leaf else 'Index')+'; return Texture2DSampleLevel(PlantState,PlantStateSampler,float2(frac(u),(floor(u)+0.5)/8.0),0);'
+        i=uv
+    code='float u=(Index+0.5)/8192.0; return Texture2DSampleLevel(PlantState,PlantStateSampler,float2(frac(u),(floor(u)+0.5)/8.0),0);' if leaf else 'return Texture2DSampleLevel(PlantState,PlantStateSampler,LivingStemStateUV(Index),0);'
     s=node(m,unreal.MaterialExpressionCustom,code=code,output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT4)
+    if not leaf:s.set_editor_property('include_file_paths',['/JFA/VineStemIndex.ush'])
     s.set_editor_property('inputs',[custom_input('PlantState'),custom_input('Index')]);link(t,'',s,'PlantState');link(i,'',s,'Index');return s
 
 
