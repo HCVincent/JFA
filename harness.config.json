@@ -13,7 +13,8 @@
     "JFA.Support",
     "JFA.ArtDirection",
     "JFA.Development",
-    "JFA.Bake"
+    "JFA.Bake",
+    "JFA.Timeline"
   ],
   "acceptance": "docs/evidence/acceptance.json"
 }

@@ -93,3 +93,11 @@ node scripts/ue.mjs root-input 分别启动墙面和树干两个真实 D3D12 进
 audit 实际运行保存的 Blueprint 图表，读取 D3D12 RGBA16F 状态，核对不同位置/旋转/缩放区域的 PCG 实例，验证清除释放名额、再次种植、暂停隔离与销毁邻区后的资源独立性。fresh host 不含原 JFA 模块和 /Game 美术资产；reopen 检查插件资产依赖。package-audit 必须运行 BuildCookRun 产生的 Development 可执行程序。verify 要求每项真实退出码、至少 29 条运行断言和相同产品源码指纹；不能以编辑器编译代替打包运行。完整 verify.mjs 同时保留原四图所有回归门槛。
 
 C++消费者若直接包含公开的VineGarden/LivingVineField头，Build.cs除了LivingVinesRuntime还应直接声明PCG依赖，避免PCG公共头模板实例化的链接符号缺失；纯蓝图使用不需要写Build.cs。独立验收宿主明确声明该依赖。
+
+## 通用支撑、默认植物、烘焙和时间线
+
+完整验收新增 support.mjs、art-direction.mjs、plant-quality.mjs、static-bake.mjs 和 timeline.mjs 的 verify gate，均保留原四图输入、重开和图像门槛。当前 JFA.* 已有17项实际D3D12 Automation（九个必需组），新增保存记录/标准LevelSequence持久性与非法输入检查，原测试不移除。
+
+timeline.mjs create生成实际记录；assets生成保存的示例地图/原生Float轨道；reopen与host-reopen检查资产与编辑器GPU跳转；audit、host-audit、package-audit分别真实运行原工程、独立宿主和Cook可执行程序，至少62检查，完整GPU状态、节点/身份/叶片实例零差异，以及8对真实帧固定MAE门槛。捕获输入指纹和保存资产SHA256防止沿用已改变的记录；冷载入必须使用保存的LevelSequence而非只新建瞬态轨道。
+
+重新生成自建示例资产时先保留可恢复副本；不覆盖用户资产。产品源冻结后运行所有整合/回归，再更新四份当前指纹manifest和feature状态，完整node scripts/verify.mjs必须实际输出PASS。GPU出生/展开CSV、原始命令、真实退出码、截图、性能样本和失败历史随阶段证据归档。

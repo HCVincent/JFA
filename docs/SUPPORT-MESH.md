@@ -1,6 +1,6 @@
 # 通用静态支撑面：阶段 017
 
-状态：实现中。已有 LivingVines 0.1.0 通过标签 living-vines-v0.1.0 保留。
+状态：阶段017已完成真实UE5.8.2/D3D12验收。已有 LivingVines 0.1.0 通过标签 living-vines-v0.1.0 保留。
 
 ## 验收边界
 

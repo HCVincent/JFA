@@ -1,0 +1,31 @@
+{
+  "label": "cinema-input",
+  "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\JFA.uproject",
+    "/Game/Maps/Understory",
+    "-game",
+    "-windowed",
+    "-ForceRes",
+    "-ResX=1600",
+    "-ResY=1000",
+    "-RenderOffscreen",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-d3d12",
+    "-unattended",
+    "-nop4",
+    "-nosound",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-JFAInputAudit"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-09-30T21:45:41.308Z",
+  "finishedAt": "2026-09-30T21:46:06.805Z",
+  "exitCode": 3221225477,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 19924,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T21-45-41-308Z-cinema-input-7fd56c19\\output.log"
+}

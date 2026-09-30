@@ -8,4 +8,4 @@ PlantDevelopment开启真实GPU萌发年龄驱动：年龄从连通Life>0.02后�
 
 新地图/LivingVines/Examples/LV_BotanicalStudy包含森林前中后景、双预设、阴影与气氛、宽镜和近景审计相机。选择性复用项目现有森林几何/纹理，已复制到插件并重绑材质，不要求原工程/Game内容。来源是已有A32选择性引入资源；素材文件整理按用户要求在最终效果后处理。
 
-后续静态烘焙使用VineDevelopment CPU姿态，与共享HLSL函数进行真实GPU对照；当前没有将尚未实现的烘焙或Sequencer称为可用。
+静态烘焙已通过共享HLSL/CPU姿态与真实GPU对照；Sequencer录制、保存和重演工作流见TIMELINE.md。

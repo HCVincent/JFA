@@ -1,0 +1,62 @@
+timeline source fields loaded: PASS
+recording snapshots full morphology guides support transform and random seed: PASS
+recording samples actual complete GPU state atlas: PASS
+recording samples actual complete GPU state atlas: PASS
+recorded partial clear accepted: PASS
+recording samples actual complete GPU state atlas: PASS
+recording samples actual complete GPU state atlas: PASS
+recorded full clear accepted: PASS
+recording samples actual complete GPU state atlas: PASS
+recorded replant reclaims cleared root capacity: PASS
+recording samples actual complete GPU state atlas: PASS
+recorded recipe has fixed ticks and ordered plant clear mode limit events: PASS
+finished timeline schema valid: PASS
+finished recording saved as persistent DataAsset: PASS
+existing recording asset is never overwritten: PASS
+saved timeline applied to source field: PASS
+absolute forward seek succeeds: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+backward seek discards future coverage and reconstructs young plant: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+absolute timeline ignores runtime speed and pause state: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+saved clear stroke and random seed replay: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+random recovery reproduces recorded motion: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+saved full removal replay: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+repeated out of order jumps are accepted: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+playback rejects unrecorded planting clearing limit and morphology edits: PASS
+playback mode and reset guards preserve saved configuration: PASS
+invalid time inputs rejected: PASS
+failed seek preserves actual GPU state: PASS
+standard LevelSequence player and native Float track created: PASS
+Sequencer property setter drives actual simulation time: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+Sequencer backward jump reconstructs GPU state: PASS
+replay GPU life birth age and unfolding match recording exactly: PASS
+replay node geometry ancestry identities and leaf selection are exact: PASS
+replay local leaf transforms are exactly deterministic: PASS
+variable frame-rate recording configured from saved recipe: PASS
+30/120FPS at4x speed preserves exact per-tick GPU development: PASS
+variable frame-rate recording configured from saved recipe: PASS
+30/120FPS at4x speed preserves exact per-tick GPU development: PASS
+timeline leaves the independent field unchanged: PASS

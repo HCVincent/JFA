@@ -867,17 +867,43 @@
         "runtime",
         "visual"
       ],
-      "status": "not-started",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/timeline/installation.json",
+          "summary": "42整合步骤、UE5.8.2 Editor/Development/Shipping及新宿主Cook退出0。"
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/timeline/automation-tests.json",
+          "summary": "17/17真实D3D12 Automation；158旧输入断言及四图冷重开通过。"
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/timeline/validation.md",
+          "summary": "三运行环境完整65,536像素重演误差0；两编辑器实际保存Float轨道前后跳完整读回误差0。"
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/timeline/installation.json",
+          "summary": "原工程/宿主/打包各62检查，实际保存记录和标准LevelSequence；30/120Hz步长4倍速同模拟状态。"
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/timeline/visual-review.md",
+          "summary": "八对重演图像固定MAE门槛通过；五对静态前景门槛通过；44旧图审看/量化保留回归。"
+        }
+      ]
     }
   ],
   "planning": {
-    "updated": "2026-09-30",
+    "updated": "2026-10-01",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,
-    "nextAcceptanceFeature": "feat-021",
-    "nextPlannedDirection": "完成 feat-017 通用静态支撑面后，依次推进：美术预设/方向密度引导/禁入区域；默认枝叶品质/自然根部/叶片展开；静态烘焙；Sequencer/保存/重演。",
+    "nextAcceptanceFeature": null,
+    "nextPlannedDirection": "本次feat017..021目标完成，完整产品verify通过；后续Fab商品整理、资产文件及版本矩阵按roadmap另外推进。",
     "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",

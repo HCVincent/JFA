@@ -3,6 +3,8 @@
 #include "Math/Float16Color.h"
 #include "LivingVinesAudit.generated.h"
 class ALivingVineField;
+class ULivingVineTimeline;
+class ULevelSequencePlayer;
 UCLASS()
 class ALivingVinesAudit : public AActor {
  GENERATED_BODY()
@@ -20,6 +22,13 @@ private:
  void ArtDirectionTick();
  void QualityTick();
  void BakeTick();
+ void TimelineTick();
+ UPROPERTY() TObjectPtr<ULivingVineTimeline> AuditTake;
+ UPROPERTY() TObjectPtr<ULevelSequencePlayer> AuditSequence;
+ struct FTimelineSample { float Time=0;TArray<FFloat16Color> State;TArray<FVector4f> Nodes;TArray<FVector2f> Keys;TArray<FTransform> Leaves;TArray<int32> LeafNodes;};
+ TArray<FTimelineSample> TimelineSamples;
+ FString TimelineCSV=TEXT("time,replay_state_max_error,node_count,leaf_count\n");
+
  UPROPERTY() TObjectPtr<AActor> BakeView;
  int32 BakeEarlyLeaves=0,BakeMatureLeaves=0,BakePartialLeaves=0;
  TArray<FFloat16Color> QualityPauseState;

@@ -84,7 +84,7 @@ ULivingVinesStaticBaker::BakeField(ALivingVineField *F, const FString &Path,
   }
   if (!StaticMaterial(Stem, Error) || !StaticMaterial(Leaf, Error))
     return nullptr;
-  const bool Live = F->HasActorBegunPlay();
+  const bool Live = F->HasSimulationState();
   if (Live && !F->IsSimulationPaused()) {
     Error = TEXT("Pause the source field before taking a live bake snapshot.");
     return nullptr;

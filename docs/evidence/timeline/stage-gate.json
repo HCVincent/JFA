@@ -1,0 +1,14 @@
+{
+  "sourceFingerprint": "029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325",
+  "status": "passed",
+  "engineVersion": "5.8.2",
+  "integrationSteps": 42,
+  "automationTests": 17,
+  "originalInputChecks": 158,
+  "originalImages": 44,
+  "timelineRuntimeChecksPerEnvironment": 62,
+  "editorSavedSequenceGPUChecks": 4,
+  "fullProductGate": "passed",
+  "failureHistoryRetained": true,
+  "fullVerify": "full-verify.json"
+}

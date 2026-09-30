@@ -100,3 +100,14 @@ feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通�
 2026-10-01: Reopened feat-019 while baking exposed ProceduralMeshComponent half-UV stem index aliasing. Byte-pair encoding and real-RHI 65,536-node probe implemented, pending runtime verification. feat-020 retained as recoverable unaccepted work; one active feature.
 
 2026-10-01: feat019 precision regression reaccepted and feat020 static bake done at d4375b3e. 36 integration steps and14 original-map commands exit0;16 real D3D12 tests success (one existing baseline warning),158 old input assertions. Original/host snapshots29 each;3 static runtimes11 each;all five image comparisons pass independently. New workflow/static maps and own static materials saved. Next feat021 absolute Sequencer time, recording Data Asset and deterministic replay; full product verify pending021.
+
+### feat-021 当前推进
+录制/重演已经通过真实 D3D12 GPU 状态逐像素对照和 30/120 FPS、4 倍速度对照；初次测试退出阶段暴露 Sequencer 恢复属性引发的资源生命周期错误，修复后正常退出。当前补齐持久 LevelSequence 资产、冷重开、独立宿主及 Cook 验证；尚未标记阶段完成。
+
+### 2026-10-01 — feat-021完成：保存记录与原生Sequencer重演
+
+产品指纹029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325。新增LivingVineTimeline、编辑器录制保存/失败重试工具、标准SequenceTime Float Track、绝对时间前后/乱序重演和资源销毁保护。18秒1080tick/10事件示例位于LV_TimelineStudy，静态当前姿态可Bake，之前各标签/四图保留。
+
+42整合步骤退出0；17/17真实D3D12 Automation；原工程/空白宿主/Cook程序各62时间线检查；全部65,536像素重演GPU差0及几何/身份/叶片Transform完全一致，30/120Hz步长4倍速度相同模拟时刻一致。原工程/宿主编辑器保存轨道实际8秒/1.5秒GPU完整对照误差0。五对静态门槛不变，44旧图审看/量化及158输入断言通过。完整node scripts/verify.mjs退出0（2026-09-30T22:10:53.384Z），PASS full product verification。
+
+保留第一次时间线退出3（已修复）及一次旧林下EOS/MTAccess并发退出异常（同命令重跑及最终完整验证退出0，未修改检查/阈值，根因未知）。详情docs/evidence/timeline/validation.md和failures。本次目标feat017..021均done；尚未执行Fab发布、其他平台、SaveGame、自动LOD/Nanite。素材文件整理按用户优先级后置。

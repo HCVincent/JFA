@@ -1,7 +1,11 @@
-# Session handoff
+# 阶段完结交接
 
-Current branch codex/static-bake; previous checkpoints preserved main/c7ce82d and v0.4.0. feat019 reaccepted and020 done; next021.
+当前分支codex/timeline，目标feat017..021均完成，完整产品verify通过；本地检查点为v0.6.0。不自动push，main/origin/main保留c518c9a，v0.5.0静态烘焙检查点0c42192保留。
 
-Static build/authoring16 and bake-complete both exit0; no active pipeline. Final source fingerprint d4375b3e8bfb0e3413d178bd46049c1a3082c48509b83752b5f6312bc9f11e38. Evidence docs/evidence/static-bake/installation.json (36 integration+14 regression commands);2×29 snapshot checks,3×11 static checks,3×41 quality checks;16 actual D3D12 tests. Old44 frames reviewed/quantified,158 inputs,4 cold reopens. Sourceindex half-UV precision fixed via byte pairs;GPU65536 indices errors0. Fixed pixel gates retained .96IoU/4MAE;oracle2KCSM RadiusThreshold0 followsUE cinematic culling. Failed trials in .harness/failed-bake-assets-* and associated logs, not accepted.
+产品指纹029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325。当前记录18模拟秒、1080tick、10个事件；地图/LivingVines/Examples/LV_TimelineStudy，序列/LivingVines/Examples/Sequences/LS_GardenTake，记录/LivingVines/Art/Timelines/DA_GardenTake。双击run-timeline.cmd编译并打开编辑器，双击序列在Sequencer试用。插件README及docs/TIMELINE.md包含完整使用步骤和边界。
 
-Host .harness/LivingVinesHost-1790798957345; current distributable/archive paths .harness/plugin-state.json. Assets /LivingVines/Art/Baked/Study (3), examples LV_BakedStudy and LV_BakeWorkflow. No automatic push. Begin next feature on codex/timeline after local checkpoint. Need exact one-tick age when recording/replay (batch age currently sees last life only), Sequencer float setter checked local TrackInstancePropertyBindings.cpp; add recorded snapshot/events savedDataAsset and time seek forward/back with trueGPU and cold reopen/cook proof. Freeze product during final reaccept and redo stale plugin/image hashes when necessary.
+42整合步骤、17真实D3D12测试、三个环境各62时间线/41品质/33引导/33支撑/29旧插件检查通过；静态29x2/11x3，158旧输入、四地图冷重开和44当前图像通过。完整verify退出0于2026-09-30T22:10:53.384Z。所有可提交证据在docs/evidence/timeline；原始运行保留.harness/timeline-final1.log、timeline-regression2.log、timeline-extra1.log、timeline-full-verify.log及相应result。
+
+新宿主.harness/LivingVinesHost-1790804088884；具体BuildPlugin输出和Cook程序路径见.harness/plugin-state.json。各后台验证进程均已结束，不保留需续跑的任务。首次录制关闭崩溃已修复；一次林下EOS/MTAccess并发退出异常同命令重试与最终full verify未复现，保留失败原始日志且不声称修复引擎。
+
+没有下一项in-progress。后续若开展新工作，从docs/DEVELOPMENT-ROADMAP.md及CRAZY-IVY-COMPARISON.md选择：Fab商品文档/版本矩阵与最终示例构图、LOD/Nanite/加速策略等。打包游戏SaveGame、网络复制及其他平台不在本次完成声明内；素材文件/替换按用户要求在效果完成后最后处理。

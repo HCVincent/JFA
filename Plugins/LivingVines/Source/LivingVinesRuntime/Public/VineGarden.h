@@ -47,6 +47,7 @@ public:
  UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Living Vines|Diagnostics") FString ArtDirectionError;
  UPROPERTY(Transient) TObjectPtr<ULivingVineArtPreset> ResolvedArt;
  TArray<FLivingVineGuide> ActiveGuides;
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Art Direction") bool UseSceneGuides=true;
  bool RefreshArtDirection();
  bool LoadSupportSurface();
  void RebuildMeshSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);

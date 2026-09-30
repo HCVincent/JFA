@@ -1,0 +1,29 @@
+source fields and static material assets loaded: PASS
+preexisting unloaded disk fixture created: PASS
+unloaded existing disk path is rejected before baking: PASS
+existing disk contents remain unchanged: PASS
+bake source grows from a real transformed surface point: PASS
+moving source is rejected without creating an asset: PASS
+actual paused GPU snapshot saved: PASS
+snapshot includes visible stems and actual selected leaf meshes: PASS
+new asset has two static material slots without PlantState: PASS
+requested collision choice is preserved: PASS
+built asset triangles equal snapshot geometry: PASS
+unborn leaf instances do not enter early snapshot: PASS
+existing snapshot cannot be overwritten: PASS
+runtime PlantState material is refused: PASS
+actual paused GPU snapshot saved: PASS
+snapshot includes visible stems and actual selected leaf meshes: PASS
+new asset has two static material slots without PlantState: PASS
+requested collision choice is preserved: PASS
+built asset triangles equal snapshot geometry: PASS
+mature snapshot contains additional established foliage: PASS
+real surface stroke clears part of mature source: PASS
+actual paused GPU snapshot saved: PASS
+snapshot includes visible stems and actual selected leaf meshes: PASS
+new asset has two static material slots without PlantState: PASS
+requested collision choice is preserved: PASS
+built asset triangles equal snapshot geometry: PASS
+cleared foliage and disconnected descendants are excluded: PASS
+fully cleared snapshot creates no phantom plant asset: PASS
+saved static shape survives source removal: PASS

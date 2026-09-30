@@ -1,0 +1,78 @@
+C:\Users\hc1449\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml(4): warning: The element 'ParallelExecutor' in namespace 'https://www.unrealengine.com/BuildConfiguration' has invalid child element 'MaxProcessorCount' in namespace 'https://www.unrealengine.com/BuildConfiguration'. List of possible elements expected: 'ProcessorCountMultiplier, MemoryPerActionBytes, ProcessPriority, bStopCompilationAfterErrors, StopCompilationAfterNumErrors, bShowCompilationTimes, bShowPerActionCompilationTimes, bLogActionCommandLines, bPrintActionTargetNames, bShowCPUUtilization' in namespace 'https://www.unrealengine.com/BuildConfiguration'.
+Log file: C:\Users\hc1449\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+Creating makefile for LivingVinesHostEditor (no existing makefile)
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+UHT compiled-in object format Default
+Building LivingVinesHostEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LivingVinesEditor unity file: LivingVinesBakeTool.cpp, LivingVinesEditor.cpp, LivingVinesPlantAssets.cpp, LivingVinesStaticBaker.cpp, LivingVinesSupportAuthoring.cpp, LivingVinesSupportBaker.cpp, LivingVinesTimelineAssets.cpp, LivingVinesTimelineTool.cpp
+[Adaptive Build] Excluded from LivingVinesRuntime unity file: JFAGPU.cpp, JFAGrowth.cpp, JFAReference.cpp, JFAScene.cpp, JFASurface.cpp, LivingVineArt.cpp, LivingVineField.cpp, LivingVineFieldTimeline.cpp, LivingVineGuideVolume.cpp, LivingVinesExampleInput.cpp, LivingVinesRuntime.cpp, LivingVineSupportData.cpp, LivingVineTimeline.cpp, MyceliumRender.cpp, TriangleSurface.cpp, VineDevelopment.cpp, VineGarden.cpp, VineMeshSurface.cpp, VineSurface.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 50 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 30.1 GB/76.13 GB committed
+  UBA Storage capacity 40 GB
+[1/50] Compile Resource [x64] Default.rc2 [NoUba]
+[2/50] Compile Resource [x64] Default.rc2 [NoUba]
+[3/50] Compile Resource [x64] Default.rc2 [NoUba]
+[4/50] Compile [x64] PCH.LivingVinesRuntime.cpp [NoUba]
+[5/50] Compile [x64] PCH.LivingVinesEditor.cpp [NoUba]
+[6/50] Compile [x64] PCH.LivingVinesHost.cpp [NoUba]
+[7/50] Compile [x64] JFAScene.cpp [NoUba]
+[8/50] Compile [x64] JFAReference.cpp [NoUba]
+[9/50] Compile [x64] JFAGPU.cpp [NoUba]
+[10/50] Compile [x64] JFAGrowth.cpp [NoUba]
+[11/50] Compile [x64] LivingVineArt.cpp [NoUba]
+[12/50] Compile [x64] JFASurface.cpp [NoUba]
+[13/50] Compile [x64] LivingVineSupportData.cpp [NoUba]
+[14/50] Compile [x64] LivingVineGuideVolume.cpp [NoUba]
+[15/50] Compile [x64] LivingVineTimeline.cpp [NoUba]
+[16/50] Compile [x64] LivingVinesRuntime.cpp [NoUba]
+[17/50] Compile [x64] LivingVineFieldTimeline.cpp [NoUba]
+[18/50] Compile [x64] LivingVineField.cpp [NoUba]
+[19/50] Compile [x64] LivingVinesExampleInput.cpp [NoUba]
+[20/50] Compile [x64] TriangleSurface.cpp [NoUba]
+[21/50] Compile [x64] MyceliumRender.cpp [NoUba]
+[22/50] Compile [x64] Module.LivingVinesRuntime.cpp [NoUba]
+[23/50] Compile [x64] VineDevelopment.cpp [NoUba]
+[24/50] Compile [x64] LivingVinesBakeTool.cpp [NoUba]
+[25/50] Compile [x64] LivingVinesEditor.cpp [NoUba]
+[26/50] Compile [x64] VineMeshSurface.cpp [NoUba]
+[27/50] Compile [x64] VineSurface.cpp [NoUba]
+[28/50] Compile [x64] VineGarden.cpp [NoUba]
+[29/50] Link [x64] UnrealEditor-LivingVinesRuntime.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790804088884/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesRuntime/UnrealEditor-LivingVinesRuntime.lib ?????? D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790804088884/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesRuntime/UnrealEditor-LivingVinesRuntime.exp
+[30/50] Compile [x64] LivingVinesPlantAssets.cpp [NoUba]
+[31/50] Compile [x64] LivingVinesSupportAuthoring.cpp [NoUba]
+[32/50] Compile [x64] LivingVinesTimelineAssets.cpp [NoUba]
+[33/50] Compile [x64] LivingVinesTimelineTool.cpp [NoUba]
+[34/50] Compile [x64] LivingVinesSupportBaker.cpp [NoUba]
+[35/50] Compile [x64] Module.LivingVinesEditor.cpp [NoUba]
+[36/50] Compile [x64] LivingVinesStaticBaker.cpp [NoUba]
+[37/50] Link [x64] UnrealEditor-LivingVinesEditor.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790804088884/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesEditor/UnrealEditor-LivingVinesEditor.lib ?????? D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790804088884/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesEditor/UnrealEditor-LivingVinesEditor.exp
+[38/50] Compile [x64] LivingVinesHost.cpp [NoUba]
+[39/50] Compile [x64] LivingVinesArtAudit.cpp [NoUba]
+[40/50] Compile [x64] LivingVinesAudit.cpp [NoUba]
+[41/50] Compile [x64] Module.LivingVinesHost.gen.cpp [NoUba]
+[42/50] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[43/50] Link [x64] UnrealEditor-LivingVinesEditor.dll [NoUba]
+[44/50] Link [x64] UnrealEditor-LivingVinesRuntime.dll [NoUba]
+[45/50] Compile [x64] LivingVinesBakeAudit.cpp [NoUba]
+[46/50] Compile [x64] LivingVinesQualityAudit.cpp [NoUba]
+[47/50] Compile [x64] LivingVinesTimelineAudit.cpp [NoUba]
+[48/50] Link [x64] UnrealEditor-LivingVinesHost.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790804088884/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesHost/UnrealEditor-LivingVinesHost.lib ?????? D:/UE5_Projects/JFA/.harness/LivingVinesHost-1790804088884/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesHost/UnrealEditor-LivingVinesHost.exp
+[49/50] Link [x64] UnrealEditor-LivingVinesHost.dll [NoUba]
+[50/50] WriteMetadata LivingVinesHostEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 66.30 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 73.57 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 15.4kb

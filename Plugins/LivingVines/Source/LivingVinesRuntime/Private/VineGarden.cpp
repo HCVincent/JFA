@@ -186,7 +186,7 @@ bool AVineGarden::RefreshArtDirection()
 {
  TArray<FLivingVineGuide> NewGuides=LocalGuides;ArtDirectionError.Reset();
  if(PlantDevelopment&&(!SupportData||!FMath::IsFinite(LeafUnfoldSeconds)||LeafUnfoldSeconds<.1f||LeafUnfoldSeconds>30||!FMath::IsFinite(LeafWindAmplitude)||LeafWindAmplitude<0||LeafWindAmplitude>.75f)){ArtDirectionError=TEXT("Development requires baked support, unfold duration0.1..30 seconds and wind0..0.75 local cm.");return false;}
- TArray<ALivingVineGuideVolume*> Volumes;if(GetWorld())for(TActorIterator<ALivingVineGuideVolume> It(GetWorld());It;++It)if(It->TargetField==this)Volumes.Add(*It);
+ TArray<ALivingVineGuideVolume*> Volumes;if(UseSceneGuides&&GetWorld())for(TActorIterator<ALivingVineGuideVolume> It(GetWorld());It;++It)if(It->TargetField==this)Volumes.Add(*It);
  Volumes.Sort([](const ALivingVineGuideVolume& A,const ALivingVineGuideVolume& B){return A.GetPathName()<B.GetPathName();});
  for(auto V:Volumes){FLivingVineGuide G;if(!V->Resolve(*this,G,ArtDirectionError))return false;NewGuides.Add(G);}
  for(const auto& G:NewGuides)if(!G.Validate(ArtDirectionError))return false;

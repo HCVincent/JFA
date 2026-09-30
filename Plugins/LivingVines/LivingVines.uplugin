@@ -1,7 +1,7 @@
 {
   "FileVersion": 3,
-  "Version": 5,
-  "VersionName": "0.5.0",
+  "Version": 6,
+  "VersionName": "0.6.0",
   "FriendlyName": "Living Vines",
   "Description": "Blueprint-controlled GPU plant growth, persistent clearing and surface vines.",
   "Category": "Procedural",

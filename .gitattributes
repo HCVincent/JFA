@@ -14,6 +14,8 @@
 *.png binary
 *.jpg binary
 *.mp4 binary
+# Preserve raw execution logs byte-for-byte; code/docs keep text diffs.
+*.log binary
 *.uasset filter=lfs diff=lfs merge=lfs -text
 *.umap filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,9 @@
+{
+  "sourceFingerprint": "029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325",
+  "command": "node scripts/verify.mjs",
+  "code": 0,
+  "signal": null,
+  "pid": 57624,
+  "completed": "2026-09-30T22:10:53.384Z",
+  "status": "passed"
+}

@@ -1,0 +1,46 @@
+{
+  "method": "Plant/shadow foreground against same-camera hidden background; max-channel threshold 8/255; union mask",
+  "thresholds": {
+    "minimumForegroundPixels": 1000,
+    "minimumIoU": 0.96,
+    "maximumForegroundColorMAE255": 4
+  },
+  "rows": [
+    {
+      "stage": "early",
+      "foregroundPixels": 479724,
+      "silhouetteIoU": 0.9998561672961953,
+      "foregroundColorMAE255": 0.042675232703248814,
+      "passed": true
+    },
+    {
+      "stage": "mature",
+      "foregroundPixels": 797347,
+      "silhouetteIoU": 0.9999849500907384,
+      "foregroundColorMAE255": 0.008819664880326048,
+      "passed": true
+    },
+    {
+      "stage": "partial",
+      "foregroundPixels": 799302,
+      "silhouetteIoU": 0.9999749781684519,
+      "foregroundColorMAE255": 0.009243481604366477,
+      "passed": true
+    },
+    {
+      "stage": "mature-wide",
+      "foregroundPixels": 37858,
+      "silhouetteIoU": 0.9937661788789688,
+      "foregroundColorMAE255": 0.1175268987620406,
+      "passed": true
+    },
+    {
+      "stage": "partial-wide",
+      "foregroundPixels": 3498,
+      "silhouetteIoU": 0.9648370497427101,
+      "foregroundColorMAE255": 0.330188679245283,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,5 +1,6 @@
 #pragma once
 #include "VineGarden.h"
+#include "LivingVineTimeline.h"
 #include "LivingVineField.generated.h"
 struct FMyceliumRenderState;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FLivingVineRootEvent,int32,RootId);
@@ -10,7 +11,22 @@ class LIVINGVINESRUNTIME_API ALivingVineField : public AVineGarden
  GENERATED_BODY()
 public:
  ALivingVineField();
+ /** Simulation seconds, keyable by a standard Sequencer Float property track. */
+ UPROPERTY(Interp,EditAnywhere,BlueprintReadWrite,Category="Living Vines|Timeline") float SequenceTime=0;
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Timeline") TObjectPtr<ULivingVineTimeline> Timeline;
+ UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Living Vines|Timeline") FString TimelineError;
+ UPROPERTY(Transient,VisibleAnywhere,BlueprintReadOnly,Category="Living Vines|Timeline") TObjectPtr<ULivingVineTimeline> Recording;
+ UFUNCTION(BlueprintCallable,Category="Living Vines|Timeline") void SetSequenceTime(float Seconds);
+ UFUNCTION(BlueprintCallable,Category="Living Vines|Timeline") bool SetTimeline(ULivingVineTimeline* SavedTimeline);
+ UFUNCTION(BlueprintCallable,CallInEditor,Category="Living Vines|Timeline") bool SeekTimeline(float Seconds);
+ /** Starts a new recording from configured roots at time zero. */
+ UFUNCTION(BlueprintCallable,CallInEditor,Category="Living Vines|Timeline") bool BeginRecording();
+ UFUNCTION(BlueprintCallable,CallInEditor,Category="Living Vines|Timeline") ULivingVineTimeline* EndRecording();
+ UFUNCTION(BlueprintPure,Category="Living Vines|Timeline") bool IsRecording() const {return Recording!=nullptr;}
+ UFUNCTION(BlueprintPure,Category="Living Vines|Diagnostics") bool HasSimulationState() const {return Ready;}
+
  virtual void BeginPlay() override;
+ virtual bool ShouldTickIfViewportsOnly() const override {return Recording!=nullptr;}
  virtual void Tick(float DeltaSeconds) override;
  virtual void EndPlay(const EEndPlayReason::Type Reason) override;
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Simulation",meta=(ClampMin="1",ClampMax="32")) int32 RootLimit=5;
@@ -58,6 +74,12 @@ private:
  FRandomStream Random;
  uint32 StrokeSeed=0;
  int32 NextSeedId=0,PreviousCell=INDEX_NONE;
+ UPROPERTY(Transient) TObjectPtr<ULivingVineTimeline> LoadedTimeline;
+ int32 NextTimelineEvent=0;
+ bool ApplyingTimeline=false,SimulationEnding=false;
+ bool EnsureSimulationReady();
+ void RecordEvent(ELivingVineEventKind Kind,FVector P=FVector::ZeroVector,float Value=0);
+ void AdvanceTimelineTicks(int32 Target);
  bool Ready=false,Paused=false,Dirty=true,RecoveryDirty=true,PreserveCoverage=false,StrokeActive=false;
  int32 PositionCell(FVector WorldPosition) const;
  float RecoveryNoise(int32 X,int32 Y) const;
