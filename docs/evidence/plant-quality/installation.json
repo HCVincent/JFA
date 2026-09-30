@@ -1,0 +1,1242 @@
+{
+  "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+  "engineVersion": "5.8.2",
+  "status": "passed",
+  "plantQuality": {
+    "assets": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-23-11-914Z-plant-quality-assets-bf964d14",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-23-11-914Z-plant-quality-assets-bf964d14\\output.log",
+      "sourceFingerprint": "32fd0f7bd2fbac72cbdb52bd14d0a0d54db8a32f5923ac8507f0ad2c45750067",
+      "execution": {
+        "label": "plant-quality-assets",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_plant_quality.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:23:11.916Z",
+        "finishedAt": "2026-09-30T16:23:32.420Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 55212,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-23-11-914Z-plant-quality-assets-bf964d14\\output.log"
+      }
+    },
+    "reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-24-319Z-plant-quality-reopen-c985a218",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-24-319Z-plant-quality-reopen-c985a218\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plant-quality-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_plant_quality.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:43:24.321Z",
+        "finishedAt": "2026-09-30T16:43:40.063Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 48072,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-24-319Z-plant-quality-reopen-c985a218\\output.log"
+      }
+    },
+    "audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-41-858Z-plant-quality-audit-0169181a",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-41-858Z-plant-quality-audit-0169181a\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\Saved\\LivingVinesQuality",
+      "checks": 41,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plant-quality-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/LivingVines/Examples/LV_BotanicalStudy",
+          "-game",
+          "-LivingVinesAudit",
+          "-LivingVinesQualityAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:42:41.860Z",
+        "finishedAt": "2026-09-30T16:43:20.377Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 59588,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-41-858Z-plant-quality-audit-0169181a\\output.log"
+      }
+    },
+    "tests": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-15-021Z-test-b280ccdf",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-15-021Z-test-b280ccdf\\output.log",
+      "report": "D:\\UE5_Projects\\JFA\\.harness\\reports\\1790786535020-JFA-",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "test",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosplash",
+          "-nosound",
+          "-d3d12",
+          "-RenderOffscreen",
+          "-NoLiveCoding",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-ExecCmds=Automation RunTests JFA.",
+          "-TestExit=Automation Test Queue Empty",
+          "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790786535020-JFA-",
+          "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790786535020-JFA-\\UE.log"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:42:15.023Z",
+        "finishedAt": "2026-09-30T16:42:38.130Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 49084,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-15-021Z-test-b280ccdf\\output.log"
+      }
+    },
+    "host-reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-57-876Z-plant-quality-host-reopen-1e421d27",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-57-876Z-plant-quality-host-reopen-1e421d27\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plant-quality-host-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_plant_quality.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:48:57.878Z",
+        "finishedAt": "2026-09-30T16:49:14.395Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 19536,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-57-876Z-plant-quality-host-reopen-1e421d27\\output.log"
+      }
+    },
+    "host-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-17-910Z-plant-quality-host-audit-a73e2e1b",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-17-910Z-plant-quality-host-audit-a73e2e1b\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\Saved\\LivingVinesQuality",
+      "checks": 41,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plant-quality-host-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "/LivingVines/Examples/LV_BotanicalStudy",
+          "-game",
+          "-LivingVinesAudit",
+          "-LivingVinesQualityAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:49:17.912Z",
+        "finishedAt": "2026-09-30T16:49:44.904Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 34132,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-17-910Z-plant-quality-host-audit-a73e2e1b\\output.log"
+      }
+    },
+    "package-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-52-58-066Z-plant-quality-packaged-audit-a3b4774e",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-52-58-066Z-plant-quality-packaged-audit-a3b4774e\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost\\Saved\\LivingVinesQuality",
+      "checks": 41,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plant-quality-packaged-audit",
+        "executable": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost.exe",
+        "args": [
+          "/LivingVines/Examples/LV_BotanicalStudy",
+          "-LivingVinesAudit",
+          "-LivingVinesQualityAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:52:58.067Z",
+        "finishedAt": "2026-09-30T16:53:30.055Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 27308,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-52-58-066Z-plant-quality-packaged-audit-a3b4774e\\output.log"
+      }
+    }
+  },
+  "artDirection": {
+    "assets": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T14-03-11-369Z-art-direction-assets-7079283f",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T14-03-11-369Z-art-direction-assets-7079283f\\output.log",
+      "sourceFingerprint": "6cc3c8de9317006dea79f885602d8c3e71ae3dc18eb2cdc5bc7de98a69e2a8d6",
+      "execution": {
+        "label": "art-direction-assets",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_art_direction.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T14:03:11.371Z",
+        "finishedAt": "2026-09-30T14:03:28.392Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 50880,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T14-03-11-369Z-art-direction-assets-7079283f\\output.log"
+      }
+    },
+    "audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-43-608Z-art-direction-audit-12badc65",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-43-608Z-art-direction-audit-12badc65\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\Saved\\LivingVinesArt",
+      "checks": 33,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "art-direction-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/LivingVines/Examples/LV_ArtDirection",
+          "-game",
+          "-LivingVinesAudit",
+          "-LivingVinesArtAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:43:43.610Z",
+        "finishedAt": "2026-09-30T16:43:58.605Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 28728,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-43-608Z-art-direction-audit-12badc65\\output.log"
+      }
+    },
+    "reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-02-215Z-art-direction-reopen-b2b1b77b",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-02-215Z-art-direction-reopen-b2b1b77b\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "art-direction-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_art_direction.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:44:02.217Z",
+        "finishedAt": "2026-09-30T16:44:16.697Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 30672,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-02-215Z-art-direction-reopen-b2b1b77b\\output.log"
+      }
+    },
+    "tests": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-15-021Z-test-b280ccdf",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-15-021Z-test-b280ccdf\\output.log",
+      "report": "D:\\UE5_Projects\\JFA\\.harness\\reports\\1790786535020-JFA-",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "test",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosplash",
+          "-nosound",
+          "-d3d12",
+          "-RenderOffscreen",
+          "-NoLiveCoding",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-ExecCmds=Automation RunTests JFA.",
+          "-TestExit=Automation Test Queue Empty",
+          "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790786535020-JFA-",
+          "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790786535020-JFA-\\UE.log"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:42:15.023Z",
+        "finishedAt": "2026-09-30T16:42:38.130Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 49084,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-15-021Z-test-b280ccdf\\output.log"
+      }
+    },
+    "host-reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-48-352Z-art-direction-host-reopen-0d810d39",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-48-352Z-art-direction-host-reopen-0d810d39\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "art-direction-host-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_art_direction.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:49:48.354Z",
+        "finishedAt": "2026-09-30T16:50:04.827Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 47572,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-48-352Z-art-direction-host-reopen-0d810d39\\output.log"
+      }
+    },
+    "host-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-08-273Z-art-direction-host-audit-8ba2c698",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-08-273Z-art-direction-host-audit-8ba2c698\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\Saved\\LivingVinesArt",
+      "checks": 33,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "art-direction-host-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "/LivingVines/Examples/LV_ArtDirection",
+          "-game",
+          "-LivingVinesAudit",
+          "-LivingVinesArtAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:50:08.275Z",
+        "finishedAt": "2026-09-30T16:50:23.248Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 25624,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-08-273Z-art-direction-host-audit-8ba2c698\\output.log"
+      }
+    },
+    "package-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-33-589Z-art-direction-packaged-audit-e53f3930",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-33-589Z-art-direction-packaged-audit-e53f3930\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost\\Saved\\LivingVinesArt",
+      "checks": 33,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "art-direction-packaged-audit",
+        "executable": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost.exe",
+        "args": [
+          "/LivingVines/Examples/LV_ArtDirection",
+          "-LivingVinesAudit",
+          "-LivingVinesArtAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:53:33.591Z",
+        "finishedAt": "2026-09-30T16:53:41.716Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 22412,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-33-589Z-art-direction-packaged-audit-e53f3930\\output.log"
+      }
+    }
+  },
+  "support": {
+    "assets": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-26-00-068Z-support-assets-33804e89",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-26-00-068Z-support-assets-33804e89\\output.log",
+      "sourceFingerprint": "2d1b82b81ee9f826b2bd0bc6e65cea83126e2cffd1de9bc84746814d9fd30716",
+      "execution": {
+        "label": "support-assets",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_support.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T12:26:00.070Z",
+        "finishedAt": "2026-09-30T12:26:20.053Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 24472,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T12-26-00-068Z-support-assets-33804e89\\output.log"
+      }
+    },
+    "audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-20-426Z-support-audit-a06c10cf",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-20-426Z-support-audit-a06c10cf\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\Saved\\LivingVinesSupport",
+      "checks": 33,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "support-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/LivingVines/Examples/LV_Support",
+          "-game",
+          "-LivingVinesAudit",
+          "-LivingVinesSupportAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:44:20.428Z",
+        "finishedAt": "2026-09-30T16:44:33.418Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 20096,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-20-426Z-support-audit-a06c10cf\\output.log"
+      }
+    },
+    "reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-37-152Z-support-reopen-28407ec9",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-37-152Z-support-reopen-28407ec9\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "support-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_support.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:44:37.154Z",
+        "finishedAt": "2026-09-30T16:44:52.131Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 4992,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-37-152Z-support-reopen-28407ec9\\output.log"
+      }
+    },
+    "host-reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-26-826Z-support-host-reopen-355ff197",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-26-826Z-support-host-reopen-355ff197\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "support-host-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_support.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:50:26.828Z",
+        "finishedAt": "2026-09-30T16:50:42.797Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 46324,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-26-826Z-support-host-reopen-355ff197\\output.log"
+      }
+    },
+    "host-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-46-438Z-support-host-audit-9f613918",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-46-438Z-support-host-audit-9f613918\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\Saved\\LivingVinesSupport",
+      "checks": 33,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "support-host-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "/LivingVines/Examples/LV_Support",
+          "-game",
+          "-LivingVinesAudit",
+          "-LivingVinesSupportAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:50:46.440Z",
+        "finishedAt": "2026-09-30T16:50:59.413Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 32460,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-46-438Z-support-host-audit-9f613918\\output.log"
+      }
+    },
+    "package-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-45-177Z-support-packaged-audit-92829f2d",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-45-177Z-support-packaged-audit-92829f2d\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost\\Saved\\LivingVinesSupport",
+      "checks": 33,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "support-packaged-audit",
+        "executable": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost.exe",
+        "args": [
+          "/LivingVines/Examples/LV_Support",
+          "-LivingVinesAudit",
+          "-LivingVinesSupportAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:53:45.179Z",
+        "finishedAt": "2026-09-30T16:53:51.109Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 42536,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-45-177Z-support-packaged-audit-92829f2d\\output.log"
+      }
+    }
+  },
+  "plugin": {
+    "assets": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-28T12-27-13-622Z-plugin-assets-91f6181c",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-28T12-27-13-622Z-plugin-assets-91f6181c\\output.log",
+      "sourceFingerprint": "7ef15b80dd740d84e85ed4a4bbed081030cae3efaf705a37cff093f6b3f7f6d3",
+      "execution": {
+        "label": "plugin-assets",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Engine/Maps/Entry",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_plugin_assets.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-28T12:27:13.624Z",
+        "finishedAt": "2026-09-28T12:27:45.850Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 29660,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-28T12-27-13-622Z-plugin-assets-91f6181c\\output.log"
+      }
+    },
+    "audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-55-836Z-plugin-audit-79a68eee",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-55-836Z-plugin-audit-79a68eee\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\Saved",
+      "checks": 29,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/LivingVines/Examples/LV_Example",
+          "-game",
+          "-LivingVinesAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:44:55.838Z",
+        "finishedAt": "2026-09-30T16:45:09.856Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 55196,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-55-836Z-plugin-audit-79a68eee\\output.log"
+      }
+    },
+    "pluginPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790786713456",
+    "buildPlugin": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-45-13-457Z-plugin-build-package-ad6d1c64",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-45-13-457Z-plugin-build-package-ad6d1c64\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-build-package",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+        "args": [
+          "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\AutomationTool\\AutomationTool.dll",
+          "BuildPlugin",
+          "-Plugin=D:\\UE5_Projects\\JFA\\Plugins\\LivingVines\\LivingVines.uplugin",
+          "-Package=D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790786713456",
+          "-TargetPlatforms=Win64",
+          "-HostPlatforms=Win64",
+          "-unattended"
+        ],
+        "cwd": "D:\\UE5\\UE_5.8\\Engine",
+        "startedAt": "2026-09-30T16:45:13.459Z",
+        "finishedAt": "2026-09-30T16:47:00.073Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 21668,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-45-13-457Z-plugin-build-package-ad6d1c64\\output.log"
+      }
+    },
+    "host": "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030",
+    "hostBuild": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-13-792Z-plugin-host-build-4a628108",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-13-792Z-plugin-host-build-4a628108\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-host-build",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+        "args": [
+          "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+          "LivingVinesHostEditor",
+          "Win64",
+          "Development",
+          "-Project=D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "-WaitMutex",
+          "-NoHotReloadFromIDE",
+          "-MaxParallelActions=4",
+          "-NoUBA"
+        ],
+        "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+        "startedAt": "2026-09-30T16:47:13.794Z",
+        "finishedAt": "2026-09-30T16:48:06.293Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 54568,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-13-792Z-plugin-host-build-4a628108\\output.log"
+      }
+    },
+    "reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-09-790Z-plugin-reopen-d10f64be",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-09-790Z-plugin-reopen-d10f64be\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-reopen",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_plugin.py",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:48:09.792Z",
+        "finishedAt": "2026-09-30T16:48:54.364Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 48024,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-09-790Z-plugin-reopen-d10f64be\\output.log"
+      }
+    },
+    "hostAudit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-02-954Z-plugin-host-audit-f36c42e8",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-02-954Z-plugin-host-audit-f36c42e8\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\Saved",
+      "checks": 29,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-host-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "/LivingVines/Examples/LV_Example",
+          "-game",
+          "-LivingVinesAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:51:02.956Z",
+        "finishedAt": "2026-09-30T16:51:16.942Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 58696,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-02-954Z-plugin-host-audit-f36c42e8\\output.log"
+      }
+    },
+    "gamePackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489",
+    "packageHost": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-20-489Z-plugin-package-host-6eaad501",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-20-489Z-plugin-package-host-6eaad501\\output.log",
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-package-host",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+        "args": [
+          "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\AutomationTool\\AutomationTool.dll",
+          "BuildCookRun",
+          "-project=D:\\UE5_Projects\\JFA\\.harness\\LivingVinesHost-1790786830030\\LivingVinesHost.uproject",
+          "-noP4",
+          "-unattended",
+          "-platform=Win64",
+          "-clientconfig=Development",
+          "-build",
+          "-cook",
+          "-stage",
+          "-pak",
+          "-iostore",
+          "-archive",
+          "-archivedirectory=D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489",
+          "-map=/LivingVines/Examples/LV_Example+/LivingVines/Examples/LV_Support+/LivingVines/Examples/LV_ArtDirection+/LivingVines/Examples/LV_BotanicalStudy",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-utf8output",
+          "-UbtArgs=-MaxParallelActions=4 -NoUBA"
+        ],
+        "cwd": "D:\\UE5\\UE_5.8\\Engine",
+        "startedAt": "2026-09-30T16:51:20.491Z",
+        "finishedAt": "2026-09-30T16:52:53.793Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 37444,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-20-489Z-plugin-package-host-6eaad501\\output.log"
+      }
+    },
+    "packagedAudit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-54-526Z-plugin-packaged-audit-3772419e",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-54-526Z-plugin-packaged-audit-3772419e\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost\\Saved",
+      "checks": 29,
+      "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+      "execution": {
+        "label": "plugin-packaged-audit",
+        "executable": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-game-1790787080489\\Windows\\LivingVinesHost.exe",
+        "args": [
+          "-LivingVinesAudit",
+          "-benchmark",
+          "-fps=60",
+          "-usefixedtimestep",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-d3d12",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-09-30T16:53:54.528Z",
+        "finishedAt": "2026-09-30T16:54:00.517Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 20636,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-54-526Z-plugin-packaged-audit-3772419e\\output.log"
+      }
+    }
+  },
+  "pipeline": {
+    "sourceFingerprint": "274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93",
+    "results": [
+      {
+        "args": [
+          "ue.mjs",
+          "build"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-41-54-457Z-quality-final2-ue.mjs-build-e98460a6",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-41-54-457Z-quality-final2-ue.mjs-build-e98460a6\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "tests"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-13-660Z-quality-final2-plant-quality.mjs-tests-a348fe9a",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-13-660Z-quality-final2-plant-quality.mjs-tests-a348fe9a\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-40-559Z-quality-final2-plant-quality.mjs-audit-4365cfa6",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-42-40-559Z-quality-final2-plant-quality.mjs-audit-4365cfa6\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-22-915Z-quality-final2-plant-quality.mjs-reopen-c5a5d2d2",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-22-915Z-quality-final2-plant-quality.mjs-reopen-c5a5d2d2\\output.log"
+      },
+      {
+        "args": [
+          "art-direction.mjs",
+          "audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-42-351Z-quality-final2-art-direction.mjs-audit-30df0839",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-43-42-351Z-quality-final2-art-direction.mjs-audit-30df0839\\output.log"
+      },
+      {
+        "args": [
+          "art-direction.mjs",
+          "reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-00-856Z-quality-final2-art-direction.mjs-reopen-faf8fbc0",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-00-856Z-quality-final2-art-direction.mjs-reopen-faf8fbc0\\output.log"
+      },
+      {
+        "args": [
+          "support.mjs",
+          "audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-19-070Z-quality-final2-support.mjs-audit-d24d745c",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-19-070Z-quality-final2-support.mjs-audit-d24d745c\\output.log"
+      },
+      {
+        "args": [
+          "support.mjs",
+          "reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-35-747Z-quality-final2-support.mjs-reopen-17fcff4a",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-35-747Z-quality-final2-support.mjs-reopen-17fcff4a\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-54-456Z-quality-final2-plugin.mjs-audit-d994b8de",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-44-54-456Z-quality-final2-plugin.mjs-audit-d994b8de\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "build-plugin"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-45-12-204Z-quality-final2-plugin.mjs-build-plugin-615ae273",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-45-12-204Z-quality-final2-plugin.mjs-build-plugin-615ae273\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "prepare-host"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-08-764Z-quality-final2-plugin.mjs-prepare-host-c9f75263",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-08-764Z-quality-final2-plugin.mjs-prepare-host-c9f75263\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "host-build"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-12-495Z-quality-final2-plugin.mjs-host-build-1c71159c",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-47-12-495Z-quality-final2-plugin.mjs-host-build-1c71159c\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-08-541Z-quality-final2-plugin.mjs-reopen-6995d4ef",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-08-541Z-quality-final2-plugin.mjs-reopen-6995d4ef\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "host-reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-56-608Z-quality-final2-plant-quality.mjs-host-reopen-5adbfba2",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-48-56-608Z-quality-final2-plant-quality.mjs-host-reopen-5adbfba2\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "host-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-16-655Z-quality-final2-plant-quality.mjs-host-audit-625e7ecb",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-16-655Z-quality-final2-plant-quality.mjs-host-audit-625e7ecb\\output.log"
+      },
+      {
+        "args": [
+          "art-direction.mjs",
+          "host-reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-47-105Z-quality-final2-art-direction.mjs-host-reopen-7db8d612",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-49-47-105Z-quality-final2-art-direction.mjs-host-reopen-7db8d612\\output.log"
+      },
+      {
+        "args": [
+          "art-direction.mjs",
+          "host-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-07-044Z-quality-final2-art-direction.mjs-host-audit-eb546746",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-07-044Z-quality-final2-art-direction.mjs-host-audit-eb546746\\output.log"
+      },
+      {
+        "args": [
+          "support.mjs",
+          "host-reopen"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-25-452Z-quality-final2-support.mjs-host-reopen-45ad4acc",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-25-452Z-quality-final2-support.mjs-host-reopen-45ad4acc\\output.log"
+      },
+      {
+        "args": [
+          "support.mjs",
+          "host-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-45-211Z-quality-final2-support.mjs-host-audit-3ea7b034",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-50-45-211Z-quality-final2-support.mjs-host-audit-3ea7b034\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "host-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-01-597Z-quality-final2-plugin.mjs-host-audit-d0afa5ad",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-01-597Z-quality-final2-plugin.mjs-host-audit-d0afa5ad\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "package-host"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-19-234Z-quality-final2-plugin.mjs-package-host-9eeb1584",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-51-19-234Z-quality-final2-plugin.mjs-package-host-9eeb1584\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "package-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-52-56-260Z-quality-final2-plant-quality.mjs-package-audit-0b1257c2",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-52-56-260Z-quality-final2-plant-quality.mjs-package-audit-0b1257c2\\output.log"
+      },
+      {
+        "args": [
+          "art-direction.mjs",
+          "package-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-32-346Z-quality-final2-art-direction.mjs-package-audit-52eca2d9",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-32-346Z-quality-final2-art-direction.mjs-package-audit-52eca2d9\\output.log"
+      },
+      {
+        "args": [
+          "support.mjs",
+          "package-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-43-945Z-quality-final2-support.mjs-package-audit-8a2560b4",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-43-945Z-quality-final2-support.mjs-package-audit-8a2560b4\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "package-audit"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-53-273Z-quality-final2-plugin.mjs-package-audit-acf53dde",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-53-53-273Z-quality-final2-plugin.mjs-package-audit-acf53dde\\output.log"
+      },
+      {
+        "args": [
+          "plant-quality.mjs",
+          "verify"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-02-704Z-quality-final2-plant-quality.mjs-verify-3f0216ba",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-02-704Z-quality-final2-plant-quality.mjs-verify-3f0216ba\\output.log"
+      },
+      {
+        "args": [
+          "art-direction.mjs",
+          "verify"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-05-120Z-quality-final2-art-direction.mjs-verify-8264a632",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-05-120Z-quality-final2-art-direction.mjs-verify-8264a632\\output.log"
+      },
+      {
+        "args": [
+          "support.mjs",
+          "verify"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-07-609Z-quality-final2-support.mjs-verify-00ed6857",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-07-609Z-quality-final2-support.mjs-verify-00ed6857\\output.log"
+      },
+      {
+        "args": [
+          "plugin.mjs",
+          "verify"
+        ],
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-10-210Z-quality-final2-plugin.mjs-verify-8e319ba2",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-09-30T16-54-10-210Z-quality-final2-plugin.mjs-verify-8e319ba2\\output.log"
+      }
+    ]
+  }
+}

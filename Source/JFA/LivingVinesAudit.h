@@ -1,5 +1,6 @@
 #pragma once
 #include "GameFramework/Actor.h"
+#include "Math/Float16Color.h"
 #include "LivingVinesAudit.generated.h"
 class ALivingVineField;
 UCLASS()
@@ -17,6 +18,9 @@ private:
  FString FrameTimings=TEXT("frame,gpu_ms\n");
  void SupportTick();
  void ArtDirectionTick();
+ void QualityTick();
+ TArray<FFloat16Color> QualityPauseState;
+ FVector2f QualityRetainedKey=FVector2f(-1,-1);float QualityRetainedAge=0;
  void Check(bool Condition,const TCHAR* Message);
  float RootLife(ALivingVineField* Field);
  void BlueprintCall(ALivingVineField* Field,const TCHAR* Name,FVector Point);

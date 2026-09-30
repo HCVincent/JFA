@@ -113,7 +113,7 @@ void ALivingVineField::SetRecoveryMode(bool Value)
 void ALivingVineField::Tick(float DeltaSeconds){Super::Tick(DeltaSeconds);if(Ready)Submit(Clock.Advance(DeltaSeconds*GrowthSpeed*(ResolvedArt?ResolvedArt->GrowthRate:1),Paused,8));}
 void ALivingVineField::Submit(int Steps)
 {
- FMyceliumFrame F;F.Grid=Grid;F.Steps=Steps;F.EndTick=Clock.Tick;F.Dirty=Dirty;F.PartialDirty=Dirty;F.PreserveCoverage=PreserveCoverage;F.SurfaceMode=SurfaceGrowth;F.Inhibitor=FVector4f(-100,-100,0,0);F.VineNodes=Nodes;
+ FMyceliumFrame F;F.Grid=Grid;F.Steps=Steps;F.EndTick=Clock.Tick;F.Dirty=Dirty;F.PartialDirty=Dirty;F.PreserveCoverage=PreserveCoverage;F.SurfaceMode=SurfaceGrowth;F.Inhibitor=FVector4f(-100,-100,0,0);F.VineNodes=Nodes;F.Development=PlantDevelopment;F.DevelopmentKeys=DevelopmentKeys;F.UnfoldSeconds=LeafUnfoldSeconds;SetDevelopmentTime(GetSimulationTime());
  F.RecoveryDirty=RecoveryDirty;if(RecoveryDirty)F.Recovery=Recovery;
  if(Dirty){F.Obstacles=Obstacles;F.Seeds=Seeds;F.Exact=JFA::ExactNearest(Grid,Seeds).Distance;F.IterationBound=SurfaceGrowth?SurfaceAtlas.IterationBound(Obstacles,Seeds,Grid.X/192.f*.4f):JFA::ArrivalIterationBound(Grid,Obstacles);if(SurfaceGrowth)F.SurfaceLinks=SurfaceAtlas.Links;}
  Dirty=RecoveryDirty=PreserveCoverage=false;

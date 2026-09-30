@@ -5,7 +5,8 @@
 #include "RenderGraphResources.h"
 struct LIVINGVINESRUNTIME_API FMyceliumRenderState
 {
-    TRefCountPtr<FRDGPooledBuffer> Obstacles, Arrival, Coverage, Resolved, Exact, Partial, VineNodes, Recovery;
+    TRefCountPtr<FRDGPooledBuffer> Obstacles, Arrival, Coverage, Resolved, Exact, Partial, VineNodes, Recovery, VineAges;
+    TArray<FVector2f> DevelopmentKeys;
     struct FTimer
     {
         FRenderQueryRHIRef Start, GrowthStart, DisplayStart, End;
@@ -25,6 +26,9 @@ struct LIVINGVINESRUNTIME_API FMyceliumFrame
     TArray<JFA::FSurfaceLink> SurfaceLinks;
     bool SurfaceMode=false;
     TArray<FVector4f> VineNodes;
+    TArray<FVector2f> DevelopmentKeys;
+    bool Development=false;
+    float UnfoldSeconds=2.8f;
     TArray<FVector4f> Recovery;
     bool RecoveryDirty = false;
     FVector4f Inhibitor;

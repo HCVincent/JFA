@@ -11,6 +11,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
     const double Started = FPlatformTime::Seconds();
     Foliage->CleanupLocalImmediate(true);
     Nodes.Reset();
+    DevelopmentKeys.Reset();
     LeafTransforms.Reset();
     LeafNodes.Reset();
     TArray<FVector> P, N, Centers, Directions;
@@ -30,6 +31,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
         const int Start = Seed.Y * Grid.X + Seed.X;
         if (Start < 0 || Start >= SurfaceAtlas.ActiveNodes || Obstacles[Start])
             continue;
+        const int RootBase=Nodes.Num();
         const int Limit = Nodes.Num() + 2048;
         FRandomStream Random(7919 + Seed.Id * 971 + ArtSeed);
         TArray<FBranch> Branches;
@@ -78,6 +80,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
                     Aim = LivingVinesArt::GuideDirection(
                         F.Position, F.Normal, (Desired + Noise).GetSafeNormal(), Art, ActiveGuides);
                 }
+                if(PlantDevelopment&&Q.Parent>=0&&J<8)Aim=FMath::Lerp(Directions[Q.Parent],Aim,FMath::SmoothStep(0.f,8.f,float(J))).GetSafeNormal();
                 for (int K = 0; K < 8; ++K)
                 {
                     int Next = SurfaceAtlas.Links[Cell * 8 + K].Target;
@@ -95,7 +98,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
                         Best = Next;
                     }
                 }
-                if (Best < 0)
+                if (Best < 0 || (PlantDevelopment && Route.Num()>12 && Score<.02))
                     break;
                 Desired =
                     (Desired * .8 + (SurfaceAtlas.Frames[Best].Position - F.Position).GetSafeNormal() * .2)
@@ -176,6 +179,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
                         .GetSafeNormal();
                 if (Direction.IsNearlyZero())
                     Direction = Q.Direction;
+                if(PlantDevelopment&&Q.Parent>=0&&J<6)Direction=FMath::Lerp(Directions[Q.Parent],Direction,FMath::SmoothStep(0.f,6.f,float(J))).GetSafeNormal();
                 FVector Side = FVector::CrossProduct(Direction, F.Normal).GetSafeNormal();
                 if (Side.IsNearlyZero())
                     Side = F.TangentU;
@@ -188,6 +192,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
                 int Id = Nodes.Num();
                 Nodes.Add(FVector4f(Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f, float(Prev),
                                     Q.Birth + Distance / 100));
+                DevelopmentKeys.Add(FVector2f(float(Seed.Id),float(Id-RootBase)));
                 Centers.Add(Center);
                 Directions.Add(Direction);
                 Radii.Add(Radius);
@@ -223,6 +228,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
                     float Scale = Random.FRandRange(.54f, .86f) * (Q.Depth ? .78f : 1.f);
                     if (Art)
                         Scale *= Art->LeafScale;
+                    if(PlantDevelopment)Out=(Out+Direction*Random.FRandRange(-.18f,.18f)+F.Normal*Random.FRandRange(-.08f,.16f)).GetSafeNormal();
                     FTransform LeafTransform(FRotationMatrix::MakeFromXZ(Out, F.Normal).ToQuat(), Center,
                                              FVector(Scale));
                     float MeshBound = LeafMesh ? LeafMesh->GetBounds().Origin.Size() +
@@ -231,7 +237,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid, const TArray<JFA::FSeed> &S
                     if (LeafMeshB)
                         MeshBound = FMath::Max(MeshBound, float(LeafMeshB->GetBounds().Origin.Size() +
                                                                 LeafMeshB->GetBounds().BoxExtent.Size()));
-                    float Bound = MeshBound * Scale * LeafScaleMultiplier;
+                    float Bound = (MeshBound+(PlantDevelopment?2.2f+LeafWindAmplitude:0.f)) * Scale * LeafScaleMultiplier;
                     if (!Art || LivingVinesArt::SegmentAllowed(Center, Center, Bound, ActiveGuides))
                     {
                         LeafTransforms.Add(LeafTransform);

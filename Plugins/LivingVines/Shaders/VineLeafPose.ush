@@ -1,0 +1,21 @@
+#ifndef LIVING_VINE_LEAF_POSE
+#define LIVING_VINE_LEAF_POSE
+float3 LivingLeafPosition(float3 P,float2 UV,float Open,float Life,float Time,float Wind,float Phase)
+{
+ float o=smoothstep(0,1,saturate(Open));
+ float angle=(1-o)*1.25*sign(P.y);
+ float s=sin(angle),c=cos(angle);
+ float3 q=float3(P.x,P.y*c-P.z*s,P.y*s+P.z*c);
+ q.z+=(1-o)*2.2*sin(UV.x*3.14159265);
+ q*=smoothstep(0,1,saturate(Life))*(0.18+0.82*o);
+ q.z+=Wind*UV.x*UV.x*o*sin(Time*1.7+Phase);
+ return q;
+}
+float3 LivingLeafNormal(float3 P,float3 N,float Open)
+{
+ float angle=(1-smoothstep(0,1,saturate(Open)))*1.25*sign(P.y);
+ float s=sin(angle),c=cos(angle);
+ return float3(N.x,N.y*c-N.z*s,N.y*s+N.z*c);
+}
+
+#endif

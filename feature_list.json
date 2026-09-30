@@ -769,8 +769,34 @@
         "visual",
         "performance"
       ],
-      "status": "not-started",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/plant-quality/installation.json",
+          "summary": "UE5.8.2 Editor、BuildPlugin三目标、空白宿主与Development Cook/build/archive全部退出0。"
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/plant-quality/automation-tests.json",
+          "summary": "14/14真实D3D12测试，包括GPU年龄、节点重排和共享CPU/HLSL叶片姿态。"
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/plant-quality-validation.md",
+          "summary": "原工程、独立宿主、打包各41断言，冷重开32插件包依赖；旧四图158输入与44实景回归通过。"
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/plant-quality-visual-review.md",
+          "summary": "三环境30张生长/清除/恢复和根叶近景审看；旧44张图审看与逐图差量化。"
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/plant-quality-performance.md",
+          "summary": "每环境1995核心和779整帧GPU样本；原始CSV与范围说明保留。"
+        }
+      ]
     },
     {
       "id": "feat-020",
@@ -829,7 +855,7 @@
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,
-    "nextAcceptanceFeature": "feat-019",
+    "nextAcceptanceFeature": "feat-020",
     "nextPlannedDirection": "完成 feat-017 通用静态支撑面后，依次推进：美术预设/方向密度引导/禁入区域；默认枝叶品质/自然根部/叶片展开；静态烘焙；Sequencer/保存/重演。",
     "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",

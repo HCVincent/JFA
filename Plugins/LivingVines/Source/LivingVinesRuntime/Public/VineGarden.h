@@ -22,6 +22,13 @@ class LIVINGVINESRUNTIME_API AVineGarden : public AActor
 public:
  AVineGarden();
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction") bool Cinematic=false;
+ /** Enables age after actual GPU establishment, leaf unfolding and simulated wind. Requires baked support. */
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Development") bool PlantDevelopment=false;
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Development",meta=(ClampMin="0.1",ClampMax="30")) float LeafUnfoldSeconds=2.8f;
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Development",meta=(ClampMin="0",ClampMax="0.75")) float LeafWindAmplitude=.35f;
+ TArray<FVector2f> DevelopmentKeys;
+ void SetDevelopmentTime(float Time);
+
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction") int32 ArtSeed=0;
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction",meta=(ClampMin="0.05",ClampMax="3")) float LeafScaleMultiplier=1;
  UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Art Direction") bool SurfaceGrowth=false;

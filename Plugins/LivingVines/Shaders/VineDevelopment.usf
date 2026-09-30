@@ -1,0 +1,33 @@
+#include "/Engine/Public/Platform.ush"
+#include "VineLeafPose.ush"
+uint Count;float Delta;float Duration;uint UseRemap;
+StructuredBuffer<int> Remap;
+StructuredBuffer<float4> Previous;
+StructuredBuffer<float2> Keys;
+RWStructuredBuffer<float4> Ages;
+RWTexture2D<float4> Plant;
+Texture2D<float4> StateInput;
+[numthreads(64,1,1)]
+void AgeCS(uint3 id:SV_DispatchThreadID)
+{
+ uint i=id.x;if(i>=65536)return;
+ int2 p=int2(i%8192,i/8192);
+ if(i>=Count){Ages[i]=0;return;}
+ int prior=UseRemap?Remap[i]:int(i);
+ float4 state=StateInput.Load(int3(p,0)),old=prior>=0?Previous[prior]:float4(-1,-1,0,0);
+ bool same=all(old.xy==Keys[i]);
+ float age=state.r>0.02?((same&&old.w>0.02?old.z:0)+Delta):0;
+ Ages[i]=float4(Keys[i],age,state.r);
+ Plant[p]=float4(state.r,state.g,age,saturate(age/max(0.1,Duration)));
+}
+RWStructuredBuffer<float4> Poses;
+[numthreads(64,1,1)]
+void PoseCS(uint3 id:SV_DispatchThreadID)
+{
+ uint i=id.x;if(i>=Count)return;
+ int2 p=int2(i%8192,i/8192);float4 st=StateInput.Load(int3(p,0));
+ float3 q=LivingLeafPosition(float3(8,3,0.4),float2(0.7,0.8),st.a,st.r,1.3,0.35,0.7);
+ Poses[i]=float4(q,1);
+}
+StructuredBuffer<float4> Upload;
+[numthreads(64,1,1)]void UploadCS(uint3 id:SV_DispatchThreadID){uint i=id.x;if(i<65536)Plant[int2(i%8192,i/8192)]=Upload[i];}

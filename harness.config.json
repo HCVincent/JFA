@@ -11,7 +11,8 @@
     "JFA.Growth",
     "JFA.Surface",
     "JFA.Support",
-    "JFA.ArtDirection"
+    "JFA.ArtDirection",
+    "JFA.Development"
   ],
   "acceptance": "docs/evidence/acceptance.json"
 }

@@ -20,6 +20,7 @@ void ALivingVinesAudit::BlueprintCall(ALivingVineField* Field,const TCHAR* Name,
 void ALivingVinesAudit::Tick(float Delta)
 {
  Super::Tick(Delta);++Frame;
+ if(FParse::Param(FCommandLine::Get(),TEXT("LivingVinesQualityAudit"))){QualityTick();return;}
  if(FParse::Param(FCommandLine::Get(),TEXT("LivingVinesArtAudit"))){ArtDirectionTick();return;}
  if(FParse::Param(FCommandLine::Get(),TEXT("LivingVinesSupportAudit"))){SupportTick();return;}
  auto Shot=[&](const TCHAR* Stage){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/FString::Printf(TEXT("LivingVines/%s.png"),Stage),false,false);};

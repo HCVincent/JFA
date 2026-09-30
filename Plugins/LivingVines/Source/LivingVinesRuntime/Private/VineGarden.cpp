@@ -53,6 +53,7 @@ void AVineGarden::BindState(UTextureRenderTarget2D* Texture)
  StateTexture=Texture;
  if(StemMaterial){StemMID=UMaterialInstanceDynamic::Create(StemMaterial,this);StemMID->SetTextureParameterValue(TEXT("PlantState"),Texture);Vines->SetMaterial(0,StemMID);}
  if(LeafMaterial){LeafMID=UMaterialInstanceDynamic::Create(LeafMaterial,this);LeafMID->SetTextureParameterValue(TEXT("PlantState"),Texture);}
+ if(PlantDevelopment&&StemMID&&LeafMID){StemMID->SetScalarParameterValue(TEXT("FieldScale"),GetActorScale3D().X);LeafMID->SetScalarParameterValue(TEXT("Wind"),LeafWindAmplitude);}
  OnFoliageGenerated(Foliage);
 }
 void AVineGarden::OnFoliageGenerated(UPCGComponent*)
@@ -184,6 +185,7 @@ bool AVineGarden::LoadSupportSurface()
 bool AVineGarden::RefreshArtDirection()
 {
  TArray<FLivingVineGuide> NewGuides=LocalGuides;ArtDirectionError.Reset();
+ if(PlantDevelopment&&(!SupportData||!FMath::IsFinite(LeafUnfoldSeconds)||LeafUnfoldSeconds<.1f||LeafUnfoldSeconds>30||!FMath::IsFinite(LeafWindAmplitude)||LeafWindAmplitude<0||LeafWindAmplitude>.75f)){ArtDirectionError=TEXT("Development requires baked support, unfold duration0.1..30 seconds and wind0..0.75 local cm.");return false;}
  TArray<ALivingVineGuideVolume*> Volumes;if(GetWorld())for(TActorIterator<ALivingVineGuideVolume> It(GetWorld());It;++It)if(It->TargetField==this)Volumes.Add(*It);
  Volumes.Sort([](const ALivingVineGuideVolume& A,const ALivingVineGuideVolume& B){return A.GetPathName()<B.GetPathName();});
  for(auto V:Volumes){FLivingVineGuide G;if(!V->Resolve(*this,G,ArtDirectionError))return false;NewGuides.Add(G);}
@@ -193,3 +195,5 @@ bool AVineGarden::RefreshArtDirection()
  auto* NewArt=ArtPreset?DuplicateObject<ULivingVineArtPreset>(ArtPreset,this):NewObject<ULivingVineArtPreset>(this);
  if(!NewArt->Validate(ArtDirectionError))return false;ResolvedArt=NewArt;ActiveGuides=MoveTemp(NewGuides);return true;
 }
+
+void AVineGarden::SetDevelopmentTime(float Time){if(!PlantDevelopment)return;if(StemMID)StemMID->SetScalarParameterValue(TEXT("SimulationTime"),Time);if(LeafMID)LeafMID->SetScalarParameterValue(TEXT("SimulationTime"),Time);}

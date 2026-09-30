@@ -88,3 +88,7 @@ feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通�
 2026-09-30: phase018 implementation ongoing on codex/art-direction. Thin/rotated no-entry realGPU oracle and first29 runtime shape/preset/PCG/interaction assertions plus savedmap reopen passed. Final strengthened audit and independent install/package/oldmap regression pending; no phase completion claim.
 
 2026-09-30 feat-018 passed：预设、方向/密度、禁入区域在原工程/空白宿主/打包各33检查，13真实D3D12测试、158旧图输入、4重开和44对照图审看。证据docs/evidence/art-direction-*.md。继续019默认枝叶、展开和影视样段。
+
+2026-09-30 开始019：立体叶片与叶柄、自包含近景材质、GPU实际萌发年龄驱动展开、模拟时钟风动、平滑根/侧枝和独立影视构图。保留原4图和原示例配置。
+
+2026-10-01 feat-019通过：插件自包含曲面分叶/心形叶、自然侧枝/根部、真GPU年龄展开和模拟风动；14实际D3D12测试、三环境各41断言、158旧输入/4冷重开/44图回归。指纹274f5958a752705de2d5c9dc6140f5c48de14642633a50702b3b2a85917fcf93，29步独立安装/打包管线退出0。SRV读取修复Cook失败，失败日志保留。下一阶段静态烘焙继续，未自动push。

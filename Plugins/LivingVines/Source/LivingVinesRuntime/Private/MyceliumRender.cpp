@@ -1,4 +1,5 @@
 #include "MyceliumRender.h"
+#include "VineDevelopment.h"
 #include "GlobalShader.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
@@ -136,7 +137,31 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
       VP->Grid=F.Grid;VP->NodeCount=F.VineNodes.Num();VP->Time=float(F.EndTick/60.);
       VP->Nodes=G.CreateSRV(N);VP->Coverage=G.CreateSRV(C);VP->PlantOutput=G.CreateUAV(PT);
       FComputeShaderUtils::AddPass(G,RDG_EVENT_NAME("Vines.ConnectedState"),TShaderMapRef<FVineStateCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)),VP,FIntVector(1024,1,1));
+      if(F.Development&&F.DevelopmentKeys.Num()==F.VineNodes.Num())
+      {
+        FRDGBufferRef Prev;
+        if(S.VineAges&&!(F.Dirty&&!F.PreserveCoverage))Prev=G.RegisterExternalBuffer(S.VineAges);
+        else {TArray<FVector4f> Zero;Zero.Init(FVector4f(-1,-1,0,0),65536);Prev=CreateStructuredBuffer(G,TEXT("Vines.ResetAge"),Zero);}
+        auto Age=G.CreateBuffer(FRDGBufferDesc::CreateStructuredDesc(sizeof(FVector4f),65536),TEXT("Vines.Ages"));
+        auto Keys=CreateStructuredBuffer(G,TEXT("Vines.StableIdentity"),F.DevelopmentKeys);
+        FRDGBufferRef Remap=nullptr;
+        if(S.DevelopmentKeys!=F.DevelopmentKeys){
+          auto KeyId=[](FVector2f V){return (uint64(uint32(V.X))<<32)|uint32(V.Y);};
+          TMap<uint64,int32> Old;for(int I=0;I<S.DevelopmentKeys.Num();++I)Old.Add(KeyId(S.DevelopmentKeys[I]),I);
+          TArray<int32> Map;Map.Reserve(F.DevelopmentKeys.Num());for(auto K:F.DevelopmentKeys){auto I=Old.Find(KeyId(K));Map.Add(I?*I:-1);}
+          Remap=CreateStructuredBuffer(G,TEXT("Vines.RootIdentityRemap"),Map);
+        }
+        LivingVinesDevelopment::AddAge(G,PT,Prev,Age,Keys,F.VineNodes.Num(),F.Steps/60.f,F.UnfoldSeconds,Remap);
+        S.DevelopmentKeys=F.DevelopmentKeys;
+        G.QueueBufferExtraction(Age,&S.VineAges);
+      }
       G.SetTextureAccessFinal(PT,ERHIAccess::SRVMask);
+    }
+    if(PlantOutput&&F.Development&&F.VineNodes.IsEmpty())
+    {
+      auto Empty=G.RegisterExternalTexture(CreateRenderTarget(PlantOutput,TEXT("Vines.EmptyState")));
+      AddClearUAVPass(G,G.CreateUAV(Empty),FVector4f(0,0,0,0));G.SetTextureAccessFinal(Empty,ERHIAccess::SRVMask);
+      S.VineAges.SafeRelease();S.DevelopmentKeys.Reset();
     }
     G.QueueBufferExtraction(O, &S.Obstacles);
     G.QueueBufferExtraction(A, &S.Arrival);
