@@ -634,15 +634,146 @@
           "summary": "Final full gate exit 0: 9 real-D3D12 Automation tests, 158 input assertions, 4 saved-map reopens, independent plugin acceptance and 4 current-fingerprint manifests."
         }
       ]
+    },
+    {
+      "id": "feat-017",
+      "name": "通用静态网格支撑输入",
+      "description": "编辑器将用户静态网格或简化代理烘焙为持久曲面图；独立插件运行时沿拓扑生成藤蔓，支持种植、清除、恢复及打包运行。",
+      "dependencies": [
+        "feat-016"
+      ],
+      "status": "in-progress",
+      "verification": {
+        "command": "node scripts/support.mjs verify",
+        "acceptance": [
+          "编辑器输入Static Mesh并保存可重开的支撑Data Asset；退化、非流形和超预算输入有明确失败结果",
+          "显式网格拓扑保证相近但独立表面不串通；真实D3D12到达场与独立Dijkstra误差≤0.002",
+          "通用网格点击种植、keep-cleared、名额回收、随机恢复、多区域与变换通过实际GPU和PCG验收",
+          "独立新宿主编辑器与Development打包程序运行烘焙数据，无编辑器模块运行时依赖",
+          "真实生长/清除/恢复画面审看，原四图及插件完整回归，当前指纹证据与干净本地检查点"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "runtime",
+        "visual",
+        "performance"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "feat-018",
+      "name": "美术预设与空间引导",
+      "description": "保存可复用生长预设，提供方向、枝叶密度引导与禁入区域；几何和GPU传播使用一致约束。",
+      "dependencies": [
+        "feat-017"
+      ],
+      "verification": {
+        "command": "node scripts/art-direction.mjs verify",
+        "acceptance": [
+          "可保存和重开预设，运行时和编辑器预览使用同一参数",
+          "方向权重改变枝条走向，密度改变叶片/侧枝，固定种子可复现",
+          "禁入区域同时限制几何、播种/清除与GPU可达性，不穿薄边界或角",
+          "独立宿主/打包实际运行，新旧场景真实图像审看并保留回归"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "runtime",
+        "visual"
+      ],
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "feat-019",
+      "name": "默认枝叶与植物发育品质",
+      "description": "插件自包含高质量默认枝叶，自然附着的根部和侧枝过渡，以及可辨叶片展开、成熟变化与风动。",
+      "dependencies": [
+        "feat-018"
+      ],
+      "verification": {
+        "command": "node scripts/plant-quality.mjs verify",
+        "acceptance": [
+          "自包含立体叶片和枝干材质，近景可审看，无第三方插件或原Game资产依赖",
+          "根部贴面、侧枝连接和叶片展开连续，幼株/中期/成熟/清除恢复真GPU镜头通过",
+          "预设呈现可辨形态差异，镜头有完整美术构图与灯光",
+          "独立宿主Cook/实际运行和原场景回归，记录整帧及核心GPU成本"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "runtime",
+        "visual",
+        "performance"
+      ],
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "feat-020",
+      "name": "静态植物烘焙",
+      "description": "把指定发育时刻的可见枝叶烘焙成可保存的静态网格/实例；静态结果移除GPU生命周期依赖。",
+      "dependencies": [
+        "feat-019"
+      ],
+      "verification": {
+        "command": "node scripts/static-bake.mjs verify",
+        "acceptance": [
+          "保存当前可见形态，清除区域及未长出的枝叶不进入结果",
+          "静态叶片包含实际展开姿态，材质无PlantState运行依赖",
+          "材质槽、碰撞选择和资产命名明确；不覆盖已有资产",
+          "冷重开和独立打包程序渲染静态结果，真图像与动态目标对照"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "runtime",
+        "visual"
+      ],
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "feat-021",
+      "name": "Sequencer、保存与确定重演",
+      "description": "提供植物时间制作、事件轨迹保存与可恢复的确定重演，用于影视镜头和蓝图工作流。",
+      "dependencies": [
+        "feat-020"
+      ],
+      "verification": {
+        "command": "node scripts/timeline.mjs verify",
+        "acceptance": [
+          "Sequencer时间可驱动发育，前后跳转重建正确状态而非沿用未来覆盖量",
+          "保存根系、种子、预设、编辑区域与事件随机状态，冷重开可重演",
+          "同记录/时刻的节点、叶片和GPU覆盖一致；暂停/速度改变不改变轨迹",
+          "编辑器及独立打包验证，真GPU时间跳转/保存重演截图和回归通过"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "runtime",
+        "visual"
+      ],
+      "status": "not-started",
+      "evidence": []
     }
   ],
   "planning": {
     "updated": "2026-09-30",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
-    "activeFeature": null,
-    "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "Fab 产品化优先通用静态支撑面/简化代理烘焙输入；其后为美术预设与方向/密度引导、默认枝叶与发育、静态烘焙；完整时间制作再后。",
+    "activeFeature": "feat-017",
+    "nextAcceptanceFeature": "feat-017",
+    "nextPlannedDirection": "完成 feat-017 通用静态支撑面后，依次推进：美术预设/方向密度引导/禁入区域；默认枝叶品质/自然根部/叶片展开；静态烘焙；Sequencer/保存/重演。",
     "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",

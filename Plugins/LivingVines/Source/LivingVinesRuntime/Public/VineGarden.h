@@ -12,6 +12,8 @@ class UTextureRenderTarget2D;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
 class UStaticMesh;
+class UStaticMeshComponent;
+class ULivingVineSupportData;
 UCLASS()
 class LIVINGVINESRUNTIME_API AVineGarden : public AActor
 {
@@ -25,6 +27,14 @@ public:
  UPROPERTY(VisibleAnywhere,Category="Living Vines|Generated") TObjectPtr<UProceduralMeshComponent> Support;
  UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TObjectPtr<UMaterialInterface> WallMaterial;
  UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TObjectPtr<UMaterialInterface> BarkMaterial;
+ /** Baked static topology; empty retains the original analytic wall/trunk study. */
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Support") TObjectPtr<ULivingVineSupportData> SupportData;
+ /** Optional visual mesh in the same local coordinates. Growth stays on the baked proxy. */
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Living Vines|Support") TObjectPtr<UStaticMesh> DisplayMesh;
+ UPROPERTY(VisibleAnywhere,Category="Living Vines|Generated") TObjectPtr<UStaticMeshComponent> StaticSupport;
+ UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Living Vines|Diagnostics") FString SupportError;
+ bool LoadSupportSurface();
+ void RebuildMeshSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);
  JFA::FSurfaceAtlas SurfaceAtlas;
  void RebuildSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);
  void BuildSurfaceSupport();
@@ -40,6 +50,7 @@ public:
  UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> StemMID;
  UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> LeafMID;
  UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> StateTexture;
+ TMap<int32,FVector> RootPositions;
  TArray<FVector4f> Nodes;
  TArray<FTransform> LeafTransforms;
  TArray<int32> LeafNodes;

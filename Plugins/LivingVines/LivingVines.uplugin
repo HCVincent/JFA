@@ -1,7 +1,7 @@
 {
   "FileVersion": 3,
-  "Version": 1,
-  "VersionName": "0.1.0",
+  "Version": 2,
+  "VersionName": "0.2.0",
   "FriendlyName": "Living Vines",
   "Description": "Blueprint-controlled GPU plant growth, persistent clearing and surface vines.",
   "Category": "Procedural",
@@ -17,6 +17,11 @@
       "Name": "LivingVinesRuntime",
       "Type": "Runtime",
       "LoadingPhase": "PostConfigInit"
+    },
+    {
+      "Name": "LivingVinesEditor",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
     }
   ],
   "Plugins": [

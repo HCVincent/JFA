@@ -3,9 +3,13 @@
 #include "PCGComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Math/RotationMatrix.h"
+#include "LivingVineSupportData.h"
+#include "Components/StaticMeshComponent.h"
 
 void AVineGarden::BuildSurfaceSupport()
 {
+    if(SurfaceAtlas.GenericMesh){Support->ClearAllMeshSections();StaticSupport->SetStaticMesh(DisplayMesh?DisplayMesh.Get():SupportData->SourceMesh.Get());return;}
+    StaticSupport->SetStaticMesh(nullptr);
     // The visible support and ray picker share identical vertices and triangles.
     for(int Chart=0;Chart<2;++Chart)
     {
@@ -24,6 +28,7 @@ void AVineGarden::BuildSurfaceSupport()
 
 void AVineGarden::RebuildSurface(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles)
 {
+    if(SurfaceAtlas.GenericMesh){RebuildMeshSurface(Grid,Seeds,Obstacles);return;}
     double StartTime=FPlatformTime::Seconds();
     if(SurfaceAtlas.Size!=Grid){SurfaceAtlas.Build(Grid);BuildSurfaceSupport();}
     else if(Support->GetNumSections()==0)BuildSurfaceSupport();

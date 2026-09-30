@@ -56,6 +56,7 @@ bool FSurfaceAtlas::AddPortal(int32 A,int32 B)
 }
 bool FSurfaceAtlas::Build(FIntPoint InSize,bool ConnectTrunk)
 {
+    GenericMesh=false;ActiveNodes=0;MeshPositions.Reset();MeshTriangles.Reset();TriangleCells.Reset();NodeTriangles.Reset();
     Size=FIntPoint::ZeroValue;Frames.Reset();Links.Reset();Triangles.Reset();FloorPortal=TrunkPortal=INDEX_NONE;
     if(InSize.X<8||InSize.Y<4||InSize.X%2||InSize.X>512||InSize.Y>512)return false;
     Size=InSize;const int32 W=Size.X/2,N=Size.X*Size.Y;
@@ -81,9 +82,12 @@ bool FSurfaceAtlas::Build(FIntPoint InSize,bool ConnectTrunk)
 bool FSurfaceAtlas::Raycast(FVector Origin,FVector Direction,FSurfaceHit& Hit) const
 {
     Hit=FSurfaceHit();Direction=Direction.GetSafeNormal();if(Direction.IsNearlyZero())return false;
-    for(FIntVector T:Triangles)
+    const int32 Count=GenericMesh?MeshTriangles.Num():Triangles.Num();
+    for(int32 Face=0;Face<Count;++Face)
     {
-        const FVector A=Frames[T.X].Position,E1=Frames[T.Y].Position-A,E2=Frames[T.Z].Position-A;
+        const FIntVector T=GenericMesh?MeshTriangles[Face]:Triangles[Face];
+        const FVector A=GenericMesh?MeshPositions[T.X]:Frames[T.X].Position;
+        const FVector E1=(GenericMesh?MeshPositions[T.Y]:Frames[T.Y].Position)-A,E2=(GenericMesh?MeshPositions[T.Z]:Frames[T.Z].Position)-A;
         FVector P=FVector::CrossProduct(Direction,E2);double Det=FVector::DotProduct(E1,P);
         if(FMath::Abs(Det)<1.e-8)continue;
         const FVector S=Origin-A,Q=FVector::CrossProduct(S,E1);
@@ -91,6 +95,7 @@ bool FSurfaceAtlas::Raycast(FVector Origin,FVector Direction,FSurfaceHit& Hit) c
         if(U<0||V<0||U+V>1||D<0||D>=Hit.Distance)continue;
         Hit.Distance=D;Hit.Position=Origin+Direction*D;
         // Nearest triangle vertex gives a valid cell even across the periodic seam.
+        if(GenericMesh){Hit.Cell=TriangleCells[Face];continue;}
         Hit.Cell=T.X;double Best=FVector::DistSquared(Hit.Position,A);
         for(int32 I:{T.Y,T.Z}){double Dist=FVector::DistSquared(Hit.Position,Frames[I].Position);if(Dist<Best){Hit.Cell=I;Best=Dist;}}
     }

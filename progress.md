@@ -76,3 +76,9 @@ Created independent UE5.8.2 project D:/UE5_Projects/CrazyIvyReview_58 with the s
 Created docs/CRAZY-IVY-COMPARISON.md and docs/evidence/crazy-ivy-review.json with evidence/limits and priorities: generic static support/proxy bake, artist controls/presets, shipped branch/leaf art and development, static export, then time/save/peak profiling. Runtime interactive growth/clear/replant/recovery remains the existing differentiated direction. No overall completion percentage, vendor performance superiority or sales claim. Asset paperwork/replacement stays last after effects.
 
 main/origin/main and origin/HEAD are established at c518c9a; review branch codex/crazy-ivy-review. feat-000..016 remain done, activeFeature=null; planning updated without changing feature acceptance contracts. Harness exit 0 (17 features, 3 tests), UE5.8.2 doctor exit 0/Win64 VALID, product fingerprint unchanged 43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba. No product build/GPU gate rerun for docs-only review; previous matching-fingerprint full product evidence remains current. Local checkpoint only; no push or Fab publication.
+
+## 2026-09-30 — 开始通用静态支撑面
+
+feat-017 in-progress，分支 codex/generic-support-mesh；0.1.0 标签保留。startup harness / UE doctor exit 0。验收边界见 docs/SUPPORT-MESH.md；尚未宣称通用输入通过。
+
+feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通用输入 audit 33/33；原插件 audit 29/29；自包含资产和冷重开通过。独立 BuildPlugin/host/Cook 验收正在运行，阶段仍 in-progress。新增用户持续目标已登记 feat-018..021 not-started；完整产品目标尚未完成。Windows 自动生成的 3 个缓存 db 已验证路径并保留在 .harness/support-windows-cache-*，不提交。

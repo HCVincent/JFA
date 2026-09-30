@@ -10,6 +10,7 @@ ALivingVineField::ALivingVineField(){PrimaryActorTick.bCanEverTick=true;SurfaceG
 void ALivingVineField::BeginPlay()
 {
  Super::BeginPlay();
+ if(SupportData)SurfaceGrowth=true;
  Grid=SurfaceGrowth?FIntPoint(128,96):FIntPoint(192,128);
  RootLimit=FMath::Clamp(RootLimit,1,32);GrowthSpeed=FMath::Clamp(GrowthSpeed,.05f,4.f);
  SurfacePickTolerance=FMath::Clamp(SurfacePickTolerance,.1f,100.f);
@@ -26,9 +27,10 @@ void ALivingVineField::EndPlay(const EEndPlayReason::Type Reason)
 void ALivingVineField::ResetSimulation()
 {
  if(!Ready)return;
- ArtSeed=RandomSeed;Clock.Reset();Seeds.Reset();NextSeedId=0;Random.Initialize(RandomSeed);StrokeSeed=Random.GetUnsignedInt();EndClearStroke();
+ ArtSeed=RandomSeed;Clock.Reset();Seeds.Reset();RootPositions.Reset();NextSeedId=0;Random.Initialize(RandomSeed);StrokeSeed=Random.GetUnsignedInt();EndClearStroke();
  Obstacles.Init(0,Grid.X*Grid.Y);Recovery.Init(FVector4f(0,0,0,0),Grid.X*Grid.Y);
- if(SurfaceGrowth){SurfaceAtlas.Build(Grid);BuildSurfaceSupport();}
+ if(SupportData){FVector Scale=GetActorScale3D();if(Scale.X<=0||!FMath::IsNearlyEqual(Scale.X,Scale.Y,.0001)||!FMath::IsNearlyEqual(Scale.X,Scale.Z,.0001)){SupportError=TEXT("Baked support requires positive uniform actor scale. Bake nonuniform scaling into the proxy mesh.");Ready=false;UE_LOG(LogTemp,Error,TEXT("LIVING_SUPPORT_INVALID %s"),*SupportError);return;}if(!LoadSupportSurface()){Ready=false;return;}Grid=SurfaceAtlas.Size;Obstacles.Init(0,Grid.X*Grid.Y);Recovery.Init(FVector4f(0,0,0,0),Grid.X*Grid.Y);for(int I=SurfaceAtlas.ActiveNodes;I<Obstacles.Num();++I)Obstacles[I]=1;}
+ else if(SurfaceGrowth){SurfaceAtlas.Build(Grid);BuildSurfaceSupport();}
  Rebuild(Grid,Seeds,Obstacles);Dirty=RecoveryDirty=true;PreserveCoverage=false;
 }
 float ALivingVineField::GetSimulationTime() const{return float(Clock.Tick/60.);}
@@ -41,6 +43,7 @@ bool ALivingVineField::SetGrowthSpeed(float Value){if(!FMath::IsFinite(Value)||V
 void ALivingVineField::SetPaused(bool Value){Paused=Value;}
 bool ALivingVineField::SurfacePointToWorld(int32 Chart,FVector2D UV,FVector& WorldPosition) const
 {
+ if(SupportData)return false;
  if(UV.ContainsNaN()||UV.X<0||UV.Y<0||UV.X>=1||UV.Y>=1||Chart<0||Chart>(SurfaceGrowth?1:0))return false;
  FVector Local=SurfaceGrowth?SurfaceAtlas.Evaluate(Chart,UV.X,UV.Y).Position:FVector((UV.X-.5)*1200,(UV.Y-.5)*800,0);
  WorldPosition=GetActorTransform().TransformPosition(Local);return true;
@@ -50,6 +53,7 @@ int32 ALivingVineField::PositionCell(FVector WorldPosition) const
  if(!Ready||WorldPosition.ContainsNaN())return INDEX_NONE;
  FVector P=GetActorTransform().InverseTransformPosition(WorldPosition);
  if(!SurfaceGrowth){if(FMath::Abs(P.Z)*GetActorScale3D().GetAbs().Z>SurfacePickTolerance)return INDEX_NONE;int X=FMath::FloorToInt((P.X/1200+.5)*Grid.X),Y=FMath::FloorToInt((P.Y/800+.5)*Grid.Y);return X>=0&&Y>=0&&X<Grid.X&&Y<Grid.Y?Y*Grid.X+X:INDEX_NONE;}
+ if(SurfaceAtlas.GenericMesh){JFA::FSurfaceHit Hit;return SurfaceAtlas.ClosestPoint(P,Hit)&&Hit.Distance*GetActorScale3D().X<=SurfacePickTolerance?Hit.Cell:INDEX_NONE;}
  int Best=INDEX_NONE;double Distance=FMath::Square(double(SurfacePickTolerance));
  for(int I=0;I<SurfaceAtlas.Frames.Num();++I){double D=FVector::DistSquared(WorldPosition,GetActorTransform().TransformPosition(SurfaceAtlas.Frames[I].Position));if(D<Distance){Distance=D;Best=I;}}
  return Best;
@@ -78,8 +82,9 @@ bool ALivingVineField::PlantAtWorldPosition(FVector P)
 {
  int I=PositionCell(P);if(I<0||Paused||Obstacles[I]||GetActiveRootCount()>=RootLimit)return false;
  for(auto S:Seeds)if(S.Y*Grid.X+S.X==I&&Recovery[I].X<=0)return false;
- bool Held=Recovery[I].X>0;Seeds.RemoveAll([this](const JFA::FSeed& S){return Recovery[S.Y*Grid.X+S.X].X>0;});
+ bool Held=Recovery[I].X>0;Seeds.RemoveAll([this](const JFA::FSeed& S){if(Recovery[S.Y*Grid.X+S.X].X<=0)return false;RootPositions.Remove(S.Id);return true;});
  int Id=NextSeedId++;Seeds.Add({I%Grid.X,I/Grid.X,Id,int32(Clock.Tick)});
+ if(SurfaceAtlas.GenericMesh){JFA::FSurfaceHit Hit;if(SurfaceAtlas.ClosestPoint(GetActorTransform().InverseTransformPosition(P),Hit,I))RootPositions.Add(Id,Hit.Position);}
  if(Held){StrokeSeed=Random.GetUnsignedInt();auto D=EditDistances(I,MAX_flt,true);for(int K=0;K<D.Num();++K)if(D[K]<MAX_flt)Recovery[K]=FVector4f(0,GetSimulationTime()+D[K]/(24.f*Grid.X/192.f)+.15f*RecoveryNoise(K%Grid.X,K/Grid.X),2.6f+2.2f*RecoveryNoise(K%Grid.X+71,K/Grid.X+39),0);RecoveryDirty=true;}
  Rebuild(Grid,Seeds,Obstacles);Dirty=true;PreserveCoverage=true;OnPlanted.Broadcast(Id);return true;
 }
@@ -92,7 +97,7 @@ bool ALivingVineField::ClearAtWorldPosition(FVector P,float Radius)
  TArray<int> Stroke;Stroke.Add(I);
  if(PreviousCell>=0){auto D=EditDistances(PreviousCell);int K=I;while(K!=PreviousCell&&D[K]<MAX_flt){int Best=INDEX_NONE;float Cost=D[K];if(SurfaceGrowth){for(int S=0;S<8;++S){int N=SurfaceAtlas.Links[K*8+S].Target;if(N>=0&&D[N]<Cost){Cost=D[N];Best=N;}}}else{int X=K%Grid.X,Y=K/Grid.X;for(auto Off:{FIntPoint(1,0),FIntPoint(-1,0),FIntPoint(0,1),FIntPoint(0,-1)}){int NX=X+Off.X,NY=Y+Off.Y;if(NX>=0&&NY>=0&&NX<Grid.X&&NY<Grid.Y){int N=NY*Grid.X+NX;if(D[N]<Cost){Cost=D[N];Best=N;}}}}if(Best<0)break;K=Best;Stroke.Add(K);}}
  float WorldScale=GetActorScale3D().GetAbsMin();if(WorldScale<.001f){EndClearStroke();return false;}
- float Cells=FMath::Min(Radius/WorldScale/(SurfaceGrowth?SurfaceAtlas.WorldUnitsPerCell:1200.f/Grid.X),float(Grid.X+Grid.Y));
+ float Cells=Radius/WorldScale/(SurfaceGrowth?SurfaceAtlas.WorldUnitsPerCell:1200.f/Grid.X);
  for(int Center:Stroke){auto D=EditDistances(Center,Cells);for(int K=0;K<D.Num();++K)if(D[K]<=Cells){int X=K%Grid.X,Y=K/Grid.X;Recovery[K]=FVector4f(KeepCleared?1:0,GetSimulationTime()+.05f+.4f*RecoveryNoise(X,Y),2.6f+2.2f*RecoveryNoise(X+71,Y+39),0);}}
  RecoveryDirty=true;PreviousCell=I;if(OneShot)EndClearStroke();return true;
 }
@@ -112,3 +117,11 @@ void ALivingVineField::Submit(int Steps)
  auto State=RenderState;auto Output=DebugTexture->GameThread_GetRenderTargetResource();auto Plant=StateTexture->GameThread_GetRenderTargetResource();
  ENQUEUE_RENDER_COMMAND(LivingVineFrame)([State,Output,Plant,F=MoveTemp(F)](FRHICommandListImmediate& Cmd){RenderMycelium(Cmd,*State,F,Output->GetRenderTargetTexture(),Plant->GetRenderTargetTexture());});
 }
+
+bool ALivingVineField::SupportNodeToWorld(int32 Node,FVector& P) const
+{
+ if(!Ready||!SurfaceAtlas.GenericMesh||Node<0||Node>=SurfaceAtlas.ActiveNodes)return false;
+ P=GetActorTransform().TransformPosition(SurfaceAtlas.Frames[Node].Position);return true;
+}
+
+FString ALivingVineField::GetGpuTimingSamples() const {FlushRenderingCommands();return RenderState?RenderState->Timings:FString();}

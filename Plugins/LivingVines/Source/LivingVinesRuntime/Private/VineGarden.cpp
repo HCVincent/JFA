@@ -17,6 +17,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "JFAScene.h"
+#include "LivingVineSupportData.h"
 
 class FVinePointsElement : public IPCGElement
 {
@@ -41,6 +42,7 @@ AVineGarden::AVineGarden()
  Vines=CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("ContinuousVines"));RootComponent=Vines;
  Vines->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  Support=CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("LivingSupport"));Support->SetupAttachment(RootComponent);Support->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+ StaticSupport=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticSupport"));StaticSupport->SetupAttachment(RootComponent);StaticSupport->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  Foliage=CreateDefaultSubobject<UPCGComponent>(TEXT("PCGLeafAssembly"));
  Foliage->GenerationTrigger=EPCGComponentGenerationTrigger::GenerateOnDemand;
 }
@@ -60,6 +62,7 @@ void AVineGarden::OnFoliageGenerated(UPCGComponent*)
 }
 void AVineGarden::PreviewGarden()
 {
+ if(SupportData){if(!LoadSupportSurface())return;TArray<JFA::FSeed> S;TArray<uint32> O;O.Init(0,SurfaceAtlas.Frames.Num());int Best=0;for(int I=0;I<SurfaceAtlas.MeshTriangles.Num();++I)if(SurfaceAtlas.Frames[I].Position.Z+FMath::Abs(SurfaceAtlas.Frames[I].Position.X)*.4<SurfaceAtlas.Frames[Best].Position.Z+FMath::Abs(SurfaceAtlas.Frames[Best].Position.X)*.4)Best=I;S.Add({Best%128,Best/128,0,0});RebuildMeshSurface(SurfaceAtlas.Size,S,O);return;}
  if(SurfaceGrowth){TArray<JFA::FSeed> S;TArray<uint32> O;SurfaceAtlas.Build(FIntPoint(128,96));JFA::BuildSurfaceScene(SurfaceAtlas,1,S,O);RebuildSurface(SurfaceAtlas.Size,S,O);return;}
  TArray<JFA::FSeed> S;TArray<uint32> O;JFA::BuildScene(FIntPoint(192,128),1,S,O);for(int Y=0;Y<128;++Y)for(int X=0;X<192;++X){float U=float(X)/192,V=float(Y)/128;O[Y*192+X]=(U>.44&&U<.51&&V>.62&&V<.71)||(U>.77&&U<.82&&V>.49&&V<.56);}Rebuild(FIntPoint(192,128),S,O);
 }
@@ -167,4 +170,11 @@ void AVineGarden::GenerateFoliage()
  }
  Foliage->OnPCGGraphGeneratedExternal.AddUniqueDynamic(this,&AVineGarden::OnFoliageGenerated);
  Foliage->SetGraph(AssemblyGraph);Foliage->GenerateLocal(true);
+}
+
+bool AVineGarden::LoadSupportSurface()
+{
+ if(!SupportData)return false;
+ if(!SupportData->LoadAtlas(SurfaceAtlas,SupportError)){UE_LOG(LogTemp,Error,TEXT("LIVING_SUPPORT_INVALID %s"),*SupportError);return false;}
+ SurfaceGrowth=true;BuildSurfaceSupport();return true;
 }

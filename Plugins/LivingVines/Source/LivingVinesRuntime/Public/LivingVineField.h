@@ -38,7 +38,11 @@ public:
  /** Ground: chart 0. Wall/trunk atlas: chart 0 floor-wall, chart 1 trunk. UV in [0,1). */
  UFUNCTION(BlueprintPure,Category="Living Vines") bool SurfacePointToWorld(int32 Chart,FVector2D UV,FVector& WorldPosition) const;
  UFUNCTION(BlueprintCallable,Category="Living Vines") bool RaycastSurface(FVector WorldOrigin,FVector WorldDirection,FVector& WorldPosition) const;
+ /** Baked graph sample in world coordinates. Chart UV queries apply only to the original analytic studies. */
+ UFUNCTION(BlueprintPure,Category="Living Vines|Support") bool SupportNodeToWorld(int32 Node,FVector& WorldPosition) const;
  UFUNCTION(BlueprintPure,Category="Living Vines|Diagnostics") UTextureRenderTarget2D* GetPlantStateTexture() const {return StateTexture;}
+ /** C++ benchmark diagnostic; waits for this field's queued rendering before returning timestamp samples. */
+ FString GetGpuTimingSamples() const;
 protected:
  UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> DebugTexture;
 private:
