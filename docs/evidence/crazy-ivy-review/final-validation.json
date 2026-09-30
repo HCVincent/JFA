@@ -1,0 +1,104 @@
+{
+  "reopen": [
+    {
+      "actor": "StaticMeshActor3",
+      "mesh": "/CrazyIvy/Blueprints/BakingIvyStaticMeshes/SM_Review_Ivy_0_Leaves_2026930191810.SM_Review_Ivy_0_Leaves_2026930191810",
+      "verticesLOD0": 37296,
+      "trianglesLOD0": 18648,
+      "materials": 3,
+      "materialPaths": [
+        "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_adult_NoWind.MI_ivy_HederaHelix_leaf_adult_NoWind",
+        "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_young_NoWind.MI_ivy_HederaHelix_leaf_young_NoWind",
+        "/CrazyIvy/Statics/Materials/foliage/MI_ivy_bark_tile_01.MI_ivy_bark_tile_01"
+      ]
+    },
+    {
+      "actor": "StaticMeshActor4",
+      "mesh": "/CrazyIvy/Blueprints/BakingIvyStaticMeshes/SM_Review_Ivy_1_Leaves_2026930191811.SM_Review_Ivy_1_Leaves_2026930191811",
+      "verticesLOD0": 9708,
+      "trianglesLOD0": 4854,
+      "materials": 3,
+      "materialPaths": [
+        "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_adult_NoWind.MI_ivy_HederaHelix_leaf_adult_NoWind",
+        "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_young_NoWind.MI_ivy_HederaHelix_leaf_young_NoWind",
+        "/CrazyIvy/Statics/Materials/foliage/MI_ivy_bark_tile_01.MI_ivy_bark_tile_01"
+      ]
+    }
+  ],
+  "images": [
+    "crazy-ivy-overview.png",
+    "crazy-ivy-wall.png",
+    "crazy-ivy-cylinder.png"
+  ],
+  "actorBounds": [
+    {
+      "label": "Review_Target_0",
+      "center": [
+        -625.0,
+        0.0,
+        350.0
+      ],
+      "extent": [
+        625.0,
+        551.2900390625,
+        350.0
+      ]
+    },
+    {
+      "label": "Review_Target_1",
+      "center": [
+        900.0,
+        0.0,
+        350.0
+      ],
+      "extent": [
+        150.0,
+        150.0,
+        350.0
+      ]
+    },
+    {
+      "label": "StaticMeshActor",
+      "center": [
+        400.0,
+        0.0,
+        -10.0
+      ],
+      "extent": [
+        1250.0,
+        1000.0,
+        10.0
+      ]
+    },
+    {
+      "label": "StaticMeshActor3",
+      "center": [
+        -1263.8444213867188,
+        79.36931228637695,
+        231.61300659179688
+      ],
+      "extent": [
+        20.65167236328125,
+        204.68000411987305,
+        216.61300659179688
+      ]
+    },
+    {
+      "label": "StaticMeshActor4",
+      "center": [
+        749.3134155273438,
+        4.871169567108154,
+        27.907775402069092
+      ],
+      "extent": [
+        2.75927734375,
+        16.66997003555298,
+        13.05854082107544
+      ]
+    }
+  ],
+  "bakeInputComponents": 1,
+  "bakedAssets": [
+    "/Game/Review/SM_BakedFinalCylinder.SM_BakedFinalCylinder"
+  ]
+}

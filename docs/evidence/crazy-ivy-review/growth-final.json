@@ -1,0 +1,89 @@
+{
+  "growthSeconds": 0.25424909591674805,
+  "pointCounts": [
+    900,
+    900
+  ],
+  "birth": [
+    true,
+    true
+  ],
+  "samples": [
+    [
+      0.014,
+      12,
+      12
+    ],
+    [
+      0.028,
+      38,
+      27
+    ],
+    [
+      0.041,
+      38,
+      27
+    ],
+    [
+      0.055,
+      38,
+      27
+    ],
+    [
+      0.07,
+      38,
+      27
+    ],
+    [
+      0.082,
+      38,
+      27
+    ],
+    [
+      0.096,
+      38,
+      27
+    ],
+    [
+      0.111,
+      102,
+      53
+    ],
+    [
+      0.133,
+      258,
+      208
+    ],
+    [
+      0.213,
+      777,
+      717
+    ],
+    [
+      0.254,
+      900,
+      900
+    ]
+  ],
+  "outputMeshes": [
+    {
+      "actor": "StaticMeshActor3",
+      "component": "StaticMeshComponent0",
+      "mesh": "/CrazyIvy/Blueprints/BakingIvyStaticMeshes/SM_Review_Ivy_0_Leaves_2026930191810.SM_Review_Ivy_0_Leaves_2026930191810",
+      "verticesLOD0": 37296,
+      "materials": 3
+    },
+    {
+      "actor": "StaticMeshActor4",
+      "component": "StaticMeshComponent0",
+      "mesh": "/CrazyIvy/Blueprints/BakingIvyStaticMeshes/SM_Review_Ivy_1_Leaves_2026930191811.SM_Review_Ivy_1_Leaves_2026930191811",
+      "verticesLOD0": 9708,
+      "materials": 3
+    }
+  ],
+  "splines": [
+    0,
+    0
+  ],
+  "saved": true
+}

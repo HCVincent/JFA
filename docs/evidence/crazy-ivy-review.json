@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-30",
+  "type": "competitor-evaluation-and-planning",
+  "scope": "Independent UE5.8.2 Crazy Ivy evaluation; no LivingVines runtime, shader or product Content changes.",
+  "baseline": {
+    "branch": "main",
+    "commit": "c518c9a",
+    "reviewBranch": "codex/crazy-ivy-review",
+    "sourceFingerprint": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba",
+    "featureCount": 17,
+    "allDone": true,
+    "activeFeature": null
+  },
+  "installation": {
+    "source": "D:/DOWNLOADS/Crazy_Ivy_58/Plugins/CrazyIvy_UE58",
+    "destination": "D:/UE5_Projects/CrazyIvyReview_58/Plugins/CrazyIvy",
+    "engine": "5.8.2 CL 56702186",
+    "pluginVersion": "1.0+5.8",
+    "copiedFiles": 183,
+    "totalBytes": 86349049,
+    "precompiledBuildId": "55116800",
+    "engineBuildId": "55116800",
+    "createdOn": "2026-09-30"
+  },
+  "integrity": {
+    "sourceFilesVerified": 183,
+    "originalSourceUnchanged": true,
+    "originalCopiedFilesUnchanged": true,
+    "generatedReviewAssetsAreAdditional": true
+  },
+  "hostProject": "D:/UE5_Projects/CrazyIvyReview_58/CrazyIvyReview_58.uproject",
+  "openCommand": "D:/UE5_Projects/CrazyIvyReview_58/Open-CrazyIvy.cmd",
+  "reviewMap": "/Game/Review/GrowthLab6",
+  "environment": {
+    "engine": "5.8.2",
+    "changelist": 56702186,
+    "rhi": "D3D12",
+    "gpu": "RTX 4060 Ti 16GB",
+    "imageWidth": 1920,
+    "imageHeight": 1080,
+    "GI": "disabled in evaluation host",
+    "TAA": true,
+    "NullRHI": false
+  },
+  "observations": {
+    "pluginModule": "Editor",
+    "destination": "single StaticMeshActor",
+    "contentAssets": 162,
+    "initialActorCount": 57,
+    "leafMeshVariants": 8,
+    "growthPointsBeforeFullCreate": [
+      900,
+      900
+    ],
+    "finalSavedMeshData": [
+      {
+        "actor": "StaticMeshActor3",
+        "mesh": "/CrazyIvy/Blueprints/BakingIvyStaticMeshes/SM_Review_Ivy_0_Leaves_2026930191810.SM_Review_Ivy_0_Leaves_2026930191810",
+        "verticesLOD0": 37296,
+        "trianglesLOD0": 18648,
+        "materials": 3,
+        "materialPaths": [
+          "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_adult_NoWind.MI_ivy_HederaHelix_leaf_adult_NoWind",
+          "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_young_NoWind.MI_ivy_HederaHelix_leaf_young_NoWind",
+          "/CrazyIvy/Statics/Materials/foliage/MI_ivy_bark_tile_01.MI_ivy_bark_tile_01"
+        ]
+      },
+      {
+        "actor": "StaticMeshActor4",
+        "mesh": "/CrazyIvy/Blueprints/BakingIvyStaticMeshes/SM_Review_Ivy_1_Leaves_2026930191811.SM_Review_Ivy_1_Leaves_2026930191811",
+        "verticesLOD0": 9708,
+        "trianglesLOD0": 4854,
+        "materials": 3,
+        "materialPaths": [
+          "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_adult_NoWind.MI_ivy_HederaHelix_leaf_adult_NoWind",
+          "/CrazyIvy/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_young_NoWind.MI_ivy_HederaHelix_leaf_young_NoWind",
+          "/CrazyIvy/Statics/Materials/foliage/MI_ivy_bark_tile_01.MI_ivy_bark_tile_01"
+        ]
+      }
+    ],
+    "bakedAssets": [
+      "/Game/Review/SM_BakedFinalCylinder.SM_BakedFinalCylinder"
+    ],
+    "finalRenderPassMarker": "CRAZY_IVY_VISUAL_RENDER_PASS",
+    "finalRun": "capture-visual",
+    "finalExitCode": 0,
+    "reviewedImages": [
+      "crazy-ivy-overview.png",
+      "crazy-ivy-wall.png",
+      "crazy-ivy-cylinder.png"
+    ],
+    "visualConclusion": "Visible final leaves and stems on wall fixture and small cylinder-base cluster. Neutral fixtures and adapted light; no matched cinematic quality ranking. Cylinder coverage/wrapping not proven."
+  },
+  "execution": {
+    "commandTemplate": [
+      "D:/UE5/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe",
+      "D:/UE5_Projects/CrazyIvyReview_58/CrazyIvyReview_58.uproject",
+      "-ExecutePythonScript=D:/UE5_Projects/CrazyIvyReview_58/Scripts/<script>.py",
+      "-d3d12",
+      "-RenderOffscreen (capture runs)",
+      "-NoLiveCoding",
+      "-ddc=InstalledNoZenLocalFallback",
+      "-unattended",
+      "-nop4",
+      "-nosound",
+      "-stdout",
+      "-FullStdOutLogOutput"
+    ],
+    "runs": [
+      {
+        "name": "inspect",
+        "code": 1,
+        "signal": null,
+        "completed": "2026-09-30T10:35:05.620Z",
+        "reason": "Terminated during first-start shader initialization.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/inspect.log"
+      },
+      {
+        "name": "inspect2",
+        "code": 1,
+        "signal": null,
+        "completed": "2026-09-30T10:36:04.450Z",
+        "reason": "Terminated during first-start shader initialization.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/inspect2.log"
+      },
+      {
+        "name": "inspect3",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T10:39:04.116Z",
+        "reason": "Python Unreal Array JSON serialization error; exit 0 is not a test pass.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/inspect3.log"
+      },
+      {
+        "name": "evaluate",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T10:54:12.689Z",
+        "reason": "Inspection passed, growth failed because editor-world timer did not advance.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/evaluate.log"
+      },
+      {
+        "name": "evaluate2",
+        "code": 1,
+        "signal": null,
+        "completed": "2026-09-30T10:58:54.838Z",
+        "reason": "Growth reached 900 points; callback reentry created duplicate components; terminated. Preview instances are not leaves.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/evaluate2.log"
+      },
+      {
+        "name": "finish",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:00:07.703Z",
+        "reason": "Preview/spline reopen and stems-only merge passed; viewport API ensure and no output screenshot. Historical limited scope.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/finish.log"
+      },
+      {
+        "name": "details",
+        "code": 3221225477,
+        "signal": null,
+        "completed": "2026-09-30T11:01:38.660Z",
+        "reason": "Property dump marker emitted, but shutdown exit 3221225477; not clean pass.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/details.log"
+      },
+      {
+        "name": "finalize",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:08:11.521Z",
+        "reason": "Attempted Birth after reopen triggered initialization cleanup; no final leaves.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/finalize.log"
+      },
+      {
+        "name": "growth3",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:10:02.896Z",
+        "reason": "Python class not exported; no generation.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/growth3.log"
+      },
+      {
+        "name": "growth4",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:10:46.698Z",
+        "reason": "NewLevel target already existed; no generation.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/growth4.log"
+      },
+      {
+        "name": "growth5",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:12:17.465Z",
+        "reason": "Unbound reflected property required native name; no generation.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/growth5.log"
+      },
+      {
+        "name": "growth6",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:13:21.763Z",
+        "reason": "Full Create Ivy generated merged final assets; assertion incorrectly expected remaining leaf HISM and failed.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/growth6.log"
+      },
+      {
+        "name": "growth7",
+        "code": 1,
+        "signal": null,
+        "completed": "2026-09-30T11:19:58.274Z",
+        "reason": "900 points each; full final mesh generation and save observed. Viewport screenshot stalled; explicitly terminated. Not clean pass.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/growth7.log"
+      },
+      {
+        "name": "capture-final",
+        "code": 3221225477,
+        "signal": null,
+        "completed": "2026-09-30T11:21:07.335Z",
+        "reason": "Final geometry reopen, actual merge and image output observed; shutdown access violation 3221225477. Not clean pass.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/capture-final.log"
+      },
+      {
+        "name": "capture-lit",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:23:51.972Z",
+        "reason": "Clean exit 0; output checked; view/lighting unsuitable for aesthetic evaluation.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/capture-lit.log"
+      },
+      {
+        "name": "capture-close",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:26:13.994Z",
+        "reason": "Clean exit 0; correct close-up framing but exposure too high.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/capture-close.log"
+      },
+      {
+        "name": "capture-balanced",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:28:22.751Z",
+        "reason": "Clean exit 0; readable silhouettes but leaves underlit.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/capture-balanced.log"
+      },
+      {
+        "name": "capture-visual",
+        "code": 0,
+        "signal": null,
+        "completed": "2026-09-30T11:31:01.999Z",
+        "reason": "Clean exit 0; cold reopen, mesh/material stats and saved export read; actual D3D12 images visually inspected.",
+        "log": "D:/UE5_Projects/CrazyIvyReview_58/Saved/Review/capture-visual.log"
+      }
+    ]
+  },
+  "verification": {
+    "harness": {
+      "command": "node scripts/verify.mjs --harness",
+      "exitCode": 0,
+      "featureCount": 17,
+      "tests": 3,
+      "runDirectory": ".harness/runs/2026-09-30T11-30-11-424Z-harness-tests-c421dcde"
+    },
+    "doctor": {
+      "command": "node scripts/ue.mjs doctor",
+      "exitCode": 0,
+      "win64": "VALID",
+      "runDirectory": ".harness/runs/2026-09-30T11-30-11-791Z-doctor-ee3833f3",
+      "warning": "Existing machine UBT BuildConfiguration.xml MaxProcessorCount warning; no machine file modification."
+    },
+    "fingerprint": {
+      "command": "node scripts/verify.mjs --fingerprint",
+      "exitCode": 0,
+      "unchanged": true,
+      "value": "43c3c79b080d3a8d2ba8bf42de4a22e957fd22bc99cef46c07b9cd77d783c3ba"
+    },
+    "currentProductFullGPUVerificationRerun": false,
+    "existingProductEvidence": "docs/evidence/plugin-full-verification.json",
+    "documentLinks": {
+      "checked": 20,
+      "missing": 0
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    "finalHarness": {
+      "command": "node scripts/verify.mjs --harness",
+      "exitCode": 0,
+      "tests": 3,
+      "features": 17,
+      "runDirectory": ".harness/runs/2026-09-30T11-38-06-227Z-harness-tests-2549827f",
+      "log": ".harness/crazy-ivy-review-harness-final.log"
+    },
+    "existingFeatureContractsUnchanged": true,
+    "artifactHashesChecked": 8
+  },
+  "unverified": [
+    "Fair CPU/GPU performance comparison",
+    "Crazy Ivy packaged runtime and complete Nanite/LOD behavior",
+    "Every arbitrary mesh or multi-actor cross-surface behavior",
+    "Individual Fab review text, current price and sales",
+    "LivingVines Shipping runtime or other UE versions"
+  ],
+  "sources": [
+    {
+      "title": "Crazy Ivy Fab listing",
+      "url": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?lang=en",
+      "retrieved": "2026-09-30",
+      "rating": 4.2,
+      "ratingCount": 24
+    },
+    {
+      "title": "Fab file format and structure requirements",
+      "url": "https://dev.epicgames.com/documentation/en-us/fab/asset-file-format-and-structure-requirements-in-fab",
+      "retrieved": "2026-09-30"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/evidence/crazy-ivy-review/capture-visual.py",
+      "bytes": 7620,
+      "sha256": "fe038b9c96283cf982fa1e394018cbeceac31b02a842f3b7346b77139279522d"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/copy-manifest.json",
+      "bytes": 30675,
+      "sha256": "e6bc069fc74dc661975c18f772f132931cc4a75b8d7d5acfb9169fd885f74ce0"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/crazy-ivy-cylinder.png",
+      "bytes": 3090912,
+      "sha256": "637e445d59d52bb19b0503969177d5cd922725ae5090df21b49a03e5cba12961"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/crazy-ivy-overview.png",
+      "bytes": 2244875,
+      "sha256": "e8e1998abff1fdffbe66be9e15e982f21e6186557a8abd38642618a6b9b9cff5"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/crazy-ivy-wall.png",
+      "bytes": 3090912,
+      "sha256": "05578a448c4fcd64445490566ccb40894f9fb3b67a657ed20f1273ac41a0c950"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/final-validation.json",
+      "bytes": 2704,
+      "sha256": "6693e195b605b6c59f6de0868b4769af6a3cf0c1e44632f7a7f8d4fc19ee3ee8"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/growth-final.json",
+      "bytes": 1351,
+      "sha256": "eb0dbc7951a69e547827f1b2b95c270ee5efbda557b8df13aa9653d8ea3925ad"
+    },
+    {
+      "path": "docs/evidence/crazy-ivy-review/install.json",
+      "bytes": 343,
+      "sha256": "53e716688414adc19f230c717ebc4a45e8d121d78e10cee1876a48ec047c2198"
+    }
+  ],
+  "nextPriority": [
+    "Static support mesh/proxy bake and Runtime consumption",
+    "Artist presets and direction/density/exclusion controls",
+    "Default cinematic branch/leaf assets and age-dependent development",
+    "Static bake/export",
+    "Time production, save/replay and peak profiling"
+  ],
+  "pushPerformed": false,
+  "FabPublishingPerformed": false,
+  "incidentalCache": {
+    "files": 3,
+    "origin": "D:\\UE5_Projects\\JFA\\%SystemDrive%",
+    "destination": "D:\\UE5_Projects\\JFA\\.harness\\crazy-ivy-review-windows-cache",
+    "action": "Moved confirmed newly generated Windows cache files into ignored .harness; preserved for recovery."
+  }
+}

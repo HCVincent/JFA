@@ -59,6 +59,8 @@ capture 从保存地图分别重开三个 UE 进程，以 60 Hz 固定步长拍�
 
 ## 文档
 
+- [Crazy Ivy 与 LivingVines 产品比较](docs/CRAZY-IVY-COMPARISON.md)：独立 UE5.8.2 工程实测、Fab 差距及后续通用支撑面/美术工作流优先级。
+
 - [效果优先开发路线](docs/DEVELOPMENT-ROADMAP.md)：规划整理、技术可行性、实施顺序与后续工具化。
 - [曲面阶段合同](docs/SURFACE-GROWTH.md)：曲面拓扑、交互、美术及验收范围。新场景图像见 [曲面视觉审查](docs/evidence/surface-visual-review.md)。
 

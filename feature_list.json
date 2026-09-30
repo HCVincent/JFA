@@ -637,13 +637,15 @@
     }
   ],
   "planning": {
-    "updated": "2026-09-29",
+    "updated": "2026-09-30",
     "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,
     "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "完成曲面阶段后，优先方向引导与受表面约束的 Space Colonization；后续是稳定标架、发育与图信号。",
-    "priorityPolicy": "效果优先；主要效果成立后推进插件与通用支撑输入；素材授权文件整理或素材替换放在效果完成后的最低优先级收尾。",
-    "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。"
+    "nextPlannedDirection": "Fab 产品化优先通用静态支撑面/简化代理烘焙输入；其后为美术预设与方向/密度引导、默认枝叶与发育、静态烘焙；完整时间制作再后。",
+    "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
+    "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
+    "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
+    "competitiveEvidence": "docs/evidence/crazy-ivy-review.json"
   }
 }
