@@ -43,7 +43,7 @@ void ALivingVinesAudit::CinematicStudyTick() {
  if(Frame==910){
   bool Live=true,Topology=true,Contact=true;for(auto F:StudyFields){
     Live&=RootLife(F)>.9f&&F->GetActiveRootCount()==1;
-    auto S=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetActorLabel(),F->Nodes.Num(),F->LeafTransforms.Num(),S?S->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));
+    auto S=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetActorNameOrLabel(),F->Nodes.Num(),F->LeafTransforms.Num(),S?S->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));
     for(int I=0;I<F->Nodes.Num();++I){int Parent=int(F->Nodes[I].Z);Topology&=Parent<I;int Depth=0;for(int J=I;J>=0&&Depth<=512;J=int(F->Nodes[J].Z))++Depth;Topology&=Depth<512;}
     Contact&=F->LeafTransforms.IsEmpty()&&F->GeneratedLeaves==0;
   }
@@ -56,7 +56,7 @@ void ALivingVinesAudit::CinematicStudyTick() {
  const TCHAR *ViewTags[]={TEXT("CornerFront1"),TEXT("CornerSide1"),TEXT("WindowFront1"),TEXT("WindowSide1"),TEXT("CylinderFront1"),TEXT("CylinderSide1"),TEXT("ArchFront1"),TEXT("ArchSide1")};
  for(int I=0;I<8;++I){if(Frame==946+I*24)Check(View(ViewTags[I]),TEXT("fixed individual front/side camera"));if(Frame==958+I*24)Shot(ViewTags[I]);}
  if(Natural&&Frame==1120){
-  for(auto F:StudyFields)if(F->ArtPreset->SkeletonMode==Mode&&F->GetActorLabel().StartsWith(TEXT("Corner"))){A=F;break;}
+  for(auto F:StudyFields)if(F->ArtPreset->SkeletonMode==Mode&&F->SupportData&&F->SupportData->GetName()==TEXT("SD_Corner")){A=F;break;}
   Check(A!=nullptr,TEXT("natural root selected for append identity test"));
   if(A){auto OldNodes=A->Nodes;auto OldKeys=A->DevelopmentKeys;TArray<FVector3f> Vertices;for(const auto &V:A->Vines->GetProcMeshSection(0)->ProcVertexBuffer)Vertices.Add(FVector3f(V.Position));
    PointA=A->GetActorTransform().TransformPosition(A->InitialPlantLocations[0]);PointB=PointA+FVector(105,0,6);

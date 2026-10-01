@@ -77,6 +77,13 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Morphology",
               meta = (ClampMin = "0.05", ClampMax = "3"))
     float LeafScale = 1;
+    /** Opt-in volumetric leaf order; false preserves previous maps/recordings. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
+    bool NaturalFoliage = false;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1.2"))
+    float OutwardPitch = .65f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))
+    float ClusterStrength = .75f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Growth direction")
     FVector PreferredDirection = FVector::UpVector;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Growth direction",

@@ -23,6 +23,11 @@ private:
  void QualityTick();
  void BakeTick();
  void TimelineTick();
+ void CinematicStudyTick();
+ void IvyFoliageTick();
+ UPROPERTY() TArray<TObjectPtr<ALivingVineField>> StudyFields;
+ FString StudyGeometry=TEXT("field,nodes,leaves,triangles,roots,mode\n");
+ FString StudyPerformance=TEXT("frame,gpu_ms,game_thread_ms,vram_used_bytes,vram_budget_bytes,texture_bytes\n");
  UPROPERTY() TObjectPtr<ULivingVineTimeline> AuditTake;
  UPROPERTY() TObjectPtr<ULevelSequencePlayer> AuditSequence;
  struct FTimelineSample { float Time=0;TArray<FFloat16Color> State;TArray<FVector4f> Nodes;TArray<FVector2f> Keys;TArray<FTransform> Leaves;TArray<int32> LeafNodes;};

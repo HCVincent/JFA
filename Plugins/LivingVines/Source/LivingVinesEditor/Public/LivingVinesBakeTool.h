@@ -19,6 +19,9 @@ public:
   FString AssetPath = TEXT("/Game/Plants/SM_BakedVines");
   UPROPERTY(EditAnywhere, Category = "Living Vines|Bake")
   bool SimpleCollision = false;
+  /** Match the built-in botanical or natural ivy material pair to the source. */
+  UPROPERTY(EditAnywhere, Category = "Living Vines|Bake")
+  bool AutoDefaultMaterialPair = true;
   UPROPERTY(EditAnywhere, Category = "Living Vines|Bake")
   TObjectPtr<UMaterialInterface> StaticStem;
   UPROPERTY(EditAnywhere, Category = "Living Vines|Bake")

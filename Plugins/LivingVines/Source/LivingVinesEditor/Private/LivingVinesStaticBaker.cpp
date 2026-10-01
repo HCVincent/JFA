@@ -35,6 +35,7 @@ FVertex Mix(const FVertex &A, const FVertex &B, float T) {
   V.Normal = FMath::Lerp(A.Normal, B.Normal, T).GetSafeNormal();
   V.Tangent = FMath::Lerp(A.Tangent, B.Tangent, T).GetSafeNormal();
   V.UV = FMath::Lerp(A.UV, B.UV, T);
+  V.Pose = FMath::Lerp(A.Pose, B.Pose, T);
   V.Color = FMath::Lerp(A.Color, B.Color, T);
   V.Life = Cut;
   V.Sign = A.Sign;
@@ -84,6 +85,10 @@ ULivingVinesStaticBaker::BakeField(ALivingVineField *F, const FString &Path,
   }
   if (!StaticMaterial(Stem, Error) || !StaticMaterial(Leaf, Error))
     return nullptr;
+  // Baking is an explicit editor operation. Avoid returning a snapshot whose
+  // first preview silently uses fallback materials.
+  Stem->EnsureIsComplete();
+  Leaf->EnsureIsComplete();
   const bool Live = F->HasSimulationState();
   if (Live && !F->IsSimulationPaused()) {
     Error = TEXT("Pause the source field before taking a live bake snapshot.");
@@ -169,6 +174,9 @@ ULivingVinesStaticBaker::BakeField(ALivingVineField *F, const FString &Path,
     auto St = State(I);
     FVertex A;
     A.Life = St.R;
+    // New photo ivy uses the same age-driven stem maturation in both paths.
+    // Legacy static materials ignore this channel.
+    A.Pose = FVector2D(St.R, St.A);
     FVector RenderNormal =
         FVector(FPackedNormal(FVector3f(P.Normal)).ToFVector3f())
             .GetSafeNormal();

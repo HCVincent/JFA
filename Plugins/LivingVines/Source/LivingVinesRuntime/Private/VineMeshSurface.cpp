@@ -7,11 +7,13 @@
 #include "VineGarden.h"
 #include "VineSurfaceWalk.h"
 #include "VineSpaceCompetition.h"
+#include "VineIvyFoliage.h"
 void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                                      const TArray<JFA::FSeed> &Seeds,
                                      const TArray<uint32> &Obstacles) {
   const auto *Art = ResolvedArt.Get();
   const bool Natural = Art && Art->SkeletonMode == ELivingVineSkeletonMode::NaturalSurface;
+  const bool NaturalLeaves = Natural && Art->NaturalFoliage;
   const double Started = FPlatformTime::Seconds();
   Foliage->CleanupLocalImmediate(true);
   Nodes.Reset();
@@ -187,6 +189,11 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
       }
       float Distance = 0, LastLeaf = 0, LastBud = 0;
       float NextBud = Natural ? Random.FRandRange(Q.Depth ? 28.f : 45.f,Q.Depth ? 66.f : 100.f) : 0.f;
+      const int LeafSeed=int32(HashCombine(HashCombine(GetTypeHash(Seed.Id),GetTypeHash(ArtSeed)),GetTypeHash(B)));
+      float BranchArc=0;for(int K=1;K<Path.Num();++K)BranchArc+=FVector::Distance(Path[K-1],Path[K]);
+      FRandomStream LeafRandom(LeafSeed);
+      float NextLeaf=NaturalLeaves?LeafRandom.FRandRange(.8f,1.35f)*Art->LeafSpacing:0.f;
+      int LeafOrder=0;
       FVector FrameSide = Q.Parent>=0 ? FVector::CrossProduct(Directions[Q.Parent],SurfaceAtlas.Frames[Q.Cell].Normal).GetSafeNormal() : FVector::ZeroVector;
       FVector LastDirection = Q.Direction;
       for (int J = 0; J < Path.Num() && Nodes.Num() < Limit; ++J) {
@@ -270,6 +277,9 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         const float Density =
             Art ? LivingVinesArt::GuideDensity(Hit.Position, ActiveGuides) : 1;
         const bool Leaf =
+            NaturalLeaves ? (J>(Q.Depth?1:4) && J<Path.Num()-1 && Art->LeafDensity*Density>0 &&
+              Distance-LastLeaf>=NextLeaf/FMath::Max(.01f,Art->LeafDensity*Density*(Q.Depth?1.12f:.48f)*
+                LivingVinesFoliage::ClusterEnvelope(Distance,BranchArc,LeafSeed,Art->ClusterStrength))) :
             Art ? (J > 6 && J < Path.Num() - 3 &&
                    Art->LeafDensity * Density > 0 &&
                    Distance - LastLeaf >=
@@ -277,6 +287,15 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                            FMath::Max(.01f, Art->LeafDensity * Density))
                 : (J > 6 && J < Path.Num() - 3 && J % 3 == 0);
         if (Leaf) {
+          if(NaturalLeaves){
+            auto LT=LivingVinesFoliage::AttachedLeaf(Center,Direction,Side,F.Normal,LeafOrder++,Q.Depth,Progress,
+              int32(HashCombine(GetTypeHash(LeafSeed),GetTypeHash(J))),Art->LeafScale,Art->OutwardPitch);
+            const float Extent=LeafMesh?float(LeafMesh->GetBounds().Origin.Size()+LeafMesh->GetBounds().BoxExtent.Size()):18.f;
+            if(LivingVinesArt::SegmentAllowed(Center,Center,(Extent+2.2f+LeafWindAmplitude)*LT.GetScale3D().GetMax()*LeafScaleMultiplier,ActiveGuides)){
+              LeafTransforms.Add(LT);LeafNodes.Add(Id);
+            }
+            LastLeaf=Distance;NextLeaf=LeafRandom.FRandRange(.7f,1.4f)*Art->LeafSpacing;
+          }else{
           FVector Out = (Side * ((J / 3) % 2 ? 1 : -1) * .78 + Direction * .38 +
                          F.Normal * .4)
                             .GetSafeNormal();
@@ -307,6 +326,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
             LeafNodes.Add(Id);
           }
           LastLeaf = Distance;
+          }
         }
         const bool Bud = Natural
             ? (Q.Depth==0 && J>10 && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :

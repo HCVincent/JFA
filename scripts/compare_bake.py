@@ -3,7 +3,7 @@ from PIL import Image
 import numpy as np
 folder=sys.argv[1]
 rows=[]
-for stage in ['early','mature','partial','mature-wide','partial-wide']:
+for stage in sys.argv[2:] or ['early','mature','partial','mature-wide','partial-wide']:
  d=np.asarray(Image.open(os.path.join(folder,stage+'-dynamic.png')).convert('RGB'),dtype=np.int16)
  s=np.asarray(Image.open(os.path.join(folder,stage+'-static.png')).convert('RGB'),dtype=np.int16)
  b=np.asarray(Image.open(os.path.join(folder,stage+'-background.png')).convert('RGB'),dtype=np.int16)

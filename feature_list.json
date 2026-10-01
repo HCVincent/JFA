@@ -1059,15 +1059,86 @@
           "summary": "1525 raw CPU/GPU/VRAM frames incl capture overhead;2root CPU54.874ms exceeds future50ms goal."
         }
       ]
+    },
+    {
+      "id": "feat-025",
+      "name": "影视升级：立体叶簇与微距发育",
+      "description": "在M1骨架上构建有厚度的叶序、连接叶柄、幼/成叶资源与近景材质；GPU年龄展开、暂停/重演不退化；独立中性/背光及摄影关卡。",
+      "dependencies": [
+        "feat-024"
+      ],
+      "status": "in-progress",
+      "verification": {
+        "command": "node scripts/ivy-foliage.mjs verify",
+        "acceptance": [
+          "四支撑正面/侧面/背光及根叉/叶柄/芽尖实际微距和展开视频；成簇疏密与离面厚度成立，不用叶丛遮住骨架",
+          "固定Root/Branch/Node身份派生叶序，追加根/删除存活株与暂停/风相位重复一致；Legacy和M1裸枝路径保留",
+          "连接叶柄/曲面叶/幼叶变体/分档网格与相配动态静态材质，GPU年龄展开及CPU oracle一致",
+          "三种结构预设分别有疏密/节奏区别，檐口离面/重新接触仍明确留M3，不能宣称本阶段垂挂完成",
+          "实际RHI运行清除/名额回收/再种与旧图/记录回归；默认资源独立宿主和Cook实际验证",
+          "原始网格/PCG/CPU/GPU性能保存，艺术目标仍需最后用户审看，不以单张成熟图或harness替代"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "runtime",
+        "visual",
+        "performance",
+        "package"
+      ],
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/ivy-foliage/acceptance.json",
+          "summary": "UE5.8.3 suffix73142; actual Editor build and identical-source BuildPlugin Editor/Development/Shipping."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/ivy-foliage/automation-tests.json",
+          "summary": "22/22 real D3D12 tests including stable foliage identity/pivot/variation and unchanged old suites."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/ivy-foliage/development-gpu.csv",
+          "summary": "Actual GPU age/pose oracle plus runtime pause/replay exact65536pixel bytes; no CPU-only life claim."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/ivy-foliage/acceptance.json",
+          "summary": "72 project/72 isolated host/72 cooked checks;22 M1,98 legacy maps,62 legacy timeline; cold reopen."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/ivy-foliage/visual-review.md",
+          "summary": "REJECTED on 2026-10-01 after user feedback and direct Crazy Ivy frame review: leaf strings, insufficient canopy volume and repeated shape; technical evidence retained, M2 reopened."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/ivy-foliage/performance-summary.json",
+          "summary": "1619 raw whole-frame CPU/GPU/VRAM samples per environment, capture overhead explicit; not M5 budget acceptance."
+        },
+        {
+          "kind": "package",
+          "path": "docs/evidence/ivy-foliage/acceptance.json",
+          "summary": "Fresh noJFA/noGame host and actual Cook D3D12 runtime, real cold snapshot shader readiness and screenshots."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/IVY-ART-REDESIGN.md",
+          "summary": "Superseding art diagnosis and redesign; whole-plant coverage, real shoot clusters, leaf kit and neutral/hero review before M3. Original acceptance criteria unchanged."
+        }
+      ]
     }
   ],
   "planning": {
     "updated": "2026-10-01",
     "roadmap": "docs/LIVING-VINES-PRODUCT-PLAN.md",
     "review": "docs/evidence/product-plan-review.json",
-    "activeFeature": null,
-    "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "立即登记M2叶簇体积与微距发育，保留M1独立无叶关卡和旧版本。",
+    "activeFeature": "feat-025",
+    "nextAcceptanceFeature": "feat-025",
+    "nextPlannedDirection": "M2美术返工：整株覆盖与枝叶团先成立，再接入必要受限空间枝叶和动态回归；M3完整复合场景/长垂挂暂缓。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -1090,7 +1161,7 @@
       },
       {
         "id": "M2",
-        "status": "planned"
+        "status": "in-progress"
       },
       {
         "id": "M3",
@@ -1112,6 +1183,7 @@
         "id": "M7",
         "status": "planned"
       }
-    ]
+    ],
+    "artRedesign": "docs/IVY-ART-REDESIGN.md"
   }
 }

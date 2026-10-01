@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-01",
+  "scope": "Design-only reassessment after user rejected M2 imagery; no product input changed during this reassessment.",
+  "design": "docs/IVY-ART-REDESIGN.md",
+  "sourceFingerprintBefore": "bb15867249e02c8e510c7fd5677a6b8e9109eb6c761c9872a46c9c3995ddaf2e",
+  "sourceFingerprintAfter": "bb15867249e02c8e510c7fd5677a6b8e9109eb6c761c9872a46c9c3995ddaf2e",
+  "artAccepted": false,
+  "m2": "in-progress",
+  "m3": "planned",
+  "images": [
+    {
+      "path": "docs/references/crazy-ivy/frames/video-020s-bare-skeleton.png",
+      "sha256": "71d3a38fff9316f0159283ce1be78d69a4d628a673c65cdb9ff09d10ec69555c"
+    },
+    {
+      "path": "docs/references/crazy-ivy/frames/video-026s-wall-branch-cluster.png",
+      "sha256": "5c05eb24384cdb617213b89cda96cfa71bb387a244468388f89b32b375ba0d24"
+    },
+    {
+      "path": "docs/references/crazy-ivy/frames/video-052s-editor-parameters.png",
+      "sha256": "076a26fc1af9afba32f721de02e823b05a9072ee196ebd1935a38e6352d80787"
+    },
+    {
+      "path": "docs/references/crazy-ivy/frames/video-055s-window-foliage-closeup.png",
+      "sha256": "2d1f180ba706dcd6a19013cce999581ebc547f5d02741abfb4ac554c6c5d050d"
+    },
+    {
+      "path": "docs/evidence/ivy-foliage/CornerFront1.png",
+      "sha256": "36050a46b59b9721a7dc96dd4b7a6be428d0a120fa903276e3bf713d68ae5d55"
+    },
+    {
+      "path": "docs/evidence/ivy-foliage/CornerSide1.png",
+      "sha256": "3fabdf685aee80dc1a825f0f1a08f26b706c90a828b65d0964e804a20663f757"
+    },
+    {
+      "path": "docs/evidence/ivy-foliage/dense-gallery.png",
+      "sha256": "ba4515c4bdce289fc280e0827b15494fa4c7d09ea6283c332b04757a81825c99"
+    },
+    {
+      "path": "docs/evidence/ivy-foliage/leaf-mature.png",
+      "sha256": "b4bd53bf26628c09ae8f69bc28e463f7fa5c580b10c198584be83a5632aaa86f"
+    },
+    {
+      "path": "docs/evidence/ivy-foliage/fork-macro.png",
+      "sha256": "cac9175e094bc87eade3b190ef6da4535c4625a22e89917780a4dcce5a3cc10a"
+    }
+  ],
+  "verification": [
+    {
+      "command": "init.cmd",
+      "exitCode": 0,
+      "result": "26 features, 3 harness tests; not product acceptance",
+      "log": ".harness/runs/2026-10-01T07-39-37-385Z-harness-tests-bb130a17/output.log"
+    },
+    {
+      "command": "node scripts/ue.mjs doctor",
+      "exitCode": 0,
+      "result": "UE5.8.3 CL58210709 Win64 VALID",
+      "log": ".harness/runs/2026-10-01T07-34-48-237Z-doctor-a0ff7eb9/output.log"
+    },
+    {
+      "command": "node scripts/ivy-foliage.mjs verify",
+      "exitCode": 1,
+      "result": "Expected rejection at scripts/ivy-foliage.mjs:65: Ivy visual/independent acceptance incomplete. Earlier technical checks passed; product unchanged."
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "result": "No whitespace errors; existing compare_bake.py line-ending warning only."
+    },
+    {
+      "command": "Read and resolve local links in six updated Markdown files",
+      "result": "42 links exist; no missing targets; original six M2 acceptance criteria retained."
+    }
+  ],
+  "next": "Fix archive/visual-acceptance separation before rerunning archive_ivy_foliage.mjs; implement whole-plant morphology and connected shoot clusters, not full M3.",
+  "git": {
+    "branch": "codex/natural-ivy",
+    "previousCheckpoint": "a3e1d17",
+    "checkpointIntent": "Preserve existing unaccepted M2 prototype and revised design locally",
+    "push": false
+  }
+}

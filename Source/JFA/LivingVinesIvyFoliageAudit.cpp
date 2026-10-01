@@ -1,0 +1,199 @@
+#include "LivingVinesAudit.h"
+#include "LivingVineField.h"
+#include "LivingVineSupportData.h"
+#include "LivingVineTimeline.h"
+#include "VineDevelopment.h"
+#include "EngineUtils.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "Engine/StaticMesh.h"
+#include "StaticMeshResources.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Math/RotationMatrix.h"
+#include "Kismet/KismetMathLibrary.h"
+#include "GameFramework/PlayerController.h"
+#include "Engine/GameViewportClient.h"
+#include "ProceduralMeshComponent.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "HAL/FileManager.h"
+#include "DynamicRHI.h"
+#include "RHIStats.h"
+#include "RenderTimer.h"
+#include "TextureResource.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/DirectionalLight.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/Material.h"
+#include "MaterialShared.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "ContentStreaming.h"
+#include "HAL/IConsoleManager.h"
+#if WITH_EDITOR
+#include "LivingVinesStaticBaker.h"
+#include "ShaderCompiler.h"
+#endif
+namespace {
+TArray<FFloat16Color> IvyState(ALivingVineField* F) {
+ FlushRenderingCommands();TArray<FFloat16Color> V;
+ if(F&&F->GetPlantStateTexture())F->GetPlantStateTexture()->GameThread_GetRenderTargetResource()->ReadFloat16Pixels(V);
+ return V;
+}
+FVector IvyCenter(ALivingVineField* F,int I) {
+ auto Sec=F->Vines->GetProcMeshSection(0);FVector P(0);
+ if(!Sec||Sec->ProcVertexBuffer.Num()<(I+1)*13)return P;
+ for(int K=0;K<12;++K)P+=Sec->ProcVertexBuffer[I*13+K].Position;return P/12;
+}
+}
+void ALivingVinesAudit::IvyFoliageTick() {
+ static FRotator KeyBeforeBacklight;
+ const FString Out=FPaths::ProjectSavedDir()/TEXT("IvyFoliage");
+ const bool CaptureBake=FParse::Param(FCommandLine::Get(),TEXT("IvyFoliageCreateBake"));
+ auto StaticView=[&](int Mode){if(BakeView){BakeView->SetActorHiddenInGame(Mode!=1);Cast<AStaticMeshActor>(BakeView)->GetStaticMeshComponent()->SetVisibility(Mode==1);}A->Vines->SetVisibility(Mode==0);TArray<UInstancedStaticMeshComponent*> Parts;A->GetComponents(Parts);for(auto C:Parts)C->SetVisibility(Mode==0);};
+ auto View=[&](const TCHAR* Tag){for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(Tag)){GetWorld()->GetFirstPlayerController()->SetViewTarget(*It);return true;}return false;};
+ auto Shot=[&](const FString& Name){FScreenshotRequest::RequestScreenshot(Out/(Name+TEXT(".png")),false,false);};
+ auto Macro=[&](FVector Target,FVector Offset,float Fov){for(TActorIterator<ACameraActor> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("IvyMacro"))){
+  auto T=A->GetActorTransform().TransformPosition(Target),P=T+A->GetActorTransform().TransformVectorNoScale(Offset);It->SetActorLocation(P);It->SetActorRotation(UKismetMathLibrary::FindLookAtRotation(P,T));It->GetCameraComponent()->SetFieldOfView(Fov);GetWorld()->GetFirstPlayerController()->SetViewTarget(*It);return true;}return false;};
+ auto LeafMacro=[&](float Along,float Distance,float Fov){if(A->LeafTransforms.IsEmpty())return false;auto L=A->LeafTransforms[0];
+  return Macro(L.TransformPosition(FVector(Along,0,.2)),L.TransformVectorNoScale(FVector(0,9,Distance)),Fov);};
+ auto LeafState=[&](){auto V=IvyState(A);int I=A->LeafNodes.IsEmpty()?-1:A->LeafNodes[0];return V.IsValidIndex(I)?V[I]:FFloat16Color(FLinearColor::Black);};
+ auto Sample=[&](){FTimelineSample S;S.Time=A->GetSimulationTime();S.State=IvyState(A);S.Nodes=A->Nodes;S.Keys=A->DevelopmentKeys;S.Leaves=A->LeafTransforms;S.LeafNodes=A->LeafNodes;TimelineSamples.Add(S);};
+ auto Preserved=[&](int SampleIndex,int Root){auto& S=TimelineSamples[SampleIndex];bool Same=true;int Count=0;
+  for(int I=0;I<S.Leaves.Num();++I){auto Key=S.Keys[S.LeafNodes[I]];if(int(Key.X)!=Root)continue;int Node=A->DevelopmentKeys.Find(Key),Leaf=A->LeafNodes.Find(Node);Same&=Node>=0&&Leaf>=0;if(Leaf>=0)Same&=S.Leaves[I].Equals(A->LeafTransforms[Leaf],0);++Count;}
+  return Same&&Count>10;};
+ if(Frame==10){
+  if(CaptureBake){
+   LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
+   LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedLeaf.M_LV_NaturalIvyBakedLeaf"));
+   // Match the established bake oracle: remove representation-dependent caches.
+   const TPair<const TCHAR*,int> Settings[]={
+    {TEXT("r.Lumen.DiffuseIndirect.Allow"),0},{TEXT("r.Lumen.Reflections.Allow"),0},
+    {TEXT("r.AntiAliasingMethod"),1},{TEXT("r.VolumetricFog.TemporalReprojection"),0},
+    {TEXT("r.Streaming.FullyLoadUsedTextures"),1},{TEXT("r.EyeAdaptationQuality"),0},
+    {TEXT("r.Shadow.Virtual.Enable"),0},{TEXT("r.Shadow.Virtual.Cache"),0},
+    {TEXT("r.VolumetricFog.Jitter"),0},{TEXT("r.Test.FreezeTemporalSequences"),1},
+    {TEXT("r.Shadow.MaxCSMResolution"),2048},{TEXT("r.Shadow.MaxResolution"),2048},
+    {TEXT("r.Shadow.RadiusThreshold"),0}};
+   for(auto S:Settings)if(auto C=IConsoleManager::Get().FindConsoleVariable(S.Key))C->Set(S.Value,ECVF_SetByCode);
+  }
+  IFileManager::Get().MakeDirectory(*Out,true);IFileManager::Get().MakeDirectory(*(Out/TEXT("frames")),true);
+  for(TActorIterator<ALivingVineField> It(GetWorld());It;++It){StudyFields.Add(*It);if(It->ActorHasTag(TEXT("CornerDense")))A=*It;if(It->ActorHasTag(TEXT("WindowDense")))B=*It;}
+  Check(StudyFields.Num()==8&&A&&B,TEXT("eight saved M2 ivy fields with primary and neighbor"));
+  if(!A||!B||StudyFields.Num()!=8){FPlatformMisc::RequestExitWithStatus(false,1);return;}
+  Check(A->SupportData!=B->SupportData,TEXT("independent ordinary static support graphs"));
+  Check(A->PlantDevelopment&&A->KeepCleared,TEXT("GPU birth-age development and keep-cleared enabled"));
+  Check(A->LeafMesh&&A->LeafMeshB&&A->LeafMesh!=A->LeafMeshB,TEXT("mature and smaller young leaves are real distinct meshes"));
+  Check(A->LeafMesh&&A->LeafMesh->GetNumLODs()==3&&A->LeafMeshB->GetNumLODs()==3,TEXT("both leaf meshes have three saved geometry LODs"));
+  Check(A->LeafMesh&&A->LeafMesh->GetBounds().BoxExtent.Z>.15,TEXT("blade has physical curvature"));
+  Check(A->ArtPreset&&A->ArtPreset->NaturalFoliage,TEXT("volumetric leaf ordering is opt-in natural mode"));
+  if(!CaptureBake){for(TActorIterator<AStaticMeshActor> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("IvySnapshot")))BakeView=*It;
+   auto M=BakeView?Cast<AStaticMeshActor>(BakeView)->GetStaticMeshComponent()->GetStaticMesh():nullptr;
+   bool Static=M&&M->GetStaticMaterials().Num()==2&&M->GetRenderData()&&!M->GetRenderData()->LODResources.IsEmpty();
+   if(M)for(auto Slot:M->GetStaticMaterials()){TArray<FMaterialParameterInfo> Params;TArray<FGuid> IDs;if(!Slot.MaterialInterface){Static=false;continue;}
+#if WITH_EDITOR
+    Slot.MaterialInterface->EnsureIsComplete();
+#endif
+    Static&=Slot.MaterialInterface->IsComplete();
+    Slot.MaterialInterface->SetForceMipLevelsToBeResident(true,true,60,0,true);
+    Slot.MaterialInterface->GetAllTextureParameterInfo(Params,IDs);for(auto P:Params){UTexture* T=nullptr;Slot.MaterialInterface->GetTextureParameterValue(P,T);Static&=P.Name!=TEXT("PlantState")&&!Cast<UTextureRenderTarget2D>(T);}}
+#if WITH_EDITOR
+   if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
+#endif
+   IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
+   Check(Static,TEXT("cold saved ivy snapshot loads real geometry with state-free materials"));
+  }
+  Check(View(TEXT("Gallery1")),TEXT("saved dense gallery camera"));
+  for(auto F:StudyFields){
+   Check(F->SupportData&&F->ArtSeed==317&&F->ArtPreset&&F->ArtPreset->SkeletonMode==ELivingVineSkeletonMode::NaturalSurface&&F->ArtPreset->NaturalFoliage,TEXT("fixture keeps fixed topology seed and natural foliage preset"));
+  }
+  TSet<const ULivingVineArtPreset*> Presets;for(auto F:StudyFields)Presets.Add(F->ArtPreset);
+  Check(Presets.Num()==3,TEXT("sparse dense and attached ledge are three saved structural presets"));
+ }
+ if(!A||!B)return;
+ if(Frame==20){A->ResetSimulation();PointA=A->GetActorTransform().TransformPosition(A->InitialPlantLocations[0]);Check(A->PlantAtWorldPosition(PointA),TEXT("new foliage plants from transformed click"));Check(A->GetActiveRootCount()==1,TEXT("one leader per clicked root"));}
+ if(Frame==55)Check(LeafMacro(8,62,32),TEXT("saved macro frames an actual first leaf instance"));
+ if(Frame>=60&&Frame<=300&&Frame%6==0)Shot(FString::Printf(TEXT("frames/unfold-%04d"),(Frame-60)/6));
+ if(Frame==71){auto S=LeafState();UE_LOG(LogTemp,Display,TEXT("IVY_AGE_YOUNG life=%.7f open=%.7f"),S.R.GetFloat(),S.A.GetFloat());Check(S.A.GetFloat()>0&&S.A.GetFloat()<.85,TEXT("actual GPU leaf starts folded after birth"));Shot(TEXT("leaf-young"));}
+ if(Frame==151){auto S=LeafState();UE_LOG(LogTemp,Display,TEXT("IVY_AGE_UNFOLD life=%.7f open=%.7f"),S.R.GetFloat(),S.A.GetFloat());Check(S.A.GetFloat()>.3&&S.A.GetFloat()<1,TEXT("actual GPU leaf progressively unfolds"));Shot(TEXT("leaf-unfolding"));}
+ if(Frame==361){
+  if(CaptureBake)for(auto F:StudyFields){F->SetPaused(true);TArray<UInstancedStaticMeshComponent*> C;F->GetComponents(C);for(auto P:C)P->SetForcedLodModel(1);}
+  auto S=LeafState();Check(S.R.GetFloat()>.9&&S.A.GetFloat()>.99,TEXT("actual GPU leaf becomes established and fully unfolded"));Shot(TEXT("leaf-mature"));
+  for(auto F:StudyFields){Check(F->GeneratedLeaves==F->LeafTransforms.Num()&&F->GeneratedLeaves>10,TEXT("PCG assembles all selected real ivy leaves"));
+   bool Meshes=true;TArray<UInstancedStaticMeshComponent*> Parts;F->GetComponents(Parts);for(auto C:Parts)if(C->GetInstanceCount()>0)Meshes&=(C->GetStaticMesh()==F->LeafMesh||C->GetStaticMesh()==F->LeafMeshB)&&C->GetStaticMesh()->GetPathName().Contains(TEXT("SM_NaturalIvy"));Check(Meshes,TEXT("actual PCG components use newly configured ivy meshes"));
+   auto Sec=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetName(),F->Nodes.Num(),F->LeafTransforms.Num(),Sec?Sec->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));
+  }
+  bool Attached=true,Outward=true;for(int I=0;I<A->LeafTransforms.Num();++I){auto L=A->LeafTransforms[I];int Node=A->LeafNodes[I];Attached&=FVector::Distance(L.GetLocation(),IvyCenter(A,Node))<.001;JFA::FSurfaceHit H;if(A->SurfaceAtlas.ClosestPoint(L.GetLocation(),H))Outward&=FVector::DotProduct(L.GetRotation().RotateVector(FVector::ForwardVector),A->SurfaceAtlas.Frames[H.Cell].Normal)>.1;else Outward=false;}
+  Check(Attached,TEXT("each petiole origin is attached to its exact mother ring"));Check(Outward,TEXT("leaf blades project out of support instead of facing inward"));
+  A->SetPaused(true);PausedTime=A->GetSimulationTime();QualityPauseState=IvyState(A);
+ }
+ if(Frame==415){auto V=IvyState(A);Check(V.Num()==65536&&V.Num()==QualityPauseState.Num()&&FMemory::Memcmp(V.GetData(),QualityPauseState.GetData(),V.Num()*sizeof(FFloat16Color))==0,TEXT("pause preserves actual GPU atlas exactly"));Check(A->GetSimulationTime()==PausedTime&&!A->PlantAtWorldPosition(PointA)&&!A->ClearAtWorldPosition(PointA,25),TEXT("pause freezes wind time and rejects spatial edits"));A->SetPaused(false);if(CaptureBake)for(auto F:StudyFields){F->SetPaused(false);TArray<UInstancedStaticMeshComponent*> C;F->GetComponents(C);for(auto P:C)P->SetForcedLodModel(0);}}
+#if WITH_EDITOR
+ if(CaptureBake&&Frame==366){
+  FString Asset,Existing;FParse::Value(FCommandLine::Get(),TEXT("IvyBakeOutput="),Asset);FParse::Value(FCommandLine::Get(),TEXT("IvyBakeExisting="),Existing);
+  auto Stem=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
+  auto Leaf=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedLeaf.M_LV_NaturalIvyBakedLeaf"));
+  // These static resources are first loaded here. Wait for their actual shader
+  // permutations; a default-material frame is not a bake comparison.
+  for(auto M:{Stem,Leaf})if(M)M->EnsureIsComplete();
+  if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
+  for(auto M:{Stem,Leaf})if(M){M->SetForceMipLevelsToBeResident(true,true,60,0,true);TArray<UTexture*> Textures;M->GetUsedTextures(Textures);Check(M->IsComplete(),TEXT("baked material has a complete actual shader map"));UE_LOG(LogTemp,Display,TEXT("IVY_BAKE_MATERIAL %s textures=%d"),*M->GetName(),Textures.Num());}
+  IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
+  FLivingVineBakeInfo Info;FString Error;UStaticMesh* Mesh=nullptr;
+  if(Existing.IsEmpty())Mesh=ULivingVinesStaticBaker::BakeField(A,Asset,false,Stem,Leaf,Info,Error);
+  else{Asset=Existing;Mesh=LoadObject<UStaticMesh>(nullptr,*(Asset+TEXT(".")+FPaths::GetBaseFilename(Asset)));Info.VisibleLeaves=A->GeneratedLeaves;Info.SimulationTime=A->GetSimulationTime();if(Mesh&&Mesh->GetRenderData())for(auto S:Mesh->GetRenderData()->LODResources[0].Sections){if(S.MaterialIndex==0)Info.StemTriangles+=S.NumTriangles;else Info.LeafTriangles+=S.NumTriangles;}}
+  if(Mesh){for(int I=0;I<Mesh->GetStaticMaterials().Num();++I)UE_LOG(LogTemp,Display,TEXT("IVY_BAKE_SLOT %d %s"),I,*GetNameSafe(Mesh->GetStaticMaterials()[I].MaterialInterface));
+   auto &L=Mesh->GetRenderData()->LODResources[0];for(auto S:L.Sections)UE_LOG(LogTemp,Display,TEXT("IVY_BAKE_SECTION %d %d"),S.MaterialIndex,S.NumTriangles);
+   UE_LOG(LogTemp,Display,TEXT("IVY_BAKE_UV channels=%d first=%s"),L.VertexBuffers.StaticMeshVertexBuffer.GetNumTexCoords(),*FVector2D(L.VertexBuffers.StaticMeshVertexBuffer.GetVertexUV(0,0)).ToString());
+  }
+  Check(Mesh&&Error.IsEmpty()&&Info.VisibleLeaves>10,TEXT("new ivy snapshot captures actual paused GPU pose"));
+  if(Mesh){auto Actor=GetWorld()->SpawnActor<AStaticMeshActor>();Actor->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Actor->SetActorTransform(A->GetActorTransform());Actor->GetStaticMeshComponent()->SetStaticMesh(Mesh);Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);Check(Actor->GetStaticMeshComponent()->GetStaticMesh()==Mesh&&Actor->GetActorTransform().Equals(A->GetActorTransform(),.00001),TEXT("actual baked render component has the source transform and mesh"));BakeView=Actor;Actor->SetActorHiddenInGame(true);
+   const FString Data=FString::Printf(TEXT("{\"asset\":\"%s\",\"time\":%.9f,\"leaves\":%d,\"leafTriangles\":%d,\"stemTriangles\":%d}\n"),*Asset,Info.SimulationTime,Info.VisibleLeaves,Info.LeafTriangles,Info.StemTriangles);FFileHelper::SaveStringToFile(Data,*(Out/TEXT("bake.json")));
+  }
+ }
+#endif
+ if(CaptureBake){if(Frame==372)Shot(TEXT("mature-dynamic"));if(Frame==376)StaticView(1);if(Frame==383)Shot(TEXT("mature-static"));if(Frame==387)StaticView(2);if(Frame==389)Shot(TEXT("mature-background"));if(Frame==390)StaticView(0);}
+ if(CaptureBake){if(Frame==392)View(TEXT("CornerFront1"));if(Frame==396)Shot(TEXT("mature-wide-dynamic"));if(Frame==397)StaticView(1);if(Frame==403)Shot(TEXT("mature-wide-static"));if(Frame==405)StaticView(2);if(Frame==408)Shot(TEXT("mature-wide-background"));if(Frame==409)StaticView(0);}
+ if(!CaptureBake&&BakeView){if(Frame==376)StaticView(1);if(Frame==383)Shot(TEXT("saved-static-macro"));if(Frame==390)StaticView(0);}
+ const TCHAR* ViewTags[]={TEXT("CornerFront1"),TEXT("CornerSide1"),TEXT("WindowFront1"),TEXT("WindowSide1"),TEXT("CylinderFront1"),TEXT("CylinderSide1"),TEXT("ArchFront1"),TEXT("ArchSide1")};
+ for(int I=0;I<8;++I){if(Frame==410+I*24)Check(View(ViewTags[I]),TEXT("fixed front or side camera loaded"));if(Frame==422+I*24)Shot(ViewTags[I]);}
+ if(Frame==610)View(TEXT("Gallery1"));if(Frame==623)Shot(TEXT("dense-gallery"));
+ if(Frame==634)View(TEXT("Gallery0"));if(Frame==647)Shot(TEXT("sparse-gallery"));
+ if(Frame==658){JFA::FSurfaceHit H;auto P=IvyCenter(A,0);A->SurfaceAtlas.ClosestPoint(P,H);Macro(P+FVector(0,0,6),A->SurfaceAtlas.Frames[H.Cell].Normal*70+FVector(10,0,8),32);}
+ if(Frame==671)Shot(TEXT("root-macro"));
+ if(Frame==682)LeafMacro(1.7,30,32);if(Frame==695)Shot(TEXT("petiole-macro"));
+ if(Frame==706){int Fork=0;for(int I=1;I<A->Nodes.Num();++I)if(int(A->Nodes[I].Z)<I-1){Fork=int(A->Nodes[I].Z);break;}auto P=IvyCenter(A,Fork),T=(IvyCenter(A,Fork+1)-P).GetSafeNormal();JFA::FSurfaceHit H;A->SurfaceAtlas.ClosestPoint(P,H);Macro(P+T*7.5,A->SurfaceAtlas.Frames[H.Cell].Normal*70+FVector(-12,0,5),38);}
+ if(Frame==719)Shot(TEXT("fork-leafy-macro"));
+ if(Frame==721){TArray<UInstancedStaticMeshComponent*> C;A->GetComponents(C);for(auto P:C)P->SetVisibility(false);}
+ if(Frame==725)Shot(TEXT("fork-macro"));
+ if(Frame==729){TArray<UInstancedStaticMeshComponent*> C;A->GetComponents(C);for(auto P:C)P->SetVisibility(true);}
+ if(Frame==730){auto L=A->LeafTransforms[0];Macro(L.TransformPosition(FVector(11,0,.2)),L.TransformVectorNoScale(FVector(28,0,-18)),38);
+  const auto N=A->GetActorTransform().TransformVectorNoScale(L.GetRotation().RotateVector(FVector::UpVector));
+  for(TActorIterator<ADirectionalLight> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("Key"))){KeyBeforeBacklight=It->GetActorRotation();It->SetActorRotation(FRotationMatrix::MakeFromX(-N).Rotator());}
+ }
+ if(Frame==743)Shot(TEXT("backlit"));
+ if(Frame==745)for(TActorIterator<ADirectionalLight> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("Key")))It->SetActorRotation(KeyBeforeBacklight);
+ if(Frame==748)Check(View(TEXT("ArchFront0")),TEXT("attached ledge preset front camera"));if(Frame==755)Shot(TEXT("ledge-front"));
+ if(Frame==775)Check(View(TEXT("ArchSide0")),TEXT("attached ledge preset side camera"));if(Frame==787)Shot(TEXT("ledge-side"));
+ if(Frame==760){Sample();PointB=PointA+FVector(105,0,6);Check(A->SetRootLimit(2)&&A->PlantAtWorldPosition(PointB),TEXT("new root appends with stable foliage identities"));Check(Preserved(0,0),TEXT("appending root preserves original local leaf transforms exactly"));}
+ if(Frame==1000){Sample();A->ClearAtWorldPosition(PointA,25);}
+ if(Frame==1110){Check(A->GetActiveRootCount()==1,TEXT("held clear frees original capacity while neighbor survives"));Check(A->PlantAtWorldPosition(PointA),TEXT("cleared capacity can be reused at root limit"));Check(Preserved(1,1),TEXT("compacting cleared root preserves surviving leaf transforms"));}
+ if(Frame==1125){auto V=IvyState(A);int Retained=0;for(int I=0;I<A->LeafNodes.Num();++I){int Node=A->LeafNodes[I];if(int(A->DevelopmentKeys[Node].X)==1&&V[Node].R.GetFloat()>.9&&V[Node].A.GetFloat()>.99)++Retained;}Check(Retained>10,TEXT("surviving GPU leaves keep mature age after compaction"));}
+ if(Frame==1190){A->ClearAtWorldPosition(PointA,10000);View(TEXT("CornerFront1"));}
+ if(Frame==1390){Check(RootLife(A)<.01&&A->GetActiveRootCount()==0,TEXT("keep-cleared removes all foliage and releases capacity"));Check(RootLife(B)>.9,TEXT("removal preserves the independent neighboring field"));Check(LeafState().A.GetFloat()==0,TEXT("removed leaf resets actual GPU unfold age"));Shot(TEXT("cleared"));}
+ if(Frame==1400){A->ResetSimulation();A->SetRootLimit(1);Check(A->PlantAtWorldPosition(PointA),TEXT("replant after complete removal succeeds"));}
+ if(Frame==1415){Check(RootLife(A)<.5,TEXT("replant begins as new progressive growth"));Shot(TEXT("replant"));}
+ if(Frame==1480){auto V=IvyState(A);int Tip=-1;float Best=-1;for(int I=0;I<A->Nodes.Num();++I)if(V.IsValidIndex(I)&&V[I].R.GetFloat()>.1&&V[I].A.GetFloat()<.98&&A->Nodes[I].W>Best){Tip=I;Best=A->Nodes[I].W;}Check(Tip>=0,TEXT("actual growing tip has young GPU age"));if(Tip>=0){auto P=IvyCenter(A,Tip);JFA::FSurfaceHit H;A->SurfaceAtlas.ClosestPoint(P,H);Macro(P,A->SurfaceAtlas.Frames[H.Cell].Normal*40+FVector(8,0,3),34);}}
+ if(Frame==1490)Shot(TEXT("tip-macro"));
+ if(Frame==1640){Check(A->BeginRecording(),TEXT("new natural foliage can begin a deterministic take"));}
+ if(Frame==1900){Sample();AuditTake=A->EndRecording();Check(AuditTake&&AuditTake->IsValidLowLevel(),TEXT("new leaf preset snapshot retained in take"));Check(A->SetTimeline(AuditTake)&&A->SeekTimeline(TimelineSamples.Last().Time),TEXT("new foliage take seeks to recorded time"));A->SetPaused(true);}
+ if(Frame==1910){
+  auto& S=TimelineSamples.Last();auto V=IvyState(A);Check(V.Num()==65536&&V.Num()==S.State.Num()&&FMemory::Memcmp(V.GetData(),S.State.GetData(),V.Num()*sizeof(FFloat16Color))==0,TEXT("new foliage replay matches actual GPU birth age exactly"));
+  Check(A->Nodes==S.Nodes&&A->DevelopmentKeys==S.Keys&&A->LeafNodes==S.LeafNodes,TEXT("new foliage replay keeps branch and leaf identities exact"));
+  bool Same=A->LeafTransforms.Num()==S.Leaves.Num();for(int I=0;Same&&I<S.Leaves.Num();++I)Same&=A->LeafTransforms[I].Equals(S.Leaves[I],0);Check(Same,TEXT("new foliage replay keeps all leaf frames exact"));
+ }
+ if(Frame>300&&Frame<1920){FRHIMemoryStats M;FTextureMemoryStats T;RHIGetMemoryStats(M);RHIGetTextureMemoryStats(T);StudyPerformance+=FString::Printf(TEXT("%d,%.6f,%.6f,%llu,%llu,%llu\n"),Frame,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()),FPlatformTime::ToMilliseconds(GGameThreadTime),M.UsedLocal,M.BudgetLocal,T.StreamingMemorySize+T.NonStreamingMemorySize);}
+ if(Frame==1920){FFileHelper::SaveStringToFile(Report,*(Out/TEXT("audit.txt")));FFileHelper::SaveStringToFile(StudyGeometry,*(Out/TEXT("geometry.csv")));FFileHelper::SaveStringToFile(StudyPerformance,*(Out/TEXT("performance.csv")));FFileHelper::SaveStringToFile(A->GetGpuTimingSamples(),*(Out/TEXT("core-gpu.csv")));UE_LOG(LogTemp,Display,TEXT("IVY_FOLIAGE_COMPLETE %s checks=%d"),Passed?TEXT("PASS"):TEXT("FAIL"),Checks);FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}
+}

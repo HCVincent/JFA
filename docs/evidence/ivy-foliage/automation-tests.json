@@ -1,0 +1,602 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "YT-PC-617",
+			"instance": "C72DCDCC481BE91AD19F1B81B8B94F09",
+			"instanceName": "YT-PC-617-53116",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.2006] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "AMD Ryzen 9 7900X 12-Core Processor            ",
+			"rAMInGB": 64,
+			"renderMode": "D3D12_SM6",
+			"rHI": "D3D12 (SM6)",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.01-06.45.52",
+	"succeeded": 22,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.6312134861946106,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "GuideContract",
+			"fullTestPath": "JFA.ArtDirection.GuideContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.00716409832239151,
+			"dateTime": "2026.10.01-06.45.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ThinVolumeGPU",
+			"fullTestPath": "JFA.ArtDirection.ThinVolumeGPU",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.022814501076936722,
+			"dateTime": "2026.10.01-06.45.51",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SavedSnapshotContract",
+			"fullTestPath": "JFA.Bake.SavedSnapshotContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.068703599274158478,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ContinuousSurfaceWalk",
+			"fullTestPath": "JFA.Cinematic.ContinuousSurfaceWalk",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0074205994606018066,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FreeSegmentLifeGPU",
+			"fullTestPath": "JFA.Cinematic.FreeSegmentLifeGPU",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.010572399944067001,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "IvyAttachmentIdentity",
+			"fullTestPath": "JFA.Cinematic.IvyAttachmentIdentity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.007939901202917099,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "NaturalSpaceCompetition",
+			"fullTestPath": "JFA.Cinematic.NaturalSpaceCompetition",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.038568902760744095,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TransportedStemFrames",
+			"fullTestPath": "JFA.Cinematic.TransportedStemFrames",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0087011009454727173,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ConstrainedDijkstra",
+			"fullTestPath": "JFA.CPU.ConstrainedDijkstra",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0081309005618095398,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ExactNearestContract",
+			"fullTestPath": "JFA.CPU.ExactNearestContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0083962976932525635,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Contract: pixel centers, lower-ID tie break, invalid/outside seeds ignored, finite no-seed sentinel 1e20.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "BirthAgeAndPoseGPU",
+			"fullTestPath": "JFA.Development.BirthAgeAndPoseGPU",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.01407179981470108,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PackedStemIdentityGPU",
+			"fullTestPath": "JFA.Development.PackedStemIdentityGPU",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0086021982133388519,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DispatchReadbackOracle",
+			"fullTestPath": "JFA.GPU.DispatchReadbackOracle",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.023540399968624115,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "empty 32x32 extra=0 max=0.000000 RMS=0.000000 worst=(0,0) GPU=158.0us wall=3.338ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "empty 32x32 extra=1 max=0.000000 RMS=0.000000 worst=(0,0) GPU=1830.0us wall=2.733ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "single 64x64 extra=0 max=0.000008 RMS=0.000002 worst=(63,24) GPU=179.0us wall=0.909ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "single 64x64 extra=1 max=0.000008 RMS=0.000002 worst=(63,24) GPU=195.0us wall=0.724ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ties_duplicates_invalid 32x32 extra=0 max=0.000002 RMS=0.000001 worst=(19,1) GPU=172.0us wall=0.634ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ties_duplicates_invalid 32x32 extra=1 max=0.000002 RMS=0.000001 worst=(19,1) GPU=155.0us wall=0.539ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "narrow 1x19 extra=0 max=0.000000 RMS=0.000000 worst=(0,0) GPU=180.0us wall=0.545ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "narrow 1x19 extra=1 max=0.000000 RMS=0.000000 worst=(0,0) GPU=168.0us wall=0.560ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "unit 1x1 extra=0 max=0.000000 RMS=0.000000 worst=(0,0) GPU=142.0us wall=0.486ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "unit 1x1 extra=1 max=0.000000 RMS=0.000000 worst=(0,0) GPU=143.0us wall=0.535ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "random 32x32 extra=0 max=0.000000 RMS=0.000000 worst=(1,0) GPU=292.0us wall=0.732ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "random 32x32 extra=1 max=0.000000 RMS=0.000000 worst=(1,0) GPU=1221.0us wall=1.998ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "random 64x64 extra=0 max=0.000002 RMS=0.000000 worst=(1,61) GPU=177.0us wall=0.557ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "random 64x64 extra=1 max=0.000002 RMS=0.000000 worst=(1,61) GPU=182.0us wall=0.651ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "random 47x29 extra=0 max=0.000001 RMS=0.000000 worst=(1,0) GPU=124.0us wall=1.054ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "random 47x29 extra=1 max=0.000001 RMS=0.000000 worst=(1,0) GPU=177.0us wall=0.608ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "resize_after_random 7x11 extra=0 max=0.000001 RMS=0.000000 worst=(3,0) GPU=169.0us wall=0.563ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "resize_after_random 7x11 extra=1 max=0.000001 RMS=0.000000 worst=(3,0) GPU=176.0us wall=0.535ms",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DemoResolution",
+			"fullTestPath": "JFA.Growth.DemoResolution",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.036477100104093552,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ObstaclesAndRetreat",
+			"fullTestPath": "JFA.Growth.ObstaclesAndRetreat",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.052829001098871231,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SeedBirthTimes",
+			"fullTestPath": "JFA.Growth.SeedBirthTimes",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.032942600548267365,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Baseline",
+			"fullTestPath": "JFA.Runtime.Baseline",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0084890983998775482,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Adapter=NVIDIA GeForce RTX 4060 Ti RHI=D3D12",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.01-06.45.52"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MetricArrivalGPU",
+			"fullTestPath": "JFA.Support.MetricArrivalGPU",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.023874498903751373,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TopologyAndAsset",
+			"fullTestPath": "JFA.Support.TopologyAndAsset",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0076735988259315491,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CoordinatesAndPicking",
+			"fullTestPath": "JFA.Surface.CoordinatesAndPicking",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.0080367997288703918,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MetricArrivalGPU",
+			"fullTestPath": "JFA.Surface.MetricArrivalGPU",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.19333529472351074,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SavedRecipeAndSequence",
+			"fullTestPath": "JFA.Timeline.SavedRecipeAndSequence",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"C72DCDCC481BE91AD19F1B81B8B94F09"
+			],
+			"duration": 0.032928798347711563,
+			"dateTime": "2026.10.01-06.45.52",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

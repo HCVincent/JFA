@@ -24,6 +24,7 @@ private:
  void BakeTick();
  void TimelineTick();
  void CinematicStudyTick();
+ void IvyFoliageTick();
  UPROPERTY() TArray<TObjectPtr<ALivingVineField>> StudyFields;
  FString StudyGeometry=TEXT("field,nodes,leaves,triangles,roots,mode\n");
  FString StudyPerformance=TEXT("frame,gpu_ms,game_thread_ms,vram_used_bytes,vram_budget_bytes,texture_bytes\n");

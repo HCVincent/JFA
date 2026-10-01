@@ -32,7 +32,11 @@ class FVinePointsElement : public IPCGElement
   auto D=NewObject<UPCGPointData>();
   auto Attr=D->Metadata->CreateAttribute<float>(TEXT("StateIndex"),0,false,true);
   auto& Points=D->GetMutablePoints();
-  for(int32 I=0;I<A->LeafTransforms.Num();++I){FPCGPoint P;P.Transform=A->LeafTransforms[I];P.Transform.SetScale3D(P.Transform.GetScale3D()*A->LeafScaleMultiplier);P.Transform=P.Transform*A->GetActorTransform();P.Density=1;P.Seed=I*71+19;P.BoundsMin=FVector(-12);P.BoundsMax=FVector(12);P.MetadataEntry=D->Metadata->AddEntry();Attr->SetValue(P.MetadataEntry,float(A->LeafNodes[I]));Points.Add(P);}
+  for(int32 I=0;I<A->LeafTransforms.Num();++I){FPCGPoint P;P.Transform=A->LeafTransforms[I];P.Transform.SetScale3D(P.Transform.GetScale3D()*A->LeafScaleMultiplier);P.Transform=P.Transform*A->GetActorTransform();P.Density=1;P.Seed=I*71+19;
+   if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){const auto K=A->DevelopmentKeys[A->LeafNodes[I]];P.Seed=int32(HashCombine(GetTypeHash(int32(K.X)),GetTypeHash(int32(K.Y))));}
+   P.BoundsMin=FVector(-12);P.BoundsMax=FVector(12);
+   if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){FBox Bounds(ForceInit);for(auto Mesh:{A->LeafMesh.Get(),A->LeafMeshB.Get()})if(Mesh)Bounds+=Mesh->GetBoundingBox();if(Bounds.IsValid){Bounds=Bounds.ExpandBy(2.2f+A->LeafWindAmplitude);P.BoundsMin=Bounds.Min;P.BoundsMax=Bounds.Max;}}
+   P.MetadataEntry=D->Metadata->AddEntry();Attr->SetValue(P.MetadataEntry,float(A->LeafNodes[I]));Points.Add(P);}
   auto& Out=C->OutputData.TaggedData.Emplace_GetRef();Out.Data=D;Out.Pin=PCGPinConstants::DefaultOutputLabel;
   return true;
  }
@@ -161,6 +165,22 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
 
 void AVineGarden::GenerateFoliage()
 {
+ // A saved preview graph may still describe the previously selected assets.
+ // Rebuild only when its mesh/material configuration actually changes.
+ if(AssemblyGraph){bool Found=false,Matches=true;
+  for(auto Node:AssemblyGraph->GetNodes())if(auto Settings=Cast<UPCGStaticMeshSpawnerSettings>(Node->GetSettings())){
+   Found=true;auto Selector=Cast<UPCGMeshSelectorWeighted>(Settings->MeshSelectorParameters);int I=0;
+   if(!Selector){Matches=false;break;}
+   for(auto Mesh:{LeafMesh.Get(),LeafMeshB.Get()})if(Mesh){
+    if(!Selector->MeshEntries.IsValidIndex(I)){Matches=false;break;}
+    auto &D=Selector->MeshEntries[I++].Descriptor;
+    Matches&=D.StaticMesh==TSoftObjectPtr<UStaticMesh>(Mesh);
+    for(int Slot=0;Slot<Mesh->GetStaticMaterials().Num();++Slot)if(LeafMaterial)Matches&=D.OverrideMaterials.IsValidIndex(Slot)&&D.OverrideMaterials[Slot]==TSoftObjectPtr<UMaterialInterface>(LeafMaterial);
+   }
+   Matches&=I==Selector->MeshEntries.Num();
+  }
+  if(!Found||!Matches){Foliage->SetGraph(nullptr);AssemblyGraph=nullptr;}
+ }
  if(!AssemblyGraph)
  {
   AssemblyGraph=NewObject<UPCGGraph>(this,TEXT("VineLeafGraph"));

@@ -1,0 +1,86 @@
+{
+  "scope": "M2 whole-frame diagnostic including screenshot/readback/save, shader warmup, edits, user editor PID4400 running; not M5 budget acceptance",
+  "units": {
+    "gpu_ms": "ms",
+    "game_thread_ms": "ms",
+    "vram_used_bytes": "bytes"
+  },
+  "audit": {
+    "gpu_ms": {
+      "count": 1619,
+      "p50": 2.3247,
+      "p95": 2.799,
+      "max": 7.7574
+    },
+    "game_thread_ms": {
+      "count": 1619,
+      "p50": 0.765,
+      "p95": 0.9964,
+      "max": 191.330597
+    },
+    "vram_used_bytes": {
+      "count": 1619,
+      "p50": 774037504,
+      "p95": 864411648,
+      "max": 890822656
+    },
+    "texture_bytes": {
+      "count": 1619,
+      "p50": 274214912,
+      "p95": 274214912,
+      "max": 274214912
+    }
+  },
+  "host": {
+    "gpu_ms": {
+      "count": 1619,
+      "p50": 2.2389,
+      "p95": 2.6932,
+      "max": 7.8587
+    },
+    "game_thread_ms": {
+      "count": 1619,
+      "p50": 0.8147,
+      "p95": 1.0494,
+      "max": 266.216797
+    },
+    "vram_used_bytes": {
+      "count": 1619,
+      "p50": 761323520,
+      "p95": 859693056,
+      "max": 888070144
+    },
+    "texture_bytes": {
+      "count": 1619,
+      "p50": 265826304,
+      "p95": 265826304,
+      "max": 265826304
+    }
+  },
+  "package": {
+    "gpu_ms": {
+      "count": 1619,
+      "p50": 2.2165,
+      "p95": 2.6262,
+      "max": 8.1507
+    },
+    "game_thread_ms": {
+      "count": 1619,
+      "p50": 0.7017,
+      "p95": 0.9181,
+      "max": 271.891296
+    },
+    "vram_used_bytes": {
+      "count": 1619,
+      "p50": 686743552,
+      "p95": 741859328,
+      "max": 763158528
+    },
+    "texture_bytes": {
+      "count": 1619,
+      "p50": 232251392,
+      "p95": 232251392,
+      "max": 232251392
+    }
+  }
+}

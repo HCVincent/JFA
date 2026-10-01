@@ -143,3 +143,15 @@ Startup harness exit0，22 features / 3 harness tests；doctor exit0，当前本
 2026-10-01 feat-024/M1开始：独立Natural模式，空间竞争、不等距分枝、稳定身份和标架；无叶审看与叉过渡不满足则保持in-progress。
 
 2026-10-01 feat-024/M1通过：独立Natural模式采用连续三角步进、合法空间竞争、非周期分枝、稳定身份/标架及嵌入根颈/无端帽叉过渡。21真D3D12测试、22新场景检查、98旧四图输入、62旧时间线检查和冷重开通过；1525帧诊断归档docs/evidence/natural-skeleton，指纹5aacb016...cf56a。枝叉非水密布尔焊接，旧树皮近景粗/细梢亚像素，完整艺术not-achieved。二根CPU54.874ms，未达M5编辑预算；未宣称新宿主/Cook/full verify。继续M2，不push。
+
+2026-10-01 feat-025/M2开始：保留a3e1d17/M1，登记立体叶簇、连体叶柄/幼成叶、相配材质与真实GPU发育。唯一WIP，素材筛选继续；尚未美术/宿主/Cook验收。
+
+2026-10-01 feat-025/M2通过：V4叶柄/曲面叶、4K实际叶面与三LOD、稳定簇叶与GPU年龄展开；22真RHI测试、三环境各72检查、M1/98旧图/62旧记录、冷重开和严格静态对照通过。独立host灰快照实图发现并修Shader就绪，保留失败；资料docs/evidence/ivy-foliage，完整影视美术not-achieved，继续M3a/M3b，不push。
+
+## 2026-10-01 — 用户视觉拒绝后重新设计M2
+
+上条“M2通过、继续M3”的视觉结论撤回。实际重看Crazy Ivy原帧20/26/52/55秒及本项目正侧面、Dense、单叶/枝叉，确认当前是叶片串，缺少成熟覆盖、真实空间枝叶团和可靠近景；白墙展示不是主要原因。代码核实当前ClusterEnvelope仅沿弧长改变间距，不能等同叶冠生成。新方案docs/IVY-ART-REDESIGN.md按整株形态→枝叶体积→资源材质→动态整合→摄影及四支撑泛化推进，原验收条件/阈值保留，M3完整工作暂缓。
+
+feat-025恢复唯一in-progress，acceptance.passed=false；原22真RHI、三环境各72、静态对照及旧回归技术证据保留，原视觉记录明确被复审推翻。本轮只修改文档/状态，没有改产品代码、材质、资产或脚本；下一次实施先修归档脚本自动passed=true的问题。用户原编辑器未操作，未push。
+
+本次复审检查：init.cmd退出0（26项/3测试）；doctor退出0（UE5.8.3/Win64有效）；M2 verify按预期在视觉接受门槛退出1；42个文档链接存在，6条原M2条件未改变，产品指纹仍bb158672...af2e。证据docs/evidence/ivy-art-redesign-review.json。此前M2实现及本次设计作为未验收本地检查点保存，不是完成提交。

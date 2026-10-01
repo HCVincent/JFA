@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-01",
+  "readOnlySource": true,
+  "reason": "4K atlas selected after actual PNG and macro review; 512px atlas rejected for default macro quality.",
+  "files": [
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/PGVegetation/Textures/T_Ivy_CA.uasset",
+      "destination": "Plugins/LivingVines/Content/Art/Textures/T_Ivy_CA.uasset",
+      "bytes": 21053188,
+      "sha256": "95bb93cc48aa319b02f7f9d70bc8f630fa2c08eeda85b3539929c01bf28058ff"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/PGVegetation/Textures/T_Ivy_N.uasset",
+      "destination": "Plugins/LivingVines/Content/Art/Textures/T_Ivy_N.uasset",
+      "bytes": 24078310,
+      "sha256": "2fbcb8bc6e1c58e31b7e514bcc3787003c685ae470900eadecbbf157f7c8de53"
+    },
+    {
+      "source": "D:/P4V/A32/Content/Environments/SceneRP/02Vegetation/PGVegetation/Textures/T_Ivy_AORMH.uasset",
+      "destination": "Plugins/LivingVines/Content/Art/Textures/T_Ivy_AORMH.uasset",
+      "bytes": 19706455,
+      "sha256": "4b22d725b8b54f4c04ae09dd8c45c066e1dd1c8fbae9d17aa5d8656513027343"
+    }
+  ]
+}

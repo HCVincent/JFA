@@ -1,0 +1,13 @@
+case,arrival_gpu_us,updates_gpu_us
+solid_wall,927.000,911.000
+gap_early,808.000,182.000
+gap_late,2182.000,647.000
+finite_wall,1439.000,637.000
+sealed_ring,982.000,670.000
+diagonal_block,2440.000,1056.000
+grown,1243.000,667.000
+inhibited,1789.000,938.000
+recovered,4359.000,1627.000
+reset_empty,829.000,540.000
+paused,854.000,125.000
+outside_inhibitor,2429.000,625.000
