@@ -23,7 +23,14 @@ export async function ue(command, args=[]) {
   if(!await exists(link)) await fs.symlink(c.msvcRoot,link,'junction');
   process.env.UE_SDKS_ROOT=sdkRoot;
  }
- if(command==='build') return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex','-NoHotReloadFromIDE',args.includes('--serial')?'-MaxParallelActions=1':'-MaxParallelActions=4','-NoUBA',...(args.includes('--serial')?['-UBADisableWaitOnMem']:[])],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ if(command==='build') {
+  const suffix=args.find(a=>a.startsWith('--suffix='))?.slice(9);
+  if(suffix&&!/^[1-9][0-9]{0,7}$/.test(suffix))throw Error('Invalid editor module suffix');
+  // Explicit independent module names allow a new process to validate changes
+  // while the user's existing editor keeps its already loaded DLLs.
+  const hot=suffix?['-ModuleWithSuffix=JFA,'+suffix,'-ModuleWithSuffix=LivingVinesRuntime,'+suffix,'-ModuleWithSuffix=LivingVinesEditor,'+suffix]:['-NoHotReloadFromIDE'];
+  return runLogged('build',dotnet,[ubt,c.editorTarget,'Win64','Development','-Project='+project,'-WaitMutex',...hot,args.includes('--serial')?'-MaxParallelActions=1':'-MaxParallelActions=4','-NoUBA',...(args.includes('--serial')?['-UBADisableWaitOnMem']:[])],{cwd:path.join(e,'Engine/Source'),env:{UBA_ROOT:path.join(root,'.harness/uba')}});
+ }
 
  if(command==='surface-create'||command==='surface-reopen'||command==='surface-refresh') {
   const result=await runLogged(command,editor,[project,'-ExecutePythonScript='+path.join(root,command==='surface-create'?'scripts/create_surface.py':command==='surface-refresh'?'scripts/refresh_surface.py':'scripts/check_surface.py'),'-RenderOffscreen','-ddc=InstalledNoZenLocalFallback','-d3d12','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput']);

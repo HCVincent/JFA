@@ -9,7 +9,7 @@ try {
   for(const file of ['AGENTS.md','README.md','progress.md','session-handoff.md','init.cmd','docs/PRODUCT.md','docs/ARCHITECTURE.md','docs/VERIFICATION.md']) await artifact(root,file);
   for(const file of ['harness.config.json','harness.local.example.json']) await readJson(path.join(root,file));
   const count=await validateState(await readJson(path.join(root,'feature_list.json')),root);
-  for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs','scripts/plugin.mjs','scripts/support.mjs','scripts/art-direction.mjs','scripts/plant-quality.mjs','scripts/static-bake.mjs','scripts/timeline.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
+  for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs','scripts/plugin.mjs','scripts/support.mjs','scripts/art-direction.mjs','scripts/plant-quality.mjs','scripts/static-bake.mjs','scripts/timeline.mjs','scripts/cinematic-baseline.mjs','scripts/cinematic-study.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
   await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs']);
   console.log('PASS harness: '+count+' features. This is NOT product acceptance.');
   if(!args.includes('--harness')) {

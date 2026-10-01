@@ -5,6 +5,7 @@
 #include "ProceduralMeshComponent.h"
 #include "VineDevelopment.h"
 #include "VineGarden.h"
+#include "VineSurfaceWalk.h"
 void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                                      const TArray<JFA::FSeed> &Seeds,
                                      const TArray<uint32> &Obstacles) {
@@ -168,6 +169,14 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Route = MoveTemp(Cells);
       }
       int Prev = Q.Parent, RingBefore = INDEX_NONE;
+      if (Art && Art->SkeletonMode == ELivingVineSkeletonMode::ContinuousSurfaceStudy) {
+        FVector StartPoint = Q.Parent >= 0 ? Centers[Q.Parent] : SurfaceAtlas.Frames[Q.Cell].Position;
+        if (Q.Parent < 0) if (const FVector *Root = RootPositions.Find(Seed.Id)) StartPoint = *Root;
+        auto Walk = LivingVinesShape::WalkSurface(SurfaceAtlas,Obstacles,ActiveGuides,Art,
+          StartPoint,Q.Cell,Q.Direction,Q.Length,Q.Radius,7919 + Seed.Id*971 + ArtSeed + B*104729);
+        Path.Reset(); Route.Reset();
+        for (const auto &W : Walk) { Path.Add(W.Position); Route.Add(W.Cell); }
+      }
       float Distance = 0, LastLeaf = 0, LastBud = 0;
       for (int J = 0; J < Path.Num() && Nodes.Num() < Limit; ++J) {
         JFA::FSurfaceHit Hit;

@@ -1,0 +1,32 @@
+#include "/Engine/Public/Platform.ush"
+struct SpatialNode { float4 PositionRadius; float4 Life; };
+uint Count;
+uint CoverageCount;
+float Time;
+float4 Clear;
+StructuredBuffer<SpatialNode> SpatialNodes;
+StructuredBuffer<float> Coverage;
+StructuredBuffer<float> Hold;
+RWStructuredBuffer<float4> States;
+float LocalLife(int i) {
+    SpatialNode n=SpatialNodes[i];
+    int p=(int)n.Life.x;
+    float3 a=p>=0?SpatialNodes[p].PositionRadius.xyz:n.PositionRadius.xyz;
+    float3 ab=n.PositionRadius.xyz-a;
+    float t=saturate(dot(Clear.xyz-a,ab)/max(dot(ab,ab),1e-12));
+    bool cut=Clear.w>=0 && distance(Clear.xyz,a+t*ab)<=Clear.w+n.PositionRadius.w;
+    int cell=(int)n.Life.z;
+    float attached=n.Life.w==0 ? ((cell>=0 && cell<(int)CoverageCount)?Coverage[cell]:0) : 1;
+    return min(min(attached,1-saturate(Hold[i])),cut?0:1);
+}
+[numthreads(64,1,1)]
+void SpatialLifeCS(uint3 tid:SV_DispatchThreadID) {
+    uint i=tid.x;if(i>=Count)return;
+    float life=1;int n=(int)i;
+    for(uint k=0;k<512 && n>=0;++k) {
+        life=min(life,min(LocalLife(n),saturate((Time-SpatialNodes[n].Life.y)*1.7)));
+        n=(int)SpatialNodes[n].Life.x;
+    }
+    if(n>=0)life=0;
+    States[i]=float4(life,LocalLife(i),saturate(1-abs(life-.35)*3),1);
+}

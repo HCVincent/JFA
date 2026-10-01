@@ -1,7 +1,9 @@
-# 当前交接：开始影视升级，M0基线完成
+# 当前交接：M0完成，继续M1自然骨架
 
-2026-10-01，分支codex/natural-ivy；v0.6.0和旧图/时间线保留。feat-022当前5.8.3原工程基线已通过，证据docs/evidence/cinematic-baseline/baseline.json；原17真实D3D12测试、旧四图交互/重开、品质41/时间线62通过。尚未验证新宿主/新Cook，也没有艺术完成声明。
+2026-10-01，分支codex/natural-ivy，v0.6.0保持。feat-022旧版5.8.3基线、feat-023固定对照/受限技术原型通过。M0证据docs/evidence/cinematic-study，19真实D3D12 tests、17 runtime检查、1300帧性能、四支撑无叶正侧面和growth.mp4。地图/LivingVines/Examples/CinematicStudy/LV_CinematicStudy，两组8区，随机种子317。
 
-下一步登记唯一feat-023，完成固定墙角/窗洞、树干和拱檐夹具、连续表面骨架小原型、真实GPU离面生命周期/3D清除原型，再M1自然骨架。M0仍in-progress，艺术not-achieved。用户已授权连续实施，不需每个提交询问。素材整理放最后，不自动push。
+下一步登记feat-024唯一WIP，实现M1空间竞争/自然分枝/局部叉与旋转标架，新模式保留Legacy和M0Study。先无叶形态，不以加叶遮盖结构缺点。M1/M2…未完成，艺术not-achieved。Free/玻璃只原型/夹具，完整Runtime自由枝段、复合障碍和保存仍M3/M6。
 
-基线父进程已结束；用户原编辑器PID4400保留。原始控制台.harness/cinematic-baseline-console.log，完整run位置见归档baseline.json。脚本scripts/cinematic-baseline.mjs verify当前原源码通过；以后产品改变后应保留历史证据，不把旧指纹作为当前产品验收。
+用户原编辑器PID4400保持；新代码使用本机UBT ModuleWithSuffix73106，独立验证进程加载新DLL，旧打开会话仍旧代码。阶段最终普通build/BuildPlugin/宿主/Cook/full verify尚未为本次新代码完成，不虚报全面验收。关闭用户会话只能在保存安全条件下；当前无需停止它即可开发。所有验证子进程结束。控制台.harness/cinematic-study-final-tests-console.log与audit3，实际命令和失败日志引用见validation.json。
+
+执行scripts/cinematic-study.mjs verify和verify.mjs --harness均通过；后续产品变化会使M0本机state变旧，这是正常历史证据，不降低验证规则。不自动push。

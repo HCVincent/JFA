@@ -63,6 +63,7 @@ void AVineGarden::OnFoliageGenerated(UPCGComponent*)
  for(auto C:Parts){GeneratedLeaves+=C->GetInstanceCount();if(LeafMID)for(int Slot=0;Slot<C->GetNumMaterials();++Slot)C->SetMaterial(Slot,LeafMID);if(Cinematic)C->SetForcedLodModel(1);C->SetCollisionEnabled(ECollisionEnabled::NoCollision);}
  UE_LOG(LogTemp,Display,TEXT("VINE_PCG_INSTANCES %d expected=%d"),GeneratedLeaves,LeafTransforms.Num());
 }
+bool AVineGarden::IsGardenGenerating() const { return Foliage && (Foliage->IsGenerating() || Foliage->IsCleaningUp()); }
 void AVineGarden::PreviewGarden()
 {
  if(SupportData){if(!RefreshArtDirection()||!LoadSupportSurface())return;TArray<JFA::FSeed> S;TArray<uint32> O;O.Init(0,SurfaceAtlas.Frames.Num());int Best=0;for(int I=0;I<SurfaceAtlas.MeshTriangles.Num();++I)if(SurfaceAtlas.Frames[I].Position.Z+FMath::Abs(SurfaceAtlas.Frames[I].Position.X)*.4<SurfaceAtlas.Frames[Best].Position.Z+FMath::Abs(SurfaceAtlas.Frames[Best].Position.X)*.4)Best=I;if(ResolvedArt)LivingVinesArt::ConstrainSupport(SurfaceAtlas,O,ActiveGuides);if(O[Best]){for(int I=0;I<SurfaceAtlas.MeshTriangles.Num();++I)if(!O[I]){Best=I;break;}}S.Add({Best%128,Best/128,0,0});RebuildMeshSurface(SurfaceAtlas.Size,S,O);return;}

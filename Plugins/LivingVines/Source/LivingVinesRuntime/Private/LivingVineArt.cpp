@@ -58,7 +58,7 @@ bool ULivingVineArtPreset::Validate(FString &Error) const
             Error = TEXT("Preset has non-finite parameter.");
             return false;
         }
-    if (InternodeLength < 2 || InternodeLength > 12 || MainLength < 20 ||
+    if (static_cast<uint8>(SkeletonMode)>1 || InternodeLength < 2 || InternodeLength > 12 || MainLength < 20 ||
         MainLength > InternodeLength * 300 || SideLength < 8 || SideLength > InternodeLength * 80 ||
         TwigLength < 8 || TwigLength > InternodeLength * 48 || StemRadius < .1 || StemRadius > 5 ||
         BranchDensity < 0 || BranchDensity > 2 || LeafSpacing < 3 || LeafSpacing > 100 || LeafDensity < 0 ||

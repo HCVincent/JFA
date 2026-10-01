@@ -1,0 +1,60 @@
+{
+  "map": "/LivingVines/Examples/CinematicStudy/LV_CinematicStudy",
+  "seed": 317,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "units": "cm",
+  "quality": "fixed project settings; neutral matte/bloom0/exposure1",
+  "fields": [
+    {
+      "name": "CornerLegacy",
+      "support_nodes": 7792,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "CornerContinuous",
+      "support_nodes": 7792,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "WindowLegacy",
+      "support_nodes": 2624,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "WindowContinuous",
+      "support_nodes": 2624,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "CylinderLegacy",
+      "support_nodes": 5808,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "CylinderContinuous",
+      "support_nodes": 5808,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "ArchLegacy",
+      "support_nodes": 6568,
+      "roots": 1,
+      "leaves": 0
+    },
+    {
+      "name": "ArchContinuous",
+      "support_nodes": 6568,
+      "roots": 1,
+      "leaves": 0
+    }
+  ]
+}

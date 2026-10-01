@@ -73,6 +73,7 @@ public:
  void Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);
  void BindState(UTextureRenderTarget2D* Texture);
  UFUNCTION(CallInEditor,BlueprintCallable,Category="Living Vines") void PreviewGarden();
+ UFUNCTION(BlueprintPure,Category="Living Vines|Diagnostics") bool IsGardenGenerating() const;
  UFUNCTION() void OnFoliageGenerated(UPCGComponent* Component);
  int32 GeneratedLeaves = 0;
 };

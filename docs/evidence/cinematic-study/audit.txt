@@ -1,0 +1,17 @@
+eight saved fixed comparison fields: PASS
+baked static supports and fixed bare presets: PASS
+fixed comparison camera loaded: PASS
+all attached prototype roots established on real GPU: PASS
+prototype ancestor chains stay inside GPU512 bound: PASS
+bare comparison cannot hide shape with leaf coverage: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+fixed individual front/side camera: PASS
+prototype keep-cleared retires root and frees capacity: PASS
+prototype can replant at cap1 after clear: PASS
+prototype replanted GPU root establishes: PASS

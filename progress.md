@@ -135,3 +135,7 @@ Startup harness exit0，22 features / 3 harness tests；doctor exit0，当前本
 用户授权开始完整计划M0–M7；新分支codex/natural-ivy，v0.6.0/a8421b3及此前分支保留。Startup harness退出0、doctor确认UE5.8.3 CL58210709/Win64有效。feat-022当前引擎真实运行基线为唯一in-progress；后续M0原型、自然骨架与艺术目标尚未完成，不移动main、不push。
 
 2026-10-01 feat-022完成：UE5.8.3 CL58210709 Editor build exit0（up-to-date），17/17真实D3D12测试，四图input/reopen、root/recovery、quality41、timeline62与保存重开通过；源指纹仍029654...325。证据docs/evidence/cinematic-baseline。GPU帧诊断非M5性能验收，M0原型/影视艺术尚未完成。继续固定夹具。
+
+2026-10-01 feat-023开始：固定中性夹具，连续表面步进和显式GPU离面/3D清除原型。原型不等于生产级垂挂/复合障碍；旧生成路径保持。
+
+2026-10-01 feat-023/M0通过：固定8区四种支撑及独立玻璃夹具冷重开，19/19真实RHI测试、17运行断言、1300帧GPU/CPU/显存采样、无叶正侧面及加速生长录像归档docs/evidence/cinematic-study。空间Free仅受限GPU原型，未接Runtime/M3。画面仍规则斜枝/薄叉，艺术未达成；立即推进M1。

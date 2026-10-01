@@ -941,6 +941,65 @@
           "summary": "Actual GPU frame samples archived; diagnostic only, not fixed M5 budget acceptance."
         }
       ]
+    },
+    {
+      "id": "feat-023",
+      "name": "影视升级：固定对照夹具与受限技术原型",
+      "description": "独立保存中性墙角/窗洞、圆柱与拱檐；固定1080p相机和种子。真实表面连续步进、显式离面GPU节点/3D清除原型，旧生成路径不变。",
+      "dependencies": [
+        "feat-022"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/cinematic-study.mjs verify",
+        "acceptance": [
+          "固定夹具资产生成、冷重开、实际D3D12无叶骨架及生长/清除录像",
+          "连续步进不锁图格，局部拓扑投影不跨薄壳；确定种子/阻挡验证",
+          "显式Attached/Free节点GPU状态与独立CPU oracle一致，3D清除枝段/后代/保持清空/再种正确",
+          "固定1080p采样至少1000帧，记录几何/CPU生成/GPU帧耗及并行编辑器限制；预算不伪称已达到",
+          "M0仅受限原型，不宣称复合障碍/完整自由枝段/M1自然艺术完成"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "runtime",
+        "visual",
+        "performance"
+      ],
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/cinematic-study/validation.json",
+          "summary": "UE5.8.3 suffix module compilation and current-input build exit0; old editor preserved."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/cinematic-study/validation.json",
+          "summary": "Eight persisted fields, cold reopen and17 real runtime assertions pass, clear/replant at cap1."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/cinematic-study/validation.json",
+          "summary": "1300 actual GPU/GameThread/VRAM samples; diagnostic including screenshot frames, not M5 performance claim."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/cinematic-study/automation-tests.json",
+          "summary": "19/19 real D3D12: original17 plus continuous topology and spatial-life oracle tests."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/cinematic-study/spatial-life-gpu.csv",
+          "summary": "Attached/Free explicit3D segment sphere cut, ancestor death, isolated root, held removal and recovery match independent double CPU oracle."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/cinematic-study/visual-review.md",
+          "summary": "Actual bare front/side, legacy/study comparison and growth video reviewed; natural artistic shape still not achieved."
+        }
+      ]
     }
   ],
   "planning": {
@@ -949,7 +1008,7 @@
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": null,
     "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "M0剩余：固定中性对照场景与受限骨架/离面GPU/3D清除原型；随后M1。",
+    "nextPlannedDirection": "M0通过，开始M1自然无叶骨架：空间竞争、分枝节奏、枝叉过渡与稳定标架。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -964,7 +1023,7 @@
     "milestones": [
       {
         "id": "M0",
-        "status": "in-progress"
+        "status": "done"
       },
       {
         "id": "M1",

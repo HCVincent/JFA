@@ -5,6 +5,11 @@
 #include "LivingVineArt.generated.h"
 
 UENUM(BlueprintType)
+enum class ELivingVineSkeletonMode : uint8 {
+    Legacy,
+    ContinuousSurfaceStudy
+};
+UENUM(BlueprintType)
 enum class ELivingVineGuideKind : uint8
 {
     Direction,
@@ -40,6 +45,9 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
 {
     GENERATED_BODY()
   public:
+    /** Opt-in study. Legacy preserves 0.6.0 maps and recorded recipes. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Morphology")
+    ELivingVineSkeletonMode SkeletonMode = ELivingVineSkeletonMode::Legacy;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Morphology") FText Description;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Morphology",
               meta = (ClampMin = "2", ClampMax = "12", Units = "cm"))

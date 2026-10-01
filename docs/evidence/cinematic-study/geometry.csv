@@ -1,0 +1,9 @@
+field,nodes,leaves,triangles,roots,mode
+CornerLegacy,305,0,7194,1,0
+CornerContinuous,591,0,13946,1,1
+WindowLegacy,111,0,2622,1,0
+WindowContinuous,646,0,15238,1,1
+CylinderLegacy,320,0,7554,1,0
+CylinderContinuous,592,0,13970,1,1
+ArchLegacy,85,0,1998,1,0
+ArchContinuous,415,0,9778,1,1

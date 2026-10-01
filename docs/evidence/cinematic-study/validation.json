@@ -1,0 +1,292 @@
+{
+  "sourceFingerprint": "89bfae4dd9d0ff137403e6b996173d0ec5940d8c34be168c248092cc542729c3",
+  "engine": "UE5.8.3 CL58210709 D3D12",
+  "passed": true,
+  "runs": {
+    "assets": {
+      "label": "cinematic-study-assets",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_cinematic_study.py",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:31:49.434Z",
+      "finishedAt": "2026-10-01T04:32:08.474Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 23492,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-31-49-432Z-cinematic-study-assets-1e0b7616\\output.log"
+    },
+    "reopen": {
+      "label": "cinematic-study-reopen",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_cinematic_study.py",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:33:14.241Z",
+      "finishedAt": "2026-10-01T04:33:30.263Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 36444,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-33-14-239Z-cinematic-study-reopen-c5e66fc2\\output.log"
+    },
+    "build": {
+      "label": "build",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+      "args": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+        "JFAEditor",
+        "Win64",
+        "Development",
+        "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-WaitMutex",
+        "-ModuleWithSuffix=JFA,73106",
+        "-ModuleWithSuffix=LivingVinesRuntime,73106",
+        "-ModuleWithSuffix=LivingVinesEditor,73106",
+        "-MaxParallelActions=4",
+        "-NoUBA"
+      ],
+      "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+      "startedAt": "2026-10-01T04:33:08.658Z",
+      "finishedAt": "2026-10-01T04:33:12.571Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 57832,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-33-08-657Z-build-dd58d788\\output.log"
+    },
+    "audit": {
+      "label": "cinematic-study-audit",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_CinematicStudy",
+        "-game",
+        "-LivingVinesAudit",
+        "-LivingVinesCinematicStudy",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:32:22.015Z",
+      "finishedAt": "2026-10-01T04:32:45.562Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 24400,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-32-22-013Z-cinematic-study-audit-c38d8ed6\\output.log"
+    },
+    "tests": {
+      "label": "test",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosplash",
+        "-nosound",
+        "-d3d12",
+        "-RenderOffscreen",
+        "-NoLiveCoding",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-ExecCmds=Automation RunTests JFA.",
+        "-TestExit=Automation Test Queue Empty",
+        "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790829214421-JFA-",
+        "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790829214421-JFA-\\UE.log"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:33:34.423Z",
+      "finishedAt": "2026-10-01T04:33:54.963Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 55164,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-33-34-422Z-test-b3ad4728\\output.log"
+    }
+  },
+  "scope": "M0 bounded prototypes, not M1 artistic or M3 runtime free-segment completion",
+  "performance": {
+    "samples": 1300,
+    "gpuMs": {
+      "p50": 1.921,
+      "p95": 2.6494,
+      "max": 7.7059
+    },
+    "gameThreadMs": {
+      "p50": 0.7418,
+      "p95": 2.1085,
+      "max": 109.777802
+    },
+    "maxVramUsedBytes": 567861248,
+    "limitations": "Includes screenshot readback/PNG frames, camera changes and edits; user editor PID4400 remains open. Bare8fields/no leaves; not M5 final art/quality budget acceptance."
+  },
+  "generationMs": [
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.223
+    },
+    {
+      "nodes": 305,
+      "leaves": 0,
+      "triangles": 7194,
+      "cpuMs": 0.871
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.086
+    },
+    {
+      "nodes": 591,
+      "leaves": 0,
+      "triangles": 13946,
+      "cpuMs": 1.935
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.079
+    },
+    {
+      "nodes": 111,
+      "leaves": 0,
+      "triangles": 2622,
+      "cpuMs": 0.299
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.078
+    },
+    {
+      "nodes": 646,
+      "leaves": 0,
+      "triangles": 15238,
+      "cpuMs": 2.153
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.074
+    },
+    {
+      "nodes": 320,
+      "leaves": 0,
+      "triangles": 7554,
+      "cpuMs": 0.827
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.065
+    },
+    {
+      "nodes": 592,
+      "leaves": 0,
+      "triangles": 13970,
+      "cpuMs": 2.028
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.074
+    },
+    {
+      "nodes": 85,
+      "leaves": 0,
+      "triangles": 1998,
+      "cpuMs": 0.244
+    },
+    {
+      "nodes": 0,
+      "leaves": 0,
+      "triangles": 0,
+      "cpuMs": 0.066
+    },
+    {
+      "nodes": 415,
+      "leaves": 0,
+      "triangles": 9778,
+      "cpuMs": 1.34
+    },
+    {
+      "nodes": 654,
+      "leaves": 0,
+      "triangles": 15430,
+      "cpuMs": 2.473
+    },
+    {
+      "nodes": 663,
+      "leaves": 0,
+      "triangles": 15646,
+      "cpuMs": 2.173
+    },
+    {
+      "nodes": 588,
+      "leaves": 0,
+      "triangles": 13874,
+      "cpuMs": 2.037
+    },
+    {
+      "nodes": 450,
+      "leaves": 0,
+      "triangles": 10618,
+      "cpuMs": 1.513
+    }
+  ],
+  "failedRuns": [
+    ".harness/runs/2026-10-01T04-21-32-141Z-build-0ee82bfd",
+    ".harness/runs/2026-10-01T04-23-50-270Z-test-31fcd960",
+    ".harness/runs/2026-10-01T04-24-41-587Z-cinematic-study-assets-563d26b5",
+    ".harness/runs/2026-10-01T04-29-22-887Z-cinematic-study-audit-b5ef9d2c"
+  ]
+}
