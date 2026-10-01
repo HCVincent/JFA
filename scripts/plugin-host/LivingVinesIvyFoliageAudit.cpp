@@ -190,7 +190,18 @@ void ALivingVinesAudit::IvyFoliageTick() {
   if(Frame==600){
    if(CanopyBake){TArray<UInstancedStaticMeshComponent*> Parts;A->GetComponents(Parts);for(auto C:Parts)C->SetForcedLodModel(1);}
    for(auto F:StudyFields){Check(F->GeneratedLeaves==F->LeafTransforms.Num()&&F->GeneratedLeaves>100,TEXT("connected canopy assembled by actual PCG"));
-    auto S=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetName(),F->Nodes.Num(),F->LeafTransforms.Num(),S?S->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));F->SetPaused(true);}
+    auto S=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetName(),F->Nodes.Num(),F->LeafTransforms.Num(),S?S->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));F->SetPaused(true);
+    if(F->ArtPreset->OrganizedFoliage&&F->ArtPreset->LeafSeparation>0){
+     bool Spaced=F->LeafMeshIndices.Num()==F->LeafTransforms.Num();TArray<FVector4d> Centers;const auto Pool=F->GetLeafMeshes();
+     for(int I=0;Spaced&&I<F->LeafTransforms.Num();++I){if(!Pool.IsValidIndex(F->LeafMeshIndices[I])){Spaced=false;break;}
+      const auto Bounds=Pool[F->LeafMeshIndices[I]]->GetBounds();const auto& L=F->LeafTransforms[I];
+      const FVector P=L.TransformPosition(Bounds.Origin*F->LeafScaleMultiplier);const double R=FMath::Min(Bounds.BoxExtent.X,Bounds.BoxExtent.Y)*L.GetScale3D().GetMax()*F->LeafScaleMultiplier;
+      for(const auto& C:Centers)Spaced&=FVector::Distance(P,FVector(C))+1.e-4>=(R+C.W)*F->ArtPreset->LeafSeparation;
+      Centers.Add(FVector4d(P,R));
+     }
+     Check(Spaced,TEXT("mature blade centers obey the requested within-root separation"));
+    }
+   }
    Shot(TEXT("canopy-front-317"));
   }
   if(Frame==612)View(TEXT("CanopySide317"));if(Frame==624)Shot(TEXT("canopy-side-317"));
@@ -213,7 +224,8 @@ void ALivingVinesAudit::IvyFoliageTick() {
   if(CanopyBake&&Frame==735){
    FString Asset,Existing;FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeOutput="),Asset);FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeExisting="),Existing);
    auto Stem=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
-   auto Leaf=LoadObject<UMaterialInterface>(nullptr,A->ArtPreset->OrganizedFoliage?TEXT("/LivingVines/Materials/M_LV_OrganizedBakedLeaf.M_LV_OrganizedBakedLeaf"):TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
+   const bool Climbing=FParse::Param(FCommandLine::Get(),TEXT("IvyClimbingStudy"));
+   auto Leaf=LoadObject<UMaterialInterface>(nullptr,Climbing?TEXT("/LivingVines/Materials/M_LV_ClimbingBakedLeaf.M_LV_ClimbingBakedLeaf"):A->ArtPreset->OrganizedFoliage?TEXT("/LivingVines/Materials/M_LV_OrganizedBakedLeaf.M_LV_OrganizedBakedLeaf"):TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
    for(auto M:{Stem,Leaf})if(M)M->EnsureIsComplete();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
    IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
    FLivingVineBakeInfo Info;FString Error;UStaticMesh* Mesh=nullptr;

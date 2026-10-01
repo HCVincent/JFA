@@ -43,5 +43,8 @@ bool FIvyPhenotype::RunTest(const FString &) {
  TestTrue(TEXT("petioles remain attached to the actual shoot"),Attached);
  TestTrue(TEXT("terminal leaves are smaller and select the young family"),Classified);
  TestTrue(TEXT("neighbor leaves share a stronger color relationship than unrelated shoots"),Within<Across*.6f);
+ auto Art=NewObject<ULivingVineArtPreset>();FString Error;
+ Art->LeafSeparation=1.01f;TestFalse(TEXT("oversized leaf separation rejected"),Art->Validate(Error));
+ Art->LeafSeparation=std::numeric_limits<float>::quiet_NaN();TestFalse(TEXT("nonfinite leaf separation rejected"),Art->Validate(Error));
  return true;
 }

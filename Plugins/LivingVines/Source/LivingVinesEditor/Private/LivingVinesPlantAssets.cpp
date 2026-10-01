@@ -372,9 +372,9 @@ UStaticMesh *ULivingVinesPlantAssets::CreateCanopyLeaf(int32 Variant,FVector2D A
           const double Droop[]={.065,.018,.04,.085,.012,-.035};
           // Distinct arched, cupped, twisted and pendant families share the photographed atlas.
           // Deformation is zero at the petiole join and does not stretch its UV footprint.
-          Z=.15+BladeLength*(.035*Arch-Droop[Variant%6]*Uc*Uc*Uc+
-             (Variant==5?.22:.055)*FMath::Abs(V)*Arch+
-             (Variant%2?-.065:.045)*V*Arch+.02*FMath::Sin(Uc*7+Variant)*V*V*Arch);
+          Z=.15+BladeLength*(.045*Arch-Droop[Variant%6]*Uc*Uc*Uc+
+             (Variant==5?.30:.14)*FMath::Abs(V)*Arch+
+             (Variant%2?-.14:.11)*V*Arch+.055*FMath::Sin(Uc*8+Variant)*V*V*Arch);
         }
         P.Add(FVector(X,Y,Z));Tex.Add(FVector2D(X/(Stem+BladeLength),Variant*2+.5+Y/(2*BladeLength)));
       }

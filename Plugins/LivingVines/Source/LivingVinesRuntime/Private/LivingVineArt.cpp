@@ -51,7 +51,7 @@ bool ULivingVineArtPreset::Validate(FString &Error) const
 {
     const float Values[] = {InternodeLength, MainLength,  SideLength,  TwigLength, StemRadius,
                             BranchDensity,   LeafSpacing, LeafDensity, LeafScale,  DirectionWeight,
-                            Meander,         GrowthRate,  BudDelay, OutwardPitch, ClusterStrength};
+                            Meander,         GrowthRate,  BudDelay, OutwardPitch, ClusterStrength, LateralUplift, TipLeafFalloff, LeafSeparation};
     for (float V : Values)
         if (!FMath::IsFinite(V))
         {
@@ -67,7 +67,8 @@ bool ULivingVineArtPreset::Validate(FString &Error) const
         Meander > .6 || GrowthRate < .1 || GrowthRate > 4 || BudDelay < 0 || BudDelay > 4 ||
         OutwardPitch < 0 || OutwardPitch > 1.2 || ClusterStrength < 0 || ClusterStrength > 1 ||
         (NaturalFoliage && SkeletonMode != ELivingVineSkeletonMode::NaturalSurface) ||
-        (NaturalCanopy && !NaturalFoliage) || (OrganizedFoliage && !NaturalFoliage))
+        (NaturalCanopy && !NaturalFoliage) || (OrganizedFoliage && !NaturalFoliage) ||
+        LateralUplift<0 || LateralUplift>1 || TipLeafFalloff<0 || TipLeafFalloff>1 || LeafSeparation<0 || LeafSeparation>1)
     {
         Error = TEXT("Invalid preset range or ancestor budget: main<=300, side<=80, twig<=48 internodes.");
         return false;

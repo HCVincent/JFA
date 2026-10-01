@@ -100,6 +100,7 @@ TArray<FSurfaceSample> WalkNaturalSurface(const JFA::FSurfaceAtlas &A,TConstArra
  TArray<FSurfaceSample> Out;JFA::FSurfaceHit H;if(!A.ClosestPoint(Start,H,Cell)||O[H.Cell])return Out;
  FVector P=H.Position,N=A.Frames[H.Cell].Normal;Cell=H.Cell;Heading=FVector::VectorPlaneProject(Heading,N).GetSafeNormal();
  Out.Add({P,N,Heading,Cell});FRandomStream Random(Seed);float Bend=0,Target=0;double Travel=0;int NextTurn=0;
+ FRandomStream HabitRandom(Seed^0x143EC);const float Uplift=Art->LateralUplift*HabitRandom.FRandRange(.65f,1.3f);
  // Preserve the per-root budget for bearing shoots instead of spending most
  // samples on long, smooth structural axes.
  const double Step=Art->InternodeLength*(Art->NaturalCanopy?(Depth==0?2.:Depth==1?1.67:Depth==2?1.33:1.):1.);
@@ -117,6 +118,11 @@ TArray<FSurfaceSample> WalkNaturalSurface(const JFA::FSurfaceAtlas &A,TConstArra
     const FVector Preferred=FVector::VectorPlaneProject(Art->PreferredDirection,N).GetSafeNormal();
     Aim=(Heading+Pull*(Depth?.16:.05)+Side*(Bend*Art->Meander*(Depth?.28:.25))+
          Preferred*Art->DirectionWeight*(Depth?-.65:.7)).GetSafeNormal();
+    if(Depth>0&&Uplift>0){
+      // Give a lateral room to leave its mother axis before it climbs.
+      const float Turn=FMath::SmoothStep(12.f,Depth==1?80.f:35.f,float(Travel));
+      Aim=(Aim+Preferred*(Uplift*Turn*(Depth==1?.20f:.12f))).GetSafeNormal();
+    }
   }
   // Initial branch tangent diverges smoothly before seeking empty space.
   if(I<4)Aim=(Heading*.8+Aim*.2).GetSafeNormal();

@@ -1,0 +1,59 @@
+eight canopy fields on four independent support shapes: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+saved support topology and complete canopy recipe load: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+four-support PCG assembles all six silhouettes: PASS
+single connected canopy occupies bounded near-surface volume: PASS
+four-support leaf petioles attach to actual mother rings: PASS
+each support has an established actual GPU root: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+saved canopy support camera loads: PASS
+four-support keep-cleared root removal: PASS
+four-support root capacity is released: PASS
+neighbor GPU state is unchanged by another support clear: PASS
+four-support root can be replanted at capacity: PASS
+canopy tip retains a real young GPU age: PASS
+replanted canopy root develops again: PASS

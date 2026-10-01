@@ -41,6 +41,8 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
     if (Start < 0 || Start >= SurfaceAtlas.ActiveNodes || Obstacles[Start])
       continue;
     const int RootBase = Nodes.Num();
+    // Per-root competition preserves every other root's leaf identities when planting or clearing.
+    TArray<FVector4f> BladeCenters;
     const int Limit = Nodes.Num() + 2048;
     FRandomStream Random(7919 + Seed.Id * 971 + ArtSeed);
     LivingVinesShape::FSpaceCompetition Space;
@@ -309,9 +311,10 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
             Tri.Append({Ring, Ring + K + 1, Ring + K});
         const float Density =
             Art ? LivingVinesArt::GuideDensity(Hit.Position, ActiveGuides) : 1;
+        const float TipDensity=NaturalLeaves?FMath::Lerp(1.f,.18f,Art->TipLeafFalloff*FMath::SmoothStep(.58f,1.f,Progress)):1.f;
         const bool Leaf =
             NaturalLeaves ? (J>(Q.Depth?1:4) && J<Path.Num()-1 && Art->LeafDensity*Density>0 &&
-              Distance-LastLeaf>=NextLeaf/FMath::Max(.01f,Art->LeafDensity*Density*(Q.Depth?1.12f:.48f)*
+              Distance-LastLeaf>=NextLeaf/FMath::Max(.01f,Art->LeafDensity*Density*TipDensity*(Q.Depth?1.12f:.48f)*
                 (Canopy?1.f:LivingVinesFoliage::ClusterEnvelope(Distance,BranchArc,LeafSeed,Art->ClusterStrength)))) :
             Art ? (J > 6 && J < Path.Num() - 3 &&
                    Art->LeafDensity * Density > 0 &&
@@ -329,11 +332,20 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
             float Extent=LeafMesh?float(LeafMesh->GetBounds().Origin.Size()+LeafMesh->GetBounds().BoxExtent.Size()):18.f;
             for(const auto* Mesh:GetLeafMeshes())
               Extent=FMath::Max(Extent,float(Mesh->GetBounds().Origin.Size()+Mesh->GetBounds().BoxExtent.Size()));
-            if(LivingVinesArt::SegmentAllowed(Center,Center,(Extent+2.2f+LeafWindAmplitude)*LT.GetScale3D().GetMax()*LeafScaleMultiplier,ActiveGuides)){
+            const auto Pool=GetLeafMeshes();
+            const int32 MeshIndex=Placement.Terminal?FMath::Max(0,Pool.Num()-1):Placement.MatureVariant%FMath::Max(1,Pool.Num()-1);
+            FVector BladeCenter=Center;float BladeRadius=0;bool Spaced=true;
+            if(Art->OrganizedFoliage&&Art->LeafSeparation>0&&Pool.IsValidIndex(MeshIndex)){
+              const auto Bounds=Pool[MeshIndex]->GetBounds();
+              BladeCenter=LT.TransformPosition(Bounds.Origin*LeafScaleMultiplier);
+              BladeRadius=FMath::Min(Bounds.BoxExtent.X,Bounds.BoxExtent.Y)*LT.GetScale3D().GetMax()*LeafScaleMultiplier;
+              for(const auto& Existing:BladeCenters)if(FVector::DistSquared(BladeCenter,FVector(Existing))<FMath::Square((BladeRadius+Existing.W)*Art->LeafSeparation)){Spaced=false;break;}
+            }
+            if(Spaced&&LivingVinesArt::SegmentAllowed(Center,Center,(Extent+2.2f+LeafWindAmplitude)*LT.GetScale3D().GetMax()*LeafScaleMultiplier,ActiveGuides)){
               LeafTransforms.Add(LT);LeafNodes.Add(Id);
               if(Art->OrganizedFoliage){
-                const int32 Count=GetLeafMeshes().Num();
-                LeafMeshIndices.Add(Placement.Terminal?FMath::Max(0,Count-1):Placement.MatureVariant%FMath::Max(1,Count-1));
+                BladeCenters.Add(FVector4f(FVector3f(BladeCenter),BladeRadius));
+                LeafMeshIndices.Add(MeshIndex);
                 LeafTints.Add(Placement.Tint);
               }
             }

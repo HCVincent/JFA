@@ -86,6 +86,15 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
     /** Branch-correlated leaf pose/tint. Last mesh in the leaf pool is reserved for terminal leaves. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
     bool OrganizedFoliage = false;
+    /** Lateral axes spread first, then turn toward PreferredDirection. Zero preserves old recipes. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))
+    float LateralUplift = 0;
+    /** Gradually opens the last third of a branch into a sparse exploring tip. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))
+    float TipLeafFalloff = 0;
+    /** Relative spacing of mature blade centers within one root. Zero preserves legacy placement. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))
+    float LeafSeparation = 0;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1.2"))
     float OutwardPitch = .65f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))

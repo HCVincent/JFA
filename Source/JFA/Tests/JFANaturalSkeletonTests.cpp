@@ -41,6 +41,15 @@ bool FNaturalSpace::RunTest(const FString &){
  FSpaceCompetition Limited;Limited.Initialize(Tall,O,{},H.Cell,2400,317);
  auto Long=WalkNaturalSurface(Tall,O,{},Art,Limited,H.Position,H.Cell,FVector::UpVector,2400,1,317,0);
  TestTrue(TEXT("requested long arc obeys hard per-leader sample budget"),Long.Num()>200&&Long.Num()<=301);
+ Art->NaturalCanopy=true;Art->InternodeLength=3;
+ auto Lateral=[&](float Uplift,int Seed){Art->LateralUplift=Uplift;FSpaceCompetition S;S.Initialize(Tall,O,{},H.Cell,500,Seed);for(auto& X:S.Attractors)X.Served=true;return WalkNaturalSurface(Tall,O,{},Art,S,H.Position,H.Cell,FVector::ForwardVector,180,.5f,Seed,1);};
+ bool Climbs=true,SameStart=true,Attached=true;
+ for(int Seed:{317,911,2027}){auto Flat=Lateral(0,Seed),Up=Lateral(.78f,Seed);Climbs&=Up.Num()>20&&Flat.Num()>20&&Up.Last().Position.Z>Flat.Last().Position.Z+30;
+  SameStart&=Up.Num()>3&&Flat.Num()>3&&Up[3].Position.Equals(Flat[3].Position,.001);
+  for(auto X:Up)Attached&=FMath::Abs(X.Position.Y)<.001;
+ }
+ TestTrue(TEXT("lateral uplift bends three independent shoots toward preferred growth after spreading"),Climbs&&SameStart);
+ TestTrue(TEXT("uplift retains actual triangle support contact"),Attached);
  return true;
 }
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNaturalFrames,"JFA.Cinematic.TransportedStemFrames",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)

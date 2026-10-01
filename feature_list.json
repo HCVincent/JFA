@@ -1138,6 +1138,11 @@
           "kind": "visual",
           "path": "docs/evidence/ivy-leaf-study/checkpoint.json",
           "summary": "Unaccepted organized foliage revision: explicit PCG mesh/tint identity, tip-specific leaf family, sculpted leaf pool, smooth render stems, small-branch and whole-plant real RHI review. Technical checks and cold bake passed; cinematic target remains unmet."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/ivy-climbing/checkpoint.json",
+          "summary": "Unaccepted climbing revision: lateral uplift, sparse exploring tips, root-local blade-center separation, sculpted V2 leaf kit and measured atlas-island fix. 23 real-RHI tests, 14 small-branch, 32 whole-plant, 59 support, 9 video and 29 legacy checks; strict cold bake image parity. Cinematic art not achieved."
         }
       ]
     }
@@ -1196,6 +1201,7 @@
     ],
     "artRedesign": "docs/IVY-ART-REDESIGN.md",
     "canopyImplementation": "docs/IVY-CANOPY.md",
-    "leafStudy": "docs/IVY-LEAF-STUDY.md"
+    "leafStudy": "docs/IVY-LEAF-STUDY.md",
+    "climbingStudy": "docs/IVY-CLIMBING-STUDY.md"
   }
 }

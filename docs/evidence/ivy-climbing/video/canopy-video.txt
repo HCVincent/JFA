@@ -1,0 +1,9 @@
+three independent canopy seeds loaded: PASS
+whole-plant study loads neutral support before stone hero: PASS
+canopy video starts with a fresh clicked root: PASS
+canopy video frames a real attached leaf: PASS
+new leaf kit begins genuinely folded on GPU: PASS
+new leaf kit progressively unfolds on GPU: PASS
+new leaf kit matures on GPU: PASS
+whole-plant growth recording starts empty: PASS
+recorded whole plant matures through real RHI: PASS

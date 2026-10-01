@@ -1,0 +1,14 @@
+leaf study loads baseline and two independent organized plants: PASS
+small branch grows through GPU and actual PCG: PASS
+small branch grows through GPU and actual PCG: PASS
+each organized leaf has explicit phenotype: PASS
+GPU material receives stable per-leaf tint from PCG: PASS
+explicit silhouette selection reserves small young leaves for tips: PASS
+small branch grows through GPU and actual PCG: PASS
+each organized leaf has explicit phenotype: PASS
+GPU material receives stable per-leaf tint from PCG: PASS
+explicit silhouette selection reserves small young leaves for tips: PASS
+saved small branch camera loads: PASS
+saved small branch camera loads: PASS
+saved small branch camera loads: PASS
+saved small branch camera loads: PASS
