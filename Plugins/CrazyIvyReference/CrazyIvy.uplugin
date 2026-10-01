@@ -1,0 +1,10 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "asset-isolation-study",
+  "FriendlyName": "Crazy Ivy Reference Assets",
+  "Description": "Content-only local diagnostic copy for LivingVines controlled comparison. No Crazy Ivy generator module.",
+  "Category": "Diagnostics",
+  "CanContainContent": true,
+  "EnabledByDefault": true
+}

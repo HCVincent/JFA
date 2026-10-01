@@ -23,29 +23,8 @@ ULivingVineSupportData *ULivingVinesSupportBaker::BakeStaticMesh(UStaticMesh *Me
         Error = TEXT("Choose a new writable long package path; existing assets are preserved.");
         return nullptr;
     }
-    const FMeshDescription *MD = Mesh->GetNumSourceModels() > 0 ? Mesh->GetMeshDescription(0) : nullptr;
-    if (!MD)
-    {
-        Error = TEXT(
-            "LOD0 MeshDescription is unavailable; use an imported static mesh or an editor-authored proxy.");
-        return nullptr;
-    }
-    TArray<FVector> P;
-    TArray<FIntVector> T;
-    TMap<int, int> Map;
-    for (FVertexID V : MD->Vertices().GetElementIDs())
-    {
-        Map.Add(V.GetValue(), P.Add(FVector(MD->GetVertexPosition(V))));
-    }
-    for (FTriangleID F : MD->Triangles().GetElementIDs())
-    {
-        auto V = MD->GetTriangleVertices(F);
-        T.Add(FIntVector(Map.FindChecked(V[0].GetValue()), Map.FindChecked(V[1].GetValue()),
-                         Map.FindChecked(V[2].GetValue())));
-    }
     JFA::FSurfaceAtlas A;
-    if (!JFA::BuildTriangleSurface(P, T, Spacing, Weld, A, Error))
-        return nullptr;
+    if (!BuildStaticMeshAtlas(Mesh, Spacing, Weld, A, Error)) return nullptr;
     UPackage *Package = CreatePackage(*Path);
     auto Data = NewObject<ULivingVineSupportData>(Package, *FPackageName::GetLongPackageAssetName(Path),
                                                   RF_Public | RF_Standalone);
@@ -54,12 +33,10 @@ ULivingVineSupportData *ULivingVinesSupportBaker::BakeStaticMesh(UStaticMesh *Me
     Data->RequestedEdgeLength = Spacing;
     Data->WeldedCoincidentVertices = Weld;
     Data->StoreAtlas(A);
-    const FString Filename =
-        FPackageName::LongPackageNameToFilename(Path, FPackageName::GetAssetPackageExtension());
+    const FString Filename = FPackageName::LongPackageNameToFilename(Path, FPackageName::GetAssetPackageExtension());
     FSavePackageArgs Args;
     Args.TopLevelFlags = RF_Public | RF_Standalone;
-    if (!UPackage::SavePackage(Package, Data, *Filename, Args))
-    {
+    if (!UPackage::SavePackage(Package, Data, *Filename, Args)) {
         Error = TEXT("Support graph built, but saving the asset failed. Choose a writable Content path.");
         return nullptr;
     }
@@ -67,6 +44,44 @@ ULivingVineSupportData *ULivingVinesSupportBaker::BakeStaticMesh(UStaticMesh *Me
     UE_LOG(LogTemp, Display, TEXT("LIVING_SUPPORT_BAKED asset=%s source=%s nodes=%d triangles=%d"), *Path,
            *Data->SourceMeshPath, A.ActiveNodes, A.MeshTriangles.Num());
     return Data;
+}
+
+bool ULivingVinesSupportBaker::BuildStaticMeshAtlas(UStaticMesh *Mesh, float Spacing, bool Weld,
+                                                   JFA::FSurfaceAtlas &Atlas, FString &Error)
+{
+    Error.Reset();
+    Atlas=JFA::FSurfaceAtlas();
+    const FMeshDescription *MD = Mesh && Mesh->GetNumSourceModels() > 0 ? Mesh->GetMeshDescription(0) : nullptr;
+    if (!MD)
+    {
+        Error = TEXT(
+            "LOD0 MeshDescription is unavailable; use an imported static mesh or an editor-authored proxy.");
+        return false;
+    }
+    TArray<FVector> P;
+    TArray<FIntVector> T;
+    TMap<int, int> Map;
+    for (FVertexID V : MD->Vertices().GetElementIDs())
+    {
+        Map.Add(V.GetValue(), P.Add(FVector(MD->GetVertexPosition(V))));
+    }
+    const auto Normals=FStaticMeshConstAttributes(*MD).GetVertexInstanceNormals();
+    int32 Reoriented=0;
+    for (FTriangleID F : MD->Triangles().GetElementIDs())
+    {
+        auto V = MD->GetTriangleVertices(F);
+        FIntVector Face(Map.FindChecked(V[0].GetValue()), Map.FindChecked(V[1].GetValue()), Map.FindChecked(V[2].GetValue()));
+        FVector AuthoredNormal=FVector::ZeroVector;
+        for(auto VI:MD->GetTriangleVertexInstances(F)) AuthoredNormal+=FVector(Normals[VI]);
+        const FVector GeometricNormal=FVector::CrossProduct(P[Face.Y]-P[Face.X],P[Face.Z]-P[Face.X]);
+        // UE imported render winding can oppose a right-handed geometric cross.
+        // Our graph normal drives physical offsets, so it must point to the
+        // authored visible side rather than bury shoots inside the support.
+        if(FVector::DotProduct(GeometricNormal,AuthoredNormal)<0){Swap(Face.Y,Face.Z);++Reoriented;}
+        T.Add(Face);
+    }
+    UE_LOG(LogTemp, Display,TEXT("LIVING_SUPPORT_NORMALS source=%s reoriented=%d total=%d"),*Mesh->GetPathName(),Reoriented,T.Num());
+    return JFA::BuildTriangleSurface(P, T, Spacing, Weld, Atlas, Error, true);
 }
 
 UStaticMesh *ULivingVinesSupportBaker::CreateProxyMesh(const TArray<FVector> &P, const TArray<FIntVector> &T,

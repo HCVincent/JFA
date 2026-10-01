@@ -1,0 +1,25 @@
+{
+  "label": "asset-isolation-create_crazy_scene_comparison.py",
+  "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\JFA.uproject",
+    "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_crazy_scene_comparison.py",
+    "-RenderOffscreen",
+    "-d3d12",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-unattended",
+    "-nop4",
+    "-nosound",
+    "-stdout",
+    "-FullStdOutLogOutput"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T19:29:05.590Z",
+  "finishedAt": "2026-10-01T19:29:20.638Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 33132,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T19-29-05-588Z-asset-isolation-create_crazy_scene_comparison.py-b7ffe2dc\\output.log"
+}

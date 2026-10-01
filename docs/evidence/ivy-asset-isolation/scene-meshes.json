@@ -1,0 +1,860 @@
+[
+  {
+    "label": "SM_water_plane_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_water_plane_01.SM_water_plane_01",
+    "location": [
+      25.496875762939453,
+      -1105.0,
+      -110.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      3114379.875,
+      3114379.875,
+      0.0
+    ],
+    "world_origin": [
+      25.621875762939453,
+      -1104.875,
+      -109.8125
+    ],
+    "world_extent": [
+      3114379.875,
+      3114379.875,
+      0.0
+    ],
+    "sections": 2
+  },
+  {
+    "label": "SM_vista_hill_card_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_vista_hill_card_01.SM_vista_hill_card_01",
+    "location": [
+      -2234390.0,
+      1323650.0,
+      -110.0
+    ],
+    "scale": [
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "mesh_extent": [
+      4.760913885348828e-13,
+      2048.0,
+      64.0
+    ],
+    "world_origin": [
+      -2234390.0,
+      1323649.9999999998,
+      63890.0
+    ],
+    "world_extent": [
+      1174686.3287588079,
+      1677622.1353532376,
+      64000.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_vista_hill_card_2",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_vista_hill_card_01.SM_vista_hill_card_01",
+    "location": [
+      -1926215.0,
+      -2065770.0,
+      -110.0
+    ],
+    "scale": [
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "mesh_extent": [
+      4.760913885348828e-13,
+      2048.0,
+      64.0
+    ],
+    "world_origin": [
+      -1926214.9999999998,
+      -2065769.9999999995,
+      63890.0
+    ],
+    "world_extent": [
+      1174683.8714796503,
+      1677623.8559598462,
+      64000.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_vista_hill_card_3",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_vista_hill_card_01.SM_vista_hill_card_01",
+    "location": [
+      1299075.0,
+      -2434685.0,
+      -110.0
+    ],
+    "scale": [
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "mesh_extent": [
+      4.760913885348828e-13,
+      2048.0,
+      64.0
+    ],
+    "world_origin": [
+      1299074.9999999998,
+      -2434685.0,
+      63890.0
+    ],
+    "world_extent": [
+      1773619.8905966666,
+      1024000.2361717834,
+      64000.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_vista_hill_card_4",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_vista_hill_card_01.SM_vista_hill_card_01",
+    "location": [
+      2890640.0,
+      613030.0,
+      -110.0
+    ],
+    "scale": [
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "mesh_extent": [
+      4.760913885348828e-13,
+      2048.0,
+      64.0
+    ],
+    "world_origin": [
+      2890639.9999999995,
+      613030.0,
+      63890.0
+    ],
+    "world_extent": [
+      178493.8744673375,
+      2040206.8367637726,
+      64000.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_vista_hill_card_5",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_vista_hill_card_01.SM_vista_hill_card_01",
+    "location": [
+      724775.0,
+      3042635.0,
+      -110.0
+    ],
+    "scale": [
+      900.0,
+      900.0,
+      900.0
+    ],
+    "mesh_extent": [
+      4.760913885348828e-13,
+      2048.0,
+      64.0
+    ],
+    "world_origin": [
+      724774.9999999998,
+      3042635.0,
+      57490.0
+    ],
+    "world_extent": [
+      1780394.4830160104,
+      477055.26393296756,
+      57600.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_SFH_Block_floor_SFH_block_floor_02",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_SFH_Block_floor_SFH_block_floor_02.SM_SFH_Block_floor_SFH_block_floor_02",
+    "location": [
+      71950.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      11.375,
+      11.375,
+      11.375
+    ],
+    "mesh_extent": [
+      4330.80908203125,
+      7424.244873046875,
+      1.6485135197023826e-12
+    ],
+    "world_origin": [
+      -62.95330810546875,
+      4158.703887939453,
+      -9.234177617977075e-13
+    ],
+    "world_extent": [
+      49262.95330810547,
+      84450.7854309082,
+      1.8751841286614602e-11
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_cone_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_cone_backing_01.SM_block_ivy_cone_backing_01",
+    "location": [
+      250.0,
+      12800.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      277.09844970703125,
+      277.0986328125,
+      277.0984191894531
+    ],
+    "world_origin": [
+      250.00003051757812,
+      12800.0,
+      277.0984191894531
+    ],
+    "world_extent": [
+      277.09845645048404,
+      277.09863955594847,
+      277.0984191894531
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_corners_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_corners_backing_01.SM_block_ivy_corners_backing_01",
+    "location": [
+      -200.0,
+      10480.0,
+      50.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      625.0,
+      551.2900390625,
+      350.0
+    ],
+    "world_origin": [
+      425.0000000000001,
+      10480.000015209956,
+      350.0
+    ],
+    "world_extent": [
+      625.0000134161555,
+      551.2900542724565,
+      350.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_crate_floor_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_crate_floor_backing_01.SM_block_ivy_crate_floor_backing_01",
+    "location": [
+      450.0,
+      2050.0,
+      50.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      250.0,
+      250.0,
+      75.0
+    ],
+    "world_origin": [
+      450.0,
+      2050.0,
+      75.0
+    ],
+    "world_extent": [
+      250.00000608398238,
+      250.00000608398238,
+      75.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_curved_halo_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_curved_halo_backing_01.SM_block_ivy_curved_halo_backing_01",
+    "location": [
+      250.0,
+      4900.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      280.5885314941406,
+      285.95111083984375,
+      192.53679656982422
+    ],
+    "world_origin": [
+      250.00003051757812,
+      4900.000000000001,
+      192.53678131103516
+    ],
+    "world_extent": [
+      280.5885384530267,
+      285.9511176682263,
+      192.53679656982422
+    ],
+    "sections": 1,
+    "source_triangles": 1416,
+    "longest_edge_cm": 73.74142187489623,
+    "render_normal_dot_geometric_cross": {
+      "min": -1.0,
+      "max": -0.9985518186451026,
+      "mean": -0.999545735461509,
+      "negative": 1416,
+      "count": 1416
+    },
+    "uniform_sampling_face_budgets": {
+      "30": 22656,
+      "60": 5664,
+      "120": 1416,
+      "240": 1416,
+      "480": 1416
+    }
+  },
+  {
+    "label": "SM_block_ivy_dome_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_dome_backing_01.SM_block_ivy_dome_backing_01",
+    "location": [
+      250.0,
+      9130.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      423.65985107421875,
+      423.659912109375,
+      211.82989501953128
+    ],
+    "world_origin": [
+      250.0000610351503,
+      9130.000244140627,
+      211.82989501953122
+    ],
+    "world_extent": [
+      423.6598613843765,
+      423.65992241953063,
+      211.8298950195313
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_fence_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_fence_backing_01.SM_block_ivy_fence_backing_01",
+    "location": [
+      250.0,
+      2550.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      2.219879150390625,
+      100.0,
+      44.39759063720703
+    ],
+    "world_origin": [
+      252.21987915039062,
+      2550.0000000540226,
+      44.397590637207024
+    ],
+    "world_extent": [
+      2.219881583983579,
+      100.00000005402262,
+      44.39759063720703
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_house_small_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_house_small_backing_01.SM_block_ivy_house_small_backing_01",
+    "location": [
+      250.0,
+      6680.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      388.81915283203125,
+      550.0,
+      445.0451015683502
+    ],
+    "world_origin": [
+      638.8191528320312,
+      6680.000009462276,
+      445.0448642519623
+    ],
+    "world_extent": [
+      388.8191662167924,
+      550.0000094622756,
+      445.0451015683502
+    ],
+    "sections": 1,
+    "source_triangles": 1000,
+    "longest_edge_cm": 598.4755859375,
+    "render_normal_dot_geometric_cross": {
+      "min": -1.0,
+      "max": -0.9999993387363276,
+      "mean": -0.9999999735461208,
+      "negative": 1000,
+      "count": 1000
+    },
+    "uniform_sampling_face_budgets": {
+      "30": 1024000,
+      "60": 256000,
+      "120": 64000,
+      "240": 16000,
+      "480": 4000
+    }
+  },
+  {
+    "label": "SM_block_ivy_plane_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_plane_backing_01.SM_block_ivy_plane_backing_01",
+    "location": [
+      250.0,
+      1250.0,
+      1.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      400.0,
+      400.0,
+      6.432490851819919e-14
+    ],
+    "world_origin": [
+      250.00000000000006,
+      1250.0,
+      1.0
+    ],
+    "world_extent": [
+      400.0000097343718,
+      400.0000097343718,
+      6.433742427702782e-14
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_pole_med_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_pole_med_backing_01.SM_block_ivy_pole_med_backing_01",
+    "location": [
+      250.0,
+      3150.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      14.132331848144531,
+      14.13232421875,
+      144.23230735427296
+    ],
+    "world_origin": [
+      250.0,
+      3150.0,
+      144.23229225510204
+    ],
+    "world_extent": [
+      14.132332192067778,
+      14.132324562673602,
+      144.23230735427296
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_pole_small_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_pole_small_backing_01.SM_block_ivy_pole_small_backing_01",
+    "location": [
+      250.0,
+      2900.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      2.2046470642089844,
+      2.2047119140625,
+      140.71836063713909
+    ],
+    "world_origin": [
+      250.0,
+      2900.0,
+      140.71834590582966
+    ],
+    "world_extent": [
+      2.2046471178626916,
+      2.204711967714502,
+      140.71836063713909
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_pyramid_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_pyramid_backing_01.SM_block_ivy_pyramid_backing_01",
+    "location": [
+      250.0,
+      11750.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      448.99859619140625,
+      448.99853515625,
+      224.49929809570312
+    ],
+    "world_origin": [
+      250.0,
+      11750.0,
+      224.4992980957031
+    ],
+    "world_extent": [
+      448.9986071182029,
+      448.9985460830485,
+      224.49929809570312
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_storm_drain_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_storm_drain_backing_01.SM_block_ivy_storm_drain_backing_01",
+    "location": [
+      250.0,
+      8080.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      600.0,
+      280.588623046875,
+      280.5885314941406
+    ],
+    "world_origin": [
+      849.9999999999999,
+      8080.000014601557,
+      280.5885314941406
+    ],
+    "world_extent": [
+      600.0000068283848,
+      280.58863764843227,
+      280.5885314941406
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_wall_large_backing_01",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_large_backing_01.SM_block_ivy_wall_large_backing_01",
+    "location": [
+      250.0,
+      4100.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      25.0,
+      400.0,
+      475.0
+    ],
+    "world_origin": [
+      275.0000060839823,
+      3850.0000006083983,
+      475.0
+    ],
+    "world_extent": [
+      25.00000973437176,
+      400.0000006083983,
+      475.0
+    ],
+    "sections": 1,
+    "source_triangles": 96,
+    "longest_edge_cm": 310.4935587093555,
+    "render_normal_dot_geometric_cross": {
+      "min": -1.0,
+      "max": -1.0,
+      "mean": -1.0,
+      "negative": 96,
+      "count": 96
+    },
+    "uniform_sampling_face_budgets": {
+      "30": 24576,
+      "60": 6144,
+      "120": 1536,
+      "240": 384,
+      "480": 96
+    }
+  },
+  {
+    "label": "SM_block_ivy_wall_a_backing_5",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_a_backing_01.SM_block_ivy_wall_a_backing_01",
+    "location": [
+      200.0,
+      15160.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      25.0,
+      225.0,
+      100.0
+    ],
+    "world_origin": [
+      225.00000130899696,
+      15085.000000436332,
+      99.99999999999999
+    ],
+    "world_extent": [
+      25.000003926990843,
+      225.0000004363319,
+      100.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_wall_overhang_backing_3",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_overhang_backing_01.SM_block_ivy_wall_overhang_backing_01",
+    "location": [
+      400.0,
+      13850.0,
+      50.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      225.0,
+      500.0,
+      150.0
+    ],
+    "world_origin": [
+      325.0,
+      13849.999998691002,
+      150.0
+    ],
+    "world_extent": [
+      225.00000872664623,
+      500.00000392699076,
+      150.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_cube_small_backing_3",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_cube_small_backing_01.SM_block_ivy_cube_small_backing_01",
+    "location": [
+      300.0,
+      5640.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      50.0,
+      50.0,
+      50.0
+    ],
+    "world_origin": [
+      300.0,
+      5640.0,
+      50.0
+    ],
+    "world_extent": [
+      50.0000008726646,
+      50.000000872664714,
+      50.0
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_pine_tree_trunk_tall_vista_03",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/SM_pine_tree_trunk_tall_vista_03.SM_pine_tree_trunk_tall_vista_03",
+    "location": [
+      170.0,
+      15930.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      313.50152587890625,
+      313.4420166015625,
+      1488.6882705688477
+    ],
+    "world_origin": [
+      170.04254150390625,
+      15929.93392944336,
+      1403.5268173217773
+    ],
+    "world_extent": [
+      313.50152587890625,
+      313.4420166015625,
+      1488.6882705688477
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_plane_backing_2",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_plane_backing_01.SM_block_ivy_plane_backing_01",
+    "location": [
+      249.99997517599988,
+      336.2574860146839,
+      0.9999844132344151
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      400.0,
+      400.0,
+      6.432490851819919e-14
+    ],
+    "world_origin": [
+      249.99997517599988,
+      336.2574860146839,
+      0.9999844132344151
+    ],
+    "world_extent": [
+      400.0000069813169,
+      400.0000069813169,
+      6.428191312579656e-14
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_plane_backing_3",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_plane_backing_01.SM_block_ivy_plane_backing_01",
+    "location": [
+      249.99999143369064,
+      -595.3236560297173,
+      0.9999855144977801
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      400.0,
+      400.0,
+      6.432490851819919e-14
+    ],
+    "world_origin": [
+      249.99999143369064,
+      -595.3236560297173,
+      0.9999855144977801
+    ],
+    "world_extent": [
+      400.0000069813169,
+      400.0000069813169,
+      6.428191312579656e-14
+    ],
+    "sections": 1
+  },
+  {
+    "label": "SM_block_ivy_plane_backing_4",
+    "mesh": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_plane_backing_01.SM_block_ivy_plane_backing_01",
+    "location": [
+      249.999991,
+      -1555.323656,
+      0.999986
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_extent": [
+      400.0,
+      400.0,
+      6.432490851819919e-14
+    ],
+    "world_origin": [
+      249.999991,
+      -1555.323656,
+      0.999986
+    ],
+    "world_extent": [
+      400.0000069813169,
+      400.0000069813168,
+      6.428191312579656e-14
+    ],
+    "sections": 1
+  }
+]

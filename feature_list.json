@@ -691,6 +691,11 @@
           "kind": "performance",
           "path": "docs/evidence/support-performance.md",
           "summary": "True core RDG and whole-frame RHI timings with raw CSV and measured scope."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/ivy-asset-isolation/checkpoint.json",
+          "summary": "Imported support regression found and repaired: align authored normals and conforming local subdivision; real Cube/mixed-scale tests and three original reference meshes. Previously baked assets require explicit rebake."
         }
       ]
     },
@@ -1143,6 +1148,11 @@
           "kind": "visual",
           "path": "docs/evidence/ivy-climbing/checkpoint.json",
           "summary": "Unaccepted climbing revision: lateral uplift, sparse exploring tips, root-local blade-center separation, sculpted V2 leaf kit and measured atlas-island fix. 23 real-RHI tests, 14 small-branch, 32 whole-plant, 59 support, 9 video and 29 legacy checks; strict cold bake image parity. Cinematic art not achieved."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/ivy-asset-isolation/checkpoint.json",
+          "summary": "Original Crazy Ivy assets and stripped scene migrated; frozen same-geometry asset swap, real before/after normal fix and adaptive three-support renders. 25 real-RHI tests plus 29 legacy canopy checks. Art remains unaccepted; current host/Cook pending."
         }
       ]
     }
@@ -1153,7 +1163,7 @@
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": "feat-025",
     "nextAcceptanceFeature": "feat-025",
-    "nextPlannedDirection": "M2美术返工：整株覆盖与枝叶团先成立，再接入必要受限空间枝叶和动态回归；M3完整复合场景/长垂挂暂缓。",
+    "nextPlannedDirection": "M2: 原始资源/关卡隔离完成，导入法线和局部细分已修复；推进多枝梢共同生长、贴附/脱离/重力/再接触，保留现有GPU交互和记录。美术未验收。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -1202,6 +1212,7 @@
     "artRedesign": "docs/IVY-ART-REDESIGN.md",
     "canopyImplementation": "docs/IVY-CANOPY.md",
     "leafStudy": "docs/IVY-LEAF-STUDY.md",
-    "climbingStudy": "docs/IVY-CLIMBING-STUDY.md"
+    "climbingStudy": "docs/IVY-CLIMBING-STUDY.md",
+    "assetIsolation": "docs/IVY-ASSET-ISOLATION.md"
   }
 }

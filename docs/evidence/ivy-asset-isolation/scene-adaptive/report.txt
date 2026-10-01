@@ -1,0 +1,15 @@
+asset isolation loads the original three fixed seeds: PASS
+all compared leaves are fully grown on the GPU: PASS
+asset isolation baseline is actual mature GPU and PCG output: PASS
+all compared leaves are fully grown on the GPU: PASS
+asset isolation baseline is actual mature GPU and PCG output: PASS
+all compared leaves are fully grown on the GPU: PASS
+asset isolation baseline is actual mature GPU and PCG output: PASS
+eight original Crazy Ivy meshes and original no-wind materials load: PASS
+reference swap preserves every original leaf attachment and leaf count: PASS
+reference swap preserves every original leaf attachment and leaf count: PASS
+reference swap preserves every original leaf attachment and leaf count: PASS
+reference bark material loads: PASS
+asset-only comparison leaves generator nodes and leaf transforms exactly unchanged: PASS
+asset-only comparison leaves generator nodes and leaf transforms exactly unchanged: PASS
+asset-only comparison leaves generator nodes and leaf transforms exactly unchanged: PASS

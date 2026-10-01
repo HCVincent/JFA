@@ -1,0 +1,30 @@
+{
+  "label": "test",
+  "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\JFA.uproject",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-unattended",
+    "-nop4",
+    "-nosplash",
+    "-nosound",
+    "-d3d12",
+    "-RenderOffscreen",
+    "-NoLiveCoding",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-ExecCmds=Automation RunTests JFA.",
+    "-TestExit=Automation Test Queue Empty",
+    "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790882922015-JFA-",
+    "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790882922015-JFA-\\UE.log"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T19:28:42.018Z",
+  "finishedAt": "2026-10-01T19:29:03.163Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 37736,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T19-28-42-016Z-test-6d6a837a\\output.log"
+}

@@ -12,6 +12,8 @@ LivingVines 位于 [Plugins/LivingVines](Plugins/LivingVines/README.md)，提供
 
 ## 新工作流
 
+2026-10-02 的 [资产/场景隔离诊断](docs/IVY-ASSET-ISOLATION.md) 已迁移 Crazy Ivy 原始叶片与清理后的示例关卡，替换为 LivingVines。实图发现并修复导入支撑法线反向，新增局部细分，25 项真实 RHI 测试通过；影视级目标仍未达标。当前诊断图 `/Game/Diagnostics/CrazyIvy/LV_CrazyIvyLivingVinesAdaptive`，原版本与失败证据均保留。
+
 2026-10-02 的 [攀升与叶面迭代](docs/IVY-CLIMBING-STUDY.md) 新增 `LV_ClimbingCanopy`、`LV_ClimbingSupports` 和 `LV_ClimbingLeafStudy`：侧枝攀升、梢端疏叶、同根叶中心间距、V2曲面叶及图集碎片修复。实机检查与冷烘焙通过，美术仍未达标。接下来按用户要求迁移Crazy Ivy资产做同条件隔离对照，再决定场景迁移与算法返工。
 
 2026-10-02 的 [枝叶关系返工](docs/IVY-LEAF-STUDY.md) 新增 `LV_LeafStudy` 小枝对照和 `LV_OrganizedCanopy` 整株对照：按枝条组织叶型、大小、姿态与颜色，梢端使用幼叶，枝干增加显示曲线细分。23 真 RHI 测试、实际交互与冷重开烘焙对照通过；美术仍未验收。

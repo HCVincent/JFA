@@ -1,0 +1,468 @@
+{
+  "date": "2026-10-02",
+  "scope": "Original scenery only; unstripped root map excluded. Stripped and replacement maps live under /Game/Diagnostics/CrazyIvy.",
+  "files": [
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Materials\\M_Blockmesh_grey_checker_02.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Materials/M_Blockmesh_grey_checker_02.uasset",
+      "bytes": 10885,
+      "sha256": "df90e9955b12eee6f4d76a5e6bfb2678e5b9563fd6d7d8859ac6a322deca31a8"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Materials\\M_Blockmesh_orange_checker_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Materials/M_Blockmesh_orange_checker_01.uasset",
+      "bytes": 9551,
+      "sha256": "7166945085b5013ab7d2446a47268a5c6369ca8d37f7df6a35924d85e3502c84"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_cone_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_cone_backing_01.uasset",
+      "bytes": 20142,
+      "sha256": "e2a27329b904f62f62c06d4945280ed0554bad08907d96f0b05b4edba03a892b"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_corners_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_corners_backing_01.uasset",
+      "bytes": 25688,
+      "sha256": "fe42779b189e5fa6bad91715991dc80b74414e4e5a414bae98be57e242bfb65b"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_crate_floor_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_crate_floor_backing_01.uasset",
+      "bytes": 51532,
+      "sha256": "9e4dce677c34cc03de9224afe24bcaf43ba2d83c54d111536e23741997f06afa"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_cube_small_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_cube_small_backing_01.uasset",
+      "bytes": 48573,
+      "sha256": "11236eda623afd25b5cb2c5356aaba834cc8f01d9130e0da7884b6aeeef7db66"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_curved_halo_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_curved_halo_backing_01.uasset",
+      "bytes": 59587,
+      "sha256": "76a725ed77a25641f203fa0d8706cb6e98ba258de0c5ccb283d5c5d3368421f8"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_dome_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_dome_backing_01.uasset",
+      "bytes": 31748,
+      "sha256": "91b85413d3e8e3229f7efd9b46a2aaa41765261746ab6a8d9f13e21d9b46d352"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_fence_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_fence_backing_01.uasset",
+      "bytes": 21353,
+      "sha256": "29eff9359b9a9e18c345d31da47c02fe6b84d25f7c2574014c61069fabf7b4d1"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_house_small_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_house_small_backing_01.uasset",
+      "bytes": 40840,
+      "sha256": "272b3284b9a68fa6085bfb83989ecefcca9974ce686542812301dc61d6b0d28d"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_plane_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_plane_backing_01.uasset",
+      "bytes": 19117,
+      "sha256": "0df9fbe19c78098f87e19b7d4bb88a6b2324e36cddeec1a733be06b55d6c3e4f"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_pole_med_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_pole_med_backing_01.uasset",
+      "bytes": 22268,
+      "sha256": "e107c81b081d6a85d3297df9680833a6b0e67e334626fc0458dd1d24f41e9247"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_pole_small_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_pole_small_backing_01.uasset",
+      "bytes": 22035,
+      "sha256": "875c2735f1e2de53ab3377a384cef2f4baa2e8559f19841bc3c5edae3b618f60"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_pyramid_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_pyramid_backing_01.uasset",
+      "bytes": 18226,
+      "sha256": "36b8bed86180ded58e99d96325c470b0cefafe475cf85646a0115a100b3d98a8"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_storm_drain_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_storm_drain_backing_01.uasset",
+      "bytes": 41209,
+      "sha256": "ea59d7116a97dbf1d3086418cc3ff64cb4e34abf7df7e22adb2933b3d69c460f"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_wall_a_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_wall_a_backing_01.uasset",
+      "bytes": 21757,
+      "sha256": "8b0ed952b42ddef3b23414c49ae96ad5fc46c1cb8963f73cde1d327b6a4129f4"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_wall_large_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_wall_large_backing_01.uasset",
+      "bytes": 19615,
+      "sha256": "51ee763d1c604d6368b95026c879b0f62d20182dc6a6d37c0859dc113cc25992"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_block_ivy_wall_overhang_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_block_ivy_wall_overhang_backing_01.uasset",
+      "bytes": 43482,
+      "sha256": "7f8ad61ee9eaaa7620a067361c04e708e8f84bcdd6c8c9f52bb385a736457a85"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_SFH_Block_floor_SFH_block_floor_02.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_SFH_Block_floor_SFH_block_floor_02.uasset",
+      "bytes": 24721,
+      "sha256": "52b89cabd6f2a601d1e663763f0b09c3fab8aa9b0b4cd4fad5a423f32647110a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_vista_hill_card_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_vista_hill_card_01.uasset",
+      "bytes": 15243,
+      "sha256": "6775948d4997c5f528c33c9245567019cca631a72d906ba49bc3b86d7def2c08"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Meshes\\SM_water_plane_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Meshes/SM_water_plane_01.uasset",
+      "bytes": 38947,
+      "sha256": "c3823e0c1151614e1fad31671aae6902e115effad12b334678b0919dda68ab83"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_CustomUVChecker_grey_4K.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_CustomUVChecker_grey_4K.uasset",
+      "bytes": 66007,
+      "sha256": "8f656b1807443076e943795a184e10f19031122258ff1fceaf10f778ca03738e"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_CustomUVChecker_orange_4K.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_CustomUVChecker_orange_4K.uasset",
+      "bytes": 350077,
+      "sha256": "3e317646df6b9df09ff7e1a324ff7a1bbf2bd72188e2343295676ec651f8685d"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_MediumWaves_H.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_MediumWaves_H.uasset",
+      "bytes": 850299,
+      "sha256": "2a2725dcf2135d3db2f0558e04a534e74b5234dc26c3ebaef432da7e2444668a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_MediumWaves_N.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_MediumWaves_N.uasset",
+      "bytes": 870939,
+      "sha256": "f1c7edee2a903c9c1eeb94cca8acf1845ef6c8862053c3728a6b88ada74f7e3b"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_Noise_ts_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_Noise_ts_Normal.uasset",
+      "bytes": 174900,
+      "sha256": "70ee949230b451e3155f77a2e1d384a22220d9b85f507389ddc39803e02bac0c"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_ripplesWaves_N.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_ripplesWaves_N.uasset",
+      "bytes": 322514,
+      "sha256": "420962ebf3827a71e6178ab8ee8d12813af67990a70728f372063dabd245377f"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_SmallWaves_N.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_SmallWaves_N.uasset",
+      "bytes": 548309,
+      "sha256": "f33c0b83080014a860a767e93d259f466bd381189bbbef9fb4ab1a55413a15fd"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_vista_hills_SF_01a_color.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_vista_hills_SF_01a_color.uasset",
+      "bytes": 652171,
+      "sha256": "be8e36bb2502ccfcec7a3e8edbc0c2eaa19f4c364f41000b61601197d99d6d4b"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_vista_hills_SF_01_alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_vista_hills_SF_01_alpha.uasset",
+      "bytes": 32511,
+      "sha256": "bda50341a195089280c56f9ca5d1eff0a8facb8d7f4727ee5a15a1210704d788"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Demo\\Textures\\T_vista_hills_SF_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Demo/Textures/T_vista_hills_SF_MRAO.uasset",
+      "bytes": 694811,
+      "sha256": "0934d2f8776a873b52904d2947463479f8955e409d209903ca91f640a515fa38"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Maps\\Levels\\SF_Sunny_clear_sky_level_01.umap",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Maps/Levels/SF_Sunny_clear_sky_level_01.umap",
+      "bytes": 15563,
+      "sha256": "44453ef3287925d7cc463f9dc0ead37d3ab1018f0627f9fa214dc826c6643262"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\Demo\\MI_basic_alpha_masked_vista_hill_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/Demo/MI_basic_alpha_masked_vista_hill_01.uasset",
+      "bytes": 11473,
+      "sha256": "3b44674083ba0145c01f67cac39699508c1e52db5872c3058e4ffa2f9c7aaa5b"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\Demo\\M_basic_alpha_masked_mrao.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/Demo/M_basic_alpha_masked_mrao.uasset",
+      "bytes": 24053,
+      "sha256": "36546aea4e2f5e069a55fbb9c2104ca7b4de3481efe26d64ac0afc6dcba01153"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\Demo\\M_Blockmesh_grey_checker_02.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/Demo/M_Blockmesh_grey_checker_02.uasset",
+      "bytes": 11095,
+      "sha256": "fbe3d809402935748b80474d51c5f20b1293143c8ec621f166281bfad3edfb5d"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\Demo\\M_LakeWater_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/Demo/M_LakeWater_01.uasset",
+      "bytes": 53849,
+      "sha256": "f554f0fc2d76eddae4ac920e53f039bcb6189fcb7bea0950d126cd8432b7d877"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\Demo\\M_LakeWater_01_Inst.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/Demo/M_LakeWater_01_Inst.uasset",
+      "bytes": 17694,
+      "sha256": "e46279733cebd9fb00011025c1c32d9473c0af998bd2f3639996ede34e003116"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\MI_basic_alpha_masked_vista_hill_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/MI_basic_alpha_masked_vista_hill_01.uasset",
+      "bytes": 11338,
+      "sha256": "d401246173f950c686944ca29e306b8a99d69fda747e52106b9025e08843c404"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\M_basic_alpha_masked_mrao.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/M_basic_alpha_masked_mrao.uasset",
+      "bytes": 25811,
+      "sha256": "8014fb940c65cc8b81ce91b63d4fc54d2203f2f4872338579567a3ef527a0b23"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\M_LakeWater_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/M_LakeWater_01.uasset",
+      "bytes": 52437,
+      "sha256": "451e38f04c13d87069a9bf0ceec2c055dc5a76294afa29bb4dd6bbded785ece6"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Materials\\M_LakeWater_01_Inst.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Materials/M_LakeWater_01_Inst.uasset",
+      "bytes": 17417,
+      "sha256": "2ba0c235ea4622dc06d4f9eddbc8f9eb4d7a7b031e2ef2e8e50007d76bee6b09"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_cone_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_cone_backing_01.uasset",
+      "bytes": 18771,
+      "sha256": "5602c0cdb040d2f6b19f4abda1835e360c50aad12ff252956cb5d84fbbbed83f"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_corners_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_corners_backing_01.uasset",
+      "bytes": 24664,
+      "sha256": "38fee3ca6b0deba2ebcf7bfa6d547db8f8de2a688f57272e0f607788299198a3"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_crate_floor_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_crate_floor_backing_01.uasset",
+      "bytes": 50956,
+      "sha256": "daec986c8b17e83499df488a73c13916a3473cea89589c7d87cd77f1847806da"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_cube_small_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_cube_small_backing_01.uasset",
+      "bytes": 46846,
+      "sha256": "8ae4dd188873931feba3334aed0c548e24422d44daed43757a42c0db6086cac3"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_curved_halo_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_curved_halo_backing_01.uasset",
+      "bytes": 58677,
+      "sha256": "16eeec0260a074ca7896a71a84fb23256058f7b10a44fbb3191c91648e6b8dfd"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_dome_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_dome_backing_01.uasset",
+      "bytes": 29944,
+      "sha256": "a4798e4397945105d42e6b7a2c585e1161f1025eaf052f7ce12d63afbba4340a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_fence_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_fence_backing_01.uasset",
+      "bytes": 20575,
+      "sha256": "d6017a07ea7139244c980219c3d68c0a34bb940b5deac3170bebd1b66c197056"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_house_small_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_house_small_backing_01.uasset",
+      "bytes": 39978,
+      "sha256": "749cc42dc658154236489a8eee2084aa5e89108ca2b598d297cce65fbc8783c4"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_plane_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_plane_backing_01.uasset",
+      "bytes": 19210,
+      "sha256": "dff081bed8e03aa457598d710c16b80e23b09f5babd014193023a654a8867d63"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_pole_med_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_pole_med_backing_01.uasset",
+      "bytes": 22073,
+      "sha256": "abf60ff87ceca11cf510c47a88ada55ff21db8b4dc97c6e22585e4a6b2cf81df"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_pole_small_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_pole_small_backing_01.uasset",
+      "bytes": 22034,
+      "sha256": "75ddbc775ef9724331231ecf1cc84111426a0690ae1aa56f13ea5fd294323064"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_pyramid_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_pyramid_backing_01.uasset",
+      "bytes": 17260,
+      "sha256": "9840c60cca04a4334def59fbae2ec160daa9ce6372d278d8e3ea233b083f8044"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_storm_drain_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_storm_drain_backing_01.uasset",
+      "bytes": 39985,
+      "sha256": "ccc2483146bffd117339faf3ee4bc0dbe9f4d1678dce1d6b1d72471b56d176fa"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_wall_a_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_a_backing_01.uasset",
+      "bytes": 21050,
+      "sha256": "1f5f6de111804934c268a4c2583bf24722871f66432ba1837cbc1939f84b4d2a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_wall_large_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_large_backing_01.uasset",
+      "bytes": 19130,
+      "sha256": "e1e39b902cdd2ab9a83dbbd2d5482f2b0709b053920ee3745b93f7427f5e8e55"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_block_ivy_wall_overhang_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_overhang_backing_01.uasset",
+      "bytes": 43216,
+      "sha256": "9a84e493d2b407226b95a3e8737ab468764b4d3d4be36df0fa58ba6deafc8252"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_SFH_Block_floor_SFH_block_floor_02.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_SFH_Block_floor_SFH_block_floor_02.uasset",
+      "bytes": 26241,
+      "sha256": "132650782217b26f11fbae319a7167f69b6276f5a854788629ccadd5ee2e6652"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_vista_hill_card_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_vista_hill_card_01.uasset",
+      "bytes": 15318,
+      "sha256": "334c63a0717e786d134c63b2899db80595d38230391c11b08e3347bb5f00ca40"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\Demo\\SM_water_plane_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/Demo/SM_water_plane_01.uasset",
+      "bytes": 39181,
+      "sha256": "ba350f2609c2fb5df292dd9c7ac33f42e08c85b5ad1745fb71b06a87b27ae635"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\merged_mesh_grower_demo1.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/merged_mesh_grower_demo1.uasset",
+      "bytes": 163423,
+      "sha256": "b5f9df87c776de78e83bbfc79a97a1ed0194c660563221586cfbef5269c62a4d"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\SM_ivyhouse_blockmesh_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/SM_ivyhouse_blockmesh_01.uasset",
+      "bytes": 113979,
+      "sha256": "97fc2691bebea558be862846f55813289173d29ff78f3e47d0345aad4253f7b4"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\SM_ivy_house_backing_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/SM_ivy_house_backing_01.uasset",
+      "bytes": 44098,
+      "sha256": "090575e822007be35f73840fab0502c2539520c78f0865321de7f95e871ac4ed"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Meshes\\SM_pine_tree_trunk_tall_vista_03.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Meshes/SM_pine_tree_trunk_tall_vista_03.uasset",
+      "bytes": 1721964,
+      "sha256": "daa7607d580abdc878edce777aca49865bf0f41e9612044432696a7b790b0cd3"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_CustomUVChecker_grey_4K.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_CustomUVChecker_grey_4K.uasset",
+      "bytes": 183166,
+      "sha256": "8cf2dcb6f09ff7b8ecf9505bb260796bbcffdf071e1036aecbee3604dd60d28c"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_MediumWaves_H.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_MediumWaves_H.uasset",
+      "bytes": 850545,
+      "sha256": "97c0d45688fb0ea10c9df0a127fe367cdf17007875e20070d2819c8471b35a68"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_MediumWaves_N.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_MediumWaves_N.uasset",
+      "bytes": 871185,
+      "sha256": "b75d7754836c239ebb2b09e7e3776088c184d1bf1219fdd6a640e0847a5c10da"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_Noise_ts_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_Noise_ts_Normal.uasset",
+      "bytes": 175144,
+      "sha256": "e7643e40ae0c8d8d8b873e86e77838076019d1faee28d822ea33e224a20b6ae0"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_ripplesWaves_N.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_ripplesWaves_N.uasset",
+      "bytes": 322759,
+      "sha256": "7ce2376fc5d126da3b828deb35196885a3f42e5f493f7b3d8e7a184c7be139dc"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_SmallWaves_N.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_SmallWaves_N.uasset",
+      "bytes": 548556,
+      "sha256": "98d71b0443e2ab4bb4cf560625b1e4b75f654061432cd5ec08ffaf431cb094b9"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_vista_hills_SF_01a_color.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_vista_hills_SF_01a_color.uasset",
+      "bytes": 652427,
+      "sha256": "e77c49145ad22cd3e686cd65dfcefc7b84f4570db38434d9e3a504f937d68e66"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_vista_hills_SF_01_alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_vista_hills_SF_01_alpha.uasset",
+      "bytes": 32768,
+      "sha256": "0503c2505e7b6e6791ce7e2dafac6e942e0b36be52b9e092c9b02bcd5a362dd0"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\Demo\\T_vista_hills_SF_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/Demo/T_vista_hills_SF_MRAO.uasset",
+      "bytes": 695051,
+      "sha256": "fa6d9af465a63b69423b6d572553494efc21d7dd83a8904ccd7f6b0dd087b1bb"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\env_textures\\T_pine_tree_leaf_01_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/env_textures/T_pine_tree_leaf_01_Alpha.uasset",
+      "bytes": 108885,
+      "sha256": "55bb433bb0ec0879d4fc8f2b717d12b3f309f70506131d7a3f3f646c1593022a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\env_textures\\T_pine_tree_leaf_01_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/env_textures/T_pine_tree_leaf_01_BaseColor.uasset",
+      "bytes": 176726,
+      "sha256": "7ad994a0fbc67473dc1d738a1d3e2566c5f7cabda6f33c04b748c84fcd9d14c1"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\env_textures\\T_pine_tree_leaf_01_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/env_textures/T_pine_tree_leaf_01_MRAO.uasset",
+      "bytes": 120214,
+      "sha256": "1431722bf07e85d7f25bb4a1b54e8f023eb504d69c73344caa189283e05267e1"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Crazy_Ivy_Demo\\Textures\\luts\\filmic\\T_filmic_luts_0016_filmic_lut_24.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Crazy_Ivy_Demo/Textures/luts/filmic/T_filmic_luts_0016_filmic_lut_24.uasset",
+      "bytes": 13671,
+      "sha256": "00c322a227bed1212b0e67b0c70e9bc2ddb14054a0a13d7fffd362904d481fe5"
+    }
+  ]
+}

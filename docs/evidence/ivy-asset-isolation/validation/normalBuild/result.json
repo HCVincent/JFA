@@ -1,0 +1,26 @@
+{
+  "label": "build",
+  "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+  "args": [
+    "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+    "JFAEditor",
+    "Win64",
+    "Development",
+    "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+    "-WaitMutex",
+    "-ModuleWithSuffix=JFA,73226",
+    "-ModuleWithSuffix=LivingVinesRuntime,73226",
+    "-ModuleWithSuffix=LivingVinesEditor,73226",
+    "-MaxParallelActions=4",
+    "-NoUBA"
+  ],
+  "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+  "startedAt": "2026-10-01T19:19:00.080Z",
+  "finishedAt": "2026-10-01T19:19:21.973Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 23248,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T19-19-00-078Z-build-7e441ecb\\output.log"
+}

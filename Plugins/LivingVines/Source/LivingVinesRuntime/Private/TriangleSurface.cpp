@@ -19,7 +19,7 @@ FSurfaceFrame FrameAt(FVector P, FVector N)
 }
 } // namespace
 bool BuildTriangleSurface(TConstArrayView<FVector> Input, TConstArrayView<FIntVector> Faces, float Spacing,
-                          bool Weld, FSurfaceAtlas &Out, FString &Error)
+                          bool Weld, FSurfaceAtlas &Out, FString &Error, bool AdaptiveRefinement)
 {
     Out = FSurfaceAtlas();
     auto Fail = [&](const TCHAR *Message) {
@@ -88,6 +88,57 @@ bool BuildTriangleSurface(TConstArrayView<FVector> Input, TConstArrayView<FIntVe
         }
         T.Add(F);
     }
+    if(AdaptiveRefinement)
+    {
+        // Mark shared edges, not individual faces: both incident triangles use
+        // the same midpoint, including across differently sized source faces.
+        // Small source details remain intact instead of being multiplied by the
+        // refinement level required by a distant long edge.
+        for(int Pass=0;;++Pass)
+        {
+            TMap<uint64,int> Midpoints;
+            for(auto F:T)
+            {
+                const int V[3]={F.X,F.Y,F.Z};
+                for(int K=0;K<3;++K)
+                {
+                    const int X=V[K],Y=V[(K+1)%3];const uint64 Key=EdgeKey(X,Y);
+                    if(FVector::DistSquared(P[X],P[Y])>double(Spacing)*Spacing && !Midpoints.Contains(Key))
+                    {const FVector Mid=(P[X]+P[Y])*.5;Midpoints.Add(Key,P.Add(Mid));}
+                }
+            }
+            if(Midpoints.IsEmpty())break;
+            if(Pass>=24)return Fail(TEXT("Adaptive support refinement did not converge; repair the proxy."));
+            TArray<FIntVector> Next;
+            auto Mid=[&](int X,int Y){const int* Id=Midpoints.Find(EdgeKey(X,Y));return Id?*Id:INDEX_NONE;};
+            for(auto F:T)
+            {
+                int V[3]={F.X,F.Y,F.Z};int M[3]={Mid(V[0],V[1]),Mid(V[1],V[2]),Mid(V[2],V[0])};
+                const int Count=int(M[0]>=0)+int(M[1]>=0)+int(M[2]>=0);
+                if(Count==0)Next.Add(F);
+                else if(Count==3)Next.Append({FIntVector(V[0],M[0],M[2]),FIntVector(M[0],V[1],M[1]),FIntVector(M[2],M[1],V[2]),FIntVector(M[0],M[1],M[2])});
+                else
+                {
+                    int R=0;
+                    while(Count==1 ? M[R]<0 : !(M[R]>=0&&M[(R+1)%3]>=0))++R;
+                    const int X=V[R],Y=V[(R+1)%3],Z=V[(R+2)%3],XY=M[R];
+                    if(Count==1)Next.Append({FIntVector(X,XY,Z),FIntVector(XY,Y,Z)});
+                    else
+                    {
+                        const int YZ=M[(R+1)%3];Next.Add(FIntVector(XY,Y,YZ));
+                        // Split the remaining quad along its shorter diagonal.
+                        if(FVector::DistSquared(P[X],P[YZ])<=FVector::DistSquared(P[XY],P[Z]))
+                            Next.Append({FIntVector(X,XY,YZ),FIntVector(X,YZ,Z)});
+                        else Next.Append({FIntVector(X,XY,Z),FIntVector(XY,YZ,Z)});
+                    }
+                }
+                if(Next.Num()>32768)return Fail(TEXT("Adaptive sampling exceeds the 32768-node graph budget; increase target edge length or use a simpler proxy. No links were truncated."));
+            }
+            T=MoveTemp(Next);
+        }
+    }
+    else
+    {
     int Levels = 0;
     while (Longest > Spacing && Levels < 10)
     {
@@ -122,6 +173,7 @@ bool BuildTriangleSurface(TConstArrayView<FVector> Input, TConstArrayView<FIntVe
                          FIntVector(AB, BC, CA)});
         }
         T = MoveTemp(Next);
+    }
     }
     FSurfaceAtlas A;
     A.GenericMesh = true;

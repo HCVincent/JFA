@@ -1,0 +1,492 @@
+{
+  "date": "2026-10-02",
+  "scope": "Statics only. Source package and review project remain read-only; no generator code or Blueprint copied.",
+  "files": [
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\Branch\\M_PreviewBranch.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/Branch/M_PreviewBranch.uasset",
+      "bytes": 9699,
+      "sha256": "c0991e7ff85d4ce0069a40fece40a5c9d3acb83e2e2d56a11f994acf6d967405"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_bark_tile_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_bark_tile_01.uasset",
+      "bytes": 14548,
+      "sha256": "0bcc03a5739e470a5bb1c967a75cdd3a1c8e46fe11c43f3f458844e335b90f3b"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_Boston_leaf_adult.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_Boston_leaf_adult.uasset",
+      "bytes": 18268,
+      "sha256": "b8612cbced2baf79748a7a18863e33a9e92ff723e6a19e34a5a77c3e7a9d4743"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_Boston_leaf_adult_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_Boston_leaf_adult_01.uasset",
+      "bytes": 1567,
+      "sha256": "623266e57db23846ce8c4d86a2357f648caad25b4e913bf9ffa78d5f2909c5b2"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_Boston_leaf_adult_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_Boston_leaf_adult_NoWind.uasset",
+      "bytes": 17251,
+      "sha256": "5413930785cf275fb7da86fa108125e8a947dd51cb7ef32485b67bd5d7ec5521"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_Boston_leaf_young.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_Boston_leaf_young.uasset",
+      "bytes": 16869,
+      "sha256": "c7bed6c0446b40618abd6e612e403c88e266c4aee355933899f823ab6b7b6405"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_Boston_leaf_young_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_Boston_leaf_young_01.uasset",
+      "bytes": 1567,
+      "sha256": "a43e5c6812e537594c6f37bffaea90ee7a15397383a3f23f89c3a73a9f71c8ab"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_Boston_leaf_young_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_Boston_leaf_young_NoWind.uasset",
+      "bytes": 15479,
+      "sha256": "e08d32175a7164a3368486255cf3f14b6143df7cc5858cbec77b19efe964d067"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_glacier_leaf_adult.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_glacier_leaf_adult.uasset",
+      "bytes": 18537,
+      "sha256": "256f819d67c40bfcee4094f1d94af512582ca31685096a8688a289f240a791c5"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_glacier_leaf_adult_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_glacier_leaf_adult_01.uasset",
+      "bytes": 1575,
+      "sha256": "6a2696d98bfa4afc61eb86b0369a4b705f22239b8d9cbede6f72a66f3c0a0a60"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_glacier_leaf_adult_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_glacier_leaf_adult_NoWind.uasset",
+      "bytes": 18887,
+      "sha256": "4ea6804c6422cc75b8affecb12d24ee08c4a95cf63e31c42825f52fca0eac236"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_glacier_leaf_young.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_glacier_leaf_young.uasset",
+      "bytes": 18693,
+      "sha256": "c57fd1162279cd8c9e1af479919bc10d02987699f718fbe8b3441fde7c013d93"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_glacier_leaf_young_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_glacier_leaf_young_01.uasset",
+      "bytes": 1575,
+      "sha256": "f26823842db29864aee675198e57b702db809890268baa2fed03b13b0128d189"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_glacier_leaf_young_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_glacier_leaf_young_NoWind.uasset",
+      "bytes": 19216,
+      "sha256": "ec00669714a4beb6521a036ed5da2fe1e5bfb79f93c7b49eae01791226b49bee"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_HederaHelix_leaf_adult.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_adult.uasset",
+      "bytes": 18927,
+      "sha256": "1c7336e7c266384f3552b6fb56b4a56766618c72c78edf323a88e86679d31000"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_HederaHelix_leaf_adult_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_adult_NoWind.uasset",
+      "bytes": 17687,
+      "sha256": "cc289db838afa7ea6620f3fd5e99237cb77bc358e6ab42efa3881685c3a8727d"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_HederaHelix_leaf_young.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_young.uasset",
+      "bytes": 18039,
+      "sha256": "f04004aec14cd53c87856c63c745b5decf9f06929eb86d074cef2ef2cdc16d87"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_HederaHelix_leaf_young_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_HederaHelix_leaf_young_NoWind.uasset",
+      "bytes": 18253,
+      "sha256": "553c9aa0dda1b84abdc153bf11a25b1f85dfbdd7635e5a1106c8cf14aff63844"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_ivalace_leaf_adult.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_ivalace_leaf_adult.uasset",
+      "bytes": 18718,
+      "sha256": "c468d6ecb3c3a6899be20e9d345348a9cccf0bcde1333d1a6c1bb8ccb1ad2178"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_ivalace_leaf_adult_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_ivalace_leaf_adult_01.uasset",
+      "bytes": 1575,
+      "sha256": "54da6ad5faa31b0661a132b86887de48c8ccce2005ab7b92282f78b7d29c16e6"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_ivalace_leaf_adult_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_ivalace_leaf_adult_NoWind.uasset",
+      "bytes": 17849,
+      "sha256": "dc5fb93b75cff2cd14fd1b5ee481217a7db91ab40fa6db724e77bb254f157cfb"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_ivalace_leaf_young.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_ivalace_leaf_young.uasset",
+      "bytes": 20012,
+      "sha256": "e04011c795f46a94673d77089d2bd7a63b9020d2a92ba4e999bccf85a3ef0337"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_ivalace_leaf_young_01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_ivalace_leaf_young_01.uasset",
+      "bytes": 1575,
+      "sha256": "43b94ce192466aaed19646944137ad1c5d5a379ddd27da02a1f16f82532bb109"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_ivy_ivalace_leaf_young_NoWind.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_ivy_ivalace_leaf_young_NoWind.uasset",
+      "bytes": 19232,
+      "sha256": "1ce69619ec960ecdae329fabe5ef464edec2f2ed4f43ea92a5a6f941b6abdac2"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\MI_Null.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/MI_Null.uasset",
+      "bytes": 5700,
+      "sha256": "8e149f4ca3b74799e4b8259df2cbc392dd638b7343b7f2d362038eef11559404"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\M_basic_alpha_masked_mrao.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/M_basic_alpha_masked_mrao.uasset",
+      "bytes": 25224,
+      "sha256": "ff2bc2c48dcd02591f4619b25ff60c96e2cf51fb0fef7707a1cdc02b303de562"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\M_basic_mrao.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/M_basic_mrao.uasset",
+      "bytes": 19037,
+      "sha256": "344cb9a720c46bc71450c0c92693494aa5c4c8bc4d630565568d584c32bbe2cc"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\M_Foliage_Material.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/M_Foliage_Material.uasset",
+      "bytes": 41574,
+      "sha256": "ad21fa39f0e3c014d333bf07907296bb689c5450f48ed882bd1a5c768b300198"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Materials\\foliage\\M_Null.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Materials/foliage/M_Null.uasset",
+      "bytes": 6621,
+      "sha256": "e13bdeceb4af8206fe2cbd0f92f98f014eacde1b742586d0846509ec891e346a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf01.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf01.uasset",
+      "bytes": 84188,
+      "sha256": "55d688c94e65826219ca728ec0859a5aacab79cf75a1fcbc9fe08f881e9f3acf"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf02.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf02.uasset",
+      "bytes": 84187,
+      "sha256": "e4fc0e5685b4a7cd98eb02d5dcc5f97c4042be68d96c599af85fb0c46b231a10"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf03.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf03.uasset",
+      "bytes": 85368,
+      "sha256": "a7519942204e98f0053e4237880c2a7a5997698d2b2c9f0aaf9c02df299fc4e0"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf04.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf04.uasset",
+      "bytes": 85849,
+      "sha256": "8cd6583f66e1eae3c3a0eb81095dff27ef5c0be258e488f3cfda172000b0ce60"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf05.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf05.uasset",
+      "bytes": 84142,
+      "sha256": "c075099f1b625b58b950dea2dc900299a6ce22be71f65ec5964991b502f6f3de"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf06.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf06.uasset",
+      "bytes": 85624,
+      "sha256": "e046b9ec1ace0e15a857590e1b0ba5f4ee4d27ddbb480d8be8d4f3b952b58e27"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf07.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf07.uasset",
+      "bytes": 86192,
+      "sha256": "1bcc59a35f98345b83d33f5f761494ef7d471f59704530d6578d4f64595fb33e"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\Leaves\\leaf08.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/Leaves/leaf08.uasset",
+      "bytes": 84601,
+      "sha256": "3790beb3ee3e514efdf179a0d4208ad39f8a8f8b4474bd54205b97a977197e70"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\SM_Branch.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/SM_Branch.uasset",
+      "bytes": 76205,
+      "sha256": "c08e4c90073c891ef24b4e1be3008846225c182e883f150ebbc147baa54004e1"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Meshes\\SM_Sphere.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Meshes/SM_Sphere.uasset",
+      "bytes": 17824,
+      "sha256": "bb1809e8f25d17c60b8602260861ab36ef2166a06d7b6b6fa56d96e1939fe931"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\crazyivy_logo_256_outline_L.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/crazyivy_logo_256_outline_L.uasset",
+      "bytes": 58161,
+      "sha256": "dceb1cdb35452bb22377a0f2b4482ccca2e38ab1da65c35cc9eb60cc0424c0c3"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\crazyivy_logo_256_outline_R.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/crazyivy_logo_256_outline_R.uasset",
+      "bytes": 28098,
+      "sha256": "37305fce2eb077f6396625bd07c71a7cb44654b7ec0247db77c1663c77d063e7"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_branch_helixBaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_branch_helixBaseColor.uasset",
+      "bytes": 146382,
+      "sha256": "c415ea07915d5a5f7b89d3da9af4c117d0bee5045c201d14301dd4b5dd121893"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_branch_helixMRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_branch_helixMRAO.uasset",
+      "bytes": 115239,
+      "sha256": "54574c32b6055cb8f95763e518064e1aa9e36bc42d7dae98bacbbd63b0ccbbeb"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_branch_helixNormal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_branch_helixNormal.uasset",
+      "bytes": 164204,
+      "sha256": "2df175f6b75cb3be49202c409efdfcdc70a62167233cd14e8fe9028ccdbdadff"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_branch_helix_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_branch_helix_BaseColor.uasset",
+      "bytes": 146439,
+      "sha256": "d1bb2952d6e6763fcbef0024e53f462dfcce4e20aedae0e3e015aa01236c71c9"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_branch_helix_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_branch_helix_MRAO.uasset",
+      "bytes": 115312,
+      "sha256": "717460b6704631bff8eb4e710108fa08876613bee46ae64729bf91585302736e"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_branch_helix_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_branch_helix_Normal.uasset",
+      "bytes": 164279,
+      "sha256": "a680a68221634eb17240024e4473972a91b1f6e4b2edc37ba15b6581cda2e7be"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_adult_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_adult_Alpha.uasset",
+      "bytes": 33350,
+      "sha256": "200a2dbd29c886a6ba3686916128c56a6e481a86cbc6210882194d4bc7e7300a"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_adult_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_adult_BaseColor.uasset",
+      "bytes": 230938,
+      "sha256": "2ab3aa4757f8bca7e9903daa149239263cea1ad3da55339472dbc367640a34be"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_adult_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_adult_MRAO.uasset",
+      "bytes": 249066,
+      "sha256": "fdb6e5730420326c27e1e3f47dd0f8435cc7bdbcb2b42600c5af6bdc044f2a08"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_adult_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_adult_Normal.uasset",
+      "bytes": 282726,
+      "sha256": "383a1c15ccc9e83c41e58ebc1c869c62851f59e25eb2aaef57563e1447f916cb"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_young_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_young_Alpha.uasset",
+      "bytes": 31517,
+      "sha256": "9ede97ed2bec1771f68f77a38ed1002d2bbce3d5721523f6c146dc172754c578"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_young_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_young_BaseColor.uasset",
+      "bytes": 261419,
+      "sha256": "70135a968b1f5359328dd530889a0f5ff5bdcc9c44e5269431c4cadc83bc408f"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_young_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_young_MRAO.uasset",
+      "bytes": 250250,
+      "sha256": "f45d2cfdd9d0f41c5df1c1e61bfe5595bd2488bfbcf3931b0fda29776a1213c0"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_boston_young_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_boston_young_Normal.uasset",
+      "bytes": 291158,
+      "sha256": "4da3a0bdf63f4cbcbbcc7a29274bbac7078e05814dca4918fd3ed94e9b63f336"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_efeu1_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_efeu1_Alpha.uasset",
+      "bytes": 30073,
+      "sha256": "8e2f544535a1d2abe9ad87e172db32fb3697b907627bc361afb6f3b9d2d4c7d9"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_efeu1_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_efeu1_BaseColor.uasset",
+      "bytes": 246729,
+      "sha256": "b9ff74aac7b2b392dc0d692a4e37536586feb653f757a7ba4391d312b43d8c80"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_efeu1_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_efeu1_MRAO.uasset",
+      "bytes": 118430,
+      "sha256": "e60b92b048fb7bd8e6d89e8761d27f81b003fe869cb175c73c29574bbcf94000"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_efeu1_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_efeu1_Normal.uasset",
+      "bytes": 262026,
+      "sha256": "637bd608f73d47d07e84d1cc6f1383425d8d93ff7964d852ac34bf97ce446c8e"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_adult_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_adult_Alpha.uasset",
+      "bytes": 29728,
+      "sha256": "797e991268b904f08a57cac6611120bb370ed43cda7c44ad69dbc9e2cace9b6e"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_adult_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_adult_BaseColor.uasset",
+      "bytes": 284324,
+      "sha256": "a4dd1df7796d83b3d16382b868c63990c98e528c82cf009ee1cd034894e726a1"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_adult_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_adult_MRAO.uasset",
+      "bytes": 258590,
+      "sha256": "c2adbaf3efac13c55ba8c0693ecbd50551111fe54bc74b4eee83545bbc948aee"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_adult_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_adult_Normal.uasset",
+      "bytes": 314465,
+      "sha256": "ef5c37b3684d8dce4b1dd6fce770c91f8aaf87fa226966042511d66b4af089ff"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_young_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_young_Alpha.uasset",
+      "bytes": 29635,
+      "sha256": "40dedb66fa591a936e5772cf90fa8cb70858bc9a11be468bc6999fbec69a6b19"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_young_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_young_BaseColor.uasset",
+      "bytes": 241587,
+      "sha256": "add695017fed9ea0bfa2655eff82700395ee3dc3dbc609d5f22ecdbb0df641a0"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_young_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_young_MRAO.uasset",
+      "bytes": 224203,
+      "sha256": "748af91df5648508a44b23d7d5597dbc46b7f81729f3d0b05c46d87e3df3c130"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_glacier_young_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_glacier_young_Normal.uasset",
+      "bytes": 261570,
+      "sha256": "c39fd3058fc9d1b4e17e242d95c6c663929597db67c1e653d0fa9297567030a6"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_helix_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_helix_Alpha.uasset",
+      "bytes": 31501,
+      "sha256": "6f59f6392ecc9f7cd2d380d3ffeb05858cd7a44e98a1ce22b07cd0dc7ed2b7a3"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_helix_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_helix_BaseColor.uasset",
+      "bytes": 248242,
+      "sha256": "93c38e55fd1ab0d69995f3e95ff353c619d899a2ff19b8427ccd6178378a07bc"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_helix_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_helix_MRAO.uasset",
+      "bytes": 118495,
+      "sha256": "676f689975ce3cd8cf3b74c46273900628067dd4d32f46389434efa4f69c976e"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_helix_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_helix_Normal.uasset",
+      "bytes": 274226,
+      "sha256": "9483decdedb017146aacb5a67630864dfc90b5572c6af67a0dd7b3ccef3751fc"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_adult_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_adult_Alpha.uasset",
+      "bytes": 28745,
+      "sha256": "f9cbbc0f08fc72ad1cf81fcddad00367eddd6d45ae9490154e44a54ac6b5f358"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_adult_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_adult_BaseColor.uasset",
+      "bytes": 131513,
+      "sha256": "20e081276067e0544ce624e203700f342d95ae2196b990a2b130f876bcdca5f8"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_adult_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_adult_MRAO.uasset",
+      "bytes": 214379,
+      "sha256": "86145869386b670daa7c6cc3acd21dd83ed300f020f910d315ae6956ea8dcd46"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_adult_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_adult_Normal.uasset",
+      "bytes": 216527,
+      "sha256": "d221de737346e68c382a381e1bcf87dc892f99bb9431dca1c4fd50a9d4f02dac"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_young_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_young_Alpha.uasset",
+      "bytes": 32396,
+      "sha256": "dcc616cd664168ec97c0080ebbf48db4784d05089332d93a31d5f0c5ad5f9ed2"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_young_BaseColor.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_young_BaseColor.uasset",
+      "bytes": 233447,
+      "sha256": "ed28ca2c06182c2221740532eae1f33afcc8395bfdcd49cab3af8a42d8676037"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_young_MRAO.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_young_MRAO.uasset",
+      "bytes": 267046,
+      "sha256": "690054b31d2b76208a5fb601c822faf36f59c495e338621df430ca2cfff6b4e2"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_ivy_ivalace_young_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_ivy_ivalace_young_Normal.uasset",
+      "bytes": 316659,
+      "sha256": "53104707c48448bb1097d0a1e76559877957e0ac567a2b846957e0168d7f43ed"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\T_Noise_Normal.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/T_Noise_Normal.uasset",
+      "bytes": 190759,
+      "sha256": "bd39712a9bec38694df3312b923ded8bb527e932615b53ab4e30ac99021a8633"
+    },
+    {
+      "source": "D:\\DOWNLOADS\\Crazy_Ivy_58\\Plugins\\CrazyIvy_UE58\\Content\\Statics\\Textures\\_Alpha.uasset",
+      "destination": "Plugins/CrazyIvyReference/Content/Statics/Textures/_Alpha.uasset",
+      "bytes": 31492,
+      "sha256": "1c754d51b2f83e1923f1dab8180b795414bce8eea1ccf59681a36499078e70d8"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "map": "/Game/Diagnostics/CrazyIvy/LV_CrazyIvyLivingVinesAligned",
+  "fields": [
+    {
+      "seed": 317,
+      "actor": "SM_block_ivy_wall_large_backing_01",
+      "source": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_wall_large_backing_01.SM_block_ivy_wall_large_backing_01",
+      "root_count": 1,
+      "root_locations": [
+        [
+          248.1482438705572,
+          3842.2482060951124,
+          28.818742154756002
+        ]
+      ],
+      "support_nodes": 15360,
+      "target_edge_length_cm": 60.0
+    },
+    {
+      "seed": 911,
+      "actor": "SM_block_ivy_curved_halo_backing_01",
+      "source": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_curved_halo_backing_01.SM_block_ivy_curved_halo_backing_01",
+      "root_count": 3,
+      "root_locations": [
+        [
+          213.5405784529318,
+          5148.878508604081,
+          28.81873985990661
+        ],
+        [
+          213.5405779999999,
+          4649.8195880069525,
+          28.818740269435473
+        ],
+        [
+          -7.962884231952586,
+          4920.159411799908,
+          387.16101557545574
+        ]
+      ],
+      "support_nodes": 14200,
+      "target_edge_length_cm": 60.0
+    },
+    {
+      "seed": 2027,
+      "actor": "SM_block_ivy_house_small_backing_01",
+      "source": "/CrazyIvy/Crazy_Ivy_Demo/Meshes/Demo/SM_block_ivy_house_small_backing_01.SM_block_ivy_house_small_backing_01",
+      "root_count": 1,
+      "root_locations": [
+        [
+          248.75602205264545,
+          6689.481326574413,
+          640.2299822375546
+        ]
+      ],
+      "support_nodes": 10060,
+      "target_edge_length_cm": 480.0
+    }
+  ],
+  "removed_ivy_generators": 22,
+  "lighting": "original migrated actors and post process, project renderer unchanged"
+}

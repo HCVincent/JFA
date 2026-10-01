@@ -66,6 +66,7 @@ void ALivingVinesAudit::IvyFoliageTick() {
  auto Preserved=[&](int SampleIndex,int Root){auto& S=TimelineSamples[SampleIndex];bool Same=true;int Count=0;
   for(int I=0;I<S.Leaves.Num();++I){auto Key=S.Keys[S.LeafNodes[I]];if(int(Key.X)!=Root)continue;int Node=A->DevelopmentKeys.Find(Key),Leaf=A->LeafNodes.Find(Node);Same&=Node>=0&&Leaf>=0;if(Leaf>=0)Same&=S.Leaves[I].Equals(A->LeafTransforms[Leaf],0);++Count;}
   return Same&&Count>10;};
+#include "LivingVinesAssetIsolation.inl"
  if(FParse::Param(FCommandLine::Get(),TEXT("IvyLeafStudy"))){
   if(Frame==10){
    IFileManager::Get().MakeDirectory(*Out,true);

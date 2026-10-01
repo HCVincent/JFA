@@ -45,7 +45,9 @@ struct LIVINGVINESRUNTIME_API FSurfaceAtlas
     int32 IterationBound(const TArray<uint32>& Obstacles,const TArray<FSeed>& Seeds,float SeedTickCost) const;
     int32 IterationBound() const { return FMath::Max(0,Frames.Num()-1); }
 };
-LIVINGVINESRUNTIME_API bool BuildTriangleSurface(TConstArrayView<FVector> Positions,TConstArrayView<FIntVector> Triangles,float TargetEdgeLength,bool WeldCoincidentVertices,FSurfaceAtlas& Out,FString& Error);
+// Existing direct callers retain uniform sampling; the mesh import baker opts
+// into conforming local refinement. Persisted atlases are never regenerated.
+LIVINGVINESRUNTIME_API bool BuildTriangleSurface(TConstArrayView<FVector> Positions,TConstArrayView<FIntVector> Triangles,float TargetEdgeLength,bool WeldCoincidentVertices,FSurfaceAtlas& Out,FString& Error,bool AdaptiveRefinement=false);
 LIVINGVINESRUNTIME_API void BuildSurfaceScene(const FSurfaceAtlas& Atlas,int32 Scenario,TArray<FSeed>& Seeds,TArray<uint32>& Obstacles);
 LIVINGVINESRUNTIME_API TArray<float> SurfaceEditDistances(const FSurfaceAtlas& Atlas,int32 Start,const TArray<uint32>& Obstacles,float Limit=MAX_flt,const TArray<FVector4f>* Held=nullptr);
 LIVINGVINESRUNTIME_API FRDGBufferRef AddSurfaceArrival(FRDGBuilder& Graph,FIntPoint Size,FRDGBufferRef Obstacles,
