@@ -22,10 +22,13 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
   DevelopmentKeys.Reset();
   LeafTransforms.Reset();
   LeafNodes.Reset();
+  LeafMeshIndices.Reset();
+  LeafTints.Reset();
   TArray<FVector> P, N, Centers, Directions;
   TArray<float> Radii;
   TArray<FVector2D> UV, StateUV, RadiusUV;
   TArray<int> Tri;
+  TArray<FIntPoint> RenderSegments;
   TArray<FProcMeshTangent> Tangents;
   TArray<FLinearColor> Colors;
   struct FBranch {
@@ -296,11 +299,12 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
               FProcMeshTangent(-Side * sin(A) + UpAxis * cos(A), false));
           Colors.Add(FLinearColor::White);
         }
-        if (RingBefore >= 0)
-          for (int K = 0; K < Sides; ++K)
+        if (RingBefore >= 0) {
+          if(Art&&Art->OrganizedFoliage)RenderSegments.Add(FIntPoint(RingBefore/13,Id));
+          else for (int K = 0; K < Sides; ++K)
             Tri.Append({RingBefore + K, RingBefore + K + 1, Ring + K,
                         RingBefore + K + 1, Ring + K + 1, Ring + K});
-        else if (!Natural || Q.Parent<0)
+        } else if (!Natural || Q.Parent<0)
           for (int K = 1; K < Sides - 1; ++K)
             Tri.Append({Ring, Ring + K + 1, Ring + K});
         const float Density =
@@ -317,13 +321,21 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                 : (J > 6 && J < Path.Num() - 3 && J % 3 == 0);
         if (Leaf) {
           if(NaturalLeaves){
-            auto LT=LivingVinesFoliage::AttachedLeaf(Center,Direction,Side,F.Normal,LeafOrder++,Q.Depth,Progress,
-              int32(HashCombine(GetTypeHash(LeafSeed),GetTypeHash(J))),Art->LeafScale,Art->OutwardPitch,Canopy);
+            const int32 Identity=int32(HashCombine(GetTypeHash(LeafSeed),GetTypeHash(J)));
+            auto Placement=LivingVinesFoliage::OrganizedLeaf(Center,Direction,Side,F.Normal,LeafOrder,Q.Depth,Progress,LeafSeed,Identity,Art->LeafScale,Art->OutwardPitch);
+            auto LT=Art->OrganizedFoliage?Placement.Transform:LivingVinesFoliage::AttachedLeaf(Center,Direction,Side,F.Normal,LeafOrder,Q.Depth,Progress,
+              Identity,Art->LeafScale,Art->OutwardPitch,Canopy);
+            ++LeafOrder;
             float Extent=LeafMesh?float(LeafMesh->GetBounds().Origin.Size()+LeafMesh->GetBounds().BoxExtent.Size()):18.f;
             for(const auto* Mesh:GetLeafMeshes())
               Extent=FMath::Max(Extent,float(Mesh->GetBounds().Origin.Size()+Mesh->GetBounds().BoxExtent.Size()));
             if(LivingVinesArt::SegmentAllowed(Center,Center,(Extent+2.2f+LeafWindAmplitude)*LT.GetScale3D().GetMax()*LeafScaleMultiplier,ActiveGuides)){
               LeafTransforms.Add(LT);LeafNodes.Add(Id);
+              if(Art->OrganizedFoliage){
+                const int32 Count=GetLeafMeshes().Num();
+                LeafMeshIndices.Add(Placement.Terminal?FMath::Max(0,Count-1):Placement.MatureVariant%FMath::Max(1,Count-1));
+                LeafTints.Add(Placement.Tint);
+              }
             }
             LastLeaf=Distance;NextLeaf=LeafRandom.FRandRange(.7f,1.4f)*Art->LeafSpacing;
           }else{
@@ -397,6 +409,33 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Prev = Id;
         RingBefore = Ring;
       }
+    }
+  }
+  // Keep the original node rings first: picking, leaf attachment and GPU identity
+  // address those exact endpoints. Rendering alone receives cubic subdivisions.
+  for(auto Edge:RenderSegments){
+    const int A=Edge.X,B=Edge.Y;int Before=A*13;
+    const float Len=FVector::Distance(Centers[A],Centers[B]);
+    for(int Step=1;Step<=4;++Step){
+      const float T=Step*.25f;int Ring=B*13;
+      if(Step<4){
+        Ring=P.Num();const FVector Linear=FMath::Lerp(Centers[A],Centers[B],T);
+        FVector Offset=FMath::CubicInterp(Centers[A],Directions[A]*Len,Centers[B],Directions[B]*Len,T)-Linear;
+        Offset=Offset.GetClampedToMaxSize(FMath::Min(.6f,Len*.12f));
+        if(!LivingVinesArt::SegmentAllowed(Linear,Linear+Offset,FMath::Lerp(Radii[A],Radii[B],T),ActiveGuides))Offset=FVector::ZeroVector;
+        for(int K=0;K<=12;++K){const int IA=A*13+K,IB=B*13+K;
+          P.Add(FMath::Lerp(P[IA],P[IB],T)+Offset);
+          N.Add(FMath::Lerp(N[IA],N[IB],T).GetSafeNormal());
+          UV.Add(FMath::Lerp(UV[IA],UV[IB],T));
+          const FVector2D StateCoordinate=T<.5f?StateUV[IA]:StateUV[IB];
+          StateUV.Add(StateCoordinate);
+          RadiusUV.Add(FMath::Lerp(RadiusUV[IA],RadiusUV[IB],T));
+          Tangents.Add(FProcMeshTangent(FMath::Lerp(Tangents[IA].TangentX,Tangents[IB].TangentX,T).GetSafeNormal(),false));
+          Colors.Add(FLinearColor::White);
+        }
+      }
+      for(int K=0;K<12;++K)Tri.Append({Before+K,Before+K+1,Ring+K,Before+K+1,Ring+K+1,Ring+K});
+      Before=Ring;
     }
   }
   Vines->CreateMeshSection_LinearColor(0, P, Tri, N, UV, StateUV, RadiusUV, {},

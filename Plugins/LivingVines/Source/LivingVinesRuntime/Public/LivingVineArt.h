@@ -83,6 +83,9 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
     /** Connected lateral/short-shoot canopy. Opt-in: historical recipes retain their geometry. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
     bool NaturalCanopy = false;
+    /** Branch-correlated leaf pose/tint. Last mesh in the leaf pool is reserved for terminal leaves. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
+    bool OrganizedFoliage = false;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1.2"))
     float OutwardPitch = .65f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))

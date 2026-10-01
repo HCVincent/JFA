@@ -1133,12 +1133,17 @@
           "path": "docs/evidence/ivy-canopy/checkpoint.json",
           "kind": "visual",
           "summary": "Unaccepted M2 canopy revision: actual spatial shoots, six-mesh pool, four supports, held 3D clear/recovery/replant/replay, two-view cold bake and real videos. Current environment results and source fingerprints are recorded in the checkpoint; no art acceptance."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/ivy-leaf-study/checkpoint.json",
+          "summary": "Unaccepted organized foliage revision: explicit PCG mesh/tint identity, tip-specific leaf family, sculpted leaf pool, smooth render stems, small-branch and whole-plant real RHI review. Technical checks and cold bake passed; cinematic target remains unmet."
         }
       ]
     }
   ],
   "planning": {
-    "updated": "2026-10-01",
+    "updated": "2026-10-02",
     "roadmap": "docs/LIVING-VINES-PRODUCT-PLAN.md",
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": "feat-025",
@@ -1190,6 +1195,7 @@
       }
     ],
     "artRedesign": "docs/IVY-ART-REDESIGN.md",
-    "canopyImplementation": "docs/IVY-CANOPY.md"
+    "canopyImplementation": "docs/IVY-CANOPY.md",
+    "leafStudy": "docs/IVY-LEAF-STUDY.md"
   }
 }

@@ -12,6 +12,8 @@ LivingVines 位于 [Plugins/LivingVines](Plugins/LivingVines/README.md)，提供
 
 ## 新工作流
 
+2026-10-02 的 [枝叶关系返工](docs/IVY-LEAF-STUDY.md) 新增 `LV_LeafStudy` 小枝对照和 `LV_OrganizedCanopy` 整株对照：按枝条组织叶型、大小、姿态与颜色，梢端使用幼叶，枝干增加显示曲线细分。23 真 RHI 测试、实际交互与冷重开烘焙对照通过；美术仍未验收。
+
 M2 叶冠返工已有独立实机样段：[使用与边界](docs/IVY-CANOPY.md)、[当前整株/侧面/石墙图及生长视频](docs/evidence/ivy-canopy/visual-review.md)。新地图为 `LV_IvyCanopy`、`LV_IvyCourtyard` 和四支撑对照 `LV_CanopySupports`；近墙短枝已接入三维清除、恢复与重演，六叶形池参与实际PCG和静态烘焙。**仍未完成 M2 美术验收**，旧场景保留。
 
 通用静态支撑/代理、美术预设与空间引导、默认立体枝叶、静态烘焙及保存的 Sequencer 重演均进入独立插件工作流。入口 [插件使用文档](Plugins/LivingVines/README.md)、[支撑输入](docs/SUPPORT-MESH.md)、[美术引导](docs/ART-DIRECTION.md)、[植物品质](docs/PLANT-QUALITY.md)、[静态烘焙](docs/STATIC-BAKE.md)、[时间线](docs/TIMELINE.md)。阶段状态与实际验证以 feature_list.json 为准。

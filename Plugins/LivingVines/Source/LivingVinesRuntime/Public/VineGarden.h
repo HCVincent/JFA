@@ -75,6 +75,9 @@ public:
  TArray<FVector4f> NodeSpheres;
  TArray<FTransform> LeafTransforms;
  TArray<int32> LeafNodes;
+ /** Ordered alongside LeafTransforms, used only by OrganizedFoliage. */
+ TArray<int32> LeafMeshIndices;
+ TArray<float> LeafTints;
  void Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);
  void BindState(UTextureRenderTarget2D* Texture);
  UFUNCTION(CallInEditor,BlueprintCallable,Category="Living Vines") void PreviewGarden();

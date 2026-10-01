@@ -66,6 +66,48 @@ void ALivingVinesAudit::IvyFoliageTick() {
  auto Preserved=[&](int SampleIndex,int Root){auto& S=TimelineSamples[SampleIndex];bool Same=true;int Count=0;
   for(int I=0;I<S.Leaves.Num();++I){auto Key=S.Keys[S.LeafNodes[I]];if(int(Key.X)!=Root)continue;int Node=A->DevelopmentKeys.Find(Key),Leaf=A->LeafNodes.Find(Node);Same&=Node>=0&&Leaf>=0;if(Leaf>=0)Same&=S.Leaves[I].Equals(A->LeafTransforms[Leaf],0);++Count;}
   return Same&&Count>10;};
+ if(FParse::Param(FCommandLine::Get(),TEXT("IvyLeafStudy"))){
+  if(Frame==10){
+   IFileManager::Get().MakeDirectory(*Out,true);
+   for(TActorIterator<ALivingVineField> It(GetWorld());It;++It){StudyFields.Add(*It);if(It->ActorHasTag(TEXT("Organized")))A=*It;}
+   Check(A&&StudyFields.Num()==3,TEXT("leaf study loads baseline and two independent organized plants"));
+   if(!A){FPlatformMisc::RequestExitWithStatus(false,1);return;}
+   if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.FullyLoadUsedTextures")))C->Set(1,ECVF_SetByCode);
+   View(TEXT("StudyFrontOrganized"));
+  }
+  if(!A)return;
+  if(Frame==600){
+   StudyGeometry=TEXT("field,nodes,leaves,terminal_leaves,tint_min,tint_max\n");
+   for(auto F:StudyFields){
+    F->SetPaused(true);Check(F->GeneratedLeaves==F->LeafTransforms.Num()&&F->GeneratedLeaves>=10&&RootLife(F)>.9,TEXT("small branch grows through GPU and actual PCG"));
+    if(!F->ResolvedArt->OrganizedFoliage)continue;
+    bool Metadata=true,Meshes=true;int Seen=0,Young=0;float Low=1,High=0;auto Pool=F->GetLeafMeshes();
+    Check(F->LeafTints.Num()==F->LeafTransforms.Num()&&F->LeafMeshIndices.Num()==F->LeafTransforms.Num(),TEXT("each organized leaf has explicit phenotype"));
+    TArray<UInstancedStaticMeshComponent*> Parts;F->GetComponents(Parts);
+    for(auto C:Parts)for(int J=0;J<C->GetInstanceCount();++J){
+     const int K=J*C->NumCustomDataFloats;
+     if(C->NumCustomDataFloats!=2||!C->PerInstanceSMCustomData.IsValidIndex(K+1)){Metadata=false;continue;}
+     int Leaf=F->LeafNodes.Find(FMath::RoundToInt(C->PerInstanceSMCustomData[K]));
+     if(!F->LeafTints.IsValidIndex(Leaf)){Metadata=false;continue;}
+     const float Tint=C->PerInstanceSMCustomData[K+1];Low=FMath::Min(Low,Tint);High=FMath::Max(High,Tint);
+     Metadata&=Tint==F->LeafTints[Leaf];Meshes&=Pool[F->LeafMeshIndices[Leaf]]==C->GetStaticMesh();Young+=F->LeafMeshIndices[Leaf]==Pool.Num()-1;++Seen;
+    }
+    Check(Metadata&&Seen==F->GeneratedLeaves,TEXT("GPU material receives stable per-leaf tint from PCG"));
+    Check(Meshes&&Young>0&&Young<Seen/2,TEXT("explicit silhouette selection reserves small young leaves for tips"));
+    StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%.6f,%.6f\n"),*F->Tags[0].ToString(),F->Nodes.Num(),Seen,Young,Low,High);
+   }
+   IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
+  }
+  const TCHAR* Views[]={TEXT("StudyFrontBaseline"),TEXT("StudyFrontOrganized"),TEXT("StudySideOrganized"),TEXT("StudyFrontVariation")};
+  for(int I=0;I<4;++I){if(Frame==620+I*36)Check(View(Views[I]),TEXT("saved small branch camera loads"));if(Frame==640+I*36)Shot(FString(TEXT("leaf-"))+Views[I]);}
+  if(Frame==774)LeafMacro(4,34,38);if(Frame==802)Shot(TEXT("leaf-face"));
+  if(Frame==810){auto L=A->LeafTransforms[0];FVector Normal=A->GetActorTransform().TransformVectorNoScale(L.GetRotation().RotateVector(FVector::UpVector));for(TActorIterator<ADirectionalLight> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("Key"))){KeyBeforeBacklight=It->GetActorRotation();It->SetActorRotation(Normal.Rotation());}}
+  if(Frame==844)Shot(TEXT("leaf-backlit"));
+  if(Frame==852){A->StaticSupport->SetVisibility(false);for(TActorIterator<ADirectionalLight> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("Key")))It->SetActorRotation(KeyBeforeBacklight);auto L=A->LeafTransforms[0];Macro(L.TransformPosition(FVector(4,0,.2)),L.TransformVectorNoScale(FVector(0,9,-34)),38);}
+  if(Frame==880)Shot(TEXT("leaf-reverse"));
+  if(Frame==890){FFileHelper::SaveStringToFile(Report,*(Out/TEXT("leaf-study.txt")));FFileHelper::SaveStringToFile(StudyGeometry,*(Out/TEXT("leaf-study.csv")));UE_LOG(LogTemp,Display,TEXT("IVY_LEAF_STUDY_COMPLETE %s checks=%d"),Passed?TEXT("PASS"):TEXT("FAIL"),Checks);FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}
+  return;
+ }
  if(FParse::Param(FCommandLine::Get(),TEXT("IvyCanopySupports"))){
   if(Frame==10){
    IFileManager::Get().MakeDirectory(*Out,true);
@@ -171,7 +213,7 @@ void ALivingVinesAudit::IvyFoliageTick() {
   if(CanopyBake&&Frame==735){
    FString Asset,Existing;FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeOutput="),Asset);FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeExisting="),Existing);
    auto Stem=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
-   auto Leaf=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
+   auto Leaf=LoadObject<UMaterialInterface>(nullptr,A->ArtPreset->OrganizedFoliage?TEXT("/LivingVines/Materials/M_LV_OrganizedBakedLeaf.M_LV_OrganizedBakedLeaf"):TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
    for(auto M:{Stem,Leaf})if(M)M->EnsureIsComplete();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
    IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
    FLivingVineBakeInfo Info;FString Error;UStaticMesh* Mesh=nullptr;

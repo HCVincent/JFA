@@ -29,7 +29,8 @@ public:
   UFUNCTION(BlueprintCallable, Category = "Living Vines|Editor")
   static UStaticMesh *CreateCanopyLeaf(int32 Variant, FVector2D AtlasBase,
       float TipY, float MinY, float MaxY, const TArray<FVector2D>& Sections,
-      float BladeLength, const FString& AssetPath, UMaterialInterface* Material, FString& Error);
+      float BladeLength, const FString& AssetPath, UMaterialInterface* Material, FString& Error,
+      bool Sculpted = false);
   UFUNCTION(BlueprintCallable, Category = "Living Vines|Editor")
   static bool CreateCinematicBlueprint(FString &Error);
 };

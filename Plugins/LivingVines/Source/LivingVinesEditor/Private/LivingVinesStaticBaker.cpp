@@ -249,7 +249,13 @@ ULivingVinesStaticBaker::BakeField(ALivingVineField *F, const FString &Path,
           FMath::Sin(
               float(FVector::DotProduct(Pivot, FVector(.037, .043, .031)))) *
           137.31f;
-      const float Hue = HueValue - FMath::FloorToFloat(HueValue);
+      float Hue = HueValue - FMath::FloorToFloat(HueValue);
+      if(F->ResolvedArt&&F->ResolvedArt->OrganizedFoliage){
+        if(C->NumCustomDataFloats<2||!C->PerInstanceSMCustomData.IsValidIndex(K+1)){
+          Error=TEXT("Organized foliage is missing its stable tint for baking.");return nullptr;
+        }
+        Hue=C->PerInstanceSMCustomData[K+1];
+      }
       TArray<FVertex> LV;
       LV.Reserve(VB.PositionVertexBuffer.GetNumVertices());
       for (uint32 I = 0; I < VB.PositionVertexBuffer.GetNumVertices(); ++I) {

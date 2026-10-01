@@ -10,6 +10,7 @@
 #include "Metadata/PCGMetadataAttributeTpl.h"
 #include "Elements/PCGStaticMeshSpawner.h"
 #include "MeshSelectors/PCGMeshSelectorWeighted.h"
+#include "MeshSelectors/PCGMeshSelectorByAttribute.h"
 #include "InstanceDataPackers/PCGInstanceDataPackerByAttribute.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -31,12 +32,23 @@ class FVinePointsElement : public IPCGElement
   if(!A)return true;
   auto D=NewObject<UPCGPointData>();
   auto Attr=D->Metadata->CreateAttribute<float>(TEXT("StateIndex"),0,false,true);
+  const bool Organized=A->ResolvedArt&&A->ResolvedArt->OrganizedFoliage;
+  auto Tint=Organized?D->Metadata->CreateAttribute<float>(TEXT("LeafTint"),.5f,false,true):nullptr;
+  auto MeshPath=Organized?D->Metadata->CreateAttribute<FSoftObjectPath>(TEXT("LeafMesh"),FSoftObjectPath(),false,true):nullptr;
+  const auto Pool=A->GetLeafMeshes();
   auto& Points=D->GetMutablePoints();
   for(int32 I=0;I<A->LeafTransforms.Num();++I){FPCGPoint P;P.Transform=A->LeafTransforms[I];P.Transform.SetScale3D(P.Transform.GetScale3D()*A->LeafScaleMultiplier);P.Transform=P.Transform*A->GetActorTransform();P.Density=1;P.Seed=I*71+19;
    if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){const auto K=A->DevelopmentKeys[A->LeafNodes[I]];P.Seed=int32(HashCombine(GetTypeHash(int32(K.X)),GetTypeHash(int32(K.Y))));}
    P.BoundsMin=FVector(-12);P.BoundsMax=FVector(12);
    if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){FBox Bounds(ForceInit);for(auto Mesh:A->GetLeafMeshes())if(Mesh)Bounds+=Mesh->GetBoundingBox();if(Bounds.IsValid){Bounds=Bounds.ExpandBy(2.2f+A->LeafWindAmplitude);P.BoundsMin=Bounds.Min;P.BoundsMax=Bounds.Max;}}
-   P.MetadataEntry=D->Metadata->AddEntry();Attr->SetValue(P.MetadataEntry,float(A->LeafNodes[I]));Points.Add(P);}
+   P.MetadataEntry=D->Metadata->AddEntry();Attr->SetValue(P.MetadataEntry,float(A->LeafNodes[I]));
+   if(Organized){
+    if(!A->LeafMeshIndices.IsValidIndex(I)||!A->LeafTints.IsValidIndex(I)||!Pool.IsValidIndex(A->LeafMeshIndices[I])){
+     UE_LOG(LogTemp,Error,TEXT("Organized foliage is missing its leaf phenotype."));return true;
+    }
+    Tint->SetValue(P.MetadataEntry,A->LeafTints[I]);MeshPath->SetValue(P.MetadataEntry,FSoftObjectPath(Pool[A->LeafMeshIndices[I]]));
+   }
+   Points.Add(P);}
   auto& Out=C->OutputData.TaggedData.Emplace_GetRef();Out.Data=D;Out.Pin=PCGPinConstants::DefaultOutputLabel;
   return true;
  }
@@ -172,11 +184,20 @@ void AVineGarden::Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const T
 
 void AVineGarden::GenerateFoliage()
 {
+ const bool Organized=ResolvedArt&&ResolvedArt->OrganizedFoliage;
  // A saved preview graph may still describe the previously selected assets.
  // Rebuild only when its mesh/material configuration actually changes.
  if(AssemblyGraph){bool Found=false,Matches=true;
   for(auto Node:AssemblyGraph->GetNodes())if(auto Settings=Cast<UPCGStaticMeshSpawnerSettings>(Node->GetSettings())){
-   Found=true;auto Selector=Cast<UPCGMeshSelectorWeighted>(Settings->MeshSelectorParameters);int I=0;
+   Found=true;
+   if(Organized){
+    auto Selector=Cast<UPCGMeshSelectorByAttribute>(Settings->MeshSelectorParameters);
+    auto Packer=Cast<UPCGInstanceDataPackerByAttribute>(Settings->InstanceDataPackerParameters);
+    Matches&=Selector&&Selector->AttributeName==TEXT("LeafMesh")&&Packer&&Packer->AttributeSelectors.Num()==2;
+    if(Selector&&LeafMaterial)Matches&=Selector->TemplateDescriptor.OverrideMaterials.Num()==1&&Selector->TemplateDescriptor.OverrideMaterials[0]==TSoftObjectPtr<UMaterialInterface>(LeafMaterial);
+    continue;
+   }
+   auto Selector=Cast<UPCGMeshSelectorWeighted>(Settings->MeshSelectorParameters);int I=0;
    if(!Selector){Matches=false;break;}
    for(auto Mesh:GetLeafMeshes())if(Mesh){
     if(!Selector->MeshEntries.IsValidIndex(I)){Matches=false;break;}
@@ -193,9 +214,17 @@ void AVineGarden::GenerateFoliage()
   AssemblyGraph=NewObject<UPCGGraph>(this,TEXT("VineLeafGraph"));
   UVinePointsSettings* PointSettings=nullptr;auto PointsNode=AssemblyGraph->AddNodeOfType(PointSettings);
   UPCGStaticMeshSpawnerSettings* SpawnSettings=nullptr;auto SpawnNode=AssemblyGraph->AddNodeOfType(SpawnSettings);
-  SpawnSettings->SetMeshSelectorType(UPCGMeshSelectorWeighted::StaticClass());auto Selector=CastChecked<UPCGMeshSelectorWeighted>(SpawnSettings->MeshSelectorParameters);
-  for(auto Mesh:GetLeafMeshes())if(Mesh){FPCGMeshSelectorWeightedEntry E;E.Descriptor.StaticMesh=Mesh;E.Weight=1;if(LeafMaterial)for(int Slot=0;Slot<Mesh->GetStaticMaterials().Num();++Slot)E.Descriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));Selector->MeshEntries.Add(E);}
+  if(Organized){
+   SpawnSettings->SetMeshSelectorType(UPCGMeshSelectorByAttribute::StaticClass());
+   auto Selector=CastChecked<UPCGMeshSelectorByAttribute>(SpawnSettings->MeshSelectorParameters);
+   Selector->AttributeName=TEXT("LeafMesh");
+   if(LeafMaterial)Selector->TemplateDescriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));
+  }else{
+   SpawnSettings->SetMeshSelectorType(UPCGMeshSelectorWeighted::StaticClass());auto Selector=CastChecked<UPCGMeshSelectorWeighted>(SpawnSettings->MeshSelectorParameters);
+   for(auto Mesh:GetLeafMeshes())if(Mesh){FPCGMeshSelectorWeightedEntry E;E.Descriptor.StaticMesh=Mesh;E.Weight=1;if(LeafMaterial)for(int Slot=0;Slot<Mesh->GetStaticMaterials().Num();++Slot)E.Descriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));Selector->MeshEntries.Add(E);}
+  }
   SpawnSettings->SetInstancePackerType(UPCGInstanceDataPackerByAttribute::StaticClass());auto Packer=CastChecked<UPCGInstanceDataPackerByAttribute>(SpawnSettings->InstanceDataPackerParameters);FPCGAttributePropertyInputSelector Attr;Attr.SetAttributeName(TEXT("StateIndex"));Packer->AttributeSelectors.Add(Attr);
+  if(Organized){Attr.SetAttributeName(TEXT("LeafTint"));Packer->AttributeSelectors.Add(Attr);}
   AssemblyGraph->AddEdge(PointsNode,PCGPinConstants::DefaultOutputLabel,SpawnNode,PCGPinConstants::DefaultInputLabel);
   AssemblyGraph->AddEdge(SpawnNode,PCGPinConstants::DefaultOutputLabel,AssemblyGraph->GetOutputNode(),PCGPinConstants::DefaultOutputLabel);
  }

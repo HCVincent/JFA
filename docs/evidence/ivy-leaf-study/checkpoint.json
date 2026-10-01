@@ -1,0 +1,314 @@
+{
+  "date": "2026-10-02",
+  "engineVersion": "5.8.3",
+  "artAccepted": false,
+  "status": "M2 in progress",
+  "sourceFingerprint": "5ffa85de80788dc1f9e1cee6f66a2131ae2892230cd1158c64678f6fd1335644",
+  "runs": {
+    "capture": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-59-11-111Z-leaf-study-capture-a6f15806",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-59-11-111Z-leaf-study-capture-a6f15806\\output.log",
+      "artifacts": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-59-11-111Z-leaf-study-capture-a6f15806\\artifacts",
+      "sourceFingerprint": "f4b6a164abc902778987a4d2ae2d3262baf974812c2402d32003a931c773955e",
+      "checks": 14,
+      "exitCode": 0,
+      "command": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_LeafStudy",
+        "-game",
+        "-LivingVinesAudit",
+        "-IvyFoliageAudit",
+        "-IvyLeafStudy",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ]
+    },
+    "whole-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-59-36-967Z-leaf-study-whole-audit-9662d94a",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-59-36-967Z-leaf-study-whole-audit-9662d94a\\output.log",
+      "artifacts": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-59-36-967Z-leaf-study-whole-audit-9662d94a\\artifacts",
+      "sourceFingerprint": "f4b6a164abc902778987a4d2ae2d3262baf974812c2402d32003a931c773955e",
+      "checks": 29,
+      "exitCode": 0,
+      "command": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_OrganizedCanopy",
+        "-game",
+        "-LivingVinesAudit",
+        "-IvyFoliageAudit",
+        "-IvyCanopyPreview",
+        "-IvyCanopyAudit",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ]
+    },
+    "bake": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-03-007Z-leaf-study-bake-1e414351",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-03-007Z-leaf-study-bake-1e414351\\output.log",
+      "artifacts": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-03-007Z-leaf-study-bake-1e414351\\artifacts",
+      "snapshot": {
+        "asset": "/LivingVines/Art/LeafStudySnapshots/Run1790867883007/SM_Organized",
+        "time": 10,
+        "leaves": 1203,
+        "leafTriangles": 611124,
+        "stemTriangles": 163306
+      },
+      "comparison": {
+        "method": "Plant/shadow foreground against same-camera hidden background; max-channel threshold 8/255; union mask",
+        "thresholds": {
+          "minimumForegroundPixels": 1000,
+          "minimumIoU": 0.96,
+          "maximumForegroundColorMAE255": 4
+        },
+        "rows": [
+          {
+            "stage": "canopy-bake",
+            "foregroundPixels": 989554,
+            "silhouetteIoU": 0.9883806239982861,
+            "foregroundColorMAE255": 1.393547328729239,
+            "passed": true
+          },
+          {
+            "stage": "canopy-wide",
+            "foregroundPixels": 503313,
+            "silhouetteIoU": 0.9925414205474525,
+            "foregroundColorMAE255": 1.3232289516331455,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "sourceFingerprint": "5ffa85de80788dc1f9e1cee6f66a2131ae2892230cd1158c64678f6fd1335644",
+      "checks": 6,
+      "exitCode": 0,
+      "command": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_OrganizedCanopy",
+        "-game",
+        "-LivingVinesAudit",
+        "-IvyFoliageAudit",
+        "-IvyCanopyPreview",
+        "-IvyCanopyBake",
+        "-CanopyBakeOutput=/LivingVines/Art/LeafStudySnapshots/Run1790867883007/SM_Organized",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ]
+    },
+    "bake-reopen": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-29-791Z-leaf-study-bake-reopen-c700badb",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-29-791Z-leaf-study-bake-reopen-c700badb\\output.log",
+      "artifacts": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-29-791Z-leaf-study-bake-reopen-c700badb\\artifacts",
+      "snapshot": {
+        "asset": "/LivingVines/Art/LeafStudySnapshots/Run1790867883007/SM_Organized",
+        "time": 0,
+        "leaves": 0,
+        "leafTriangles": 0,
+        "stemTriangles": 0
+      },
+      "comparison": {
+        "method": "Plant/shadow foreground against same-camera hidden background; max-channel threshold 8/255; union mask",
+        "thresholds": {
+          "minimumForegroundPixels": 1000,
+          "minimumIoU": 0.96,
+          "maximumForegroundColorMAE255": 4
+        },
+        "rows": [
+          {
+            "stage": "canopy-bake",
+            "foregroundPixels": 989823,
+            "silhouetteIoU": 0.9877351809363897,
+            "foregroundColorMAE255": 1.561450548902851,
+            "passed": true
+          },
+          {
+            "stage": "canopy-wide",
+            "foregroundPixels": 503460,
+            "silhouetteIoU": 0.9917391649783498,
+            "foregroundColorMAE255": 1.4767773672850542,
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      "sourceFingerprint": "5ffa85de80788dc1f9e1cee6f66a2131ae2892230cd1158c64678f6fd1335644",
+      "checks": 6,
+      "exitCode": 0,
+      "command": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_OrganizedCanopy",
+        "-game",
+        "-LivingVinesAudit",
+        "-IvyFoliageAudit",
+        "-IvyCanopyPreview",
+        "-IvyCanopyBake",
+        "-CanopyBakeExisting=/LivingVines/Art/LeafStudySnapshots/Run1790867883007/SM_Organized",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ]
+    },
+    "build": {
+      "label": "build",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+      "args": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+        "JFAEditor",
+        "Win64",
+        "Development",
+        "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-WaitMutex",
+        "-ModuleWithSuffix=JFA,73217",
+        "-ModuleWithSuffix=LivingVinesRuntime,73217",
+        "-ModuleWithSuffix=LivingVinesEditor,73217",
+        "-MaxParallelActions=4",
+        "-NoUBA"
+      ],
+      "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+      "startedAt": "2026-10-01T14:56:44.853Z",
+      "finishedAt": "2026-10-01T14:57:06.078Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 56628,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T14-56-44-777Z-build-2a8b16ca\\output.log"
+    },
+    "tests": {
+      "label": "test",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosplash",
+        "-nosound",
+        "-d3d12",
+        "-RenderOffscreen",
+        "-NoLiveCoding",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-ExecCmds=Automation RunTests JFA.",
+        "-TestExit=Automation Test Queue Empty",
+        "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790867935797-JFA-",
+        "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790867935797-JFA-\\UE.log"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T15:18:55.800Z",
+      "finishedAt": "2026-10-01T15:19:16.868Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 41920,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-18-55-798Z-test-8b3b173b\\output.log"
+    },
+    "legacy-canopy": {
+      "label": "ivy-canopy-audit",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_IvyCanopy",
+        "-game",
+        "-LivingVinesAudit",
+        "-IvyFoliageAudit",
+        "-IvyCanopyPreview",
+        "-IvyCanopyAudit",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T15:19:54.177Z",
+      "finishedAt": "2026-10-01T15:20:19.253Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 60024,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T15-19-54-175Z-ivy-canopy-audit-e03e0687\\output.log"
+    }
+  },
+  "limits": [
+    "No independent-host or Cook validation of this revision yet.",
+    "Blue skeleton preview and hollow-cylinder fixture are not implemented by this checkpoint."
+  ],
+  "failures": [
+    {
+      "run": ".harness/runs/2026-10-01T14-50-26-903Z-leaf-study-assets-911a9a71",
+      "exitCode": 3,
+      "reason": "TArray rejected adding its own StateUV element by reference. Fixed by copying the coordinate before Add; next build/assets/capture passed."
+    },
+    {
+      "run": ".harness/runs/2026-10-01T15-16-31-719Z-leaf-study-bake-1d2db4d2",
+      "reason": "UE bake succeeded; runner rejected its newly created asset as a fingerprint mutation. Bake mode now permits asset creation; cold reopen remains read-only."
+    }
+  ]
+}

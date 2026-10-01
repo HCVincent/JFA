@@ -345,7 +345,7 @@ UStaticMesh *ULivingVinesPlantAssets::CreateIvyLeaf(bool Young, const FString &P
 
 UStaticMesh *ULivingVinesPlantAssets::CreateCanopyLeaf(int32 Variant,FVector2D AtlasBase,
     float TipY,float MinY,float MaxY,const TArray<FVector2D>& Sections,float BladeLength,
-    const FString& Path,UMaterialInterface* Material,FString& Error) {
+    const FString& Path,UMaterialInterface* Material,FString& Error,bool Sculpted) {
   if(!Material || !NewPath(Path,Error))return nullptr;
   if(Variant<0 || Variant>7 || Sections.Num()<8 || Sections.Num()>256 ||
      AtlasBase.ContainsNaN() || !FMath::IsFinite(TipY) || !FMath::IsFinite(MinY) ||
@@ -366,7 +366,16 @@ UStaticMesh *ULivingVinesPlantAssets::CreateCanopyLeaf(int32 Variant,FVector2D A
       for(int J=0;J<=W;++J){
         const double PixelX=FMath::Lerp(Lo,Hi,double(J)/W),X=Stem+(AtlasBase.Y-PixelY)*Unit,Y=(PixelX-AtlasBase.X)*Unit;
         const double V=Y/BladeLength,T=(X-Stem)/BladeLength;
-        const double Z=.15+(.25+.04*Variant)*FMath::Sin(T*PI)+.36*V*V+(Variant%2?-.22:.18)*V*T;
+        double Z=.15+(.25+.04*Variant)*FMath::Sin(T*PI)+.36*V*V+(Variant%2?-.22:.18)*V*T;
+        if(Sculpted){
+          const double Uc=FMath::Clamp(T,0.,1.),Arch=FMath::Sin(Uc*PI);
+          const double Droop[]={.065,.018,.04,.085,.012,-.035};
+          // Distinct arched, cupped, twisted and pendant families share the photographed atlas.
+          // Deformation is zero at the petiole join and does not stretch its UV footprint.
+          Z=.15+BladeLength*(.035*Arch-Droop[Variant%6]*Uc*Uc*Uc+
+             (Variant==5?.22:.055)*FMath::Abs(V)*Arch+
+             (Variant%2?-.065:.045)*V*Arch+.02*FMath::Sin(Uc*7+Variant)*V*V*Arch);
+        }
         P.Add(FVector(X,Y,Z));Tex.Add(FVector2D(X/(Stem+BladeLength),Variant*2+.5+Y/(2*BladeLength)));
       }
     }

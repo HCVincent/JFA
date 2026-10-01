@@ -11,7 +11,10 @@ ALivingVinesBakeTool::ALivingVinesBakeTool() {
 void ALivingVinesBakeTool::Bake() {
   if (AutoDefaultMaterialPair && SourceField && SourceField->LeafMaterial) {
     const auto Source = SourceField->LeafMaterial->GetPathName();
-    if (Source.StartsWith(TEXT("/LivingVines/Materials/M_LV_CanopyLeaf."))) {
+    if (Source.StartsWith(TEXT("/LivingVines/Materials/M_LV_OrganizedLeaf."))) {
+      StaticStem = LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
+      StaticLeaf = LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_OrganizedBakedLeaf.M_LV_OrganizedBakedLeaf"));
+    } else if (Source.StartsWith(TEXT("/LivingVines/Materials/M_LV_CanopyLeaf."))) {
       StaticStem = LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
       StaticLeaf = LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
     } else if (Source.StartsWith(TEXT("/LivingVines/Materials/M_LV_NaturalIvyLeaf."))) {
