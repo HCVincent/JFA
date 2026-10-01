@@ -68,6 +68,7 @@ bool ULivingVineArtPreset::Validate(FString &Error) const
         OutwardPitch < 0 || OutwardPitch > 1.2 || ClusterStrength < 0 || ClusterStrength > 1 ||
         (NaturalFoliage && SkeletonMode != ELivingVineSkeletonMode::NaturalSurface) ||
         (NaturalCanopy && !NaturalFoliage) || (OrganizedFoliage && !NaturalFoliage) ||
+        (ExploringGrowth && !NaturalCanopy) ||
         LateralUplift<0 || LateralUplift>1 || TipLeafFalloff<0 || TipLeafFalloff>1 || LeafSeparation<0 || LeafSeparation>1)
     {
         Error = TEXT("Invalid preset range or ancestor budget: main<=300, side<=80, twig<=48 internodes.");

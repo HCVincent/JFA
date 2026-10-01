@@ -83,6 +83,9 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
     /** Connected lateral/short-shoot canopy. Opt-in: historical recipes retain their geometry. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
     bool NaturalCanopy = false;
+    /** Several exploring tips share the root budget; earlier branches cannot consume it first. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Morphology")
+    bool ExploringGrowth = false;
     /** Branch-correlated leaf pose/tint. Last mesh in the leaf pool is reserved for terminal leaves. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
     bool OrganizedFoliage = false;

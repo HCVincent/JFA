@@ -1,0 +1,32 @@
+three independent canopy seeds loaded: PASS
+whole-plant study loads neutral support before stone hero: PASS
+canopy recording starts with full leaf pool: PASS
+connected canopy assembled by actual PCG: PASS
+mature blade centers obey the requested within-root separation: PASS
+connected canopy assembled by actual PCG: PASS
+mature blade centers obey the requested within-root separation: PASS
+connected canopy assembled by actual PCG: PASS
+mature blade centers obey the requested within-root separation: PASS
+real connected short shoots occupy bounded 3D volume: PASS
+mature free shoot and attached ancestor selected from GPU state: PASS
+six actual silhouettes available to PCG and recording: PASS
+clear picker reaches spatial shoots before the wall: PASS
+spatial canopy pauses exactly: PASS
+3D brush clears a shoot without touching support: PASS
+held clear brush keeps retreating instead of resetting fade: PASS
+free shoot dies while attached ancestor survives: PASS
+spatial auto recovery restores parent-constrained shoot: PASS
+clear attached root: PASS
+root clear releases full canopy capacity: PASS
+root removal suppresses all attached and free descendants: PASS
+replant after reaching root limit and clearing: PASS
+take preserves six-mesh pool and spatial clear events: PASS
+canopy take enters playback: PASS
+canopy seek reconstructs clear/recovery/replant: PASS
+spatial replay matches exact geometry and GPU life within .003: PASS
+canopy seek reconstructs clear/recovery/replant: PASS
+spatial replay matches exact geometry and GPU life within .003: PASS
+canopy seek reconstructs clear/recovery/replant: PASS
+spatial replay matches exact geometry and GPU life within .003: PASS
+spatial backward seek succeeds: PASS
+backward replay restores free-shoot hold: PASS

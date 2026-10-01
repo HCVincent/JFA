@@ -8,6 +8,7 @@
 #include "VineSurfaceWalk.h"
 #include "VineSpaceCompetition.h"
 #include "VineIvyFoliage.h"
+#include "VineExploringGrowth.h"
 void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                                      const TArray<JFA::FSeed> &Seeds,
                                      const TArray<uint32> &Obstacles) {
@@ -15,6 +16,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
   const bool Natural = Art && Art->SkeletonMode == ELivingVineSkeletonMode::NaturalSurface;
   const bool NaturalLeaves = Natural && Art->NaturalFoliage;
   const bool Canopy = NaturalLeaves && Art->NaturalCanopy;
+  const bool Exploring = Canopy && Art->ExploringGrowth;
   const double Started = FPlatformTime::Seconds();
   Foliage->CleanupLocalImmediate(true);
   Nodes.Reset();
@@ -46,7 +48,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
     const int Limit = Nodes.Num() + 2048;
     FRandomStream Random(7919 + Seed.Id * 971 + ArtSeed);
     LivingVinesShape::FSpaceCompetition Space;
-    if (Natural) Space.Initialize(SurfaceAtlas,Obstacles,ActiveGuides,Start,Art->MainLength,
+    if (Natural && !Exploring) Space.Initialize(SurfaceAtlas,Obstacles,ActiveGuides,Start,Art->MainLength,
       7919+Seed.Id*971+ArtSeed);
     TArray<FBranch> Branches;
     const auto SF = SurfaceAtlas.Frames[Start];
@@ -67,8 +69,22 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                   Art ? float(Art->StemRadius * Random.FRandRange(.9f, 1.13f))
                       : float(Random.FRandRange(1.35f, 1.7f)),
                   float(Seed.Pad) / 60, Art ? Art->MainLength : 0});
+    TArray<LivingVinesShape::FExploringBranch> Planned;
+    TArray<TArray<int>> PlannedNodes;
+    if(Exploring){
+      const FVector* Root=RootPositions.Find(Seed.Id);
+      Planned=LivingVinesShape::BuildExploringScaffold(SurfaceAtlas,Obstacles,ActiveGuides,Art,
+        Root?*Root:SF.Position,Start,Up,7919+Seed.Id*971+ArtSeed,2048);
+      Branches.Reset();PlannedNodes.SetNum(Planned.Num());
+      for(const auto& Plan:Planned){const auto& First=Plan.Samples[0];
+        Branches.Add({First.Cell,-1,2048,Plan.Depth,First.Direction,Plan.Radius,float(Seed.Pad)/60,0});}
+    }
     for (int B = 0; B < Branches.Num() && Nodes.Num() < Limit - 16; ++B) {
-      const auto Q = Branches[B];
+      auto Q = Branches[B];
+      if(Exploring && Planned[B].ParentBranch>=0){const auto& Plan=Planned[B];
+        if(!PlannedNodes[Plan.ParentBranch].IsValidIndex(Plan.ParentSample))continue;
+        Q.Parent=PlannedNodes[Plan.ParentBranch][Plan.ParentSample];Q.Birth=Nodes[Q.Parent].W+Art->BudDelay;
+      }
       const bool Spatial=Canopy&&Q.Depth>=2;
       TArray<int> Route;
       TSet<int> Used;
@@ -185,6 +201,8 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
       }
       int Prev = Q.Parent, RingBefore = INDEX_NONE;
       if (Art && Art->SkeletonMode != ELivingVineSkeletonMode::Legacy) {
+        if(Exploring){Path.Reset();Route.Reset();for(const auto& W:Planned[B].Samples){Path.Add(W.Position);Route.Add(W.Cell);}}
+        else {
         FVector StartPoint = Q.Parent >= 0 ? Centers[Q.Parent] : SurfaceAtlas.Frames[Q.Cell].Position;
         if (Q.Parent < 0) if (const FVector *Root = RootPositions.Find(Seed.Id)) StartPoint = *Root;
         auto Walk = Natural
@@ -194,6 +212,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
               StartPoint,Q.Cell,Q.Direction,Q.Length,Q.Radius,7919 + Seed.Id*971 + ArtSeed + B*104729);
         Path.Reset(); Route.Reset();
         for (const auto &W : Walk) { Path.Add(W.Position); Route.Add(W.Cell); }
+        }
       }
       if(Spatial && Path.Num()>1){
         const FVector N0=SurfaceAtlas.Frames[Route[0]].Normal;
@@ -274,6 +293,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
              Block.Distance<Delta.Size()+Radius)break;
         }
         int Id = Nodes.Num();
+        if(Exploring)PlannedNodes[B].Add(Id);
         Nodes.Add(FVector4f(Spatial&&(J>0||Nodes[Q.Parent].X<0)?-1.f:Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
                             float(Prev), Q.Birth + Distance / 100));
         NodeSpheres.Add(FVector4f(FVector3f(Center),Radius));
@@ -396,7 +416,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                    Distance - LastBud >=
                        90 / FMath::Max(.05f, Art->BranchDensity * Density))
                 : (Q.Depth == 1 && (J == 22 || J == 43));
-        if (Bud || Twig) {
+        if (!Exploring && (Bud || Twig)) {
           // Interleave spreading scaffold branches with shorter bearing axes.
           // A small branch leaves room for the next crown instead of making
           // every primary bud another equally long horizontal shelf.

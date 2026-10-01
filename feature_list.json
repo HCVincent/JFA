@@ -1153,6 +1153,11 @@
           "kind": "visual",
           "path": "docs/evidence/ivy-asset-isolation/checkpoint.json",
           "summary": "Original Crazy Ivy assets and stripped scene migrated; frozen same-geometry asset swap, real before/after normal fix and adaptive three-support renders. 25 real-RHI tests plus 29 legacy canopy checks. Art remains unaccepted; current host/Cook pending."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/ivy-exploring/checkpoint.json",
+          "summary": "Opt-in deterministic interleaved tip scaffold with tapered parent junctions; original reference scene and neutral fixture. 26 real-RHI tests, 32 runtime checks, 15 mature asset-swap checks and cold static parity. Only attached growth; art unaccepted and host/Cook pending."
         }
       ]
     }
@@ -1163,7 +1168,7 @@
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": "feat-025",
     "nextAcceptanceFeature": "feat-025",
-    "nextPlannedDirection": "M2: 原始资源/关卡隔离完成，导入法线和局部细分已修复；推进多枝梢共同生长、贴附/脱离/重力/再接触，保留现有GPU交互和记录。美术未验收。",
+    "nextPlannedDirection": "M2第三步第一版已完成多枝梢贴附生成；继续带碰撞验证的贴附/脱离/重力/再接触、叶群组织与原始资源动态适配。蓝色预览和空心管专项未完成；美术未验收。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -1213,6 +1218,7 @@
     "canopyImplementation": "docs/IVY-CANOPY.md",
     "leafStudy": "docs/IVY-LEAF-STUDY.md",
     "climbingStudy": "docs/IVY-CLIMBING-STUDY.md",
-    "assetIsolation": "docs/IVY-ASSET-ISOLATION.md"
+    "assetIsolation": "docs/IVY-ASSET-ISOLATION.md",
+    "exploringStudy": "docs/IVY-EXPLORING-STUDY.md"
   }
 }

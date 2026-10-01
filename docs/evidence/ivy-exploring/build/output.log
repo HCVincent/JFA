@@ -1,0 +1,49 @@
+Log file: C:\Users\hc1449\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+Using 'git status' to determine working set for adaptive non-unity build (D:\UE5_Projects\JFA).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\PCH.JFA.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\Module.JFA.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesEditor\Module.LivingVinesEditor.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesEditor\PCH.LivingVinesEditor.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\LivingVineArt.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\PCH.LivingVinesRuntime.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineMeshSurface.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\Module.LivingVinesRuntime.cpp.dep.json!
+Building JFAEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from LivingVinesRuntime unity file: LivingVineArt.cpp, VineExploringGrowth.cpp, VineMeshSurface.cpp
+[Adaptive Build] Excluded from JFA unity file: JFAExploringGrowthTests.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 37.58 GB/76.13 GB committed
+  UBA Storage capacity 40 GB
+[1/9] Link [x64] UnrealEditor-LivingVinesEditor-73229.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesEditor/UnrealEditor-LivingVinesEditor-73229.lib ?????? D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesEditor/UnrealEditor-LivingVinesEditor-73229.exp
+[2/9] Compile [x64] VineExploringGrowth.cpp [NoUba]
+[3/9] Compile [x64] JFAExploringGrowthTests.cpp [NoUba]
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAExploringGrowthTests.cpp(13,54): warning C4305: ??=??: ????double??????float??????
+ Art->SideLength=220;Art->TwigLength=95;Art->Meander=.45;Art->DirectionWeight=.055;
+                                                     ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAExploringGrowthTests.cpp(13,79): warning C4305: ??=??: ????double??????float??????
+ Art->SideLength=220;Art->TwigLength=95;Art->Meander=.45;Art->DirectionWeight=.055;
+                                                                              ^
+[4/9] Link [x64] UnrealEditor-LivingVinesRuntime-73229.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesRuntime/UnrealEditor-LivingVinesRuntime-73229.lib ?????? D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesRuntime/UnrealEditor-LivingVinesRuntime-73229.exp
+[5/9] Link [x64] UnrealEditor-JFA-73229.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/Intermediate/Build/Win64/x64/UnrealEditor/Development/JFA/UnrealEditor-JFA-73229.lib ?????? D:/UE5_Projects/JFA/Intermediate/Build/Win64/x64/UnrealEditor/Development/JFA/UnrealEditor-JFA-73229.exp
+[6/9] Link [x64] UnrealEditor-LivingVinesRuntime-73229.dll [NoUba]
+[7/9] Link [x64] UnrealEditor-LivingVinesEditor-73229.dll [NoUba]
+[8/9] Link [x64] UnrealEditor-JFA-73229.dll [NoUba]
+[9/9] WriteMetadata JFAEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 6.16 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 7.95 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 4.9kb

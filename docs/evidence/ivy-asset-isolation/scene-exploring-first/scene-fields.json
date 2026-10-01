@@ -1,0 +1,7 @@
+{
+  "map": "/Game/Diagnostics/CrazyIvy/LV_ExploringIvy",
+  "preset": "/Game/Diagnostics/CrazyIvy/DA_ExploringIvy",
+  "mode": "incremental attached exploring tips",
+  "camera": "identical to corrected adaptive reference scene",
+  "remaining": "free flight/gravity/reattachment not implemented"
+}
