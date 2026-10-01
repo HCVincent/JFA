@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "accessedDate": "2026-10-01",
+  "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews",
+  "accessMethod": "Actual browser review pagination; linked forum browser navigation and web text read",
+  "rating": {
+    "mean": 4.2,
+    "outOf": 5,
+    "count": 24,
+    "notSalesCount": true
+  },
+  "writtenReviewCount": 8,
+  "reviews": [
+    {
+      "id": "R1",
+      "author": "n1lknarf",
+      "stars": 4,
+      "publishedDisplayed": "6 months ago",
+      "editedDisplayed": "last month",
+      "summary": "起点/首次碰撞理解困难，低面数输出需求",
+      "plannedMilestones": [
+        "M1",
+        "M4",
+        "M5"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R2",
+      "author": "LinkZelda",
+      "stars": 5,
+      "publishedDisplayed": "Last year",
+      "editedDisplayed": "8 months ago",
+      "summary": "省时、效果、支持",
+      "plannedMilestones": [
+        "M4",
+        "M7"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R3",
+      "author": "Essamozy",
+      "stars": 4,
+      "publishedDisplayed": "2 years ago",
+      "editedDisplayed": null,
+      "summary": "叶片朝向随机化需求",
+      "plannedMilestones": [
+        "M2"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R4",
+      "author": "SwitchboardST",
+      "stars": 5,
+      "publishedDisplayed": "3 years ago",
+      "editedDisplayed": null,
+      "summary": "易用，方向锚点需求",
+      "plannedMilestones": [
+        "M4"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R5",
+      "author": "Oman3d",
+      "stars": 5,
+      "publishedDisplayed": "3 years ago",
+      "editedDisplayed": null,
+      "summary": "易用、写实",
+      "plannedMilestones": [
+        "M2",
+        "M4"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R6",
+      "author": "KAEPS133",
+      "stars": 3,
+      "publishedDisplayed": "3 years ago",
+      "editedDisplayed": null,
+      "summary": "独立窗户障碍、方向提示、生成前剪枝",
+      "plannedMilestones": [
+        "M3",
+        "M4"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R7",
+      "author": "djjk321",
+      "stars": 5,
+      "publishedDisplayed": "3 years ago",
+      "editedDisplayed": "3 years ago",
+      "summary": "产品、支持",
+      "plannedMilestones": [
+        "M4",
+        "M7"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    },
+    {
+      "id": "R8",
+      "author": "artakmes",
+      "stars": 5,
+      "publishedDisplayed": "3 years ago",
+      "editedDisplayed": null,
+      "summary": "环境制作快，优化主观评价",
+      "plannedMilestones": [
+        "M5"
+      ],
+      "source": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?tab=reviews"
+    }
+  ],
+  "discussion": {
+    "source": "https://forums.unrealengine.com/t/tav-crazy-ivy-realistic-ivy-generator-vine-plugin-grow-procedural-plants-in-editor/2420168",
+    "replyCount": 5,
+    "totalPostsIncludingSellerIntro": 6,
+    "dateBasis": "UTC dates from web text export; browser may display local timezone",
+    "replies": [
+      {
+        "id": "C1",
+        "post": 2,
+        "author": "jennkoko",
+        "date": "2025-04-07",
+        "type": "user",
+        "summary": "肯定写实藤蔓生成便利",
+        "plannedMilestones": [
+          "M4"
+        ],
+        "source": "https://forums.unrealengine.com/t/tav-crazy-ivy-realistic-ivy-generator-vine-plugin-grow-procedural-plants-in-editor/2420168/2"
+      },
+      {
+        "id": "C2",
+        "post": 3,
+        "author": "VictorTardio1",
+        "date": "2025-07-25",
+        "type": "user",
+        "summary": "分享室内废墟使用案例",
+        "plannedMilestones": [
+          "M7"
+        ],
+        "source": "https://forums.unrealengine.com/t/tav-crazy-ivy-realistic-ivy-generator-vine-plugin-grow-procedural-plants-in-editor/2420168/3"
+      },
+      {
+        "id": "C3",
+        "post": 4,
+        "author": "Afflictor",
+        "date": "2025-08-15",
+        "type": "seller",
+        "summary": "建筑实例化示例，无性能测量",
+        "plannedMilestones": [
+          "M5",
+          "M7"
+        ],
+        "source": "https://forums.unrealengine.com/t/tav-crazy-ivy-realistic-ivy-generator-vine-plugin-grow-procedural-plants-in-editor/2420168/4"
+      },
+      {
+        "id": "C4",
+        "post": 5,
+        "author": "NikitaOsa",
+        "date": "2026-05-14",
+        "type": "user",
+        "summary": "请求UE5.7、5.8更新",
+        "plannedMilestones": [
+          "M0",
+          "M7"
+        ],
+        "source": "https://forums.unrealengine.com/t/tav-crazy-ivy-realistic-ivy-generator-vine-plugin-grow-procedural-plants-in-editor/2420168/5"
+      },
+      {
+        "id": "C5",
+        "post": 6,
+        "author": "Afflictor",
+        "date": "2026-05-16",
+        "type": "seller",
+        "summary": "解释当时5.7、5.8支持状态，不代表当前",
+        "plannedMilestones": [
+          "M7"
+        ],
+        "source": "https://forums.unrealengine.com/t/tav-crazy-ivy-realistic-ivy-generator-vine-plugin-grow-procedural-plants-in-editor/2420168/6"
+      }
+    ]
+  },
+  "limits": [
+    "Short paraphrases, no full review reproduction",
+    "No seller replies displayed within the eight rating reviews",
+    "Old feedback does not establish current-version competitor defects",
+    "No competitor performance benchmark or sales inference",
+    "Fab range labels were inconsistent; counted unique review entries"
+  ],
+  "plan": "docs/LIVING-VINES-PRODUCT-PLAN.md"
+}

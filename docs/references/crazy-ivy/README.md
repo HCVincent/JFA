@@ -6,6 +6,10 @@
 
 此前的[本机测试](../../CRAZY-IVY-COMPARISON.md)确认了生成、保存、重开和烘焙；900 点墙面植物和圆柱底部小簇不代表 Crazy Ivy 的最终商品效果。2026-09-30 的记录引用了 Fab 描述，但没有充分审看商品图库和完整演示。本次直接访问商品页、浏览图库，并解码用户提供的视频，修正美术判断。
 
+## 评论与完整计划
+
+本次已实际读取 [8条Fab文字评价和5条关联讨论回复](FAB-FEEDBACK.md)，并保存 [结构化短摘要](fab-feedback.json)。历史投诉作为需求与测试案例，不能认定当前竞品仍有同样缺陷。最新 [美术与产品完整计划](../../LIVING-VINES-PRODUCT-PLAN.md)按自然骨架、叶簇、障碍/垂挂、工具、性能、制作与交付组织，不以功能验收代替艺术定稿。
+
 ## 来源与提取
 
 - [Fab 商品页](https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?lang=en)。页面直接链接的[演示视频](https://www.youtube.com/watch?v=mb8ndtmWuW0)。

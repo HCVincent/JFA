@@ -119,3 +119,13 @@ feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通�
 修正结论：默认植物形态与 Crazy Ivy 商品展示仍有显著差距；自然骨架、叶簇体积、离面垂挂和整体覆盖优先于发布文件整理。feat-017..021 的功能验收保留，但不作为影视级美术完成证明。规划 artTargetStatus=not-achieved、activeFeature=null，没有偷开实现任务。更新路线、竞品报告和交接入口。
 
 Startup harness exit0，22 features / 3 harness tests；doctor exit0，当前本机检测 UE5.8.3 CL58210709 / Win64 VALID。之前 v0.6.0 的产品实测仍明确属于 UE5.8.2，不把 doctor 当成5.8.3 GPU兼容性通过；未来实现前重新确认引擎/编译和产品验证。本次未重跑产品 build/GPU gate，因为产品输入没有改变。归档完整性及最终 Git 检查结论见 archive-validation.json。仅本地提交，不 push。
+
+## 2026-10-01 — Fab评论纳入与完整产品计划
+
+实际读取Fab两页8条文字评价（总评分4.2/5、24评级）及关联Epic讨论5条回复；用户/卖方、历史投诉/当前实测分开，简短转述和来源位于docs/references/crazy-ivy/FAB-FEEDBACK.md与fab-feedback.json。纳入起点诊断、低面数、叶片朝向、锚点、独立窗户障碍、剪枝、入门与版本需求，不把历史评价写成当前竞品缺陷或性能实测。
+
+完整路线保存docs/LIVING-VINES-PRODUCT-PLAN.md：M0当前5.8.3基线，M1自然无叶骨架，M2立体叶簇/近景发育，M3复合静态支撑/障碍/有限垂挂，M4美术工作台，M5LOD/增量性能/静态输出，M6保存与重演，M7艺术定稿和Fab交付。每阶段列依赖、交付、实际视觉/行为/性能退出标准与边界；素材整理/替换最后处理。新预算为未达成设计目标，实施前固定夹具，不改变既有阈值。
+
+更新planning的当前roadmap/review与历史入口、README/路线/竞品/参考/交接。所有里程碑planned；activeFeature=null，原22项features结构与验收合同完整一致，艺术目标仍not-achieved。本轮未启动产品实现。
+
+最终检查：harness退出0（22 features，3/3测试）；doctor退出0，UE5.8.3 CL58210709 / Win64 VALID，不代表产品通过；100个本地文档链接存在，8条唯一评价/5回复映射有效；git diff --check退出0；产品指纹仍029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325。没有修改产品输入，不重跑build/GPU/Cook；原v0.6.0证据明确属于5.8.2。证据docs/evidence/product-plan-review.json。仅本地提交，不push。

@@ -27,3 +27,6 @@
 - [Fab 商品页](https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?lang=en)，本次直接访问并审看图库；[页面链接的演示](https://www.youtube.com/watch?v=mb8ndtmWuW0)。
 - 视频来自用户提供的 D:/DOWNLOADS 本地 MP4；ffmpeg 提取保持原 1920×1080，无美术加工。参考图用于形态和工作流对照，与本项目运行证据分别标注。
 - [旧本机生成与烘焙测试](CRAZY-IVY-COMPARISON.md)针对 0.1.0 功能基线；其小簇结果不能代表商品展示品质。当前美术差距以新增参考审看为准。
+
+- [Fab评价与关联讨论：8条文字评价、5条回复及需求映射](references/crazy-ivy/FAB-FEEDBACK.md)。
+- [最新美术与产品完整计划](LIVING-VINES-PRODUCT-PLAN.md)：默认效果、工作流、性能、制作和发布分阶段验收。

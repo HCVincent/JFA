@@ -10,6 +10,10 @@
 
 原文开头提及 Jason Webb 的二维 Space Colonization 实验，但附件没有包含那张图。它是外部算法参考，不是本项目截图：[查看实验](https://jasonwebb.github.io/2d-space-colonization-experiments/)。
 
+## 2026-10-01 最新完整计划
+
+当前实施规划以 [LivingVines 美术与产品完整计划](LIVING-VINES-PRODUCT-PLAN.md) 为准，纳入了 [8条Fab文字评价与5条关联讨论](references/crazy-ivy/FAB-FEEDBACK.md)。M0–M7均planned；activeFeature=null，原22项功能验收合同不变。本文以下保留历史算法路线，不能作为未完成项的新队列。
+
 ## 2026-10-01 当前状态与下一优先级
 
 LivingVines 0.6.0 / a8421b3 已完成 feat-017..021（静态支撑/代理、预设与引导、默认立体枝叶及展开、静态烘焙、保存和 Sequencer 重演），对应真实 GPU 与独立宿主/打包验证通过。但用户要求的影视级美术仍未达成。2026-10-01 对 Fab 图库和用户提供演示视频的实际审看确认默认形态与商品表现差距显著；下一优先级改为自然骨架、叶丛体积与有限垂挂，再统一美术入口、制作同规格商品样段。见 [Crazy Ivy 商品视觉参考及差距](references/crazy-ivy/README.md)。本次仅归档参考和修正计划，没有启动 Runtime 实现；activeFeature=null。素材整理继续最后处理。

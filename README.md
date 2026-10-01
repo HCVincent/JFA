@@ -6,6 +6,10 @@ UE 5.8.2 / C++ / HLSL / RDG + PCG。项目包含平面发光菌毯、实体藤�
 
 LivingVines 位于 [Plugins/LivingVines](Plugins/LivingVines/README.md)，提供独立的 BP_LivingVineField 和示例地图 /LivingVines/Examples/LV_Example。双击 run-plugin.cmd 可启动交互示例。插件核心不接管相机或玩家输入；多个区域分别维护模拟与 GPU 资源。原森林展示场景保留，原根部修复检查点为 surface-roots-v1。当前插件阶段的真实验证状态以 feature_list.json 与 session-handoff.md 为准。
 
+## 最新美术与产品计划
+
+当前功能阶段通过，但影视级美术目标未完成。2026-10-01 已实际审看 Crazy Ivy 商品图库/视频及全部8条文字评价、5条关联讨论回复；完整实施路线、依赖、素材需求和退出标准见 [产品计划](docs/LIVING-VINES-PRODUCT-PLAN.md)，评论来源见 [Fab 反馈](docs/references/crazy-ivy/FAB-FEEDBACK.md)。新计划仍未开始实现，保留0.6.0检查点；素材文件整理最后处理。
+
 ## 新工作流
 
 通用静态支撑/代理、美术预设与空间引导、默认立体枝叶、静态烘焙及保存的 Sequencer 重演均进入独立插件工作流。入口 [插件使用文档](Plugins/LivingVines/README.md)、[支撑输入](docs/SUPPORT-MESH.md)、[美术引导](docs/ART-DIRECTION.md)、[植物品质](docs/PLANT-QUALITY.md)、[静态烘焙](docs/STATIC-BAKE.md)、[时间线](docs/TIMELINE.md)。阶段状态与实际验证以 feature_list.json 为准。

@@ -899,17 +899,55 @@
   ],
   "planning": {
     "updated": "2026-10-01",
-    "roadmap": "docs/DEVELOPMENT-ROADMAP.md",
-    "review": "docs/evidence/roadmap-review.json",
+    "roadmap": "docs/LIVING-VINES-PRODUCT-PLAN.md",
+    "review": "docs/evidence/product-plan-review.json",
     "activeFeature": null,
     "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "功能阶段feat017..021完成；2026-10-01商品视频/图库审看确认影视级美术尚未达到。下一优先级：自然骨架、叶簇体积与有限垂挂，再统一美术工作流和商品样段。",
-    "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
+    "nextPlannedDirection": "执行完整计划M0→M7：先验证当前UE5.8.3并固定对照关卡，再自然无叶骨架、立体叶簇、场景障碍/有限垂挂、美术工作台、LOD与性能、保存重演，最后艺术定稿和Fab交付。8条Fab评价/5条讨论已映射到需求；尚未启动实现。",
+    "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
     "competitiveEvidence": "docs/evidence/crazy-ivy-review.json",
     "visualReference": "docs/references/crazy-ivy/README.md",
     "visualReferenceEvidence": "docs/references/crazy-ivy/archive-validation.json",
-    "artTargetStatus": "not-achieved"
+    "artTargetStatus": "not-achieved",
+    "historicalRoadmap": "docs/DEVELOPMENT-ROADMAP.md",
+    "historicalReview": "docs/evidence/roadmap-review.json",
+    "feedbackReference": "docs/references/crazy-ivy/FAB-FEEDBACK.md",
+    "feedbackEvidence": "docs/references/crazy-ivy/fab-feedback.json",
+    "milestones": [
+      {
+        "id": "M0",
+        "status": "planned"
+      },
+      {
+        "id": "M1",
+        "status": "planned"
+      },
+      {
+        "id": "M2",
+        "status": "planned"
+      },
+      {
+        "id": "M3",
+        "status": "planned"
+      },
+      {
+        "id": "M4",
+        "status": "planned"
+      },
+      {
+        "id": "M5",
+        "status": "planned"
+      },
+      {
+        "id": "M6",
+        "status": "planned"
+      },
+      {
+        "id": "M7",
+        "status": "planned"
+      }
+    ]
   }
 }
