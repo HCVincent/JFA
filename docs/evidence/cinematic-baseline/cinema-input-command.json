@@ -1,0 +1,20 @@
+{
+  "label": "cinematic-baseline-cinema-input",
+  "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+    "cinema-input"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T04:12:10.992Z",
+  "finishedAt": "2026-10-01T04:12:40.671Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 45404,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-12-10-991Z-cinematic-baseline-cinema-input-bb9119c5\\output.log",
+  "passed": true,
+  "assertPasses": 33,
+  "realD3D12": true
+}

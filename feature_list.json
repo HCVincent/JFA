@@ -895,6 +895,52 @@
           "summary": "八对重演图像固定MAE门槛通过；五对静态前景门槛通过；44旧图审看/量化保留回归。"
         }
       ]
+    },
+    {
+      "id": "feat-022",
+      "name": "影视升级：UE5.8.3真实运行基线",
+      "description": "保留0.6.0，验证当前引擎编译、原17项RHI测试、旧图交互与保存重开、插件GPU展开及时间线；不将平台检查当产品验收。",
+      "dependencies": [
+        "feat-021"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/cinematic-baseline.mjs verify",
+        "acceptance": [
+          "UE5.8.3实际Editor编译；原17项JFA.*真实D3D12 Automation全部通过",
+          "原四图交互、Keep Cleared/上限/根部回归与四图保存重开通过",
+          "插件当前原工程品质audit及保存的时间线audit/reopen通过；产品指纹与0.6.0相同",
+          "记录当前引擎与性能原始数据；不宣称M0原型或影视美术完成"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "runtime",
+        "performance"
+      ],
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/cinematic-baseline/build-command.json",
+          "summary": "UE5.8.3 Editor UBT exit0; up to date/zero actions, preserved existing binaries validated."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/cinematic-baseline/automation-tests.json",
+          "summary": "17 original JFA.* tests, actual D3D12, all success."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/cinematic-baseline/baseline.json",
+          "summary": "Four map input/reopen, root/KeepCleared, quality41 and timeline62 plus cold reopen pass; 0.6.0 fingerprint unchanged."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/cinematic-baseline/quality/frame-gpu.csv",
+          "summary": "Actual GPU frame samples archived; diagnostic only, not fixed M5 budget acceptance."
+        }
+      ]
     }
   ],
   "planning": {
@@ -903,7 +949,7 @@
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": null,
     "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "执行完整计划M0→M7：先验证当前UE5.8.3并固定对照关卡，再自然无叶骨架、立体叶簇、场景障碍/有限垂挂、美术工作台、LOD与性能、保存重演，最后艺术定稿和Fab交付。8条Fab评价/5条讨论已映射到需求；尚未启动实现。",
+    "nextPlannedDirection": "M0剩余：固定中性对照场景与受限骨架/离面GPU/3D清除原型；随后M1。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -918,7 +964,7 @@
     "milestones": [
       {
         "id": "M0",
-        "status": "planned"
+        "status": "in-progress"
       },
       {
         "id": "M1",

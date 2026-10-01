@@ -1,0 +1,335 @@
+{
+  "engine": "5.8.3-58210709",
+  "sourceFingerprint": "029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325",
+  "scope": "Original project only; no new host/cook/art claim",
+  "runs": {
+    "build": {
+      "label": "build",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+      "args": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+        "JFAEditor",
+        "Win64",
+        "Development",
+        "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-WaitMutex",
+        "-NoHotReloadFromIDE",
+        "-MaxParallelActions=4",
+        "-NoUBA"
+      ],
+      "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+      "startedAt": "2026-10-01T04:10:22.722Z",
+      "finishedAt": "2026-10-01T04:10:28.164Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 15072,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-10-22-720Z-build-35d9feb5\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": false
+    },
+    "tests": {
+      "label": "test",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosplash",
+        "-nosound",
+        "-d3d12",
+        "-RenderOffscreen",
+        "-NoLiveCoding",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-ExecCmds=Automation RunTests JFA.",
+        "-TestExit=Automation Test Queue Empty",
+        "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790827838994-JFA-",
+        "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790827838994-JFA-\\UE.log"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:10:38.997Z",
+      "finishedAt": "2026-10-01T04:11:03.607Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 4928,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-10-38-995Z-test-649baa18\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": true
+    },
+    "planar-input": {
+      "label": "cinematic-baseline-planar-input",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "input-audit"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:11:42.365Z",
+      "finishedAt": "2026-10-01T04:11:53.129Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 53696,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-11-42-363Z-cinematic-baseline-planar-input-30f54b30\\output.log",
+      "passed": true,
+      "assertPasses": 11,
+      "realD3D12": true
+    },
+    "garden-input": {
+      "label": "cinematic-baseline-garden-input",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "art-input"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:11:55.785Z",
+      "finishedAt": "2026-10-01T04:12:08.471Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 48120,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-11-55-785Z-cinematic-baseline-garden-input-e86d8338\\output.log",
+      "passed": true,
+      "assertPasses": 28,
+      "realD3D12": true
+    },
+    "cinema-input": {
+      "label": "cinematic-baseline-cinema-input",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "cinema-input"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:12:10.992Z",
+      "finishedAt": "2026-10-01T04:12:40.671Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 45404,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-12-10-991Z-cinematic-baseline-cinema-input-bb9119c5\\output.log",
+      "passed": true,
+      "assertPasses": 33,
+      "realD3D12": true
+    },
+    "surface-input": {
+      "label": "cinematic-baseline-surface-input",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "surface-input"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:12:43.161Z",
+      "finishedAt": "2026-10-01T04:13:36.896Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 58144,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-12-43-146Z-cinematic-baseline-surface-input-fe602b0d\\output.log",
+      "passed": true,
+      "assertPasses": 26,
+      "realD3D12": true
+    },
+    "root-input": {
+      "label": "cinematic-baseline-root-input",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "root-input"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:13:39.417Z",
+      "finishedAt": "2026-10-01T04:14:21.682Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 42440,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-13-39-417Z-cinematic-baseline-root-input-81d40376\\output.log",
+      "passed": true,
+      "assertPasses": 14,
+      "realD3D12": true
+    },
+    "recovery-input": {
+      "label": "cinematic-baseline-recovery-input",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "recovery-input"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:14:24.340Z",
+      "finishedAt": "2026-10-01T04:15:46.091Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 22708,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-14-24-329Z-cinematic-baseline-recovery-input-cb5ba642\\output.log",
+      "passed": true,
+      "assertPasses": 46,
+      "realD3D12": true
+    },
+    "planar-reopen": {
+      "label": "cinematic-baseline-planar-reopen",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "reopen"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:15:48.520Z",
+      "finishedAt": "2026-10-01T04:16:02.692Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 36684,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-15-48-520Z-cinematic-baseline-planar-reopen-3b85e419\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": true
+    },
+    "garden-reopen": {
+      "label": "cinematic-baseline-garden-reopen",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "art-reopen"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:16:05.155Z",
+      "finishedAt": "2026-10-01T04:16:19.316Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 47148,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-16-05-155Z-cinematic-baseline-garden-reopen-91f810ea\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": true
+    },
+    "cinema-reopen": {
+      "label": "cinematic-baseline-cinema-reopen",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "cinema-reopen"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:16:21.805Z",
+      "finishedAt": "2026-10-01T04:16:35.992Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 55940,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-16-21-805Z-cinematic-baseline-cinema-reopen-49cec69c\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": true
+    },
+    "surface-reopen": {
+      "label": "cinematic-baseline-surface-reopen",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+        "surface-reopen"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:16:38.452Z",
+      "finishedAt": "2026-10-01T04:16:52.706Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 26600,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-16-38-452Z-cinematic-baseline-surface-reopen-4f306a79\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": true
+    },
+    "quality-audit": {
+      "label": "cinematic-baseline-quality-audit",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\plant-quality.mjs",
+        "audit"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:16:55.184Z",
+      "finishedAt": "2026-10-01T04:17:43.285Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 42708,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-16-55-183Z-cinematic-baseline-quality-audit-b6e28b66\\output.log",
+      "passed": true,
+      "assertPasses": 41,
+      "realD3D12": true
+    },
+    "timeline-audit": {
+      "label": "cinematic-baseline-timeline-audit",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\timeline.mjs",
+        "audit"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:17:45.601Z",
+      "finishedAt": "2026-10-01T04:18:08.396Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 31488,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-17-45-600Z-cinematic-baseline-timeline-audit-6e51d99a\\output.log",
+      "passed": true,
+      "assertPasses": 62,
+      "realD3D12": true
+    },
+    "timeline-reopen": {
+      "label": "cinematic-baseline-timeline-reopen",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\scripts\\timeline.mjs",
+        "reopen"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T04:18:10.637Z",
+      "finishedAt": "2026-10-01T04:18:29.163Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 34772,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-18-10-637Z-cinematic-baseline-timeline-reopen-2ebdd1a6\\output.log",
+      "passed": true,
+      "assertPasses": 0,
+      "realD3D12": true
+    }
+  },
+  "performance": {
+    "frames": 779,
+    "p50GpuMs": 8.4967,
+    "p95GpuMs": 9.3871,
+    "maxGpuMs": 10.1425,
+    "scope": "Existing quality-map diagnostic, fewer than 1000 frames; user editor PID 4400 also open. Not M5 fixed benchmark/acceptance."
+  },
+  "passed": true
+}

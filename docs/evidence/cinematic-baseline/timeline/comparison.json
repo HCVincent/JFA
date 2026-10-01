@@ -1,0 +1,64 @@
+{
+  "thresholds": {
+    "maximumWholeImageMAE255": 1
+  },
+  "rows": [
+    {
+      "record": "record-young",
+      "replay": "replay-young",
+      "meanAbsoluteError255": 0.29627588091563783,
+      "maximumChannelError255": 57.0,
+      "passed": true
+    },
+    {
+      "record": "record-mature",
+      "replay": "replay-mature",
+      "meanAbsoluteError255": 0.022506269290123455,
+      "maximumChannelError255": 26.0,
+      "passed": true
+    },
+    {
+      "record": "record-partial",
+      "replay": "replay-partial",
+      "meanAbsoluteError255": 0.022076581790123458,
+      "maximumChannelError255": 26.0,
+      "passed": true
+    },
+    {
+      "record": "record-recovered",
+      "replay": "replay-recovered",
+      "meanAbsoluteError255": 0.02245756172839506,
+      "maximumChannelError255": 31.0,
+      "passed": true
+    },
+    {
+      "record": "record-empty",
+      "replay": "replay-empty",
+      "meanAbsoluteError255": 0.02208349408436214,
+      "maximumChannelError255": 26.0,
+      "passed": true
+    },
+    {
+      "record": "record-replant",
+      "replay": "replay-replant",
+      "meanAbsoluteError255": 0.02247508359053498,
+      "maximumChannelError255": 26.0,
+      "passed": true
+    },
+    {
+      "record": "record-mature",
+      "replay": "sequencer-mature",
+      "meanAbsoluteError255": 0.003372235082304527,
+      "maximumChannelError255": 17.0,
+      "passed": true
+    },
+    {
+      "record": "record-young",
+      "replay": "sequencer-young",
+      "meanAbsoluteError255": 0.2883032728909465,
+      "maximumChannelError255": 57.0,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

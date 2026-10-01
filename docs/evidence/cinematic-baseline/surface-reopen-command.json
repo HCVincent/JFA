@@ -1,0 +1,20 @@
+{
+  "label": "cinematic-baseline-surface-reopen",
+  "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+    "surface-reopen"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T04:16:38.452Z",
+  "finishedAt": "2026-10-01T04:16:52.706Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 26600,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-16-38-452Z-cinematic-baseline-surface-reopen-4f306a79\\output.log",
+  "passed": true,
+  "assertPasses": 0,
+  "realD3D12": true
+}

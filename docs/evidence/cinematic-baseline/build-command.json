@@ -1,0 +1,27 @@
+{
+  "label": "build",
+  "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+  "args": [
+    "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+    "JFAEditor",
+    "Win64",
+    "Development",
+    "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+    "-WaitMutex",
+    "-NoHotReloadFromIDE",
+    "-MaxParallelActions=4",
+    "-NoUBA"
+  ],
+  "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+  "startedAt": "2026-10-01T04:10:22.722Z",
+  "finishedAt": "2026-10-01T04:10:28.164Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 15072,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-10-22-720Z-build-35d9feb5\\output.log",
+  "passed": true,
+  "assertPasses": 0,
+  "realD3D12": false
+}

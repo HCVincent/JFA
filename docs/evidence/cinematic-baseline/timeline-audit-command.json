@@ -1,0 +1,20 @@
+{
+  "label": "cinematic-baseline-timeline-audit",
+  "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\scripts\\timeline.mjs",
+    "audit"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T04:17:45.601Z",
+  "finishedAt": "2026-10-01T04:18:08.396Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 31488,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-17-45-600Z-cinematic-baseline-timeline-audit-6e51d99a\\output.log",
+  "passed": true,
+  "assertPasses": 62,
+  "realD3D12": true
+}

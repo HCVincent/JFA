@@ -1,0 +1,20 @@
+{
+  "label": "cinematic-baseline-quality-audit",
+  "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\scripts\\plant-quality.mjs",
+    "audit"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T04:16:55.184Z",
+  "finishedAt": "2026-10-01T04:17:43.285Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 42708,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-16-55-183Z-cinematic-baseline-quality-audit-b6e28b66\\output.log",
+  "passed": true,
+  "assertPasses": 41,
+  "realD3D12": true
+}

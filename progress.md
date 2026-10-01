@@ -129,3 +129,9 @@ Startup harness exit0，22 features / 3 harness tests；doctor exit0，当前本
 更新planning的当前roadmap/review与历史入口、README/路线/竞品/参考/交接。所有里程碑planned；activeFeature=null，原22项features结构与验收合同完整一致，艺术目标仍not-achieved。本轮未启动产品实现。
 
 最终检查：harness退出0（22 features，3/3测试）；doctor退出0，UE5.8.3 CL58210709 / Win64 VALID，不代表产品通过；100个本地文档链接存在，8条唯一评价/5回复映射有效；git diff --check退出0；产品指纹仍029654bbc78f0f7693437578b225280189bb56b4d71b36e1cc0678fe15ada325。没有修改产品输入，不重跑build/GPU/Cook；原v0.6.0证据明确属于5.8.2。证据docs/evidence/product-plan-review.json。仅本地提交，不push。
+
+## 2026-10-01 — 开始影视升级实施
+
+用户授权开始完整计划M0–M7；新分支codex/natural-ivy，v0.6.0/a8421b3及此前分支保留。Startup harness退出0、doctor确认UE5.8.3 CL58210709/Win64有效。feat-022当前引擎真实运行基线为唯一in-progress；后续M0原型、自然骨架与艺术目标尚未完成，不移动main、不push。
+
+2026-10-01 feat-022完成：UE5.8.3 CL58210709 Editor build exit0（up-to-date），17/17真实D3D12测试，四图input/reopen、root/recovery、quality41、timeline62与保存重开通过；源指纹仍029654...325。证据docs/evidence/cinematic-baseline。GPU帧诊断非M5性能验收，M0原型/影视艺术尚未完成。继续固定夹具。

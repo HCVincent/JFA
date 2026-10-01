@@ -1,0 +1,20 @@
+{
+  "label": "cinematic-baseline-planar-input",
+  "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "args": [
+    "D:\\UE5_Projects\\JFA\\scripts\\ue.mjs",
+    "input-audit"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-01T04:11:42.365Z",
+  "finishedAt": "2026-10-01T04:11:53.129Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 53696,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T04-11-42-363Z-cinematic-baseline-planar-input-30f54b30\\output.log",
+  "passed": true,
+  "assertPasses": 11,
+  "realD3D12": true
+}
