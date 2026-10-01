@@ -6,10 +6,12 @@
 #include "VineDevelopment.h"
 #include "VineGarden.h"
 #include "VineSurfaceWalk.h"
+#include "VineSpaceCompetition.h"
 void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                                      const TArray<JFA::FSeed> &Seeds,
                                      const TArray<uint32> &Obstacles) {
   const auto *Art = ResolvedArt.Get();
+  const bool Natural = Art && Art->SkeletonMode == ELivingVineSkeletonMode::NaturalSurface;
   const double Started = FPlatformTime::Seconds();
   Foliage->CleanupLocalImmediate(true);
   Nodes.Reset();
@@ -34,6 +36,9 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
     const int RootBase = Nodes.Num();
     const int Limit = Nodes.Num() + 2048;
     FRandomStream Random(7919 + Seed.Id * 971 + ArtSeed);
+    LivingVinesShape::FSpaceCompetition Space;
+    if (Natural) Space.Initialize(SurfaceAtlas,Obstacles,ActiveGuides,Start,Art->MainLength,
+      7919+Seed.Id*971+ArtSeed);
     TArray<FBranch> Branches;
     const auto SF = SurfaceAtlas.Frames[Start];
     FVector Up = FVector::VectorPlaneProject(FVector::UpVector, SF.Normal)
@@ -60,7 +65,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
       int Cell = Q.Cell, Previous = INDEX_NONE;
       FVector Desired = Q.Direction;
       float Travel = 0;
-      for (int J = 0; J < Q.Steps; ++J) {
+      for (int J = 0; J < (Natural ? 0 : Q.Steps); ++J) {
         Route.Add(Cell);
         Used.Add(Cell);
         if (Art && Travel >= Q.Length)
@@ -118,12 +123,12 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Previous = Cell;
         Cell = Best;
       }
-      if (Route.Num() < 2)
+      if (!Natural && Route.Num() < 2)
         continue;
       TArray<FVector> Path;
       for (int I : Route)
         Path.Add(SurfaceAtlas.Frames[I].Position);
-      if (Q.Parent < 0)
+      if (!Natural && Q.Parent < 0)
         if (const FVector *Root = RootPositions.Find(Seed.Id))
           Path[0] = *Root;
       // Each smoothed point is reprojected only onto faces incident to its
@@ -144,7 +149,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
               Path[J] = Hit.Position;
         }
       }
-      if (Art) {
+      if (Art && !Natural) {
         TArray<FVector> Sample;
         TArray<int> Cells;
         Sample.Add(Path[0]);
@@ -169,15 +174,21 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Route = MoveTemp(Cells);
       }
       int Prev = Q.Parent, RingBefore = INDEX_NONE;
-      if (Art && Art->SkeletonMode == ELivingVineSkeletonMode::ContinuousSurfaceStudy) {
+      if (Art && Art->SkeletonMode != ELivingVineSkeletonMode::Legacy) {
         FVector StartPoint = Q.Parent >= 0 ? Centers[Q.Parent] : SurfaceAtlas.Frames[Q.Cell].Position;
         if (Q.Parent < 0) if (const FVector *Root = RootPositions.Find(Seed.Id)) StartPoint = *Root;
-        auto Walk = LivingVinesShape::WalkSurface(SurfaceAtlas,Obstacles,ActiveGuides,Art,
-          StartPoint,Q.Cell,Q.Direction,Q.Length,Q.Radius,7919 + Seed.Id*971 + ArtSeed + B*104729);
+        auto Walk = Natural
+          ? LivingVinesShape::WalkNaturalSurface(SurfaceAtlas,Obstacles,ActiveGuides,Art,Space,
+              StartPoint,Q.Cell,Q.Direction,Q.Length,Q.Radius,7919+Seed.Id*971+ArtSeed+B*104729,Q.Depth)
+          : LivingVinesShape::WalkSurface(SurfaceAtlas,Obstacles,ActiveGuides,Art,
+              StartPoint,Q.Cell,Q.Direction,Q.Length,Q.Radius,7919 + Seed.Id*971 + ArtSeed + B*104729);
         Path.Reset(); Route.Reset();
         for (const auto &W : Walk) { Path.Add(W.Position); Route.Add(W.Cell); }
       }
       float Distance = 0, LastLeaf = 0, LastBud = 0;
+      float NextBud = Natural ? Random.FRandRange(Q.Depth ? 28.f : 45.f,Q.Depth ? 66.f : 100.f) : 0.f;
+      FVector FrameSide = Q.Parent>=0 ? FVector::CrossProduct(Directions[Q.Parent],SurfaceAtlas.Frames[Q.Cell].Normal).GetSafeNormal() : FVector::ZeroVector;
+      FVector LastDirection = Q.Direction;
       for (int J = 0; J < Path.Num() && Nodes.Num() < Limit; ++J) {
         JFA::FSurfaceHit Hit;
         if (!SurfaceAtlas.ClosestPoint(Path[J], Hit, Route[J]))
@@ -186,12 +197,17 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         float Progress = float(J) / FMath::Max(1, Path.Num() - 1);
         float Radius =
             Q.Radius * FMath::Pow(FMath::Max(.025f, 1 - Progress), .72f);
-        Radius *= FMath::Lerp(
-            Q.Parent < 0 ? .10f : .12f, 1.f,
+        Radius *= Natural && Q.Parent>=0 ? 1.f : FMath::Lerp(
+            Q.Parent < 0 ? (Natural ? .32f : .10f) : .12f, 1.f,
             FMath::SmoothStep(0.f, Q.Parent < 0 ? 3.f : 5.f, float(J)));
         FVector Center = Hit.Position + F.Normal * (Radius + .025f);
+        if (Natural && Q.Parent<0 && J==0) Center=Hit.Position-F.Normal*(Radius*.85f);
         if (Q.Parent >= 0 && J == 0)
           Center = Centers[Q.Parent];
+        if (Natural && Q.Parent>=0 && J>0 && J<5) {
+          const float Blend=FMath::SmoothStep(0.f,5.f,float(J));
+          Center=FMath::Lerp(Centers[Q.Parent]+Directions[Q.Parent]*(J*Art->InternodeLength),Center,Blend);
+        }
         FVector Direction =
             (J + 1 < Path.Num() ? Path[J + 1] - Path[J]
                                 : (J ? Path[J] - Path[J - 1] : Q.Direction))
@@ -206,6 +222,10 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
             FVector::CrossProduct(Direction, F.Normal).GetSafeNormal();
         if (Side.IsNearlyZero())
           Side = F.TangentU;
+        if (Natural) {
+          if (!FrameSide.IsNearlyZero()) Side=LivingVinesShape::TransportSide(LastDirection,Direction,FrameSide,F.Normal);
+          FrameSide=Side;LastDirection=Direction;
+        }
         FVector UpAxis = FVector::CrossProduct(Side, Direction).GetSafeNormal();
         if (Art &&
             !LivingVinesArt::SegmentAllowed(Prev >= 0 ? Centers[Prev] : Center,
@@ -216,7 +236,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         int Id = Nodes.Num();
         Nodes.Add(FVector4f(Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
                             float(Prev), Q.Birth + Distance / 100));
-        DevelopmentKeys.Add(FVector2f(float(Seed.Id), float(Id - RootBase)));
+        DevelopmentKeys.Add(FVector2f(float(Seed.Id), float(Natural ? B*512+J : Id - RootBase)));
         Centers.Add(Center);
         Directions.Add(Direction);
         Radii.Add(Radius);
@@ -224,8 +244,13 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         for (int K = 0; K <= Sides; ++K) {
           double A = K * UE_DOUBLE_PI * 2 / Sides;
           FVector Normal = Side * cos(A) + UpAxis * sin(A);
-          P.Add(Center + Normal * Radius);
-          N.Add(Normal);
+          FVector Vertex=Center+Normal*Radius;
+          P.Add(Vertex);
+          if (Natural && Q.Parent>=0 && J<5) {
+            FVector ParentAxis=Centers[Q.Parent]+Directions[Q.Parent]*FVector::DotProduct(Vertex-Centers[Q.Parent],Directions[Q.Parent]);
+            FVector ParentNormal=(Vertex-ParentAxis).GetSafeNormal();
+            N.Add(FMath::Lerp(ParentNormal,Normal,FMath::SmoothStep(0.f,5.f,float(J))).GetSafeNormal());
+          } else N.Add(Normal);
           UV.Add(FVector2D(double(K) / Sides, Distance / 36));
           StateUV.Add(PlantDevelopment
                           ? LivingVinesDevelopment::EncodeStemStateIndex(Id)
@@ -239,7 +264,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
           for (int K = 0; K < Sides; ++K)
             Tri.Append({RingBefore + K, RingBefore + K + 1, Ring + K,
                         RingBefore + K + 1, Ring + K + 1, Ring + K});
-        else
+        else if (!Natural || Q.Parent<0)
           for (int K = 1; K < Sides - 1; ++K)
             Tri.Append({Ring, Ring + K + 1, Ring + K});
         const float Density =
@@ -283,28 +308,31 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
           }
           LastLeaf = Distance;
         }
-        const bool Bud =
+        const bool Bud = Natural
+            ? (Q.Depth==0 && J>10 && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :
             Art ? (Q.Depth == 0 && J > 8 && Art->BranchDensity * Density > 0 &&
                    Distance - LastBud >=
                        110 / FMath::Max(.05f, Art->BranchDensity * Density))
                 : (Q.Depth == 0 && (J == 14 || J == 33 || J == 57 || J == 88 ||
                                     J == 124 || J == 157));
-        const bool Twig =
+        const bool Twig = Natural
+            ? (Q.Depth==1 && J>8 && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :
             Art ? (Q.Depth == 1 && J > 8 && Art->BranchDensity * Density > 0 &&
                    Distance - LastBud >=
                        90 / FMath::Max(.05f, Art->BranchDensity * Density))
                 : (Q.Depth == 1 && (J == 22 || J == 43));
         if (Bud || Twig) {
-          FVector Heading = (Direction + Side * ((Branches.Num() % 2 ? 1 : -1) *
-                                                 Random.FRandRange(.9f, 1.6f)))
+          FVector Heading = (Direction + Side * ((Natural ? (Random.FRand()>.46f?1:-1) : (Branches.Num()%2?1:-1)) *
+                                                 Random.FRandRange(Natural?.6f:.9f, 1.6f)))
                                 .GetSafeNormal();
           Branches.Add(
               {Hit.Cell, Id, Art ? 2048 : (Bud ? Random.RandRange(62, 82) : 34),
                Q.Depth + 1, Heading, Radius * (Bud ? .53f : .46f),
                float(Nodes[Id].W +
                      (Art ? Art->BudDelay : Random.FRandRange(.32f, .62f))),
-               Art ? (Bud ? Art->SideLength : Art->TwigLength) : 0});
+               float(Art ? (Bud ? Art->SideLength : Art->TwigLength) * (Natural ? Random.FRandRange(.55f,1.f) : 1.f) : 0)});
           LastBud = Distance;
+          if (Natural) NextBud=Random.FRandRange(Q.Depth?28.f:40.f,Q.Depth?66.f:95.f);
         }
         Prev = Id;
         RingBefore = Ring;

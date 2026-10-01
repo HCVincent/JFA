@@ -8,7 +8,7 @@ LivingVines 位于 [Plugins/LivingVines](Plugins/LivingVines/README.md)，提供
 
 ## 最新美术与产品计划
 
-当前功能阶段通过，但影视级美术目标未完成。2026-10-01 已实际审看 Crazy Ivy 商品图库/视频及全部8条文字评价、5条关联讨论回复；完整实施路线、依赖、素材需求和退出标准见 [产品计划](docs/LIVING-VINES-PRODUCT-PLAN.md)，评论来源见 [Fab 反馈](docs/references/crazy-ivy/FAB-FEEDBACK.md)。新计划仍未开始实现，保留0.6.0检查点；素材文件整理最后处理。
+影视级美术目标未完成。2026-10-01 已实际审看 Crazy Ivy 商品图库/视频及全部8条文字评价、5条关联讨论回复；完整路线见 [产品计划](docs/LIVING-VINES-PRODUCT-PLAN.md)，评论来源见 [Fab 反馈](docs/references/crazy-ivy/FAB-FEEDBACK.md)。UE5.8.3真实基线、M0固定对照/受限原型和 [M1自然无叶骨架](docs/NATURAL-SKELETON.md) 已分阶段验证；新无叶图为 `/LivingVines/Examples/CinematicStudy/LV_NaturalSkeleton`，继续M2叶簇与微距发育。保留0.6.0及旧图；素材文件整理最后处理。
 
 ## 新工作流
 

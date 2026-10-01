@@ -1,6 +1,6 @@
 # LivingVines：影视级美术与 Fab 产品完整计划
 
-更新：2026-10-01。基线：LivingVines 0.6.0 / a8421b3；当前工作分支 codex/timeline。本文是下一轮实施计划，**不是已完成声明**；本轮仅保存参考与规划，activeFeature=null。
+更新：2026-10-01。基线：LivingVines 0.6.0 / a8421b3，已保留；实施分支 codex/natural-ivy。本文仍为完整路线，**不是影视成品已完成声明**。当前M0与M1已通过阶段验证，继续M2；逐项状态与实际证据见feature_list.json，骨架说明见 [Natural Surface](NATURAL-SKELETON.md)。
 
 ## 1. 判断与产品目标
 
@@ -46,7 +46,7 @@
 
 ## 4. 实施顺序与里程碑
 
-每个里程碑可拆成小功能，但实现时只有一个 in-progress；每项依赖和最低证据在开始前登记到 feature_list.json。以下 M0–M7 均为 planned，不将它们一次性标为进行中。旧 feat-000..021 的功能完成状态保留；艺术目标另行保持 not-achieved。
+每个里程碑可拆成小功能，但实现时只有一个 in-progress；每项依赖和最低证据在开始前登记到 feature_list.json。M0/M1已完成阶段验证，后续按顺序登记，不将它们一次性标为进行中。旧 feat-000..021 的功能完成状态保留；艺术目标另行保持 not-achieved。
 
 | 顺序 / 优先级 | 交付物 | 依赖 | 退出门槛 |
 |---|---|---|---|

@@ -7,7 +7,8 @@
 UENUM(BlueprintType)
 enum class ELivingVineSkeletonMode : uint8 {
     Legacy,
-    ContinuousSurfaceStudy
+    ContinuousSurfaceStudy,
+    NaturalSurface
 };
 UENUM(BlueprintType)
 enum class ELivingVineGuideKind : uint8

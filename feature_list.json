@@ -1000,6 +1000,65 @@
           "summary": "Actual bare front/side, legacy/study comparison and growth video reviewed; natural artistic shape still not achieved."
         }
       ]
+    },
+    {
+      "id": "feat-024",
+      "name": "影视升级：自然无叶骨架",
+      "description": "基于M0合法连续步进，增加空间吸引/占据、稳定枝节点身份、主次枝节奏、根/叉过渡和稳定旋转标架；保留Legacy/M0模式。",
+      "dependencies": [
+        "feat-023"
+      ],
+      "status": "done",
+      "verification": {
+        "command": "node scripts/natural-skeleton.mjs verify",
+        "acceptance": [
+          "四类固定支撑无叶正/侧面、根/叉近景与生长录像真实审看成立",
+          "空间吸引仅来自允许拓扑邻域，排除薄壳/禁入/非法接缝；预算与祖先深度明确",
+          "相同输入完全一致、不同种子改变形态，追加/清除根不重排存活株身份与形状",
+          "GPU生命、生长/退缩、KeepCleared名额回收/再种保持；旧图/记录回归",
+          "主次枝不成规则梳齿，枝叉几何过渡成立，标架跨柱/转角不突然翻面；功能通过不能替代艺术审看"
+        ]
+      },
+      "requiredEvidence": [
+        "build",
+        "test",
+        "gpu",
+        "runtime",
+        "visual",
+        "performance"
+      ],
+      "evidence": [
+        {
+          "kind": "build",
+          "path": "docs/evidence/natural-skeleton/acceptance.json",
+          "summary": "UE5.8.3 actual suffix compile and current-input build exit0; user editor preserved."
+        },
+        {
+          "kind": "test",
+          "path": "docs/evidence/natural-skeleton/automation-tests.json",
+          "summary": "21 actual D3D12 tests including forbidden/thin-shell/corner/budget/frame cases."
+        },
+        {
+          "kind": "gpu",
+          "path": "docs/evidence/natural-skeleton/development-gpu.csv",
+          "summary": "Actual GPU age/pose/index/oracle regression plus real runtime life/cut/replant; no Free production claim."
+        },
+        {
+          "kind": "runtime",
+          "path": "docs/evidence/natural-skeleton/acceptance.json",
+          "summary": "22 natural checks,98 old four-map inputs,62 saved legacy timeline checks; cold reopen pass."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/natural-skeleton/visual-review.md",
+          "summary": "Four bare front/side and root/fork macros reviewed; stage structure accepted, full cinematic art unaccepted."
+        },
+        {
+          "kind": "performance",
+          "path": "docs/evidence/natural-skeleton/performance.csv",
+          "summary": "1525 raw CPU/GPU/VRAM frames incl capture overhead;2root CPU54.874ms exceeds future50ms goal."
+        }
+      ]
     }
   ],
   "planning": {
@@ -1008,7 +1067,7 @@
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": null,
     "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "M0通过，开始M1自然无叶骨架：空间竞争、分枝节奏、枝叉过渡与稳定标架。",
+    "nextPlannedDirection": "立即登记M2叶簇体积与微距发育，保留M1独立无叶关卡和旧版本。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -1027,7 +1086,7 @@
       },
       {
         "id": "M1",
-        "status": "planned"
+        "status": "done"
       },
       {
         "id": "M2",

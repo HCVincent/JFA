@@ -1,0 +1,600 @@
+{
+  "sourceFingerprint": "5aacb016245da54384fca39040ea5fca13e6e95c09e9aa781c01f886da5cf56a",
+  "engine": "UE5.8.3 CL58210709 D3D12",
+  "passed": true,
+  "scope": "M1 bare skeleton structure; original project only, full cinematic product remains unaccepted",
+  "artTargetStatus": "not-achieved",
+  "runtimeChecks": 22,
+  "legacyTimelineChecks": 62,
+  "runs": {
+    "build": {
+      "label": "build",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+      "args": [
+        "D:\\UE5\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll",
+        "JFAEditor",
+        "Win64",
+        "Development",
+        "-Project=D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-WaitMutex",
+        "-ModuleWithSuffix=JFA,73118",
+        "-ModuleWithSuffix=LivingVinesRuntime,73118",
+        "-ModuleWithSuffix=LivingVinesEditor,73118",
+        "-MaxParallelActions=4",
+        "-NoUBA"
+      ],
+      "cwd": "D:\\UE5\\UE_5.8\\Engine\\Source",
+      "startedAt": "2026-10-01T05:02:59.796Z",
+      "finishedAt": "2026-10-01T05:03:01.837Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 17452,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-02-59-794Z-build-9ccfa8fe\\output.log"
+    },
+    "tests": {
+      "label": "test",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosplash",
+        "-nosound",
+        "-d3d12",
+        "-RenderOffscreen",
+        "-NoLiveCoding",
+        "-stdout",
+        "-FullStdOutLogOutput",
+        "-ExecCmds=Automation RunTests JFA.",
+        "-TestExit=Automation Test Queue Empty",
+        "-ReportExportPath=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790830984522-JFA-",
+        "-abslog=D:\\UE5_Projects\\JFA\\.harness\\reports\\1790830984522-JFA-\\UE.log"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T05:03:04.526Z",
+      "finishedAt": "2026-10-01T05:03:25.558Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 15036,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-03-04-524Z-test-290e30c2\\output.log"
+    },
+    "assets": {
+      "label": "natural-skeleton-assets",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\create_natural_skeleton.py",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T05:02:12.336Z",
+      "finishedAt": "2026-10-01T05:02:34.402Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 50536,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-02-12-334Z-natural-skeleton-assets-62fb14e6\\output.log"
+    },
+    "reopen": {
+      "label": "natural-skeleton-reopen",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "-ExecutePythonScript=D:\\UE5_Projects\\JFA\\scripts\\check_natural_skeleton.py",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T05:03:29.030Z",
+      "finishedAt": "2026-10-01T05:03:43.611Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 18800,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-03-29-028Z-natural-skeleton-reopen-831ccdf7\\output.log"
+    },
+    "audit": {
+      "label": "natural-skeleton-audit",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/CinematicStudy/LV_NaturalSkeleton",
+        "-game",
+        "-LivingVinesAudit",
+        "-LivingVinesCinematicStudy",
+        "-NaturalSkeletonAudit",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T05:03:46.550Z",
+      "finishedAt": "2026-10-01T05:04:12.605Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 36700,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-03-46-537Z-natural-skeleton-audit-95b97de6\\output.log"
+    },
+    "regression": {
+      "label": "natural-legacy-timeline",
+      "executable": "C:\\Users\\hc1449\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": [
+        "scripts/timeline.mjs",
+        "audit"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T05:06:01.949Z",
+      "finishedAt": "2026-10-01T05:06:24.323Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 20172,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-06-01-949Z-natural-legacy-timeline-4c1a2117\\output.log"
+    },
+    "oldMaps": [
+      {
+        "label": "input-audit",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/Mycelium",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1600",
+          "-ResY=1000",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFAInputAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-10-01T05:04:16.688Z",
+        "finishedAt": "2026-10-01T05:04:27.221Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 33692,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-04-16-686Z-input-audit-ae0d92fe\\output.log",
+        "assertPasses": 11
+      },
+      {
+        "label": "art-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/VineGarden",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1600",
+          "-ResY=1000",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFAInputAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-10-01T05:04:27.225Z",
+        "finishedAt": "2026-10-01T05:04:40.279Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 9556,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-04-27-224Z-art-input-89a76bbc\\output.log",
+        "assertPasses": 28
+      },
+      {
+        "label": "cinema-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/Understory",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1600",
+          "-ResY=1000",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFAInputAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-10-01T05:04:40.283Z",
+        "finishedAt": "2026-10-01T05:05:08.856Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 55260,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-04-40-282Z-cinema-input-900db943\\output.log",
+        "assertPasses": 33
+      },
+      {
+        "label": "surface-input",
+        "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+        "args": [
+          "D:\\UE5_Projects\\JFA\\JFA.uproject",
+          "/Game/Maps/SurfaceGarden",
+          "-game",
+          "-windowed",
+          "-ForceRes",
+          "-ResX=1920",
+          "-ResY=1080",
+          "-RenderOffscreen",
+          "-ddc=InstalledNoZenLocalFallback",
+          "-d3d12",
+          "-unattended",
+          "-nop4",
+          "-nosound",
+          "-stdout",
+          "-FullStdOutLogOutput",
+          "-JFASurfaceAudit"
+        ],
+        "cwd": "D:\\UE5_Projects\\JFA",
+        "startedAt": "2026-10-01T05:05:08.861Z",
+        "finishedAt": "2026-10-01T05:06:01.947Z",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false,
+        "spawnError": null,
+        "pid": 44296,
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-05-08-860Z-surface-input-e8b7f96c\\output.log",
+        "assertPasses": 26
+      }
+    ],
+    "oldTimeline": {
+      "label": "timeline-audit",
+      "executable": "D:\\UE5\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "args": [
+        "D:\\UE5_Projects\\JFA\\JFA.uproject",
+        "/LivingVines/Examples/LV_TimelineStudy",
+        "-game",
+        "-LivingVinesAudit",
+        "-LivingVinesTimelineAudit",
+        "-benchmark",
+        "-fps=60",
+        "-usefixedtimestep",
+        "-windowed",
+        "-ForceRes",
+        "-ResX=1920",
+        "-ResY=1080",
+        "-RenderOffscreen",
+        "-d3d12",
+        "-ddc=InstalledNoZenLocalFallback",
+        "-unattended",
+        "-nop4",
+        "-nosound",
+        "-stdout",
+        "-FullStdOutLogOutput"
+      ],
+      "cwd": "D:\\UE5_Projects\\JFA",
+      "startedAt": "2026-10-01T05:06:03.550Z",
+      "finishedAt": "2026-10-01T05:06:21.588Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "spawnError": null,
+      "pid": 41460,
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T05-06-03-548Z-timeline-audit-cd1a4549\\output.log"
+    }
+  },
+  "performance": {
+    "frames": 1525,
+    "gpuMs": {
+      "p50": 1.9528,
+      "p95": 2.7005,
+      "maximum": 9.8413
+    },
+    "gameThreadMs": {
+      "p50": 0.801,
+      "p95": 1.2244,
+      "maximum": 133.636902
+    },
+    "vramPeakBytes": 572907520,
+    "conditions": "8 bare fields, 1080pD3D12, includes PNG readback/write frames, old user editor concurrently open",
+    "finalM5BudgetPassed": false,
+    "generations": [
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.238
+      },
+      {
+        "nodes": 305,
+        "leaves": 0,
+        "triangles": 7194,
+        "cpuMs": 1.098
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.085
+      },
+      {
+        "nodes": 636,
+        "leaves": 0,
+        "triangles": 14626,
+        "cpuMs": 24.711
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.111
+      },
+      {
+        "nodes": 111,
+        "leaves": 0,
+        "triangles": 2622,
+        "cpuMs": 0.308
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.076
+      },
+      {
+        "nodes": 612,
+        "leaves": 0,
+        "triangles": 14002,
+        "cpuMs": 10.449
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.116
+      },
+      {
+        "nodes": 320,
+        "leaves": 0,
+        "triangles": 7554,
+        "cpuMs": 0.87
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.075
+      },
+      {
+        "nodes": 667,
+        "leaves": 0,
+        "triangles": 15322,
+        "cpuMs": 28.607
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.107
+      },
+      {
+        "nodes": 85,
+        "leaves": 0,
+        "triangles": 1998,
+        "cpuMs": 0.264
+      },
+      {
+        "nodes": 0,
+        "leaves": 0,
+        "triangles": 0,
+        "cpuMs": 0.068
+      },
+      {
+        "nodes": 681,
+        "leaves": 0,
+        "triangles": 15466,
+        "cpuMs": 33.762
+      },
+      {
+        "nodes": 1402,
+        "leaves": 0,
+        "triangles": 32084,
+        "cpuMs": 54.874
+      },
+      {
+        "nodes": 709,
+        "leaves": 0,
+        "triangles": 16234,
+        "cpuMs": 29.947
+      },
+      {
+        "nodes": 794,
+        "leaves": 0,
+        "triangles": 18130,
+        "cpuMs": 12.752
+      },
+      {
+        "nodes": 830,
+        "leaves": 0,
+        "triangles": 18970,
+        "cpuMs": 31.621
+      },
+      {
+        "nodes": 625,
+        "leaves": 0,
+        "triangles": 14266,
+        "cpuMs": 26.878
+      }
+    ]
+  },
+  "visualReview": "docs/evidence/natural-skeleton/visual-review.md",
+  "limitations": [
+    "Junction normals and embedded open tube blend, not watertight union",
+    "Existing coarse bark and subpixel twig rendering remain for M2/M5",
+    "No production free/hanging/multiple actors/independent glass obstruction",
+    "No current BuildPlugin/blank host/cook/full-product gate claim"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/natural-skeleton/ArchFront1.png",
+      "sha256": "0bebbf87fca43126c88a886f7a0ba01f4ded2744d54cbd6bc04dbd39572657e6"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/ArchSide1.png",
+      "sha256": "749cee9732226b148c4de3fdae469f1e2e1dcd2f7963eb00a484d3e9d2c0464f"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/audit.txt",
+      "sha256": "4c3d7d88d14d17e0824819a2915c82627a2e0256a020e0b591dfd84f74c31949"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/automation-tests.json",
+      "sha256": "a7125398a87eeb5470902cb9b147fcf056bba6aae98b9b972ce6e4ab90fcc54d"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/cleared.png",
+      "sha256": "02d85d4e245a4753c2d2fb360faa6fb95dc47d161367b785b3dd9bb17726abcf"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/continuous-gallery.png",
+      "sha256": "6b32541713a8ec4fb5c871c7e6910559f5171dbe9a88afe3beb0599c056d3c6b"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/CornerFront1.png",
+      "sha256": "83680b30789a58faf5874c80a75f904320c9b6527e8106945ad370aef014b72b"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/CornerSide1.png",
+      "sha256": "c3b61638405db0025562b96cfe380285b93eee89b582dd680996fe876511c801"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/CylinderFront1.png",
+      "sha256": "37df8b71e734e273983e41db0a75fc2b8f55c84d770fa3695032b33ad22aa9d5"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/CylinderSide1.png",
+      "sha256": "522b65143ed75ffcc65fbb502aa22c935a06088684693203cced72bdc26303bb"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/development-gpu.csv",
+      "sha256": "aac32e591a4d844b7b0f42e3af471ab342513c359cdd65bc810f0f179ba9553a"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/failures.json",
+      "sha256": "e7cfc7c6c01fb0817ac169453392c2aacd86c3c11fa55c3cdcdbd949b5139c64"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/fork-macro.png",
+      "sha256": "cc47bbd05616b1a8e3b38e4d5042e547a20ce284c9adc54c28a95ebc549e3625"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/frame-gpu.csv",
+      "sha256": "36fc6fb233bf8297072eb1fbce93654c99fa71036079f65c7cb4b84f7bc52f80"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/geometry.csv",
+      "sha256": "38912fd9fc4f234cad9f9a4bbceeb3093d3606b53af0cb8ff0f9b1ae5694758c"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/growth.mp4",
+      "sha256": "fe724b13c9d84b67e8e513eb49375fa69c99aa5706d9b0ee1f32da3f9ee6ce87"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/legacy-gallery.png",
+      "sha256": "31d410287f895b83789ba42774d35e899b600214e89d82148bcc1d67083904b0"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/legacy-timeline-comparison.json",
+      "sha256": "52183766cec2c353809de118a0f9374f4a26fe108a0c698ad36ac9272783c09c"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/legacy-timeline-gpu.csv",
+      "sha256": "86760515e506c4f5169256c0b501fb34919ec32c9ad7379000e7cfa32d84c5eb"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/packed-stem-gpu.csv",
+      "sha256": "0ee1a456dd0c8d83fcebe2327f85731a7c0d01967d37274dae8279b1dc0697dd"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/performance.csv",
+      "sha256": "d237403f55f6be6b3ebe1307ba123c2932ab96d183073f60e1ab4bd642bbba06"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/replant.png",
+      "sha256": "ba628522b57cf167f76e0cd59fa6f77717f013d606e25a8c040c638dcf92a698"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/root-macro.png",
+      "sha256": "b0ac2bcaa891149c90b99c83e7bdd28ce4d79f7063d46ccc4e0d304a1974c0a1"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/root-side-macro.png",
+      "sha256": "a33431575a89d97903d202ac935d162ed9817e6a756839f77890f364e3a0ff31"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/spatial-life-gpu.csv",
+      "sha256": "ff5b33c6d400e9fc79c462fc5e6c55ee795d4a52af16a8687b3d38919ff858ae"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/visual-review.md",
+      "sha256": "ee66d9d544819fd2ac19a2b48ded14f097b6d1b0ca7d94175b3adad56c1f8097"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/WindowFront1.png",
+      "sha256": "ecfd49129ba9de3f8d9b147d4000bce1e80bd86d9f68ef41473f119714b1d190"
+    },
+    {
+      "path": "docs/evidence/natural-skeleton/WindowSide1.png",
+      "sha256": "320d105c18fb8ca827c8511efed4a4bf35b620790b24413e0c3173f6ee0e7424"
+    }
+  ]
+}

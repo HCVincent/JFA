@@ -139,3 +139,7 @@ Startup harness exit0，22 features / 3 harness tests；doctor exit0，当前本
 2026-10-01 feat-023开始：固定中性夹具，连续表面步进和显式GPU离面/3D清除原型。原型不等于生产级垂挂/复合障碍；旧生成路径保持。
 
 2026-10-01 feat-023/M0通过：固定8区四种支撑及独立玻璃夹具冷重开，19/19真实RHI测试、17运行断言、1300帧GPU/CPU/显存采样、无叶正侧面及加速生长录像归档docs/evidence/cinematic-study。空间Free仅受限GPU原型，未接Runtime/M3。画面仍规则斜枝/薄叉，艺术未达成；立即推进M1。
+
+2026-10-01 feat-024/M1开始：独立Natural模式，空间竞争、不等距分枝、稳定身份和标架；无叶审看与叉过渡不满足则保持in-progress。
+
+2026-10-01 feat-024/M1通过：独立Natural模式采用连续三角步进、合法空间竞争、非周期分枝、稳定身份/标架及嵌入根颈/无端帽叉过渡。21真D3D12测试、22新场景检查、98旧四图输入、62旧时间线检查和冷重开通过；1525帧诊断归档docs/evidence/natural-skeleton，指纹5aacb016...cf56a。枝叉非水密布尔焊接，旧树皮近景粗/细梢亚像素，完整艺术not-achieved。二根CPU54.874ms，未达M5编辑预算；未宣称新宿主/Cook/full verify。继续M2，不push。
