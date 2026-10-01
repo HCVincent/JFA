@@ -8,16 +8,16 @@
   "rows": [
     {
       "stage": "canopy-bake",
-      "foregroundPixels": 864900,
-      "silhouetteIoU": 0.9889513238524685,
-      "foregroundColorMAE255": 1.1495232589509385,
+      "foregroundPixels": 1005577,
+      "silhouetteIoU": 0.9861631680119971,
+      "foregroundColorMAE255": 1.0980458648782407,
       "passed": true
     },
     {
       "stage": "canopy-wide",
-      "foregroundPixels": 437870,
-      "silhouetteIoU": 0.9924703679174184,
-      "foregroundColorMAE255": 1.0950738803754538,
+      "foregroundPixels": 509173,
+      "silhouetteIoU": 0.9910246615590379,
+      "foregroundColorMAE255": 1.0652567987697699,
       "passed": true
     }
   ],

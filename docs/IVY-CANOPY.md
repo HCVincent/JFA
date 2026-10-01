@@ -12,7 +12,7 @@
 编辑器开启 Show Plugin Content 后可在上述路径打开地图，Play 后左键种植、右键清除、B 切换持续清空/自动恢复、Space 暂停、R 重置。默认一根上限；清到根部后可再次种植。空间短枝的清除 API 是 `ClearAtWorldPosition`，示例右键使用 `RaycastGrowth` 拾取较近的短枝；左键仍用 `RaycastSurface` 在支撑上种植。
 
 ```powershell
-node scripts/ivy-canopy.mjs build --suffix=73210
+node scripts/ivy-canopy.mjs build --suffix=73214
 node scripts/ivy-canopy.mjs assets
 node scripts/ivy-canopy.mjs supports-assets
 node scripts/ivy-canopy.mjs preview
@@ -39,6 +39,8 @@ node scripts/ivy-canopy.mjs supports --package
 ## 本轮结构变化
 
 `NaturalCanopy` 是显式启用的新配方。长主轴和侧枝使用较疏的几何采样，为承叶短枝留出每根 2048 个节点预算。较细枝条可以进入主轴间的空隙；新增短枝层级，成熟叶片主要在末端芽尖缩小。随机仍由根身份、配方种子和枝身份确定。
+
+后续形态修正保留一段连续转向并降低主轴的拉直权重；将部分主干芽分配给短而细的承叶侧轴，并调整它们之后的芽间距，使长枝扩展与局部叶团分工。旧NaturalSurface/Legacy的随机序列保持原路径。中性样段的固定种子、叶尺寸、预设及镜头没有为这次形态对照改变。
 
 二、三级短枝沿已经通过拓扑约束的表面路径向外弯出，最大中心离面高度 34 cm；叶片会再向外伸出。短枝有真实相连几何、父节点和独立生命状态。其生存取决于真实表面母枝、祖先生命、出生时刻及三维笔刷记录，而非把整根离面枝条继续映射到下面的墙面覆盖值。连续笔划通过空间线段距离清除；持续按住笔刷保留已经发生的退缩，不会每帧把退缩计时归零。
 

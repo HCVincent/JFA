@@ -205,6 +205,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
       float NextBud = Natural ? Random.FRandRange(Q.Depth ? 28.f : 45.f,Q.Depth ? 66.f : 100.f) : 0.f;
       if(Canopy)NextBud=Random.FRandRange(Q.Depth?15.f:30.f,Q.Depth?26.f:52.f);
       const int LeafSeed=int32(HashCombine(HashCombine(GetTypeHash(Seed.Id),GetTypeHash(ArtSeed)),GetTypeHash(B)));
+      FRandomStream CanopyRandom(LeafSeed ^ 0x51A39);
       float BranchArc=0;for(int K=1;K<Path.Num();++K)BranchArc+=FVector::Distance(Path[K-1],Path[K]);
       FRandomStream LeafRandom(LeafSeed);
       float NextLeaf=NaturalLeaves?LeafRandom.FRandRange(.8f,1.35f)*Art->LeafSpacing:0.f;
@@ -372,21 +373,26 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                        90 / FMath::Max(.05f, Art->BranchDensity * Density))
                 : (Q.Depth == 1 && (J == 22 || J == 43));
         if (Bud || Twig) {
+          // Interleave spreading scaffold branches with shorter bearing axes.
+          // A small branch leaves room for the next crown instead of making
+          // every primary bud another equally long horizontal shelf.
+          const bool ShortAxis=Canopy && Bud && CanopyRandom.FRand()<.45f;
           FVector Heading = (Direction + Side * ((Natural ? (Random.FRand()>.46f?1:-1) : (Branches.Num()%2?1:-1)) *
                                                  Random.FRandRange(Natural?.6f:.9f, 1.6f)))
                                 .GetSafeNormal();
           if(Canopy){
             const float Sign=Random.FRand()>.5f?1.f:-1.f;
-            Heading=(Direction*Random.FRandRange(.25f,.65f)+Side*Sign*Random.FRandRange(.75f,1.2f)).GetSafeNormal();
+            Heading=(Direction*Random.FRandRange(ShortAxis?.8f:.25f,ShortAxis?1.3f:.65f)+Side*Sign*Random.FRandRange(.75f,1.2f)).GetSafeNormal();
           }
           Branches.Add(
               {Hit.Cell, Id, Art ? 2048 : (Bud ? Random.RandRange(62, 82) : 34),
-               Q.Depth + 1, Heading, Radius * (Canopy ? (Bud?.66f:.57f) : (Bud ? .53f : .46f)),
+               Q.Depth + 1, Heading, Radius * (Canopy ? (Bud?(ShortAxis?.48f:.66f):.57f) : (Bud ? .53f : .46f)),
                float(Nodes[Id].W +
                      (Art ? Art->BudDelay : Random.FRandRange(.32f, .62f))),
-               float(Art ? (Bud ? Art->SideLength : Art->TwigLength) * (Natural ? Random.FRandRange(.55f,1.f) : 1.f)*(Canopy&&Q.Depth==2?.4f:1.f) : 0)});
+               float(Art ? (Bud ? Art->SideLength : Art->TwigLength) * (Natural ? Random.FRandRange(.55f,1.f) : 1.f)*(Canopy&&Q.Depth==2?.4f:1.f)*(ShortAxis?.42f:1.f) : 0)});
           LastBud = Distance;
           if (Natural) NextBud=Canopy?Random.FRandRange(Q.Depth?15.f:30.f,Q.Depth?26.f:52.f):Random.FRandRange(Q.Depth?28.f:40.f,Q.Depth?66.f:95.f);
+          if(Canopy && Bud)NextBud*=ShortAxis?.7f:1.25f;
         }
         Prev = Id;
         RingBefore = Ring;

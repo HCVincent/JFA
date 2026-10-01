@@ -99,20 +99,24 @@ TArray<FSurfaceSample> WalkNaturalSurface(const JFA::FSurfaceAtlas &A,TConstArra
  const ULivingVineArtPreset *Art,FSpaceCompetition &Space,FVector Start,int Cell,FVector Heading,float Length,float Radius,int Seed,int Depth){
  TArray<FSurfaceSample> Out;JFA::FSurfaceHit H;if(!A.ClosestPoint(Start,H,Cell)||O[H.Cell])return Out;
  FVector P=H.Position,N=A.Frames[H.Cell].Normal;Cell=H.Cell;Heading=FVector::VectorPlaneProject(Heading,N).GetSafeNormal();
- Out.Add({P,N,Heading,Cell});FRandomStream Random(Seed);float Bend=0,Target=0;double Travel=0;
+ Out.Add({P,N,Heading,Cell});FRandomStream Random(Seed);float Bend=0,Target=0;double Travel=0;int NextTurn=0;
  // Preserve the per-root budget for bearing shoots instead of spending most
  // samples on long, smooth structural axes.
  const double Step=Art->InternodeLength*(Art->NaturalCanopy?(Depth==0?2.:Depth==1?1.67:Depth==2?1.33:1.):1.);
  for(int I=0;I<(Depth==0?300:Depth==1?80:48) && Travel<Length;++I){
-  if(I%Random.RandRange(7,12)==0)Target=Random.FRandRange(-1.f,1.f);
+  if(Art->NaturalCanopy){
+   // A turn persists over a physical stretch of stem instead of drawing a
+   // different modulus every sample. Preserve the legacy random sequence.
+   if(I>=NextTurn){Target=Random.FRandRange(-1.f,1.f);NextTurn=I+Random.RandRange(8,16);}
+  }else if(I%Random.RandRange(7,12)==0)Target=Random.FRandRange(-1.f,1.f);
   Bend=FMath::Lerp(Bend,Target,.18f);
   FVector Side=FVector::CrossProduct(Heading,N).GetSafeNormal();
   FVector Pull=Space.Attraction(A,O,Cell,P,Heading,Depth?75:95);
   FVector Aim=(Heading+Pull*(Depth?.28:.13)+Side*(Bend*Art->Meander*.32)).GetSafeNormal();
   if(Art->NaturalCanopy){
     const FVector Preferred=FVector::VectorPlaneProject(Art->PreferredDirection,N).GetSafeNormal();
-    Aim=(Heading+Pull*(Depth?.16:.05)+Side*(Bend*Art->Meander*(Depth?.32:.14))+
-         Preferred*Art->DirectionWeight*(Depth?-.65:2.5)).GetSafeNormal();
+    Aim=(Heading+Pull*(Depth?.16:.05)+Side*(Bend*Art->Meander*(Depth?.28:.25))+
+         Preferred*Art->DirectionWeight*(Depth?-.65:.7)).GetSafeNormal();
   }
   // Initial branch tangent diverges smoothly before seeking empty space.
   if(I<4)Aim=(Heading*.8+Aim*.2).GetSafeNormal();
