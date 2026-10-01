@@ -66,7 +66,8 @@ bool ULivingVineArtPreset::Validate(FString &Error) const
         PreferredDirection.IsNearlyZero() || DirectionWeight < 0 || DirectionWeight > 4 || Meander < 0 ||
         Meander > .6 || GrowthRate < .1 || GrowthRate > 4 || BudDelay < 0 || BudDelay > 4 ||
         OutwardPitch < 0 || OutwardPitch > 1.2 || ClusterStrength < 0 || ClusterStrength > 1 ||
-        (NaturalFoliage && SkeletonMode != ELivingVineSkeletonMode::NaturalSurface))
+        (NaturalFoliage && SkeletonMode != ELivingVineSkeletonMode::NaturalSurface) ||
+        (NaturalCanopy && !NaturalFoliage))
     {
         Error = TEXT("Invalid preset range or ancestor budget: main<=300, side<=80, twig<=48 internodes.");
         return false;

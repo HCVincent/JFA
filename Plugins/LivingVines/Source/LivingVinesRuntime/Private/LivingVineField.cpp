@@ -5,6 +5,15 @@
 #include "PCGComponent.h"
 #include "RenderingThread.h"
 #include "TextureResource.h"
+namespace {
+uint64 GrowthNodeKey(FVector2f K){return (uint64(uint32(K.X))<<32)|uint32(K.Y);}
+float SpatialEditLife(FVector4f E,float Time){
+ if(E.Z<=0)return 1;
+ if(E.X>0)return FMath::Exp(-6*FMath::Max(0.f,Time-E.W));
+ const float Cut=FMath::Exp(-6*FMath::Max(0.f,FMath::Min(Time,E.Y)-E.W));
+ return 1-(1-Cut)*FMath::Exp(-E.Z*FMath::Max(0.f,Time-E.Y));
+}
+}
 
 ALivingVineField::ALivingVineField() {
   PrimaryActorTick.bCanEverTick = true;
@@ -70,6 +79,7 @@ void ALivingVineField::ResetSimulation() {
   ArtSeed = RandomSeed;
   Clock.Reset();
   Seeds.Reset();
+  SpatialRecovery.Reset();
   RootPositions.Reset();
   NextSeedId = 0;
   Random.Initialize(RandomSeed);
@@ -200,6 +210,27 @@ bool ALivingVineField::RaycastSurface(FVector O, FVector D,
   WorldPosition = T.TransformPosition(O + D * (-O.Z / D.Z));
   return PositionCell(WorldPosition) != INDEX_NONE;
 }
+bool ALivingVineField::RaycastGrowth(FVector O,FVector D,FVector& P) const {
+  bool Hit=RaycastSurface(O,D,P);
+  if(!Ready||O.ContainsNaN()||D.ContainsNaN()||D.IsNearlyZero()||
+     !ResolvedArt||!ResolvedArt->NaturalCanopy||NodeSpheres.Num()!=Nodes.Num())return Hit;
+  const auto T=GetActorTransform();const FVector LocalO=T.InverseTransformPosition(O),LocalD=T.InverseTransformVector(D).GetSafeNormal();
+  double Best=Hit?FVector::Distance(LocalO,T.InverseTransformPosition(P)):100000.;
+  for(int I=0;I<Nodes.Num();++I){
+    if(Nodes[I].X>=0||int(Nodes[I].Z)<0)continue;
+    bool Visible=true;for(int N=I,Depth=0;N>=0&&Depth<512;N=int(Nodes[N].Z),++Depth){
+      if(GetSimulationTime()<Nodes[N].W+.15f){Visible=false;break;}
+      if(auto E=SpatialRecovery.Find(GrowthNodeKey(DevelopmentKeys[N])))if(SpatialEditLife(*E,GetSimulationTime())<.05f){Visible=false;break;}
+      if(Nodes[N].X>=0){int C=int(Nodes[N].Y)*Grid.X+int(Nodes[N].X);if(Recovery.IsValidIndex(C)&&Recovery[C].X>0){Visible=false;break;}}
+    }
+    if(!Visible)continue;
+    FVector A(NodeSpheres[int(Nodes[I].Z)]),B(NodeSpheres[I]),Q,R;
+    FMath::SegmentDistToSegmentSafe(LocalO,LocalO+LocalD*Best,A,B,Q,R);
+    double Dist=FVector::Distance(LocalO,Q);
+    if(Dist<Best&&FVector::Distance(Q,R)<NodeSpheres[I].W+2.5){Best=Dist;P=T.TransformPosition(R);Hit=true;}
+  }
+  return Hit;
+}
 float ALivingVineField::RecoveryNoise(int32 X, int32 Y) const {
   auto Hash = [this](int A, int B) {
     uint32 H = uint32(A) * 0x8da6b343u ^ uint32(B) * 0xd8163841u ^ StrokeSeed;
@@ -284,6 +315,10 @@ bool ALivingVineField::PlantAtWorldPosition(FVector P) {
   }
   Rebuild(Grid, Seeds, Obstacles);
   Dirty = true;
+  if(!SpatialRecovery.IsEmpty()){
+    TSet<uint64> Present;for(auto K:DevelopmentKeys)Present.Add(GrowthNodeKey(K));
+    for(auto It=SpatialRecovery.CreateIterator();It;++It)if(!Present.Contains(It.Key()))It.RemoveCurrent();
+  }
   PreserveCoverage = true;
   OnPlanted.Broadcast(Id);
   RecordEvent(ELivingVineEventKind::Plant, P);
@@ -294,6 +329,7 @@ void ALivingVineField::BeginClearStroke() {
     return;
   StrokeActive = true;
   PreviousCell = INDEX_NONE;
+  PreviousClearValid=false;
   StrokeSeed = Random.GetUnsignedInt();
   RecordEvent(ELivingVineEventKind::BeginStroke);
 }
@@ -302,18 +338,39 @@ void ALivingVineField::EndClearStroke() {
     return;
   StrokeActive = false;
   PreviousCell = INDEX_NONE;
+  PreviousClearValid=false;
   RecordEvent(ELivingVineEventKind::EndStroke);
 }
 bool ALivingVineField::ClearAtWorldPosition(FVector P, float Radius) {
   if (Timeline && !Recording && !ApplyingTimeline)
     return false;
+  if(!Ready||P.ContainsNaN()||Paused||!FMath::IsFinite(Radius)||Radius<=0||GetActorScale3D().GetAbsMin()<.001f)return false;
   int I = PositionCell(P);
-  if (I < 0 || Paused || Obstacles[I] || !FMath::IsFinite(Radius) ||
-      Radius <= 0)
+  const bool Canopy=ResolvedArt&&ResolvedArt->NaturalCanopy&&NodeSpheres.Num()==Nodes.Num();
+  const FVector LocalP=GetActorTransform().InverseTransformPosition(P);
+  const float LocalRadius=Radius/GetActorScale3D().GetAbsMin();
+  if(Canopy){JFA::FSurfaceHit H;if(!SurfaceAtlas.ClosestPoint(LocalP,H)||H.Distance>LocalRadius)I=INDEX_NONE;}
+  TArray<int> SpatialHits;
+  if(Canopy)for(int N=0;N<Nodes.Num();++N){
+    if(Nodes[N].X>=0)continue;
+    FVector Q,R;int Parent=int(Nodes[N].Z);
+    FMath::SegmentDistToSegmentSafe(PreviousClearValid?PreviousClearPosition:LocalP,LocalP,
+       Parent>=0?FVector(NodeSpheres[Parent]):FVector(NodeSpheres[N]),FVector(NodeSpheres[N]),Q,R);
+    if(FVector::Distance(Q,R)<=LocalRadius+NodeSpheres[N].W)SpatialHits.Add(N);
+  }
+  if ((I<0&&SpatialHits.IsEmpty()) || (I>=0&&Obstacles[I]))
     return false;
   const bool OneShot = !StrokeActive;
   if (OneShot)
     BeginClearStroke();
+  for(int N:SpatialHits){const auto K=DevelopmentKeys[N];const uint64 Key=GrowthNodeKey(K);
+    auto Old=SpatialRecovery.Find(Key);const float Life=Old?SpatialEditLife(*Old,GetSimulationTime()):1;
+    const float ClearStart=GetSimulationTime()+FMath::Loge(FMath::Max(.000001f,Life))/6;
+    SpatialRecovery.Add(Key,
+    FVector4f(KeepCleared?1:0,GetSimulationTime()+.6f+.7f*RecoveryNoise(int(K.X),int(K.Y)),
+    2.6f+2.2f*RecoveryNoise(int(K.X)+71,int(K.Y)+39),ClearStart));}
+  PreviousClearPosition=LocalP;PreviousClearValid=true;
+  if(I<0){RecordEvent(ELivingVineEventKind::Clear,P,Radius/GetActorScale3D().X);if(OneShot)EndClearStroke();return true;}
   TArray<int> Stroke;
   Stroke.Add(I);
   if (PreviousCell >= 0) {
@@ -385,6 +442,7 @@ void ALivingVineField::SetRecoveryMode(bool Value) {
   if (Value || !Ready)
     return;
   StrokeSeed = Random.GetUnsignedInt();
+  for(auto& Pair:SpatialRecovery)if(Pair.Value.X>0){auto& E=Pair.Value;E.X=0;E.Y=GetSimulationTime()+.1f+.5f*RecoveryNoise(int(Pair.Key>>32),int(Pair.Key));}
   for (int I = 0; I < Recovery.Num(); ++I)
     if (Recovery[I].X > 0)
       Recovery[I] = FVector4f(
@@ -444,6 +502,10 @@ void ALivingVineField::Submit(int Steps) {
   F.SurfaceMode = SurfaceGrowth;
   F.Inhibitor = FVector4f(-100, -100, 0, 0);
   F.VineNodes = Nodes;
+  if(ResolvedArt&&ResolvedArt->NaturalCanopy){
+    F.NodeRecovery.Reserve(DevelopmentKeys.Num());
+    for(auto K:DevelopmentKeys){auto E=SpatialRecovery.Find(GrowthNodeKey(K));F.NodeRecovery.Add(E?*E:FVector4f(0,0,0,0));}
+  }
   F.Development = PlantDevelopment;
   F.DevelopmentKeys = DevelopmentKeys;
   F.UnfoldSeconds = LeafUnfoldSeconds;

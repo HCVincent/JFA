@@ -12,7 +12,7 @@ void ALivingVinesExampleInput::Tick(float Delta)
 {
  Super::Tick(Delta);auto PC=GetWorld()->GetFirstPlayerController();if(!PC)return;
  FVector O=FVector::ZeroVector,D=FVector::ZeroVector,P=FVector::ZeroVector;ALivingVineField* Hit=nullptr;double Best=MAX_dbl;
- if(PC->DeprojectMousePositionToWorld(O,D))for(TActorIterator<ALivingVineField> It(GetWorld());It;++It){FVector Q;if(It->RaycastSurface(O,D,Q)&&FVector::DistSquared(O,Q)<Best){Hit=*It;P=Q;Best=FVector::DistSquared(O,Q);}}
+ if(PC->DeprojectMousePositionToWorld(O,D))for(TActorIterator<ALivingVineField> It(GetWorld());It;++It){FVector Q;const bool Pick=PC->IsInputKeyDown(EKeys::RightMouseButton)?It->RaycastGrowth(O,D,Q):It->RaycastSurface(O,D,Q);if(Pick&&FVector::DistSquared(O,Q)<Best){Hit=*It;P=Q;Best=FVector::DistSquared(O,Q);}}
  if(Hit&&PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))Hit->PlantAtWorldPosition(P);
  if(PC->IsInputKeyDown(EKeys::RightMouseButton)&&Hit){if(StrokeField.Get()!=Hit){if(StrokeField.IsValid())StrokeField->EndClearStroke();StrokeField=Hit;Hit->BeginClearStroke();}Hit->ClearAtWorldPosition(P);}
  else if(StrokeField.IsValid()){StrokeField->EndClearStroke();StrokeField.Reset();}

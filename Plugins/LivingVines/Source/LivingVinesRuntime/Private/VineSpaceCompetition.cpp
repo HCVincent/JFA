@@ -100,21 +100,39 @@ TArray<FSurfaceSample> WalkNaturalSurface(const JFA::FSurfaceAtlas &A,TConstArra
  TArray<FSurfaceSample> Out;JFA::FSurfaceHit H;if(!A.ClosestPoint(Start,H,Cell)||O[H.Cell])return Out;
  FVector P=H.Position,N=A.Frames[H.Cell].Normal;Cell=H.Cell;Heading=FVector::VectorPlaneProject(Heading,N).GetSafeNormal();
  Out.Add({P,N,Heading,Cell});FRandomStream Random(Seed);float Bend=0,Target=0;double Travel=0;
- const double Step=Art->InternodeLength;
+ // Preserve the per-root budget for bearing shoots instead of spending most
+ // samples on long, smooth structural axes.
+ const double Step=Art->InternodeLength*(Art->NaturalCanopy?(Depth==0?2.:Depth==1?1.67:Depth==2?1.33:1.):1.);
  for(int I=0;I<(Depth==0?300:Depth==1?80:48) && Travel<Length;++I){
   if(I%Random.RandRange(7,12)==0)Target=Random.FRandRange(-1.f,1.f);
   Bend=FMath::Lerp(Bend,Target,.18f);
   FVector Side=FVector::CrossProduct(Heading,N).GetSafeNormal();
   FVector Pull=Space.Attraction(A,O,Cell,P,Heading,Depth?75:95);
   FVector Aim=(Heading+Pull*(Depth?.28:.13)+Side*(Bend*Art->Meander*.32)).GetSafeNormal();
+  if(Art->NaturalCanopy){
+    const FVector Preferred=FVector::VectorPlaneProject(Art->PreferredDirection,N).GetSafeNormal();
+    Aim=(Heading+Pull*(Depth?.16:.05)+Side*(Bend*Art->Meander*(Depth?.32:.14))+
+         Preferred*Art->DirectionWeight*(Depth?-.65:2.5)).GetSafeNormal();
+  }
   // Initial branch tangent diverges smoothly before seeking empty space.
   if(I<4)Aim=(Heading*.8+Aim*.2).GetSafeNormal();
   Aim=LivingVinesArt::GuideDirection(P,N,Aim,Art,Guides);
-  FSurfaceSample Next;if(!AdvanceAttached(A,O,Guides,P,Cell,Aim,FMath::Min(Step,Length-Travel),Radius,Next))break;
+  FSurfaceSample Next;bool Moved=false;
+  // Long axes claim a corridor. Small bearing shoots can grow between these
+  // axes; using the old 13cm exclusion for both left a line with empty wedges.
+  const float SpaceRadius=Art->NaturalCanopy?(Depth==0?7.f:Depth==1?4.f:2.f):(Depth?13.f:8.f);
+  const int Attempts=Art->NaturalCanopy?5:1;
+  const double Turns[]={0,.32,-.32,.65,-.65};
+  for(int Attempt=0;Attempt<Attempts;++Attempt){
+   const FVector Candidate=(Aim+Side*Turns[Attempt]).GetSafeNormal();
+   if(!AdvanceAttached(A,O,Guides,P,Cell,Candidate,FMath::Min(Step,Length-Travel),Radius,Next))continue;
+   if(I>5 && Space.Crowded(Next.Position,Next.Cell,4,SpaceRadius))continue;
+   Moved=true;break;
+  }
+  if(!Moved)break;
   double D=FVector::Distance(Next.Position,P);
   // Newly diverging branch shares its parent's immediate junction; thereafter
   // stop before revisiting existing space instead of layering parallel lines.
-  if(I>5 && Space.Crowded(Next.Position,Next.Cell,4,Depth?13.f:8.f))break;
   Heading=(FQuat::FindBetweenNormals(N,Next.Normal).RotateVector(Heading)*.55+Next.Direction*.45).GetSafeNormal();
   P=Next.Position;N=Next.Normal;Cell=Next.Cell;Travel+=D;Out.Add({P,N,Heading,Cell});Space.Occupy(P,Cell);
  }

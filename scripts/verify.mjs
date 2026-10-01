@@ -10,7 +10,7 @@ try {
   for(const file of ['harness.config.json','harness.local.example.json']) await readJson(path.join(root,file));
   const count=await validateState(await readJson(path.join(root,'feature_list.json')),root);
   for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs','scripts/plugin.mjs','scripts/support.mjs','scripts/art-direction.mjs','scripts/plant-quality.mjs','scripts/static-bake.mjs','scripts/timeline.mjs','scripts/cinematic-baseline.mjs','scripts/cinematic-study.mjs','scripts/natural-skeleton.mjs','scripts/ivy-foliage.mjs','scripts/archive_ivy_foliage.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
-  await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs']);
+  await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs','scripts/ivy-visual-gate.test.mjs']);
   console.log('PASS harness: '+count+' features. This is NOT product acceptance.');
   if(!args.includes('--harness')) {
    await ue('build'); await ue('test'); await ue('input-audit'); await ue('reopen'); await ue('art-input'); await ue('art-reopen'); await ue('cinema-input'); await ue('cinema-reopen'); await ue('recovery-input'); await ue('surface-input'); await ue('root-input'); await ue('surface-reopen');

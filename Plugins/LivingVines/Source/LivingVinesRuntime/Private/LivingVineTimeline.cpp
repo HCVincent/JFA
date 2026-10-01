@@ -30,7 +30,7 @@ bool ULivingVineTimeline::Validate(FString &Error) const {
   }
   if (DurationTicks < 0 || DurationTicks > 36000 || Events.Num() > 4096 ||
       RootLimit < 1 || RootLimit > 32 || InitialRoots.Num() > RootLimit ||
-      !LeafMesh || !LeafMeshB || !StemMaterial || !LeafMaterial) {
+      !LeafMesh || !LeafMeshB || !StemMaterial || !LeafMaterial || LeafVariants.Num()>6 || LeafVariants.Contains(nullptr)) {
     Error = TEXT("Invalid timeline duration, event/root budget or required "
                  "appearance assets.");
     return false;

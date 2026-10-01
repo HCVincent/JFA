@@ -2,13 +2,22 @@
 int2 Grid;uint NodeCount;float Time;
 StructuredBuffer<float4> Nodes;
 StructuredBuffer<float> Coverage;
+uint HasNodeRecovery;
+StructuredBuffer<float4> NodeRecovery;
 RWTexture2D<float4> PlantOutput;
+float SegmentRecovery(int i){
+ if(!HasNodeRecovery)return 1;
+ float4 e=NodeRecovery[i];if(e.z<=0)return 1;
+ if(e.x>0)return exp(-6*max(0,Time-e.w));
+ float cut=exp(-6*max(0,min(Time,e.y)-e.w));
+ return 1-(1-cut)*exp(-e.z*max(0,Time-e.y));
+}
 [numthreads(64,1,1)]
 void VineStateCS(uint3 tid:SV_DispatchThreadID){uint i=tid.x;if(i>=65536)return;
  if(i>=NodeCount){PlantOutput[int2(i%8192,i/8192)]=0;return;}
  float alive=1;int n=int(i);float local=0;
  // Parent indices strictly decrease. Full ancestry enforces connected visible branches.
- [loop]for(uint k=0;k<512&&n>=0;++k){float4 node=Nodes[n];int2 p=clamp(int2(node.xy),int2(0,0),Grid-1);float c=Coverage[p.y*Grid.x+p.x];if(k==0)local=c;
+ [loop]for(uint k=0;k<512&&n>=0;++k){float4 node=Nodes[n];int2 p=clamp(int2(node.xy),int2(0,0),Grid-1);float c=min(node.x<0?1:Coverage[p.y*Grid.x+p.x],SegmentRecovery(n));if(k==0)local=c;
  alive=min(alive,min(c,saturate((Time-node.w)*1.7)));n=int(node.z);}
  if(n>=0)alive=0;
  PlantOutput[int2(i%8192,i/8192)]=float4(alive,local,saturate(1-abs(alive-.35)*3),1);

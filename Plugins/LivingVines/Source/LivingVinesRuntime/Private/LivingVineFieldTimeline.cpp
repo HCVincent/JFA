@@ -52,6 +52,7 @@ bool ALivingVineField::BeginRecording() {
   R->PickTolerance = SurfacePickTolerance;
   R->LeafMesh = LeafMesh;
   R->LeafMeshB = LeafMeshB ? LeafMeshB : LeafMesh;
+  R->LeafVariants = LeafVariants;
   R->StemMaterial = StemMaterial;
   R->LeafMaterial = LeafMaterial;
   R->WallMaterial = WallMaterial;
@@ -134,13 +135,14 @@ bool ALivingVineField::SeekTimeline(float Seconds) {
     LeafWindAmplitude = Timeline->Wind;
     LeafScaleMultiplier = Timeline->LeafScale;
     SurfacePickTolerance = Timeline->PickTolerance;
-    if (LeafMesh != Timeline->LeafMesh || LeafMeshB != Timeline->LeafMeshB ||
+    if (LeafMesh != Timeline->LeafMesh || LeafMeshB != Timeline->LeafMeshB || LeafVariants != Timeline->LeafVariants ||
         LeafMaterial != Timeline->LeafMaterial) {
       Foliage->CleanupLocalImmediate(true);
       AssemblyGraph = nullptr;
     }
     LeafMesh = Timeline->LeafMesh;
     LeafMeshB = Timeline->LeafMeshB;
+    LeafVariants = Timeline->LeafVariants;
     StemMaterial = Timeline->StemMaterial;
     LeafMaterial = Timeline->LeafMaterial;
     WallMaterial = Timeline->WallMaterial;

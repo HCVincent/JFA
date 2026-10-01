@@ -1,5 +1,15 @@
 # Session Progress Log
 
+## 2026-10-01 — M2 叶冠重设计实施检查点
+
+用户要求实施。保留 0fce55f 及旧地图，新增 LV_IvyCanopy / LV_IvyCourtyard。NaturalCanopy 配方增加承叶短枝、长轴采样预算分配及成熟叶尺度；五个真实图集轮廓加一个嫩叶变体，共六网格/各三 LOD，PCG 与录制/重演保存完整叶池。近墙短枝中心最多离面 34 cm，实际父子节点/RDG 生命/3D 笔刷接入产品；根部清除会约束所有离面后代。修复长按清除重复重置退缩计时的问题。
+
+当前检查点产品指纹 29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d。真实 D3D12 22 项 Automation、M1 22 项、旧四图交互与旧时间线 62 项通过；新增空间清除/长按/恢复/容量/重演通过。六种叶网格的动态→静态对照及冷重开通过，冷重开 IoU 0.989166，MAE 1.143317/255，原 .96/4 阈值不变。详见 docs/evidence/ivy-canopy/checkpoint.json、visual-review.md。
+
+美术门槛改为独立显式审看与图像哈希；归档不再自动生成视觉 passed=true。Harness 5 项测试通过。M2 仍是唯一 in-progress；整株与侧面已有实质提升，但四支撑新配方、宿主/Cook 与进一步美术审查未完成，不启动 M3。AI 目标图单独标注为概念参考。
+
+保留失败：初期仍像叶串；PIL 只读图像导致轮廓提取失败（修复，无源纹理改写）；石墙 ORM 的 LinearColor/Masks 错配（修复并加硬失败门槛）；不存在的 SaveCurrentLevelAs Python API 使回调等待超时（查 UE 源码改用 EditorLoadingAndSavingUtils.save_map，并 finally 清理）。用户旧编辑器 PID4400 保留，使用官方 ModuleWithSuffix73206；A32 仅读取/选择性复制，不 push。正在将新配方扩展到原四类支撑的独立图。
+
 2026-09-22: original planar checkpoint 72091b3 retained. User-authorized entity plant extension implemented. Asset intake feat-008 committed as 4f486c8; selected 15 A32 packages with source/hash/load evidence. A32 was not modified. No Fab download required.
 
 feat-009 completed its runtime evidence: continuous tapered stems, actual PCG leaf graph, imported leaves/bark/moss stones/floor, GPU connected visibility, birth-time-aware planting, perspective picking and saved garden. Seven Automation tests on actual D3D12 passed; 28 plant input assertions and 11 original input assertions passed; both saved maps reopened. Nine art images reviewed, nine original images regenerated and byte-identical to baseline. Current source fingerprints recorded for both acceptance manifests. Full integrated gate passed with exit 0 in .harness/art-full-verify.log. Final result: docs/evidence/final-verification.json.

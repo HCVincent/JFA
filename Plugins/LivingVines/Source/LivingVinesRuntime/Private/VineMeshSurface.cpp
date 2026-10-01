@@ -14,9 +14,11 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
   const auto *Art = ResolvedArt.Get();
   const bool Natural = Art && Art->SkeletonMode == ELivingVineSkeletonMode::NaturalSurface;
   const bool NaturalLeaves = Natural && Art->NaturalFoliage;
+  const bool Canopy = NaturalLeaves && Art->NaturalCanopy;
   const double Started = FPlatformTime::Seconds();
   Foliage->CleanupLocalImmediate(true);
   Nodes.Reset();
+  NodeSpheres.Reset();
   DevelopmentKeys.Reset();
   LeafTransforms.Reset();
   LeafNodes.Reset();
@@ -62,6 +64,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
                   float(Seed.Pad) / 60, Art ? Art->MainLength : 0});
     for (int B = 0; B < Branches.Num() && Nodes.Num() < Limit - 16; ++B) {
       const auto Q = Branches[B];
+      const bool Spatial=Canopy&&Q.Depth>=2;
       TArray<int> Route;
       TSet<int> Used;
       int Cell = Q.Cell, Previous = INDEX_NONE;
@@ -187,8 +190,20 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Path.Reset(); Route.Reset();
         for (const auto &W : Walk) { Path.Add(W.Position); Route.Add(W.Cell); }
       }
+      if(Spatial && Path.Num()>1){
+        const FVector N0=SurfaceAtlas.Frames[Route[0]].Normal;
+        const float BaseLift=FMath::Max(0.,FVector::DotProduct(Centers[Q.Parent]-Path[0],N0));
+        FRandomStream ShootRandom(Seed.Id*917+ArtSeed+B*149);
+        const float Lift=ShootRandom.FRandRange(Q.Depth==2?10.f:4.f,Q.Depth==2?22.f:10.f);
+        for(int J=0;J<Path.Num();++J){
+          float U=float(J)/FMath::Max(1,Path.Num()-1);
+          Path[J]+=SurfaceAtlas.Frames[Route[J]].Normal*FMath::Min(34.f,BaseLift+Lift*FMath::Sin(U*PI*.5f));
+        }
+        Path[0]=Centers[Q.Parent];
+      }
       float Distance = 0, LastLeaf = 0, LastBud = 0;
       float NextBud = Natural ? Random.FRandRange(Q.Depth ? 28.f : 45.f,Q.Depth ? 66.f : 100.f) : 0.f;
+      if(Canopy)NextBud=Random.FRandRange(Q.Depth?15.f:30.f,Q.Depth?26.f:52.f);
       const int LeafSeed=int32(HashCombine(HashCombine(GetTypeHash(Seed.Id),GetTypeHash(ArtSeed)),GetTypeHash(B)));
       float BranchArc=0;for(int K=1;K<Path.Num();++K)BranchArc+=FVector::Distance(Path[K-1],Path[K]);
       FRandomStream LeafRandom(LeafSeed);
@@ -203,11 +218,11 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         const auto F = SurfaceAtlas.Frames[Hit.Cell];
         float Progress = float(J) / FMath::Max(1, Path.Num() - 1);
         float Radius =
-            Q.Radius * FMath::Pow(FMath::Max(.025f, 1 - Progress), .72f);
+            Q.Radius * (Canopy ? (.20f+.80f*FMath::Pow(1-Progress,.85f)) : FMath::Pow(FMath::Max(.025f, 1 - Progress), .72f));
         Radius *= Natural && Q.Parent>=0 ? 1.f : FMath::Lerp(
             Q.Parent < 0 ? (Natural ? .32f : .10f) : .12f, 1.f,
             FMath::SmoothStep(0.f, Q.Parent < 0 ? 3.f : 5.f, float(J)));
-        FVector Center = Hit.Position + F.Normal * (Radius + .025f);
+        FVector Center = Spatial?Path[J]:Hit.Position + F.Normal * (Radius + .025f);
         if (Natural && Q.Parent<0 && J==0) Center=Hit.Position-F.Normal*(Radius*.85f);
         if (Q.Parent >= 0 && J == 0)
           Center = Centers[Q.Parent];
@@ -240,9 +255,16 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
           break;
         if (J && Prev >= 0)
           Distance += FVector::Distance(Center, Centers[Prev]);
+        if(Spatial && Prev>=0 && J>0){
+          JFA::FSurfaceHit Block;
+          const FVector Delta=Center-Centers[Prev];
+          if(SurfaceAtlas.Raycast(Centers[Prev],Delta.GetSafeNormal(),Block)&&
+             Block.Distance<Delta.Size()+Radius)break;
+        }
         int Id = Nodes.Num();
-        Nodes.Add(FVector4f(Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
+        Nodes.Add(FVector4f(Spatial&&(J>0||Nodes[Q.Parent].X<0)?-1.f:Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
                             float(Prev), Q.Birth + Distance / 100));
+        NodeSpheres.Add(FVector4f(FVector3f(Center),Radius));
         DevelopmentKeys.Add(FVector2f(float(Seed.Id), float(Natural ? B*512+J : Id - RootBase)));
         Centers.Add(Center);
         Directions.Add(Direction);
@@ -279,7 +301,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         const bool Leaf =
             NaturalLeaves ? (J>(Q.Depth?1:4) && J<Path.Num()-1 && Art->LeafDensity*Density>0 &&
               Distance-LastLeaf>=NextLeaf/FMath::Max(.01f,Art->LeafDensity*Density*(Q.Depth?1.12f:.48f)*
-                LivingVinesFoliage::ClusterEnvelope(Distance,BranchArc,LeafSeed,Art->ClusterStrength))) :
+                (Canopy?1.f:LivingVinesFoliage::ClusterEnvelope(Distance,BranchArc,LeafSeed,Art->ClusterStrength)))) :
             Art ? (J > 6 && J < Path.Num() - 3 &&
                    Art->LeafDensity * Density > 0 &&
                    Distance - LastLeaf >=
@@ -289,8 +311,10 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         if (Leaf) {
           if(NaturalLeaves){
             auto LT=LivingVinesFoliage::AttachedLeaf(Center,Direction,Side,F.Normal,LeafOrder++,Q.Depth,Progress,
-              int32(HashCombine(GetTypeHash(LeafSeed),GetTypeHash(J))),Art->LeafScale,Art->OutwardPitch);
-            const float Extent=LeafMesh?float(LeafMesh->GetBounds().Origin.Size()+LeafMesh->GetBounds().BoxExtent.Size()):18.f;
+              int32(HashCombine(GetTypeHash(LeafSeed),GetTypeHash(J))),Art->LeafScale,Art->OutwardPitch,Canopy);
+            float Extent=LeafMesh?float(LeafMesh->GetBounds().Origin.Size()+LeafMesh->GetBounds().BoxExtent.Size()):18.f;
+            for(const auto* Mesh:GetLeafMeshes())
+              Extent=FMath::Max(Extent,float(Mesh->GetBounds().Origin.Size()+Mesh->GetBounds().BoxExtent.Size()));
             if(LivingVinesArt::SegmentAllowed(Center,Center,(Extent+2.2f+LeafWindAmplitude)*LT.GetScale3D().GetMax()*LeafScaleMultiplier,ActiveGuides)){
               LeafTransforms.Add(LT);LeafNodes.Add(Id);
             }
@@ -329,14 +353,14 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
           }
         }
         const bool Bud = Natural
-            ? (Q.Depth==0 && J>10 && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :
+            ? (Q.Depth==0 && J>(Canopy?5:10) && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :
             Art ? (Q.Depth == 0 && J > 8 && Art->BranchDensity * Density > 0 &&
                    Distance - LastBud >=
                        110 / FMath::Max(.05f, Art->BranchDensity * Density))
                 : (Q.Depth == 0 && (J == 14 || J == 33 || J == 57 || J == 88 ||
                                     J == 124 || J == 157));
         const bool Twig = Natural
-            ? (Q.Depth==1 && J>8 && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :
+            ? ((Q.Depth==1 || (Canopy && Q.Depth==2)) && J>(Canopy?3:8) && Art->BranchDensity*Density>0 && Distance-LastBud>=NextBud/FMath::Max(.05f,Art->BranchDensity*Density)) :
             Art ? (Q.Depth == 1 && J > 8 && Art->BranchDensity * Density > 0 &&
                    Distance - LastBud >=
                        90 / FMath::Max(.05f, Art->BranchDensity * Density))
@@ -345,14 +369,18 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
           FVector Heading = (Direction + Side * ((Natural ? (Random.FRand()>.46f?1:-1) : (Branches.Num()%2?1:-1)) *
                                                  Random.FRandRange(Natural?.6f:.9f, 1.6f)))
                                 .GetSafeNormal();
+          if(Canopy){
+            const float Sign=Random.FRand()>.5f?1.f:-1.f;
+            Heading=(Direction*Random.FRandRange(.25f,.65f)+Side*Sign*Random.FRandRange(.75f,1.2f)).GetSafeNormal();
+          }
           Branches.Add(
               {Hit.Cell, Id, Art ? 2048 : (Bud ? Random.RandRange(62, 82) : 34),
-               Q.Depth + 1, Heading, Radius * (Bud ? .53f : .46f),
+               Q.Depth + 1, Heading, Radius * (Canopy ? (Bud?.66f:.57f) : (Bud ? .53f : .46f)),
                float(Nodes[Id].W +
                      (Art ? Art->BudDelay : Random.FRandRange(.32f, .62f))),
-               float(Art ? (Bud ? Art->SideLength : Art->TwigLength) * (Natural ? Random.FRandRange(.55f,1.f) : 1.f) : 0)});
+               float(Art ? (Bud ? Art->SideLength : Art->TwigLength) * (Natural ? Random.FRandRange(.55f,1.f) : 1.f)*(Canopy&&Q.Depth==2?.4f:1.f) : 0)});
           LastBud = Distance;
-          if (Natural) NextBud=Random.FRandRange(Q.Depth?28.f:40.f,Q.Depth?66.f:95.f);
+          if (Natural) NextBud=Canopy?Random.FRandRange(Q.Depth?15.f:30.f,Q.Depth?26.f:52.f):Random.FRandRange(Q.Depth?28.f:40.f,Q.Depth?66.f:95.f);
         }
         Prev = Id;
         RingBefore = Ring;

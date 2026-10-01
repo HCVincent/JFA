@@ -35,7 +35,7 @@ class FVinePointsElement : public IPCGElement
   for(int32 I=0;I<A->LeafTransforms.Num();++I){FPCGPoint P;P.Transform=A->LeafTransforms[I];P.Transform.SetScale3D(P.Transform.GetScale3D()*A->LeafScaleMultiplier);P.Transform=P.Transform*A->GetActorTransform();P.Density=1;P.Seed=I*71+19;
    if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){const auto K=A->DevelopmentKeys[A->LeafNodes[I]];P.Seed=int32(HashCombine(GetTypeHash(int32(K.X)),GetTypeHash(int32(K.Y))));}
    P.BoundsMin=FVector(-12);P.BoundsMax=FVector(12);
-   if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){FBox Bounds(ForceInit);for(auto Mesh:{A->LeafMesh.Get(),A->LeafMeshB.Get()})if(Mesh)Bounds+=Mesh->GetBoundingBox();if(Bounds.IsValid){Bounds=Bounds.ExpandBy(2.2f+A->LeafWindAmplitude);P.BoundsMin=Bounds.Min;P.BoundsMax=Bounds.Max;}}
+   if(A->ResolvedArt&&A->ResolvedArt->NaturalFoliage){FBox Bounds(ForceInit);for(auto Mesh:A->GetLeafMeshes())if(Mesh)Bounds+=Mesh->GetBoundingBox();if(Bounds.IsValid){Bounds=Bounds.ExpandBy(2.2f+A->LeafWindAmplitude);P.BoundsMin=Bounds.Min;P.BoundsMax=Bounds.Max;}}
    P.MetadataEntry=D->Metadata->AddEntry();Attr->SetValue(P.MetadataEntry,float(A->LeafNodes[I]));Points.Add(P);}
   auto& Out=C->OutputData.TaggedData.Emplace_GetRef();Out.Data=D;Out.Pin=PCGPinConstants::DefaultOutputLabel;
   return true;
@@ -43,6 +43,13 @@ class FVinePointsElement : public IPCGElement
 };
 TArray<FPCGPinProperties> UVinePointsSettings::OutputPinProperties() const { return {FPCGPinProperties(PCGPinConstants::DefaultOutputLabel,EPCGDataType::Point)}; }
 FPCGElementPtr UVinePointsSettings::CreateElement() const {return MakeShared<FVinePointsElement>();}
+TArray<UStaticMesh*> AVineGarden::GetLeafMeshes() const {
+ TArray<UStaticMesh*> Out;
+ if(LeafMesh)Out.Add(LeafMesh);
+ if(LeafMeshB)Out.Add(LeafMeshB);
+ for(auto Mesh:LeafVariants)if(Mesh)Out.AddUnique(Mesh.Get());
+ return Out;
+}
 AVineGarden::AVineGarden()
 {
  Vines=CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("ContinuousVines"));RootComponent=Vines;
@@ -171,7 +178,7 @@ void AVineGarden::GenerateFoliage()
   for(auto Node:AssemblyGraph->GetNodes())if(auto Settings=Cast<UPCGStaticMeshSpawnerSettings>(Node->GetSettings())){
    Found=true;auto Selector=Cast<UPCGMeshSelectorWeighted>(Settings->MeshSelectorParameters);int I=0;
    if(!Selector){Matches=false;break;}
-   for(auto Mesh:{LeafMesh.Get(),LeafMeshB.Get()})if(Mesh){
+   for(auto Mesh:GetLeafMeshes())if(Mesh){
     if(!Selector->MeshEntries.IsValidIndex(I)){Matches=false;break;}
     auto &D=Selector->MeshEntries[I++].Descriptor;
     Matches&=D.StaticMesh==TSoftObjectPtr<UStaticMesh>(Mesh);
@@ -187,7 +194,7 @@ void AVineGarden::GenerateFoliage()
   UVinePointsSettings* PointSettings=nullptr;auto PointsNode=AssemblyGraph->AddNodeOfType(PointSettings);
   UPCGStaticMeshSpawnerSettings* SpawnSettings=nullptr;auto SpawnNode=AssemblyGraph->AddNodeOfType(SpawnSettings);
   SpawnSettings->SetMeshSelectorType(UPCGMeshSelectorWeighted::StaticClass());auto Selector=CastChecked<UPCGMeshSelectorWeighted>(SpawnSettings->MeshSelectorParameters);
-  for(auto Mesh:{LeafMesh.Get(),LeafMeshB.Get()})if(Mesh){FPCGMeshSelectorWeightedEntry E;E.Descriptor.StaticMesh=Mesh;E.Weight=1;if(LeafMaterial)for(int Slot=0;Slot<Mesh->GetStaticMaterials().Num();++Slot)E.Descriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));Selector->MeshEntries.Add(E);}
+  for(auto Mesh:GetLeafMeshes())if(Mesh){FPCGMeshSelectorWeightedEntry E;E.Descriptor.StaticMesh=Mesh;E.Weight=1;if(LeafMaterial)for(int Slot=0;Slot<Mesh->GetStaticMaterials().Num();++Slot)E.Descriptor.OverrideMaterials.Add(TSoftObjectPtr<UMaterialInterface>(LeafMaterial));Selector->MeshEntries.Add(E);}
   SpawnSettings->SetInstancePackerType(UPCGInstanceDataPackerByAttribute::StaticClass());auto Packer=CastChecked<UPCGInstanceDataPackerByAttribute>(SpawnSettings->InstanceDataPackerParameters);FPCGAttributePropertyInputSelector Attr;Attr.SetAttributeName(TEXT("StateIndex"));Packer->AttributeSelectors.Add(Attr);
   AssemblyGraph->AddEdge(PointsNode,PCGPinConstants::DefaultOutputLabel,SpawnNode,PCGPinConstants::DefaultInputLabel);
   AssemblyGraph->AddEdge(SpawnNode,PCGPinConstants::DefaultOutputLabel,AssemblyGraph->GetOutputNode(),PCGPinConstants::DefaultOutputLabel);
@@ -206,6 +213,7 @@ bool AVineGarden::LoadSupportSurface()
 bool AVineGarden::RefreshArtDirection()
 {
  TArray<FLivingVineGuide> NewGuides=LocalGuides;ArtDirectionError.Reset();
+ if(LeafVariants.Num()>6 || LeafVariants.Contains(nullptr)){ArtDirectionError=TEXT("Leaf pool allows at most six additional valid meshes.");return false;}
  if(PlantDevelopment&&(!SupportData||!FMath::IsFinite(LeafUnfoldSeconds)||LeafUnfoldSeconds<.1f||LeafUnfoldSeconds>30||!FMath::IsFinite(LeafWindAmplitude)||LeafWindAmplitude<0||LeafWindAmplitude>.75f)){ArtDirectionError=TEXT("Development requires baked support, unfold duration0.1..30 seconds and wind0..0.75 local cm.");return false;}
  TArray<ALivingVineGuideVolume*> Volumes;if(UseSceneGuides&&GetWorld())for(TActorIterator<ALivingVineGuideVolume> It(GetWorld());It;++It)if(It->TargetField==this)Volumes.Add(*It);
  Volumes.Sort([](const ALivingVineGuideVolume& A,const ALivingVineGuideVolume& B){return A.GetPathName()<B.GetPathName();});

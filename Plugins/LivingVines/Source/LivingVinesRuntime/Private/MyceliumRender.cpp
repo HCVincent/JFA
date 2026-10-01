@@ -37,6 +37,8 @@ class FVineStateCS : public FGlobalShader
  SHADER_PARAMETER(FIntPoint,Grid)
  SHADER_PARAMETER(uint32,NodeCount)
  SHADER_PARAMETER(float,Time)
+ SHADER_PARAMETER(uint32,HasNodeRecovery)
+ SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float4>,NodeRecovery)
  SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float4>,Nodes)
  SHADER_PARAMETER_RDG_BUFFER_SRV(StructuredBuffer<float>,Coverage)
  SHADER_PARAMETER_RDG_TEXTURE_UAV(RWTexture2D<float4>,PlantOutput)
@@ -135,6 +137,10 @@ void RenderMycelium(FRHICommandListImmediate &Cmd, FMyceliumRenderState &S, cons
       auto PT=G.RegisterExternalTexture(CreateRenderTarget(PlantOutput,TEXT("Vines.State")));
       auto VP=G.AllocParameters<FVineStateCS::FParameters>();
       VP->Grid=F.Grid;VP->NodeCount=F.VineNodes.Num();VP->Time=float(F.EndTick/60.);
+      VP->HasNodeRecovery=F.NodeRecovery.Num()==F.VineNodes.Num()?1:0;
+      TArray<FVector4f> EmptyEdit={FVector4f(0,0,0,0)};
+      auto NE=CreateStructuredBuffer(G,TEXT("Vines.SpatialRecovery"),VP->HasNodeRecovery?F.NodeRecovery:EmptyEdit);
+      VP->NodeRecovery=G.CreateSRV(NE);
       VP->Nodes=G.CreateSRV(N);VP->Coverage=G.CreateSRV(C);VP->PlantOutput=G.CreateUAV(PT);
       FComputeShaderUtils::AddPass(G,RDG_EVENT_NAME("Vines.ConnectedState"),TShaderMapRef<FVineStateCS>(GetGlobalShaderMap(GMaxRHIFeatureLevel)),VP,FIntVector(1024,1,1));
       if(F.Development&&F.DevelopmentKeys.Num()==F.VineNodes.Num())

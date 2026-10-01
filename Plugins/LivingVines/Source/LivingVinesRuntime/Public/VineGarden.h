@@ -61,6 +61,9 @@ public:
  UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TObjectPtr<UMaterialInterface> LeafMaterial;
  UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TObjectPtr<UStaticMesh> LeafMesh;
  UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TObjectPtr<UStaticMesh> LeafMeshB;
+ /** Optional additional leaf silhouettes. Stable point identity selects the pool entry. */
+ UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TArray<TObjectPtr<UStaticMesh>> LeafVariants;
+ TArray<UStaticMesh*> GetLeafMeshes() const;
  UPROPERTY(EditAnywhere,Category="Living Vines|Appearance") TObjectPtr<UStaticMesh> RockMesh;
  UPROPERTY(VisibleAnywhere,Category="Living Vines|Generated") TObjectPtr<UPCGGraph> AssemblyGraph;
  UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> StemMID;
@@ -68,6 +71,8 @@ public:
  UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> StateTexture;
  TMap<int32,FVector> RootPositions;
  TArray<FVector4f> Nodes;
+ /** Actual local segment endpoint/radius. Empty for the legacy generators. */
+ TArray<FVector4f> NodeSpheres;
  TArray<FTransform> LeafTransforms;
  TArray<int32> LeafNodes;
  void Rebuild(FIntPoint Grid,const TArray<JFA::FSeed>& Seeds,const TArray<uint32>& Obstacles);

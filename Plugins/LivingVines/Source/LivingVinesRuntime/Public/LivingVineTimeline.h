@@ -40,6 +40,7 @@ public:
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") float PickTolerance=20;
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") TObjectPtr<UStaticMesh> LeafMesh;
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") TObjectPtr<UStaticMesh> LeafMeshB;
+ UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") TArray<TObjectPtr<UStaticMesh>> LeafVariants;
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") TObjectPtr<UMaterialInterface> StemMaterial;
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") TObjectPtr<UMaterialInterface> LeafMaterial;
  UPROPERTY(EditAnywhere,BlueprintReadOnly,Category="Configuration") TObjectPtr<UMaterialInterface> WallMaterial;

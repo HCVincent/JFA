@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {root,config,readJson,exists,runLogged,sourceFingerprint,validateAutomation} from './lib/harness.mjs';
 import {ue} from './ue.mjs';
+import {ivyVisualDecision,ivyVisualArtifacts} from './lib/ivy-visual-gate.mjs';
 const mode=process.argv[2],c=await config(),file=path.join(root,'.harness/ivy-foliage-state.json');
 let state=await exists(file)?await readJson(file):{};
 const before=await sourceFingerprint();
@@ -63,6 +64,9 @@ else if(['asset-review','assets','reopen'].includes(mode)){
  for(const k of ['audit','host','package'])if(state[k].checks<72)throw Error('Incomplete current ivy runtime '+k);
  const comparison=state['bake-reopen'].comparison;if(!comparison?.passed||comparison.rows.length!==2||comparison.thresholds.minimumIoU!==.96||comparison.thresholds.maximumForegroundColorMAE255!==4)throw Error('Current static material/geometry parity failed');
  const accepted=await readJson(path.join(root,'docs/evidence/ivy-foliage/acceptance.json'));if(!accepted.passed||accepted.sourceFingerprint!==before)throw Error('Ivy visual/independent acceptance incomplete');
+ const visualDir=path.join(root,'docs/evidence/ivy-foliage');
+ const visual=ivyVisualDecision(await readJson(path.join(visualDir,'visual-decision.json')),before,await ivyVisualArtifacts(visualDir));
+ if(!visual.passed)throw Error('Ivy image review invalid: '+visual.reason);
  for(const f of [...images,'saved-static-macro.png','unfold.mp4','visual-review.md','performance.csv'])if(!await exists(path.join(root,'docs/evidence/ivy-foliage',f)))throw Error('Missing archived ivy '+f);
  console.log('PASS ivy foliage, birth-age unfolding, independent host and cooked runtime');
 }else throw Error('build|tests|asset-review|assets|reopen|audit|regression|verify');

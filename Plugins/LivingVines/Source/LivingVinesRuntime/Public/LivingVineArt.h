@@ -80,6 +80,9 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
     /** Opt-in volumetric leaf order; false preserves previous maps/recordings. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
     bool NaturalFoliage = false;
+    /** Connected lateral/short-shoot canopy. Opt-in: historical recipes retain their geometry. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
+    bool NaturalCanopy = false;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1.2"))
     float OutwardPitch = .65f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters", meta = (ClampMin = "0", ClampMax = "1"))

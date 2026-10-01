@@ -64,6 +64,97 @@ void ALivingVinesAudit::IvyFoliageTick() {
  auto Preserved=[&](int SampleIndex,int Root){auto& S=TimelineSamples[SampleIndex];bool Same=true;int Count=0;
   for(int I=0;I<S.Leaves.Num();++I){auto Key=S.Keys[S.LeafNodes[I]];if(int(Key.X)!=Root)continue;int Node=A->DevelopmentKeys.Find(Key),Leaf=A->LeafNodes.Find(Node);Same&=Node>=0&&Leaf>=0;if(Leaf>=0)Same&=S.Leaves[I].Equals(A->LeafTransforms[Leaf],0);++Count;}
   return Same&&Count>10;};
+ if(FParse::Param(FCommandLine::Get(),TEXT("IvyCanopyPreview"))){
+  const bool Interactions=FParse::Param(FCommandLine::Get(),TEXT("IvyCanopyAudit"));
+  const bool CanopyBake=FParse::Param(FCommandLine::Get(),TEXT("IvyCanopyBake"));
+  static int SpatialTarget=-1,SpatialAnchor=-1;
+  if(Frame==10){
+   IFileManager::Get().MakeDirectory(*Out,true);
+   for(TActorIterator<ALivingVineField> It(GetWorld());It;++It){StudyFields.Add(*It);if(It->ActorHasTag(TEXT("Canopy317")))A=*It;}
+   Check(A&&StudyFields.Num()==3,TEXT("three independent canopy seeds loaded"));
+   if(!A){FPlatformMisc::RequestExitWithStatus(false,1);return;}
+   if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.FullyLoadUsedTextures")))C->Set(1,ECVF_SetByCode);
+   if(auto C=IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage")))C->Set(100,ECVF_SetByCode);
+   if(Interactions)Check(A->BeginRecording(),TEXT("canopy recording starts with full leaf pool"));
+   if(CanopyBake){const TPair<const TCHAR*,int> Settings[]={
+    {TEXT("r.Lumen.DiffuseIndirect.Allow"),0},{TEXT("r.Lumen.Reflections.Allow"),0},{TEXT("r.AntiAliasingMethod"),1},
+    {TEXT("r.Shadow.Virtual.Enable"),0},{TEXT("r.Shadow.Virtual.Cache"),0},{TEXT("r.EyeAdaptationQuality"),0},
+    {TEXT("r.Shadow.RadiusThreshold"),0},{TEXT("r.Test.FreezeTemporalSequences"),1}};
+    for(auto S:Settings)if(auto C=IConsoleManager::Get().FindConsoleVariable(S.Key))C->Set(S.Value,ECVF_SetByCode);}
+   View(TEXT("CanopyFront317"));
+  }
+  if(Frame==180)Shot(TEXT("canopy-young"));
+  if(Frame==600){
+   if(CanopyBake){TArray<UInstancedStaticMeshComponent*> Parts;A->GetComponents(Parts);for(auto C:Parts)C->SetForcedLodModel(1);}
+   for(auto F:StudyFields){Check(F->GeneratedLeaves==F->LeafTransforms.Num()&&F->GeneratedLeaves>100,TEXT("connected canopy assembled by actual PCG"));
+    auto S=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetName(),F->Nodes.Num(),F->LeafTransforms.Num(),S?S->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));F->SetPaused(true);}
+   Shot(TEXT("canopy-front-317"));
+  }
+  if(Frame==612)View(TEXT("CanopySide317"));if(Frame==624)Shot(TEXT("canopy-side-317"));
+  if(Frame==636){View(TEXT("CanopyFront317"));TArray<UInstancedStaticMeshComponent*> Parts;A->GetComponents(Parts);for(auto C:Parts)C->SetVisibility(false);}
+  if(Frame==648)Shot(TEXT("canopy-bare-317"));
+  if(Frame==660){TArray<UInstancedStaticMeshComponent*> Parts;A->GetComponents(Parts);for(auto C:Parts)C->SetVisibility(true);View(TEXT("CanopyFront911"));}
+  if(Frame==672)Shot(TEXT("canopy-front-911"));
+  if(Frame==684)View(TEXT("CanopyFront2027"));if(Frame==696)Shot(TEXT("canopy-front-2027"));
+  if(Frame==708){View(TEXT("CanopyFront317"));Macro(FVector(-35,-3,175),FVector(-30,-120,10),46);}
+  if(Frame==720)Shot(TEXT("canopy-cluster"));
+  if(Frame==722){auto M=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_CanopyStone.M_LV_CanopyStone"));
+#if WITH_EDITOR
+   if(M)M->EnsureIsComplete();
+#endif
+   if(M)A->StaticSupport->SetMaterial(0,M);for(TActorIterator<AStaticMeshActor> It(GetWorld());It;++It)if(It->ActorHasTag(TEXT("CanopyBackdrop")))It->SetActorHiddenInGame(false);View(TEXT("CanopyHero"));}
+  if(Frame==732)Shot(TEXT("canopy-hero"));
+#if WITH_EDITOR
+  if(CanopyBake&&Frame==735){
+   FString Asset,Existing;FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeOutput="),Asset);FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeExisting="),Existing);
+   auto Stem=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
+   auto Leaf=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
+   for(auto M:{Stem,Leaf})if(M)M->EnsureIsComplete();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
+   IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
+   FLivingVineBakeInfo Info;FString Error;UStaticMesh* Mesh=nullptr;
+   if(Existing.IsEmpty())Mesh=ULivingVinesStaticBaker::BakeField(A,Asset,false,Stem,Leaf,Info,Error);
+   else{Asset=Existing;Mesh=LoadObject<UStaticMesh>(nullptr,*(Asset+TEXT(".")+FPaths::GetBaseFilename(Asset)));}
+   Check(Mesh&&Error.IsEmpty(),TEXT("spatial canopy bakes real GPU pose with all leaf variants"));
+   if(Mesh){auto Actor=GetWorld()->SpawnActor<AStaticMeshActor>();Actor->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);Actor->SetActorTransform(A->GetActorTransform());Actor->GetStaticMeshComponent()->SetStaticMesh(Mesh);Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);Actor->SetActorHiddenInGame(true);BakeView=Actor;
+    FString Json=FString::Printf(TEXT("{\"asset\":\"%s\",\"time\":%.9f,\"leaves\":%d,\"leafTriangles\":%d,\"stemTriangles\":%d}\n"),*Asset,Info.SimulationTime,Info.VisibleLeaves,Info.LeafTriangles,Info.StemTriangles);FFileHelper::SaveStringToFile(Json,*(Out/TEXT("canopy-bake.json")));}
+  }
+#endif
+  if(CanopyBake){if(Frame==740)Shot(TEXT("canopy-bake-dynamic"));if(Frame==744)StaticView(1);if(Frame==755)Shot(TEXT("canopy-bake-static"));if(Frame==759)StaticView(2);if(Frame==770)Shot(TEXT("canopy-bake-background"));if(Frame==775)StaticView(0);}
+  if(Interactions){
+   if(Frame==735){
+    auto V=IvyState(A);bool Connected=true;int Spatial=0;float MaxLift=0;
+    for(int I=0;I<A->Nodes.Num();++I){int Parent=int(A->Nodes[I].Z);Connected&=Parent<I;
+     JFA::FSurfaceHit H;const FVector P(A->NodeSpheres[I]);
+     if(A->Nodes[I].X<0&&A->SurfaceAtlas.ClosestPoint(P,H)){
+      ++Spatial;MaxLift=FMath::Max(MaxLift,float(H.Distance));
+      if(H.Distance>14&&V[I].R.GetFloat()>.95&&SpatialTarget<0){SpatialTarget=I;SpatialAnchor=Parent;while(SpatialAnchor>=0&&A->Nodes[SpatialAnchor].X<0)SpatialAnchor=int(A->Nodes[SpatialAnchor].Z);}
+     }
+    }
+    Check(Connected&&Spatial>100&&MaxLift>14&&MaxLift<36,TEXT("real connected short shoots occupy bounded 3D volume"));
+    Check(SpatialTarget>=0&&SpatialAnchor>=0,TEXT("mature free shoot and attached ancestor selected from GPU state"));
+    Check(A->GetLeafMeshes().Num()==6,TEXT("six actual silhouettes available to PCG and recording"));
+    if(SpatialTarget>=0){FVector P=A->GetActorTransform().TransformPosition(FVector(A->NodeSpheres[SpatialTarget])),Hit;
+     Check(A->RaycastGrowth(P+FVector(0,-100,0),FVector(0,1,0),Hit)&&Hit.Y<A->GetActorLocation().Y-2,TEXT("clear picker reaches spatial shoots before the wall"));}
+    QualityPauseState=V;
+   }
+   if(Frame==745){
+    auto V=IvyState(A);Check(V.Num()==QualityPauseState.Num()&&FMemory::Memcmp(V.GetData(),QualityPauseState.GetData(),V.Num()*sizeof(FFloat16Color))==0,TEXT("spatial canopy pauses exactly"));
+    A->SetPaused(false);View(TEXT("CanopyFront317"));
+    if(SpatialTarget>=0){PointA=A->GetActorTransform().TransformPosition(FVector(A->NodeSpheres[SpatialTarget]));A->BeginClearStroke();Check(A->ClearAtWorldPosition(PointA,3),TEXT("3D brush clears a shoot without touching support"));}
+   }
+   if(Frame>745&&Frame<805&&SpatialTarget>=0)A->ClearAtWorldPosition(PointA,3);
+   if(Frame==805){A->EndClearStroke();if(SpatialTarget>=0){auto V=IvyState(A);Check(V[SpatialTarget].R.GetFloat()<.01,TEXT("held clear brush keeps retreating instead of resetting fade"));}}
+   if(Frame==825&&SpatialTarget>=0){auto V=IvyState(A);Check(V[SpatialTarget].R.GetFloat()<.01&&V[SpatialAnchor].R.GetFloat()>.9,TEXT("free shoot dies while attached ancestor survives"));Shot(TEXT("canopy-spatial-cleared"));Sample();}
+   if(Frame==835)A->SetRecoveryMode(false);
+   if(Frame==1025&&SpatialTarget>=0){auto V=IvyState(A);Check(V[SpatialTarget].R.GetFloat()>.9,TEXT("spatial auto recovery restores parent-constrained shoot"));Shot(TEXT("canopy-recovered"));Sample();A->SetRecoveryMode(true);PointB=A->GetActorTransform().TransformPosition(A->InitialPlantLocations[0]);Check(A->ClearAtWorldPosition(PointB,22),TEXT("clear attached root"));}
+   if(Frame==1130){Check(A->GetActiveRootCount()==0,TEXT("root clear releases full canopy capacity"));auto V=IvyState(A);float Life=0;for(int I=0;I<A->Nodes.Num();++I)Life=FMath::Max(Life,V[I].R.GetFloat());Check(Life<.02,TEXT("root removal suppresses all attached and free descendants"));Check(A->PlantAtWorldPosition(PointB),TEXT("replant after reaching root limit and clearing"));}
+   if(Frame==1570){Sample();AuditTake=A->EndRecording();FString E;Check(AuditTake&&AuditTake->Validate(E)&&AuditTake->LeafVariants.Num()==4,TEXT("take preserves six-mesh pool and spatial clear events"));Shot(TEXT("canopy-replanted"));}
+   if(Frame==1580&&AuditTake){Check(A->SetTimeline(AuditTake),TEXT("canopy take enters playback"));for(auto& S:TimelineSamples){Check(A->SeekTimeline(S.Time),TEXT("canopy seek reconstructs clear/recovery/replant"));auto V=IvyState(A);float Error=0;if(V.Num()!=S.State.Num())Error=1;else for(int I=0;I<V.Num();++I)for(int K=0;K<4;++K)Error=FMath::Max(Error,FMath::Abs((&V[I].R)[K].GetFloat()-(&S.State[I].R)[K].GetFloat()));Check(Error<.003&&A->Nodes==S.Nodes&&A->DevelopmentKeys==S.Keys,TEXT("spatial replay matches exact geometry and GPU life within .003"));}
+    Check(A->SeekTimeline(TimelineSamples[0].Time),TEXT("spatial backward seek succeeds"));auto V=IvyState(A);Check(SpatialTarget>=0&&V[SpatialTarget].R.GetFloat()<.01,TEXT("backward replay restores free-shoot hold"));}
+  }
+  if(Frame==(Interactions?1600:CanopyBake?790:735)){FFileHelper::SaveStringToFile(Report,*(Out/TEXT("canopy-preview.txt")));FFileHelper::SaveStringToFile(StudyGeometry,*(Out/TEXT("canopy-geometry.csv")));UE_LOG(LogTemp,Display,TEXT("IVY_CANOPY_PREVIEW_COMPLETE %s"),Passed?TEXT("PASS"):TEXT("FAIL"));FPlatformMisc::RequestExitWithStatus(false,Passed?0:1);}
+  return;
+ }
  if(Frame==10){
   if(CaptureBake){
    LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));

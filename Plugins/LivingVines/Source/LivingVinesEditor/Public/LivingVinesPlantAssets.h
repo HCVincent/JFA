@@ -25,6 +25,11 @@ public:
   UFUNCTION(BlueprintCallable, Category = "Living Vines|Editor")
   static UStaticMesh *CreateIvyLeaf(bool Young, const FString &AssetPath,
                                   UMaterialInterface *Material, FString &Error);
+  /** Cross sections are atlas pixel X bounds, ordered from MinY to MaxY. */
+  UFUNCTION(BlueprintCallable, Category = "Living Vines|Editor")
+  static UStaticMesh *CreateCanopyLeaf(int32 Variant, FVector2D AtlasBase,
+      float TipY, float MinY, float MaxY, const TArray<FVector2D>& Sections,
+      float BladeLength, const FString& AssetPath, UMaterialInterface* Material, FString& Error);
   UFUNCTION(BlueprintCallable, Category = "Living Vines|Editor")
   static bool CreateCinematicBlueprint(FString &Error);
 };

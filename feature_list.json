@@ -1128,6 +1128,11 @@
           "kind": "visual",
           "path": "docs/IVY-ART-REDESIGN.md",
           "summary": "Superseding art diagnosis and redesign; whole-plant coverage, real shoot clusters, leaf kit and neutral/hero review before M3. Original acceptance criteria unchanged."
+        },
+        {
+          "path": "docs/evidence/ivy-canopy/checkpoint.json",
+          "kind": "visual",
+          "summary": "Unaccepted M2 canopy revision: actual spatial shoots, five photographed shapes plus young variant, held 3D clear/recovery/replant/replay and cold bake parity; four-support art and current host/Cook remain pending."
         }
       ]
     }
@@ -1184,6 +1189,7 @@
         "status": "planned"
       }
     ],
-    "artRedesign": "docs/IVY-ART-REDESIGN.md"
+    "artRedesign": "docs/IVY-ART-REDESIGN.md",
+    "canopyImplementation": "docs/IVY-CANOPY.md"
   }
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "sha256": "8A6EEF7BF172DA0151F00F0DD90B15376B256A938F05C86967467C99E3E101B1",
+    "destination": "D:\\UE5_Projects\\JFA\\Plugins\\LivingVines\\Content\\Art\\Textures\\T_ujdiddfew_4K_B.uasset",
+    "source": "D:\\P4V\\A32\\Content\\Fab\\Megascans\\Surfaces\\Stone_Wall_ujdiddfew\\High\\T_ujdiddfew_4K_B.uasset",
+    "size": 19386521
+  },
+  {
+    "sha256": "0F697D1C12D71950ACFE472C8EDD0499DD719EAB150C793E3DDEB55D6F428B46",
+    "destination": "D:\\UE5_Projects\\JFA\\Plugins\\LivingVines\\Content\\Art\\Textures\\T_ujdiddfew_4K_N.uasset",
+    "source": "D:\\P4V\\A32\\Content\\Fab\\Megascans\\Surfaces\\Stone_Wall_ujdiddfew\\High\\T_ujdiddfew_4K_N.uasset",
+    "size": 23117145
+  },
+  {
+    "sha256": "07348C922C6DD543961814902DBEFDD3E534B005AF338453D5DABE979E8D7BC3",
+    "destination": "D:\\UE5_Projects\\JFA\\Plugins\\LivingVines\\Content\\Art\\Textures\\T_ujdiddfew_4K_ORM.uasset",
+    "source": "D:\\P4V\\A32\\Content\\Fab\\Megascans\\Surfaces\\Stone_Wall_ujdiddfew\\High\\T_ujdiddfew_4K_ORM.uasset",
+    "size": 14689342
+  }
+]

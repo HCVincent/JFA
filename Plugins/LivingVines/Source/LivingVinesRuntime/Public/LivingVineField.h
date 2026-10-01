@@ -57,6 +57,8 @@ public:
  /** Ground: chart 0. Wall/trunk atlas: chart 0 floor-wall, chart 1 trunk. UV in [0,1). */
  UFUNCTION(BlueprintPure,Category="Living Vines") bool SurfacePointToWorld(int32 Chart,FVector2D UV,FVector& WorldPosition) const;
  UFUNCTION(BlueprintCallable,Category="Living Vines") bool RaycastSurface(FVector WorldOrigin,FVector WorldDirection,FVector& WorldPosition) const;
+ /** Select attached support or a nearer spatial shoot for the clear brush. */
+ UFUNCTION(BlueprintCallable,Category="Living Vines") bool RaycastGrowth(FVector WorldOrigin,FVector WorldDirection,FVector& WorldPosition) const;
  /** Baked graph sample in world coordinates. Chart UV queries apply only to the original analytic studies. */
  UFUNCTION(BlueprintPure,Category="Living Vines|Support") bool SupportNodeToWorld(int32 Node,FVector& WorldPosition) const;
  UFUNCTION(BlueprintPure,Category="Living Vines|Diagnostics") UTextureRenderTarget2D* GetPlantStateTexture() const {return StateTexture;}
@@ -71,6 +73,9 @@ private:
  TArray<JFA::FSeed> Seeds;
  TArray<uint32> Obstacles;
  TArray<FVector4f> Recovery;
+ TMap<uint64,FVector4f> SpatialRecovery;
+ FVector PreviousClearPosition=FVector::ZeroVector;
+ bool PreviousClearValid=false;
  FRandomStream Random;
  uint32 StrokeSeed=0;
  int32 NextSeedId=0,PreviousCell=INDEX_NONE;

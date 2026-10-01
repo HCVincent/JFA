@@ -26,6 +26,7 @@ struct LIVINGVINESRUNTIME_API FMyceliumFrame
     TArray<JFA::FSurfaceLink> SurfaceLinks;
     bool SurfaceMode=false;
     TArray<FVector4f> VineNodes;
+    TArray<FVector4f> NodeRecovery;
     TArray<FVector2f> DevelopmentKeys;
     bool Development=false;
     float UnfoldSeconds=2.8f;

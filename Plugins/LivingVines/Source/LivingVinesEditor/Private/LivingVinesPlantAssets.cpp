@@ -342,3 +342,48 @@ UStaticMesh *ULivingVinesPlantAssets::CreateIvyLeaf(bool Young, const FString &P
   Mesh->Build(false);
   return Save(Mesh,Path,Error)?Mesh:nullptr;
 }
+
+UStaticMesh *ULivingVinesPlantAssets::CreateCanopyLeaf(int32 Variant,FVector2D AtlasBase,
+    float TipY,float MinY,float MaxY,const TArray<FVector2D>& Sections,float BladeLength,
+    const FString& Path,UMaterialInterface* Material,FString& Error) {
+  if(!Material || !NewPath(Path,Error))return nullptr;
+  if(Variant<0 || Variant>7 || Sections.Num()<8 || Sections.Num()>256 ||
+     AtlasBase.ContainsNaN() || !FMath::IsFinite(TipY) || !FMath::IsFinite(MinY) ||
+     !FMath::IsFinite(MaxY) || !FMath::IsFinite(BladeLength) || MaxY<=MinY ||
+     AtlasBase.Y-TipY<20 || BladeLength<2 || BladeLength>30){Error=TEXT("Invalid leaf atlas profile.");return nullptr;}
+  for(auto S:Sections)if(S.ContainsNaN()||S.X>=S.Y){Error=TEXT("Invalid leaf cross section.");return nullptr;}
+  TArray<FMeshDescription> Descriptions;Descriptions.SetNum(3);
+  const int Lengths[]={28,16,8},Widths[]={8,4,2};
+  const double Pixels=AtlasBase.Y-TipY,Unit=BladeLength/Pixels,Stem=BladeLength*.24;
+  for(int LOD=0;LOD<3;++LOD){
+    const int L=Lengths[LOD],W=Widths[LOD];TArray<FVector>P;TArray<FVector2D>Tex;TArray<FIntVector>Faces;
+    for(int I=0;I<=L;++I){
+      const double U=double(I)/L,Row=(1-U)*(Sections.Num()-1);
+      const int Center=FMath::RoundToInt(Row),Span=FMath::CeilToInt(double(Sections.Num())/L);
+      double Lo=DBL_MAX,Hi=-DBL_MAX;
+      for(int K=FMath::Max(0,Center-Span);K<=FMath::Min(Sections.Num()-1,Center+Span);++K){Lo=FMath::Min(Lo,Sections[K].X);Hi=FMath::Max(Hi,Sections[K].Y);}
+      const double PixelY=FMath::Lerp(double(MaxY),double(MinY),U);
+      for(int J=0;J<=W;++J){
+        const double PixelX=FMath::Lerp(Lo,Hi,double(J)/W),X=Stem+(AtlasBase.Y-PixelY)*Unit,Y=(PixelX-AtlasBase.X)*Unit;
+        const double V=Y/BladeLength,T=(X-Stem)/BladeLength;
+        const double Z=.15+(.25+.04*Variant)*FMath::Sin(T*PI)+.36*V*V+(Variant%2?-.22:.18)*V*T;
+        P.Add(FVector(X,Y,Z));Tex.Add(FVector2D(X/(Stem+BladeLength),Variant*2+.5+Y/(2*BladeLength)));
+      }
+    }
+    for(int I=0;I<L;++I)for(int J=0;J<W;++J){int A=I*(W+1)+J,B=A+W+1;Faces.Add(FIntVector(A,B,B+1));Faces.Add(FIntVector(A,B+1,A+1));}
+    const int Base=P.Num(),Sides=LOD?4:6,Rings=LOD?3:5;
+    for(int I=0;I<=Rings;++I)for(int K=0;K<=Sides;++K){double T=double(I)/Rings,A=2*PI*K/Sides,R=.085*(1-.45*T);
+      P.Add(FVector(Stem*T,R*FMath::Cos(A),.15*T*T+R*FMath::Sin(A)));Tex.Add(FVector2D(Stem*T/(Stem+BladeLength),-1));}
+    for(int I=0;I<Rings;++I)for(int K=0;K<Sides;++K){int A=Base+I*(Sides+1)+K,B=A+Sides+1;Faces.Add(FIntVector(A,A+1,B));Faces.Add(FIntVector(A+1,B+1,B));}
+    TArray<FVector> Normals;Normals.Init(FVector::ZeroVector,P.Num());for(auto F:Faces){auto N=FVector::CrossProduct(P[F.Y]-P[F.X],P[F.Z]-P[F.X]);for(int I:{F.X,F.Y,F.Z})Normals[I]+=N;}
+    auto& MD=Descriptions[LOD];FStaticMeshAttributes Attr(MD);Attr.Register();auto Pos=Attr.GetVertexPositions();auto Nrm=Attr.GetVertexInstanceNormals();auto Tan=Attr.GetVertexInstanceTangents();auto Sign=Attr.GetVertexInstanceBinormalSigns();auto UV=Attr.GetVertexInstanceUVs();UV.SetNumChannels(1);
+    auto PG=MD.CreatePolygonGroup();Attr.GetPolygonGroupMaterialSlotNames()[PG]=TEXT("Leaf");TArray<FVertexID> IDs;
+    for(auto V:P){auto ID=MD.CreateVertex();IDs.Add(ID);Pos[ID]=FVector3f(V);}
+    for(auto F:Faces){TArray<FVertexInstanceID> VI;for(int I:{F.X,F.Y,F.Z}){auto V=MD.CreateVertexInstance(IDs[I]);VI.Add(V);auto N=Normals[I].GetSafeNormal();Nrm[V]=FVector3f(N);Tan[V]=FVector3f(FVector::VectorPlaneProject(FVector::ForwardVector,N).GetSafeNormal());Sign[V]=1;UV.Set(V,0,FVector2f(Tex[I]));}MD.CreateTriangle(PG,VI);}
+  }
+  auto Package=CreatePackage(*Path);auto Mesh=NewObject<UStaticMesh>(Package,*FPackageName::GetLongPackageAssetName(Path),RF_Public|RF_Standalone);
+  Mesh->GetStaticMaterials().Add(FStaticMaterial(Material,TEXT("Leaf")));UStaticMesh::FBuildMeshDescriptionsParams Params;Params.bAllowCpuAccess=true;
+  if(!Mesh->BuildFromMeshDescriptions({&Descriptions[0],&Descriptions[1],&Descriptions[2]},Params)){Error=TEXT("Canopy leaf build failed.");return nullptr;}
+  Mesh->SetAutoComputeLODScreenSize(false);const float Screens[]={1,.055f,.012f};for(int I=0;I<3;++I){Mesh->GetSourceModel(I).ScreenSize.Default=Screens[I];Mesh->GetSourceModel(I).BuildSettings.bUseFullPrecisionUVs=true;}
+  Mesh->Build(false);return Save(Mesh,Path,Error)?Mesh:nullptr;
+}
