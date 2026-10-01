@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-10-01",
+  "source": {
+    "kind": "user-provided-local-video",
+    "path": "D:/DOWNLOADS/Crazy Ivy Plugin for Unreal Engine 5 & 4 Procedural Ivy Generator How to make vines for games & film-1920x1080-mp4a.mp4",
+    "bytes": 17253733,
+    "sha256": "343905646eadf47e1ac3118c1a5e9c331d2fa995df32ebdc3f5ebaa7c8ba4532",
+    "durationDisplay": "00:01:05.09",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": 24,
+    "videoCodec": "h264",
+    "colorSpace": "bt709",
+    "youtubeUrl": "https://www.youtube.com/watch?v=mb8ndtmWuW0",
+    "youtubeRelationship": "Fab links this demo URL; local file identified by user as corresponding YouTube video; byte identity not checked."
+  },
+  "extraction": {
+    "tool": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+    "exitCode": 0,
+    "argv": [
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-n",
+      "-i",
+      "D:/DOWNLOADS/Crazy Ivy Plugin for Unreal Engine 5 & 4 Procedural Ivy Generator How to make vines for games & film-1920x1080-mp4a.mp4",
+      "-vf",
+      "select=eq(n\\,216)+eq(n\\,336)+eq(n\\,432)+eq(n\\,504)+eq(n\\,600)+eq(n\\,624)+eq(n\\,696)+eq(n\\,768)+eq(n\\,840)+eq(n\\,912)+eq(n\\,1008)+eq(n\\,1080)+eq(n\\,1224)+eq(n\\,1248)+eq(n\\,1296)+eq(n\\,1320)+eq(n\\,1344)",
+      "-fps_mode",
+      "vfr",
+      "D:/UE5_Projects/JFA/.harness/crazy-ivy-video/native/frame-%02d.png"
+    ],
+    "output": "Uncropped native-resolution PNG; no grading, sharpening, denoising or AI processing.",
+    "overview": {
+      "sample": "Original frame n=0,24,48,...,1536; 65 frames at integer seconds 0..64.",
+      "scale": "480x270 per thumbnail; time labels added only to overview sheets.",
+      "files": [
+        "overview/video-overview-1.jpg",
+        "overview/video-overview-2.jpg",
+        "overview/video-overview-3.jpg",
+        "overview/video-overview-4.jpg"
+      ],
+      "assetHashes": [
+        {
+          "path": "overview/video-overview-1.jpg",
+          "bytes": 766509,
+          "sha256": "ff7dd10dec8ae2d752e9fc8f0274575922b3bcbb3a2372463199c0ef3d43baec"
+        },
+        {
+          "path": "overview/video-overview-2.jpg",
+          "bytes": 478055,
+          "sha256": "6fc2bc50452930edca69e2f2dc18de2d3f01e075474874cb403f6c9d19a469fb"
+        },
+        {
+          "path": "overview/video-overview-3.jpg",
+          "bytes": 596593,
+          "sha256": "fbe215708bb4ed01d99588214ce235acdf1a9246ede9325f5ca7567acb475364"
+        },
+        {
+          "path": "overview/video-overview-4.jpg",
+          "bytes": 67329,
+          "sha256": "67c25a2666d27090ff08eec20ee7bc3d7d28aed27c31a467c1f2d63e0865ed08"
+        }
+      ]
+    },
+    "replacement": {
+      "reason": "00:21 contains a dissolve into the next wall fixture. Replaced with clean bare-skeleton view at 00:20 after native-frame inspection.",
+      "argv": [
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-n",
+        "-i",
+        "D:/DOWNLOADS/Crazy Ivy Plugin for Unreal Engine 5 & 4 Procedural Ivy Generator How to make vines for games & film-1920x1080-mp4a.mp4",
+        "-ss",
+        "20",
+        "-frames:v",
+        "1",
+        "D:/UE5_Projects/JFA/.harness/crazy-ivy-video/verify-20.png"
+      ],
+      "exitCode": 0,
+      "finalArchivePath": "frames/video-020s-bare-skeleton.png"
+    }
+  },
+  "frames": [
+    {
+      "path": "frames/video-009s-wall-coverage.png",
+      "timeSeconds": 9,
+      "timecode": "00:09",
+      "frameIndexZeroBased": 216,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2850996,
+      "sha256": "04078a0328c680ee14c97e0867a4b6c907095ca0d1c7872ef6f601e7c16c15a2",
+      "label": "wall-coverage"
+    },
+    {
+      "path": "frames/video-014s-corner-draping.png",
+      "timeSeconds": 14,
+      "timecode": "00:14",
+      "frameIndexZeroBased": 336,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2175269,
+      "sha256": "2387a2231ac33b1469b9a28b6500422cdb1e76becb439deefb67c41dec9541ca",
+      "label": "corner-draping"
+    },
+    {
+      "path": "frames/video-018s-color-and-density.png",
+      "timeSeconds": 18,
+      "timecode": "00:18",
+      "frameIndexZeroBased": 432,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3010040,
+      "sha256": "3855925899fea6de8c74512999a88d1eac0d82d9f53e4af1d14d3752e190f2ed",
+      "label": "color-and-density"
+    },
+    {
+      "path": "frames/video-020s-bare-skeleton.png",
+      "timeSeconds": 20,
+      "timecode": "00:20",
+      "frameIndexZeroBased": 480,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1616909,
+      "sha256": "71d3a38fff9316f0159283ce1be78d69a4d628a673c65cdb9ff09d10ec69555c",
+      "label": "bare-skeleton"
+    },
+    {
+      "path": "frames/video-025s-wall-growth-preview.png",
+      "timeSeconds": 25,
+      "timecode": "00:25",
+      "frameIndexZeroBased": 600,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1280376,
+      "sha256": "b7d712cd075112928a6a1eabd6800c891e0bb33a7cad72e03059eb17eb98f417",
+      "label": "wall-growth-preview"
+    },
+    {
+      "path": "frames/video-026s-wall-branch-cluster.png",
+      "timeSeconds": 26,
+      "timecode": "00:26",
+      "frameIndexZeroBased": 624,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1428827,
+      "sha256": "5c05eb24384cdb617213b89cda96cfa71bb387a244468388f89b32b375ba0d24",
+      "label": "wall-branch-cluster"
+    },
+    {
+      "path": "frames/video-029s-cone-adaptation.png",
+      "timeSeconds": 29,
+      "timecode": "00:29",
+      "frameIndexZeroBased": 696,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 846628,
+      "sha256": "e2acd3f8061ff704e024cbe30fdf2d573ef808f7322bc10b369d55d7c3da969f",
+      "label": "cone-adaptation"
+    },
+    {
+      "path": "frames/video-032s-sphere-adaptation.png",
+      "timeSeconds": 32,
+      "timecode": "00:32",
+      "frameIndexZeroBased": 768,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1003265,
+      "sha256": "e7240e38cf968d5b1baca1a6dcb0ab3fa3353512cc6458a1e602ea0e1deb9ca1",
+      "label": "sphere-adaptation"
+    },
+    {
+      "path": "frames/video-035s-pitched-surface.png",
+      "timeSeconds": 35,
+      "timecode": "00:35",
+      "frameIndexZeroBased": 840,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1328050,
+      "sha256": "e99e6c1466852235d986f754e46c5a59e527bddf6338fb51efd433f82855bc4a",
+      "label": "pitched-surface"
+    },
+    {
+      "path": "frames/video-038s-ring-adaptation.png",
+      "timeSeconds": 38,
+      "timecode": "00:38",
+      "frameIndexZeroBased": 912,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 983423,
+      "sha256": "b814a2f75c81d534bcbdc30b1a7f657413ba123b94336fce4aa3e259a3e1ad62",
+      "label": "ring-adaptation"
+    },
+    {
+      "path": "frames/video-042s-building-coverage.png",
+      "timeSeconds": 42,
+      "timecode": "00:42",
+      "frameIndexZeroBased": 1008,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1453456,
+      "sha256": "5fe689839a802afae896304ea19fae2e3662c437a31a81ead95bb0581307d688",
+      "label": "building-coverage"
+    },
+    {
+      "path": "frames/video-045s-column-wrap.png",
+      "timeSeconds": 45,
+      "timecode": "00:45",
+      "frameIndexZeroBased": 1080,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 774810,
+      "sha256": "a40a53eb09fbe8627b25da4198d1f7f3a0e863f45848cf497d7f961bf27b2afa",
+      "label": "column-wrap"
+    },
+    {
+      "path": "frames/video-051s-arch-coverage.png",
+      "timeSeconds": 51,
+      "timecode": "00:51",
+      "frameIndexZeroBased": 1224,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 934153,
+      "sha256": "862350ead5cb949e21f16af164e10eaffdb78fac74bbc886400f8e8408acc400",
+      "label": "arch-coverage"
+    },
+    {
+      "path": "frames/video-052s-editor-parameters.png",
+      "timeSeconds": 52,
+      "timecode": "00:52",
+      "frameIndexZeroBased": 1248,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1377796,
+      "sha256": "076a26fc1af9afba32f721de02e823b05a9072ee196ebd1935a38e6352d80787",
+      "label": "editor-parameters"
+    },
+    {
+      "path": "frames/video-054s-editor-leaf-variant.png",
+      "timeSeconds": 54,
+      "timecode": "00:54",
+      "frameIndexZeroBased": 1296,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1547659,
+      "sha256": "29854115e564528acc8f49bb889e976148e6542b18e6ab72584c655ecc900a8b",
+      "label": "editor-leaf-variant"
+    },
+    {
+      "path": "frames/video-055s-window-foliage-closeup.png",
+      "timeSeconds": 55,
+      "timecode": "00:55",
+      "frameIndexZeroBased": 1320,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 3535845,
+      "sha256": "2d1f180ba706dcd6a19013cce999581ebc547f5d02741abfb4ac554c6c5d050d",
+      "label": "window-foliage-closeup"
+    },
+    {
+      "path": "frames/video-056s-column-and-overhang.png",
+      "timeSeconds": 56,
+      "timecode": "00:56",
+      "frameIndexZeroBased": 1344,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 2033782,
+      "sha256": "a0595d8630ffe89d5bf4c041a20874b1505cc35b544ddb84193bea8d4a441942",
+      "label": "column-and-overhang"
+    }
+  ]
+}

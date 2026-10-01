@@ -111,3 +111,11 @@ feat-017 中间验收：Editor build exit 0；11/11 真 D3D12 Automation；通�
 42整合步骤退出0；17/17真实D3D12 Automation；原工程/空白宿主/Cook程序各62时间线检查；全部65,536像素重演GPU差0及几何/身份/叶片Transform完全一致，30/120Hz步长4倍速度相同模拟时刻一致。原工程/宿主编辑器保存轨道实际8秒/1.5秒GPU完整对照误差0。五对静态门槛不变，44旧图审看/量化及158输入断言通过。完整node scripts/verify.mjs退出0（2026-09-30T22:10:53.384Z），PASS full product verification。
 
 保留第一次时间线退出3（已修复）及一次旧林下EOS/MTAccess并发退出异常（同命令重跑及最终完整验证退出0，未修改检查/阈值，根因未知）。详情docs/evidence/timeline/validation.md和failures。本次目标feat017..021均done；尚未执行Fab发布、其他平台、SaveGame、自动LOD/Nanite。素材文件整理按用户优先级后置。
+
+## 2026-10-01 — Crazy Ivy 商品视觉基准修正
+
+用户指出之前竞品截图不代表商品效果，要求访问既有 Fab 链接、通过 ffmpeg 截本地演示视频并把参考图放入 Git。本次直接访问 Fab 页面并审看图库封面/矩形洞口/环形洞口；每秒解码 65 个样本，提取 17 个指定原帧（1920×1080 PNG），归档 2 个 1280×720 Fab 图库预览和 4 张总览。来源、时间码、SHA256及实际命令见 docs/references/crazy-ivy。只读原 MP4/竞品工程，不改运行时、Shader、Content 或既有验收合同。
+
+修正结论：默认植物形态与 Crazy Ivy 商品展示仍有显著差距；自然骨架、叶簇体积、离面垂挂和整体覆盖优先于发布文件整理。feat-017..021 的功能验收保留，但不作为影视级美术完成证明。规划 artTargetStatus=not-achieved、activeFeature=null，没有偷开实现任务。更新路线、竞品报告和交接入口。
+
+Startup harness exit0，22 features / 3 harness tests；doctor exit0，当前本机检测 UE5.8.3 CL58210709 / Win64 VALID。之前 v0.6.0 的产品实测仍明确属于 UE5.8.2，不把 doctor 当成5.8.3 GPU兼容性通过；未来实现前重新确认引擎/编译和产品验证。本次未重跑产品 build/GPU gate，因为产品输入没有改变。归档完整性及最终 Git 检查结论见 archive-validation.json。仅本地提交，不 push。

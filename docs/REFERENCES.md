@@ -20,3 +20,10 @@
 新增源码、选取的教程资产和 UE 自带资产分别注明；Git 不导入整份参考工程。初始 harness 未复制教程资产，未声称已运行其蓝图。
 
 2026-09-22 intake: inspected the reference Content layout (BP_01–04 and Niagara_01–04, ping-pong RT buffers and distance/outline debug materials) and License.txt. No reference assets or source copied. All JFA project code and generated assets are authored here.
+
+## Crazy Ivy 商品视觉参考（2026-10-01）
+
+- [已归档的商品图、17 张视频原帧和每秒总览](references/crazy-ivy/README.md)，含时间码、来源 URL 与 SHA256。
+- [Fab 商品页](https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?lang=en)，本次直接访问并审看图库；[页面链接的演示](https://www.youtube.com/watch?v=mb8ndtmWuW0)。
+- 视频来自用户提供的 D:/DOWNLOADS 本地 MP4；ffmpeg 提取保持原 1920×1080，无美术加工。参考图用于形态和工作流对照，与本项目运行证据分别标注。
+- [旧本机生成与烘焙测试](CRAZY-IVY-COMPARISON.md)针对 0.1.0 功能基线；其小簇结果不能代表商品展示品质。当前美术差距以新增参考审看为准。

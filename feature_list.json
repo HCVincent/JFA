@@ -903,10 +903,13 @@
     "review": "docs/evidence/roadmap-review.json",
     "activeFeature": null,
     "nextAcceptanceFeature": null,
-    "nextPlannedDirection": "本次feat017..021目标完成，完整产品verify通过；后续Fab商品整理、资产文件及版本矩阵按roadmap另外推进。",
+    "nextPlannedDirection": "功能阶段feat017..021完成；2026-10-01商品视频/图库审看确认影视级美术尚未达到。下一优先级：自然骨架、叶簇体积与有限垂挂，再统一美术工作流和商品样段。",
     "priorityPolicy": "效果与可用工作流优先；保留已有 Runtime 交互，优先通用支撑输入和美术控制；素材授权文件整理或素材替换在效果完成后最后处理。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
-    "competitiveEvidence": "docs/evidence/crazy-ivy-review.json"
+    "competitiveEvidence": "docs/evidence/crazy-ivy-review.json",
+    "visualReference": "docs/references/crazy-ivy/README.md",
+    "visualReferenceEvidence": "docs/references/crazy-ivy/archive-validation.json",
+    "artTargetStatus": "not-achieved"
   }
 }

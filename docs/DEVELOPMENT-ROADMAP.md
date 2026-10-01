@@ -1,6 +1,6 @@
 # 可交互藤蔓与菌丝：效果优先的开发路线
 
-> 状态更新：2026-09-30。下文算法规划与评审正文保留 2026-09-26 基线（98d5dad）；正文的“当前/待实现”描述属于该历史时点，不能覆盖本节的最新完成状态。
+> 状态更新：2026-10-01。下文算法规划与评审正文保留 2026-09-26 基线（98d5dad）；正文的“当前/待实现”描述属于该历史时点，不能覆盖本节的最新完成状态。
 >
 > 本文整理自用户提供的评审文本，并结合当前源码与已有验收记录修订。它是开发规划，不是新功能已经完成的声明。
 
@@ -10,7 +10,13 @@
 
 原文开头提及 Jason Webb 的二维 Space Colonization 实验，但附件没有包含那张图。它是外部算法参考，不是本项目截图：[查看实验](https://jasonwebb.github.io/2d-space-colonization-experiments/)。
 
-## 2026-09-30 当前状态与下一优先级
+## 2026-10-01 当前状态与下一优先级
+
+LivingVines 0.6.0 / a8421b3 已完成 feat-017..021（静态支撑/代理、预设与引导、默认立体枝叶及展开、静态烘焙、保存和 Sequencer 重演），对应真实 GPU 与独立宿主/打包验证通过。但用户要求的影视级美术仍未达成。2026-10-01 对 Fab 图库和用户提供演示视频的实际审看确认默认形态与商品表现差距显著；下一优先级改为自然骨架、叶丛体积与有限垂挂，再统一美术入口、制作同规格商品样段。见 [Crazy Ivy 商品视觉参考及差距](references/crazy-ivy/README.md)。本次仅归档参考和修正计划，没有启动 Runtime 实现；activeFeature=null。素材整理继续最后处理。
+
+以下保留上轮历史功能规划，不作为新的实施队列。文中的已迁移源码链接已指向当前插件位置，算法规模和当时状态描述仍属于历史基线。
+
+## 2026-09-30 历史状态与优先级
 
 feat-000..016 全部 done，activeFeature=null。曲面艺术场景、孤立根部修复和 LivingVines 0.1.0 独立插件已通过各自完整验收；main 与 origin/main 基线为 c518c9a，远端默认分支为 main。插件支持平面和内置墙面/树干，尚不支持任意 StaticMesh 输入。完整证据见 [插件验收](evidence/plugin-full-verification.json)。
 
@@ -273,7 +279,7 @@ Node 脚本用于研发与审计，不成为运行插件的依赖。引擎支持
 
 ### 风险一：曲面传播的最坏成本
 
-[JFASurface.h](../Source/JFA/JFASurface.h) 使用最多 8 个邻接槽，保守迭代上界为 N−1。每轮扫描 N 个节点时，最坏工作量为 O(N²)。若直接用 192×128：
+[JFASurface.h](../Plugins/LivingVines/Source/LivingVinesRuntime/Public/JFASurface.h) 使用最多 8 个邻接槽，保守迭代上界为 N−1。每轮扫描 N 个节点时，最坏工作量为 O(N²)。若直接用 192×128：
 
 - N = 24,576；
 - 保守轮次 = 24,575；
@@ -285,13 +291,13 @@ Node 脚本用于研发与审计，不成为运行插件的依赖。引擎支持
 
 ### 风险二：几何和 PCG 重建峰值
 
-[VineGarden.cpp](../Source/JFA/VineGarden.cpp) 的 Rebuild 会清理并重建 PCG；交织避让遍历既有节点，存在接近平方级的增长风险。稳定帧的 GPU 数字无法覆盖鼠标点击造成的 CPU／PCG 峰值。
+[VineGarden.cpp](../Plugins/LivingVines/Source/LivingVinesRuntime/Private/VineGarden.cpp) 的 Rebuild 会清理并重建 PCG；交织避让遍历既有节点，存在接近平方级的增长风险。稳定帧的 GPU 数字无法覆盖鼠标点击造成的 CPU／PCG 峰值。
 
 依次测量生成、避让、网格上传、PCG 和绘制；依据瓶颈选择空间哈希、按根缓存与局部重建。优化后还要验证旧枝条不会因新增或回收根系改变高度而跳动。
 
 ### 风险三：节点容量不是祖先深度
 
-[VineState.usf](../Shaders/VineState.usf) 有 512 层祖先遍历界限，每根 2,048 个节点是另一项容量限制。长而少分叉的骨架可能先触发深度界限。新分枝算法必须测最深链、切断与重连；不能只确认节点总数小于容量。
+[VineState.usf](../Plugins/LivingVines/Shaders/VineState.usf) 有 512 层祖先遍历界限，每根 2,048 个节点是另一项容量限制。长而少分叉的骨架可能先触发深度界限。新分枝算法必须测最深链、切断与重连；不能只确认节点总数小于容量。
 
 ### 风险四：支撑面的泛化
 
@@ -345,8 +351,8 @@ Node 脚本用于研发与审计，不成为运行插件的依赖。引擎支持
 
 - [产品合同](PRODUCT.md)、[架构合同](ARCHITECTURE.md)、[验证合同](VERIFICATION.md)。
 - [曲面阶段合同](SURFACE-GROWTH.md)及[曲面 GPU 验收](evidence/surface-foundation-validation.md)。
-- [JFASurface.h](../Source/JFA/JFASurface.h)、[JFASurface.cpp](../Source/JFA/JFASurface.cpp)：显式邻接、单位、拾取、保守迭代上界。
-- [VineGarden.cpp](../Source/JFA/VineGarden.cpp)：CPU 骨架、交织避让、PCG 重建。
-- [VineState.usf](../Shaders/VineState.usf)：GPU 连通状态与祖先深度。
+- [JFASurface.h](../Plugins/LivingVines/Source/LivingVinesRuntime/Public/JFASurface.h)、[JFASurface.cpp](../Plugins/LivingVines/Source/LivingVinesRuntime/Private/JFASurface.cpp)：显式邻接、单位、拾取、保守迭代上界。
+- [VineGarden.cpp](../Plugins/LivingVines/Source/LivingVinesRuntime/Private/VineGarden.cpp)：CPU 骨架、交织避让、PCG 重建。
+- [VineState.usf](../Plugins/LivingVines/Shaders/VineState.usf)：GPU 连通状态与祖先深度。
 - [MyceliumDemo.h](../Source/JFA/MyceliumDemo.h)、[JFA.cpp](../Source/JFA/JFA.cpp)：演示耦合与项目模块路径。
 - [规划审查记录](evidence/roadmap-review.json)：本次实际执行的检查、原文摘要校验和状态记录。

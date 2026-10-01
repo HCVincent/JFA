@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "accessedOn": "2026-10-01",
+  "listingUrl": "https://www.fab.com/listings/5cd4aa95-53ac-47fb-87f9-ffd4719c1156?lang=en",
+  "demoUrl": "https://www.youtube.com/watch?v=mb8ndtmWuW0",
+  "acquisition": "Opened listing in browser, visually inspected media 1/3/4 and bundled loaded full-screen gallery previews media 3/4 (1280x720) via pageAssets; stored bytes unchanged.",
+  "images": [
+    {
+      "path": "fab/fab-03-rectangular-opening.jpg",
+      "url": "https://media.fab.com/image_previews/gallery_images/25830a85-7d16-44d7-9fc0-e7b9b7b5e215/342a844b-1994-4937-a124-db7800d5678c.jpg",
+      "bytes": 318852,
+      "sha256": "edfa42795affeabf7bcd39a1b6de8e9a44f31f09050171d54063c509d43b174b",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "fab/fab-04-circular-opening.jpg",
+      "url": "https://media.fab.com/image_previews/gallery_images/748bebca-b812-4960-a0a7-1b3fbf6ae769/1e0616aa-1922-4420-9aff-1ed60642fc45.jpg",
+      "bytes": 230275,
+      "sha256": "6080de874029e9d1d3bc0128506e3b9e4c9c65ac4fdaf4360d9aa1126c67b32b",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "notArchived": [
+    {
+      "media": 1,
+      "url": "https://media.fab.com/image_previews/gallery_images/d5203911-86ac-4a5e-a6aa-b200ee43c470/8cab8b2e-f406-47d6-a176-61ccb57c4acc.jpg",
+      "reason": "Bundle fetch failed; cover visually inspected in browser but not counted as an archived image."
+    }
+  ]
+}
