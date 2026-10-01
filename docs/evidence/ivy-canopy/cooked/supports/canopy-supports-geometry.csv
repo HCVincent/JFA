@@ -1,0 +1,9 @@
+field,nodes,leaves,spatial_nodes,max_surface_distance_cm,max_ancestry
+CornerSparse,1446,557,1065,31.097868,116
+CornerDense,2039,1494,1449,27.565098,113
+WindowSparse,1276,486,921,29.227406,114
+WindowDense,2035,1456,1441,28.255766,116
+CylinderSparse,1493,587,1118,31.215641,116
+CylinderDense,2033,1468,1465,28.607616,117
+ArchLedge,2037,1268,1521,29.396990,112
+ArchDense,2035,1409,1523,28.984268,105

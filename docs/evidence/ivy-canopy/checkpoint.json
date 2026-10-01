@@ -2,22 +2,22 @@
   "stage": "M2 canopy revision checkpoint; NOT M2 art/product acceptance",
   "status": "in-progress",
   "artTargetStatus": "not-achieved",
-  "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d",
+  "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28",
   "engine": "UE5.8.3 CL58210709 Win64 D3D12",
-  "currentChecks": 28,
+  "currentChecks": 29,
   "tests": 22,
   "M1Checks": 22,
   "legacyTimelineChecks": 62,
   "runs": {
     "build": {
-      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-49-14-697Z-build-eb581191",
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-49-14-697Z-build-eb581191\\output.log",
-      "sourceFingerprint": "87d3e6351f3ef78d471791408514e70961eaf66c6bd2379e3f874568af74620d"
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-55-40-439Z-build-7e8d4324",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-55-40-439Z-build-7e8d4324\\output.log",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
     },
     "assets": {
-      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-50-21-593Z-ivy-canopy-assets-fc73d840",
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-50-21-593Z-ivy-canopy-assets-fc73d840\\output.log",
-      "sourceFingerprint": "904679ca432ae8a5949cc21ec3f91840128fb2bc5234f4ff42667e838d36847c"
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-32-00-688Z-ivy-canopy-assets-a5fa85f4",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-32-00-688Z-ivy-canopy-assets-a5fa85f4\\output.log",
+      "sourceFingerprint": "1fc2b02cccbbb621dfb42f1103399b4f99f278a8f21c5b47f1b84f2250f8ba7d"
     },
     "preview": {
       "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T09-36-26-090Z-ivy-canopy-preview-9e5deb44",
@@ -26,17 +26,17 @@
       "sourceFingerprint": "4e7755862ca938f58157206a6404c3d3e0e28665b8b89aef4ef33b2365f0c528"
     },
     "audit": {
-      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-56-36-262Z-ivy-canopy-audit-f91a17e8",
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-56-36-262Z-ivy-canopy-audit-f91a17e8\\output.log",
-      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-56-36-262Z-ivy-canopy-audit-f91a17e8\\artifacts",
-      "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d"
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-56-47-673Z-ivy-canopy-audit-cf3b5891",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-56-47-673Z-ivy-canopy-audit-cf3b5891\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-56-47-673Z-ivy-canopy-audit-cf3b5891\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
     },
     "bake": {
-      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-51-07-670Z-ivy-canopy-bake-616246eb",
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-51-07-670Z-ivy-canopy-bake-616246eb\\output.log",
-      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-51-07-670Z-ivy-canopy-bake-616246eb\\artifacts",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-33-18-416Z-ivy-canopy-bake-6e6807be",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-33-18-416Z-ivy-canopy-bake-6e6807be\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-33-18-416Z-ivy-canopy-bake-6e6807be\\artifacts",
       "snapshot": {
-        "asset": "/LivingVines/Art/CanopySnapshots/Run1790851867665/SM_Canopy",
+        "asset": "/LivingVines/Art/CanopySnapshots/Run1790854398409/SM_Canopy",
         "time": 10,
         "leaves": 1323,
         "leafTriangles": 672084,
@@ -52,22 +52,29 @@
         "rows": [
           {
             "stage": "canopy-bake",
-            "foregroundPixels": 864524,
-            "silhouetteIoU": 0.9896821834905682,
-            "foregroundColorMAE255": 0.9801089000035472,
+            "foregroundPixels": 864617,
+            "silhouetteIoU": 0.9895745746382503,
+            "foregroundColorMAE255": 0.9826084844503404,
+            "passed": true
+          },
+          {
+            "stage": "canopy-wide",
+            "foregroundPixels": 437756,
+            "silhouetteIoU": 0.9931034640301903,
+            "foregroundColorMAE255": 0.9333822190139408,
             "passed": true
           }
         ],
         "passed": true
       },
-      "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d"
+      "sourceFingerprint": "4d036005de0ea7d1646784f080f1ca1681537f5979a6cec7b100bd260cf820c5"
     },
     "bake-reopen": {
-      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-52-37-429Z-ivy-canopy-bake-reopen-d3a51d81",
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-52-37-429Z-ivy-canopy-bake-reopen-d3a51d81\\output.log",
-      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-52-37-429Z-ivy-canopy-bake-reopen-d3a51d81\\artifacts",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-57-43-846Z-ivy-canopy-bake-reopen-b38a0204",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-57-43-846Z-ivy-canopy-bake-reopen-b38a0204\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-57-43-846Z-ivy-canopy-bake-reopen-b38a0204\\artifacts",
       "snapshot": {
-        "asset": "/LivingVines/Art/CanopySnapshots/Run1790851867665/SM_Canopy",
+        "asset": "/LivingVines/Art/CanopySnapshots/Run1790854398409/SM_Canopy",
         "time": 0,
         "leaves": 0,
         "leafTriangles": 0,
@@ -83,104 +90,720 @@
         "rows": [
           {
             "stage": "canopy-bake",
-            "foregroundPixels": 864699,
-            "silhouetteIoU": 0.9891661722749766,
-            "foregroundColorMAE255": 1.1433169229986389,
+            "foregroundPixels": 864900,
+            "silhouetteIoU": 0.9889513238524685,
+            "foregroundColorMAE255": 1.1495232589509385,
+            "passed": true
+          },
+          {
+            "stage": "canopy-wide",
+            "foregroundPixels": 437870,
+            "silhouetteIoU": 0.9924703679174184,
+            "foregroundColorMAE255": 1.0950738803754538,
             "passed": true
           }
         ],
         "passed": true
       },
-      "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d"
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
     },
     "tests": {
-      "logPath": "D:/UE5_Projects/JFA/.harness/runs/2026-10-01T10-53-01-476Z-test-d5032ccb/output.log",
-      "report": "D:/UE5_Projects/JFA/.harness/reports/1790851981411-JFA-",
-      "directory": "D:/UE5_Projects/JFA/.harness/runs/2026-10-01T10-53-01-476Z-test-d5032ccb",
-      "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d"
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-58-50-036Z-test-34c953fd",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-58-50-036Z-test-34c953fd\\output.log",
+      "report": "D:\\UE5_Projects\\JFA\\.harness\\reports\\1790859530036-JFA-",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+    },
+    "supports-assets": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-32-46-180Z-ivy-canopy-supports-assets-1697ad83",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T11-32-46-180Z-ivy-canopy-supports-assets-1697ad83\\output.log",
+      "sourceFingerprint": "83c552b5ad4863779b041a610a80c5e903e8b00cb5f592cfe265f068a2e85d6c"
+    },
+    "supports": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-57-17-287Z-ivy-canopy-supports-c13bbe5d",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-57-17-287Z-ivy-canopy-supports-c13bbe5d\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-57-17-287Z-ivy-canopy-supports-c13bbe5d\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+    },
+    "video": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-58-06-707Z-ivy-canopy-video-b6f4de66",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-58-06-707Z-ivy-canopy-video-b6f4de66\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-58-06-707Z-ivy-canopy-video-b6f4de66\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+    },
+    "host": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-41-520Z-canopy-host-build-afc110c0",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-41-520Z-canopy-host-build-afc110c0\\output.log",
+      "installation": {
+        "recovery": {
+          "failedPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790855997164",
+          "reason": "Disk-full BuildPlugin attempt truncated generated state. Prior completed run metadata recovered from ivy-foliage-state; no new acceptance inferred."
+        },
+        "host": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVinesHost-1790859880614",
+        "buildPlugin": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "hostBuild": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "packageHost": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-33-13-846Z-plugin-package-host-9c520b62",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-33-13-846Z-plugin-package-host-9c520b62\\output.log",
+          "sourceFingerprint": "0a8025e8ae1a8b572ab5ffdc3280cd72c828b0306d4ea560434ba110a31a80d5"
+        },
+        "pluginPackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-package-1790859759239",
+        "pluginSource": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-source-1790859759239\\LivingVines",
+        "gamePackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-game-1790857993844"
+      },
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+    },
+    "host-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-06-20-698Z-ivy-canopy-host-audit-a68f769e",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-06-20-698Z-ivy-canopy-host-audit-a68f769e\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-06-20-698Z-ivy-canopy-host-audit-a68f769e\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28",
+      "installation": {
+        "recovery": {
+          "failedPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790855997164",
+          "reason": "Disk-full BuildPlugin attempt truncated generated state. Prior completed run metadata recovered from ivy-foliage-state; no new acceptance inferred."
+        },
+        "host": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVinesHost-1790859880614",
+        "buildPlugin": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "hostBuild": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "packageHost": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-33-13-846Z-plugin-package-host-9c520b62",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-33-13-846Z-plugin-package-host-9c520b62\\output.log",
+          "sourceFingerprint": "0a8025e8ae1a8b572ab5ffdc3280cd72c828b0306d4ea560434ba110a31a80d5"
+        },
+        "pluginPackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-package-1790859759239",
+        "pluginSource": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-source-1790859759239\\LivingVines",
+        "gamePackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-game-1790857993844"
+      }
+    },
+    "host-supports": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-07-16-212Z-ivy-canopy-host-supports-1019eb7f",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-07-16-212Z-ivy-canopy-host-supports-1019eb7f\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-07-16-212Z-ivy-canopy-host-supports-1019eb7f\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28",
+      "installation": {
+        "recovery": {
+          "failedPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790855997164",
+          "reason": "Disk-full BuildPlugin attempt truncated generated state. Prior completed run metadata recovered from ivy-foliage-state; no new acceptance inferred."
+        },
+        "host": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVinesHost-1790859880614",
+        "buildPlugin": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "hostBuild": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "packageHost": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-33-13-846Z-plugin-package-host-9c520b62",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-33-13-846Z-plugin-package-host-9c520b62\\output.log",
+          "sourceFingerprint": "0a8025e8ae1a8b572ab5ffdc3280cd72c828b0306d4ea560434ba110a31a80d5"
+        },
+        "pluginPackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-package-1790859759239",
+        "pluginSource": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-source-1790859759239\\LivingVines",
+        "gamePackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-game-1790857993844"
+      }
+    },
+    "package": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-11-098Z-canopy-package-host-7ac9ed34",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-11-098Z-canopy-package-host-7ac9ed34\\output.log",
+      "installation": {
+        "recovery": {
+          "failedPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790855997164",
+          "reason": "Disk-full BuildPlugin attempt truncated generated state. Prior completed run metadata recovered from ivy-foliage-state; no new acceptance inferred."
+        },
+        "host": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVinesHost-1790859880614",
+        "buildPlugin": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "hostBuild": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "packageHost": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-12-812Z-plugin-package-host-958e4511",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-12-812Z-plugin-package-host-958e4511\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "pluginPackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-package-1790859759239",
+        "pluginSource": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-source-1790859759239\\LivingVines",
+        "gamePackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-game-1790860092809"
+      },
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+    },
+    "package-audit": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-10-18-894Z-ivy-canopy-package-audit-fa341d4d",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-10-18-894Z-ivy-canopy-package-audit-fa341d4d\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-10-18-894Z-ivy-canopy-package-audit-fa341d4d\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28",
+      "installation": {
+        "recovery": {
+          "failedPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790855997164",
+          "reason": "Disk-full BuildPlugin attempt truncated generated state. Prior completed run metadata recovered from ivy-foliage-state; no new acceptance inferred."
+        },
+        "host": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVinesHost-1790859880614",
+        "buildPlugin": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "hostBuild": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "packageHost": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-12-812Z-plugin-package-host-958e4511",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-12-812Z-plugin-package-host-958e4511\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "pluginPackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-package-1790859759239",
+        "pluginSource": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-source-1790859759239\\LivingVines",
+        "gamePackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-game-1790860092809"
+      }
+    },
+    "package-supports": {
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-10-39-993Z-ivy-canopy-package-supports-9b8e137a",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-10-39-993Z-ivy-canopy-package-supports-9b8e137a\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-10-39-993Z-ivy-canopy-package-supports-9b8e137a\\artifacts",
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28",
+      "installation": {
+        "recovery": {
+          "failedPackage": "D:\\UE5_Projects\\JFA\\.harness\\LivingVines-package-1790855997164",
+          "reason": "Disk-full BuildPlugin attempt truncated generated state. Prior completed run metadata recovered from ivy-foliage-state; no new acceptance inferred."
+        },
+        "host": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVinesHost-1790859880614",
+        "buildPlugin": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-02-39-843Z-plugin-build-package-bd4ccdfc\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "hostBuild": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-04-43-248Z-plugin-host-build-d2a13977\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "packageHost": {
+          "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-12-812Z-plugin-package-host-958e4511",
+          "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-08-12-812Z-plugin-package-host-958e4511\\output.log",
+          "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
+        },
+        "pluginPackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-package-1790859759239",
+        "pluginSource": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-source-1790859759239\\LivingVines",
+        "gamePackage": "C:\\Users\\hc1449\\AppData\\Local\\Temp\\JFA-CanopyValidation\\LivingVines-game-1790860092809"
+      }
     }
   },
   "legacy": {
-    "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-55-39-910Z-natural-legacy-timeline-ace2d75e",
-    "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-55-39-910Z-natural-legacy-timeline-ace2d75e\\output.log",
+    "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-01-32-900Z-natural-legacy-timeline-bc0ce734",
+    "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-01-32-900Z-natural-legacy-timeline-bc0ce734\\output.log",
     "oldMaps": [
       {
-        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-53-57-686Z-input-audit-1779e7c1",
-        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-53-57-686Z-input-audit-1779e7c1\\output.log"
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-59-45-496Z-input-audit-fe093001",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-59-45-496Z-input-audit-fe093001\\output.log"
       },
       {
-        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-54-08-237Z-art-input-f93b45ea",
-        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-54-08-237Z-art-input-f93b45ea\\output.log"
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-59-56-052Z-art-input-7f1cf1a1",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T12-59-56-052Z-art-input-7f1cf1a1\\output.log"
       },
       {
-        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-54-20-767Z-cinema-input-17c91ffc",
-        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-54-20-767Z-cinema-input-17c91ffc\\output.log"
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-00-09-623Z-cinema-input-c6d8d930",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-00-09-623Z-cinema-input-c6d8d930\\output.log"
       },
       {
-        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-54-49-336Z-surface-input-5d44523e",
-        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-54-49-336Z-surface-input-5d44523e\\output.log"
+        "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-00-40-288Z-surface-input-94fc0d8c",
+        "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-00-40-288Z-surface-input-94fc0d8c\\output.log"
       }
     ],
     "timeline": {
-      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-55-41-566Z-timeline-audit-54e8ac11",
-      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-55-41-566Z-timeline-audit-54e8ac11\\output.log",
-      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T10-55-41-566Z-timeline-audit-54e8ac11\\artifacts",
+      "directory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-01-34-995Z-timeline-audit-3ae3eafd",
+      "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-01-34-995Z-timeline-audit-3ae3eafd\\output.log",
+      "saved": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-01T13-01-34-995Z-timeline-audit-3ae3eafd\\artifacts",
       "checks": 62,
-      "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d"
+      "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
     },
-    "sourceFingerprint": "29b3c5bd5b966bc69d9eec82fcef1d6a0ca4f5e861731a3bcaa297b42f7f269d"
+    "sourceFingerprint": "c904f6bbe65dc862720615ff565bb073bb7232bcfec98815a3e8fad8c2174e28"
   },
   "artifacts": [
     {
+      "path": "bake/canopy-bake-background.png",
+      "sha256": "13a2de588c804cc4514d466befc14f6de47084def2f92e023b6a7fe4ea9692a5"
+    },
+    {
+      "path": "bake/canopy-bake-dynamic.png",
+      "sha256": "d6a6e93265a648feeaeea12fdd913ad8d8f450ea505bacb96084710b6a139e0e"
+    },
+    {
+      "path": "bake/canopy-bake-static.png",
+      "sha256": "f7a39e08fe824d24549756333826575d6aeb6e5d8fa4edff915952c5607c4ccb"
+    },
+    {
+      "path": "bake/canopy-bare-317.png",
+      "sha256": "418c9d71e52da8e5707c5a58ef73cd66d52d6f6bcf1506100934c2b200f75ffd"
+    },
+    {
+      "path": "bake/canopy-cluster.png",
+      "sha256": "317f5b21603ad1a08e459d4bd005e943df2d1f302d0208d253feafcd5957a329"
+    },
+    {
+      "path": "bake/canopy-front-2027.png",
+      "sha256": "414a4c25b57c51ce1ce5a198f0e336fd3612fad0c84d4d550d472c3af41fde02"
+    },
+    {
+      "path": "bake/canopy-front-317.png",
+      "sha256": "96b425c46d898f6867dc70417e170bd14394a5a0044c19cb7d7e21efa9a51a51"
+    },
+    {
+      "path": "bake/canopy-front-911.png",
+      "sha256": "137bd7fb4c35d70389d4b6426a0e1e8c272fafa031344490666e8626e2fe14fc"
+    },
+    {
+      "path": "bake/canopy-hero.png",
+      "sha256": "c2fd1c4ebb4bbdf559d7ce8eb347686590d75450e656fea2497e795aeb21e188"
+    },
+    {
+      "path": "bake/canopy-side-317.png",
+      "sha256": "3e7a5eb92c2fcbd738a1fe78ca3a8bd9c0d172a9817768c195f76e283902101b"
+    },
+    {
+      "path": "bake/canopy-wide-background.png",
+      "sha256": "8c7af4a440df63aa1d8fbeffb0694e7c478a6fe86684f2c1414b2ac5131c740b"
+    },
+    {
+      "path": "bake/canopy-wide-dynamic.png",
+      "sha256": "48d0e557da44f7b76fced4dd3ed04dbc709617a57b37b911eae3c775d4a0c24b"
+    },
+    {
+      "path": "bake/canopy-wide-static.png",
+      "sha256": "35025f01af4c2814aa3aadcd383b66c8e5f0f5c47bd0780bda724d556ebd4439"
+    },
+    {
+      "path": "bake/canopy-young.png",
+      "sha256": "9b5461b960afe32e3a2d8cc6250484922b1999f6827144a1cbea998829dd845c"
+    },
+    {
       "path": "canopy-bare-317.png",
-      "sha256": "c8ee4ea34bfb85c494a584a0c57400aab5bf469bf073143b8b3cfbf527eb4c65"
+      "sha256": "83ca59654b4c3fb3ed648840627aa6a22275d9fba078ff67be8d8c95d14180e7"
     },
     {
       "path": "canopy-cluster.png",
-      "sha256": "36a171ff717e0a211403a12d29ddd02e061a8a8a909d948cb7b6703730b1dded"
+      "sha256": "c2fac4f4c954492dfcb2ed80963383f3b23eb39f3a772326e4a046dbfe3691b0"
     },
     {
       "path": "canopy-front-2027.png",
-      "sha256": "c06b71f723f8e5eb1733a15ad9829f240f7023be1708fb94c47af042f910d1c9"
+      "sha256": "523ded77ae67922f723a613a1daf0b3915f6e7f325f184381cd4eed311a81ae1"
     },
     {
       "path": "canopy-front-317.png",
-      "sha256": "3d1dbf5a72af0445a63280c287ae53efafea73fd9e3f63907c9745a5ad503592"
+      "sha256": "37daa5343aaf296949982698d7ef97f7b93ce8b03a42fbb2b6edc8d1470756a2"
     },
     {
       "path": "canopy-front-911.png",
-      "sha256": "8b1d66c3f0452f949699e9b04ea05b616e93a2875b690676d29061cdd683fd8b"
+      "sha256": "698eab51686b7bfe2d10e160f66bf5d6bc8f61407be25983c606939835f1e870"
     },
     {
       "path": "canopy-hero.png",
-      "sha256": "51ec1f7c91ff42d28ea0dc1f06aefd75b0ea26b8dbe08e144bdc4fffd1129607"
+      "sha256": "62073b3e83c7ebb5d4ddc8c67fd90ab7d5e1e05bec436d4d48a34ca71d7689c3"
     },
     {
       "path": "canopy-recovered.png",
-      "sha256": "96db452d9bd7c013505020ef5940c7d566a56e1ac0d5f9672439e45ebadfa4e1"
+      "sha256": "52a156a06d3c27688b04f063aaa34fdb2d4ed41e30166643028455a2a7e71498"
     },
     {
       "path": "canopy-replanted.png",
-      "sha256": "8166830407dca5d6b9255475fa9403407613a55db7ab5a8212b5378e58904890"
+      "sha256": "7d8595400fc4a7c4779c1aff66a45a5396fb34d0a127d6865dcc5417dfbe0f9a"
     },
     {
       "path": "canopy-side-317.png",
-      "sha256": "dcbbf398afdd5a935091703afbcfd1764045b29b45ad801cbf718349b2484509"
+      "sha256": "b0d56859b6554b88171fe9b6df5c4b4cd08ba01bde1ddf70f9431accf6eabe91"
     },
     {
       "path": "canopy-spatial-cleared.png",
-      "sha256": "94e3ac64c4c58cbb510b9a3eed09718939adb1b61f190d14fc267f3a27a77fb8"
+      "sha256": "bf9ec75bd0f06c6d355ebace77b9f5c44f8bc86769e17ca48e9abf9cadbc354a"
     },
     {
       "path": "canopy-young.png",
-      "sha256": "475bbfb2cd9e77e2573cbf6b8d46b33eaed65a4ed9dde5b987acad543bca49bb"
+      "sha256": "98d1657e990972f4cd1654ab38b6463e3180b8473f9088583501cf97e73072a9"
+    },
+    {
+      "path": "cooked/canopy-bare-317.png",
+      "sha256": "29a16fda81699196ad4d1273a18f555a760920ceb2ff9adff6387dd535d0da21"
+    },
+    {
+      "path": "cooked/canopy-cluster.png",
+      "sha256": "b60003b03011e7b161480264405d2dba69b9499d03ade958945f34f2dbd5975c"
+    },
+    {
+      "path": "cooked/canopy-front-2027.png",
+      "sha256": "8d7ea09e1df8dd8c1bca4d916cc1c6ce23f59c4d3c1c6191943b542e999f5ea4"
+    },
+    {
+      "path": "cooked/canopy-front-317.png",
+      "sha256": "84df653083fc317df9b64c9fcbfe6b91f15b047d7893b2c40d7386e1b7376c23"
+    },
+    {
+      "path": "cooked/canopy-front-911.png",
+      "sha256": "4bb88d26d4e02585af6e45ab74b87b11a1382d03cf669d6c5ad8e5f588579a40"
+    },
+    {
+      "path": "cooked/canopy-hero.png",
+      "sha256": "3f51f8c8773d50f64065a88c4820919e7ef7c115e4a8c97350f8bee4b1927fba"
+    },
+    {
+      "path": "cooked/canopy-recovered.png",
+      "sha256": "e117b7db0b30e9e43ab17ef4387e9b4d2f06e29e7f81be544672a0f748385cd0"
+    },
+    {
+      "path": "cooked/canopy-replanted.png",
+      "sha256": "a6f66559269fc14f647141e5dc56fab49aa0c8431a16c571e8aa6c37817a6d79"
+    },
+    {
+      "path": "cooked/canopy-side-317.png",
+      "sha256": "cce74d39a8e33da61f8bff7113a3d6317ffd69fe4ef4a20ca0a83eb5b38ae647"
+    },
+    {
+      "path": "cooked/canopy-spatial-cleared.png",
+      "sha256": "df95b36c2847357023c4c2d474f89ba0182163924f37fcab69833416e087635f"
+    },
+    {
+      "path": "cooked/canopy-young.png",
+      "sha256": "e312f60dee535c35e2de51096babf0401148bbaa3cb29b30bc4db9a4e20626a7"
+    },
+    {
+      "path": "cooked/supports/canopy-ArchFront0.png",
+      "sha256": "7211e632e5345e6db52b4d43d46a9a6b36401eddfbcc7b9b768004b281df8103"
+    },
+    {
+      "path": "cooked/supports/canopy-ArchFront1.png",
+      "sha256": "15c921c1521d887a8f5780d9fe1c60337d9260b5c6fdc7fc0ef6d80db1f5289d"
+    },
+    {
+      "path": "cooked/supports/canopy-ArchSide0.png",
+      "sha256": "11c59379cdbb2774fbef77f55a087d99473c8e1dc7c0e9390cdda4cc68bee08b"
+    },
+    {
+      "path": "cooked/supports/canopy-ArchSide1.png",
+      "sha256": "d84ec0a40687f8cfd1998928f9b775b4f3abe3d2ac9a803d503b81afc4dd7c65"
+    },
+    {
+      "path": "cooked/supports/canopy-backlit.png",
+      "sha256": "d10a75f090458499540bdefcf4abefe0db04cd25b5c3870cf3593ae735e0e5b4"
+    },
+    {
+      "path": "cooked/supports/canopy-CornerFront1.png",
+      "sha256": "7615959875f4b1d6f1ceba4318c06a8b9d8d7f10e91838536539c2f66958ec9f"
+    },
+    {
+      "path": "cooked/supports/canopy-CornerSide1.png",
+      "sha256": "87c76b339becac52e77005278e8f3b9290e165f78d87154119d848fe13d96770"
+    },
+    {
+      "path": "cooked/supports/canopy-CylinderFront1.png",
+      "sha256": "1c835a2808f846f10c7e668f710cf3fba9580408fe8f8ea5040f1cef1e45e41e"
+    },
+    {
+      "path": "cooked/supports/canopy-CylinderSide1.png",
+      "sha256": "9dac67e8f089213383ae24f9e042089bd92405293bab76dead84bf81f0b357ef"
+    },
+    {
+      "path": "cooked/supports/canopy-fork-macro.png",
+      "sha256": "6f43705d37496d63f5aca096c76b0dddac412a8cddd7ced3b70e30b309de73cf"
+    },
+    {
+      "path": "cooked/supports/canopy-Gallery0.png",
+      "sha256": "0098c2589225950b4b40ecbc00c0f784b2dda24e734ad264ef26ab222d970cb8"
+    },
+    {
+      "path": "cooked/supports/canopy-Gallery1.png",
+      "sha256": "49ff3170486996c15539afb4835b7890b48f290705c3199be407b503e35c11b2"
+    },
+    {
+      "path": "cooked/supports/canopy-petiole-macro.png",
+      "sha256": "1501da961639b4798581a8e793050ab10c8764d5ecff557e624a1f610aae466d"
+    },
+    {
+      "path": "cooked/supports/canopy-root-macro.png",
+      "sha256": "769ee5abf69ed4376332e83a9039c205d7a3a210528bf4b5eba6d61542092ec0"
+    },
+    {
+      "path": "cooked/supports/canopy-support-cleared.png",
+      "sha256": "014a908cf6bafdf8a8d2cafd5eb1ea405731e6f9b9eab9611c982927a078f602"
+    },
+    {
+      "path": "cooked/supports/canopy-support-replanted.png",
+      "sha256": "f6de39f81ab951fd2e663c21e39f0f3a3f19dab326523ab3b0fc46e71fb5bf44"
+    },
+    {
+      "path": "cooked/supports/canopy-tip-macro.png",
+      "sha256": "7db5fb1ba8a809387fd9f4b4bd996640c7054e5095ac90c5525d63d714ccb12c"
+    },
+    {
+      "path": "cooked/supports/canopy-WindowFront1.png",
+      "sha256": "03325f5d994a33b92150185f46bcb73b881aca23a84960479056a6fe8b29ce31"
+    },
+    {
+      "path": "cooked/supports/canopy-WindowSide1.png",
+      "sha256": "fd80b63f98d0dc5d73e038aeb70dc0c3af5c72cbd772385412417342bb1ecd17"
+    },
+    {
+      "path": "growth.mp4",
+      "sha256": "b3992a64356c62892ce898411cf8eb314c003727d1ffcbc56557c887abe52116"
+    },
+    {
+      "path": "host/canopy-bare-317.png",
+      "sha256": "bab74318320878bdbb44f5bcee3f319e186589227ed4786b3c9661fc38619377"
+    },
+    {
+      "path": "host/canopy-cluster.png",
+      "sha256": "bc9766f896745aaa1f5c4c5761c8f1e4d314fbc472fa5e2e0073bf2542d85cf5"
+    },
+    {
+      "path": "host/canopy-front-2027.png",
+      "sha256": "0a66f001bd4f26d3831d576d3b3184d231eb794d87338195d561869c4b2c2089"
+    },
+    {
+      "path": "host/canopy-front-317.png",
+      "sha256": "f2906583df327b1666440b87015a180efe80d48e1ccc72d3553fd45366581f8f"
+    },
+    {
+      "path": "host/canopy-front-911.png",
+      "sha256": "1197f5c87a10cf887e7f257c82bfa49fcbfbc9b0e2a8dd9c7eca5e5cbe3ba826"
+    },
+    {
+      "path": "host/canopy-hero.png",
+      "sha256": "ee1c3fea08fbf02ab183e519776c590f5e457f1be45252e3c99c30cd193d4bc9"
+    },
+    {
+      "path": "host/canopy-recovered.png",
+      "sha256": "bae1992445dbd25af812bacb658e6b407d6d36f18ed36c0180333eb5ae190df1"
+    },
+    {
+      "path": "host/canopy-replanted.png",
+      "sha256": "1434b9794e40f7a88825de507561b0c27a68f79f906eb1cdc3db6c5efc90de0f"
+    },
+    {
+      "path": "host/canopy-side-317.png",
+      "sha256": "187bf1573f08879065cf28957fe06e080eeb50237273fe71e313f43218bd7d4b"
+    },
+    {
+      "path": "host/canopy-spatial-cleared.png",
+      "sha256": "c336d09a614ad4026ecb941fab2930d5bbad6757a6bd7f9f343ee02489ffe0fa"
+    },
+    {
+      "path": "host/canopy-young.png",
+      "sha256": "41cac89ca95a72f0710e0a1638a59d4137c98027642bfb57aa92d193aa930a2e"
+    },
+    {
+      "path": "host/supports/canopy-ArchFront0.png",
+      "sha256": "2669b33d01d1591f6e8364e0d93ddcb45bc08900dd5d95c189f5c13bc8725e53"
+    },
+    {
+      "path": "host/supports/canopy-ArchFront1.png",
+      "sha256": "93a6ad0f40eb7726d2c273c2ca06c86a43bd24add20d7d3a9cd190b47f940894"
+    },
+    {
+      "path": "host/supports/canopy-ArchSide0.png",
+      "sha256": "edad477aae2513fb559f7f4abce393b2f17ae4980dcdcf7a358b00638681837c"
+    },
+    {
+      "path": "host/supports/canopy-ArchSide1.png",
+      "sha256": "ab619873700f283b625545ada5f81902b1df74aa68c17f2ff6fedc5d28f4edfa"
+    },
+    {
+      "path": "host/supports/canopy-backlit.png",
+      "sha256": "78cac3fcd1da95202f4cc2f7c1b76a8f6e6f11ef18909344c97d8c49f43a0b9d"
+    },
+    {
+      "path": "host/supports/canopy-CornerFront1.png",
+      "sha256": "3c1eeebe15673c9fbe4a2eccdd58b46eeecaca7fbaf0558ab7202c60ca3121d0"
+    },
+    {
+      "path": "host/supports/canopy-CornerSide1.png",
+      "sha256": "6d6634f24007535e97eac9d8c673454169a9fa7d8d23548b71dba5b62afc6b8d"
+    },
+    {
+      "path": "host/supports/canopy-CylinderFront1.png",
+      "sha256": "f00d5f586645670f548fd30e254d9b0d78a0bc8001b3b53ad64169dc3e77fc31"
+    },
+    {
+      "path": "host/supports/canopy-CylinderSide1.png",
+      "sha256": "c0e899401cd4a7eea32ab041643b6199a202141b3663bc8c889fb4abbb7649fa"
+    },
+    {
+      "path": "host/supports/canopy-fork-macro.png",
+      "sha256": "7f5a46211906cbf446e918d9916eae1066d01e45949981cc53e0c1e01d19b43a"
+    },
+    {
+      "path": "host/supports/canopy-Gallery0.png",
+      "sha256": "d7a1f0d970d4b161de2e46e0260af06eda0183a9694de74dc758339b906c6b55"
+    },
+    {
+      "path": "host/supports/canopy-Gallery1.png",
+      "sha256": "8ef3fde0b765495ae43a55aa6db61fb81b665e5cfdab632a55d02e22f5037979"
+    },
+    {
+      "path": "host/supports/canopy-petiole-macro.png",
+      "sha256": "89d14690ac756dad5691d25ccee09eeaf84385b4dfb25738f2e542d858b8c9e2"
+    },
+    {
+      "path": "host/supports/canopy-root-macro.png",
+      "sha256": "62ebbd9037b1e31abe0e8f53435c39de971ce66212f260b0a317a09987abaa28"
+    },
+    {
+      "path": "host/supports/canopy-support-cleared.png",
+      "sha256": "3d82bdc4a59339b4d5f20d5d193ed0ceabad35a85a49732ffe70c475687b5bb5"
+    },
+    {
+      "path": "host/supports/canopy-support-replanted.png",
+      "sha256": "16cd25b714415ae8e78cc533074f0e6dc20c4ba4c8a596657514b4c995735932"
+    },
+    {
+      "path": "host/supports/canopy-tip-macro.png",
+      "sha256": "cc42ecfab26afea8a6ead3e2221bc240888b7942074ac2ecee28321de001e9d3"
+    },
+    {
+      "path": "host/supports/canopy-WindowFront1.png",
+      "sha256": "2475fd121f2175541edaa7434281a1958ef132334602cafd7d3479533da5127c"
+    },
+    {
+      "path": "host/supports/canopy-WindowSide1.png",
+      "sha256": "39df83f422b86f9d9b540b64078d63673aca79b077facfa0dfe82aaa4563fe70"
+    },
+    {
+      "path": "supports/canopy-ArchFront0.png",
+      "sha256": "2669b33d01d1591f6e8364e0d93ddcb45bc08900dd5d95c189f5c13bc8725e53"
+    },
+    {
+      "path": "supports/canopy-ArchFront1.png",
+      "sha256": "93a6ad0f40eb7726d2c273c2ca06c86a43bd24add20d7d3a9cd190b47f940894"
+    },
+    {
+      "path": "supports/canopy-ArchSide0.png",
+      "sha256": "edad477aae2513fb559f7f4abce393b2f17ae4980dcdcf7a358b00638681837c"
+    },
+    {
+      "path": "supports/canopy-ArchSide1.png",
+      "sha256": "7f647d078b27a7f2ba5125c6f4a692780d00284c4243c92261e30379cb1f4aff"
+    },
+    {
+      "path": "supports/canopy-backlit.png",
+      "sha256": "78cac3fcd1da95202f4cc2f7c1b76a8f6e6f11ef18909344c97d8c49f43a0b9d"
+    },
+    {
+      "path": "supports/canopy-CornerFront1.png",
+      "sha256": "3c1eeebe15673c9fbe4a2eccdd58b46eeecaca7fbaf0558ab7202c60ca3121d0"
+    },
+    {
+      "path": "supports/canopy-CornerSide1.png",
+      "sha256": "6d6634f24007535e97eac9d8c673454169a9fa7d8d23548b71dba5b62afc6b8d"
+    },
+    {
+      "path": "supports/canopy-CylinderFront1.png",
+      "sha256": "f00d5f586645670f548fd30e254d9b0d78a0bc8001b3b53ad64169dc3e77fc31"
+    },
+    {
+      "path": "supports/canopy-CylinderSide1.png",
+      "sha256": "c0e899401cd4a7eea32ab041643b6199a202141b3663bc8c889fb4abbb7649fa"
+    },
+    {
+      "path": "supports/canopy-fork-macro.png",
+      "sha256": "7f5a46211906cbf446e918d9916eae1066d01e45949981cc53e0c1e01d19b43a"
+    },
+    {
+      "path": "supports/canopy-Gallery0.png",
+      "sha256": "d7a1f0d970d4b161de2e46e0260af06eda0183a9694de74dc758339b906c6b55"
+    },
+    {
+      "path": "supports/canopy-Gallery1.png",
+      "sha256": "8ef3fde0b765495ae43a55aa6db61fb81b665e5cfdab632a55d02e22f5037979"
+    },
+    {
+      "path": "supports/canopy-petiole-macro.png",
+      "sha256": "89d14690ac756dad5691d25ccee09eeaf84385b4dfb25738f2e542d858b8c9e2"
+    },
+    {
+      "path": "supports/canopy-root-macro.png",
+      "sha256": "62ebbd9037b1e31abe0e8f53435c39de971ce66212f260b0a317a09987abaa28"
+    },
+    {
+      "path": "supports/canopy-support-cleared.png",
+      "sha256": "3d82bdc4a59339b4d5f20d5d193ed0ceabad35a85a49732ffe70c475687b5bb5"
+    },
+    {
+      "path": "supports/canopy-support-replanted.png",
+      "sha256": "16cd25b714415ae8e78cc533074f0e6dc20c4ba4c8a596657514b4c995735932"
+    },
+    {
+      "path": "supports/canopy-tip-macro.png",
+      "sha256": "cc42ecfab26afea8a6ead3e2221bc240888b7942074ac2ecee28321de001e9d3"
+    },
+    {
+      "path": "supports/canopy-WindowFront1.png",
+      "sha256": "443d6125ad56f43f7f0eb128aeff946871f7b29735dec52c4127460959aa8545"
+    },
+    {
+      "path": "supports/canopy-WindowSide1.png",
+      "sha256": "39df83f422b86f9d9b540b64078d63673aca79b077facfa0dfe82aaa4563fe70"
+    },
+    {
+      "path": "unfold-frames/unfold-0000.png",
+      "sha256": "357493e3f5459210ffdd55e12d23345c48f084cf8f78d899221d84fbdc5540c1"
+    },
+    {
+      "path": "unfold-frames/unfold-0010.png",
+      "sha256": "ccdc3a361bcaa5a9ffc3e9bf57e31728c82b902f00073564f21709e0b6c10050"
+    },
+    {
+      "path": "unfold-frames/unfold-0020.png",
+      "sha256": "5f2c8016e3b41a8aecee42f9e0d2bc162bb6a66e5a235d841554110fb9e442c6"
+    },
+    {
+      "path": "unfold-frames/unfold-0030.png",
+      "sha256": "081a6438bc63e48a9d8366adefeaeb0d3004fe3902b620ec0b3a858094353f8c"
+    },
+    {
+      "path": "unfold-frames/unfold-0040.png",
+      "sha256": "f42c53951edcf627312d5e8e6986b7b5f682f1d6fb35f80c87b7660ece85b748"
+    },
+    {
+      "path": "unfold.mp4",
+      "sha256": "e34547cd3b62e9338664c9ce1c1ba94374e8fcc622e953acf3c37dc77065cd80"
     }
   ],
+  "technicalValidation": {
+    "project": true,
+    "fourSupports": true,
+    "independentHost": true,
+    "cookedRuntime": true,
+    "twoViewColdBake": true,
+    "growthAndUnfoldVideos": true
+  },
   "limitations": [
-    "Four-support canopy visual validation and independent host/Cook remain pending",
+    "M2 remains in progress: upright whole-plant habit, dark leaf overlaps and fork closeups still need art refinement and user review",
     "No general free hanging, reattachment or multi-support obstacle system",
     "Leaf kit contains five photographed silhouettes plus a smaller curved young variant",
-    "Root/fork microdetail and close leaf overlaps remain art review items",
+    "Support gallery remains a neutral diagnostic fixture, not a finished film environment",
     "2048 nodes per root is unchanged; dense generation can exhaust this budget",
     "AI target is reference only; current pictures are actual UE captures"
   ],
@@ -190,6 +813,10 @@
     "Initial canopy still produced leaf strings; revised sample allocation and shoot hierarchy",
     "Continuous brush initially reset spatial fade; fixed and actual held-brush check added",
     "Stone ORM initially used Linear Color instead of Masks; failed image rejected and material errors now hard-fail the runner",
-    "Unavailable SaveCurrentLevelAs API caused callback timeout; verified UE source and switched to EditorLoadingAndSavingUtils.save_map with finally cleanup"
+    "Unavailable SaveCurrentLevelAs API caused callback timeout; verified UE source and switched to EditorLoadingAndSavingUtils.save_map with finally cleanup",
+    "SaveMap did not switch the active editor map, so initial neutral-labelled captures incorrectly used stone; fixed by loading the copy explicitly and asserting the neutral material in actual cold runtime",
+    "Four-support audit build initially shadowed AActor.Tags; variable renamed and rebuilt",
+    "BuildPlugin initially exhausted D: by copying accumulated binaries; failed output retained, inactive Intermediate files losslessly NTFS-compressed and subsequent source-only validation staged on C: via JFA_VALIDATION_ROOT. Generated state recovered and writes made atomic.",
+    "Independent cold hero capture initially sampled a low stone mip after a late material switch; audit now requests resident mips and completes streaming before capture. Earlier passing behavior assertions were not proof of matching texture quality."
   ]
 }

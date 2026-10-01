@@ -1,0 +1,6 @@
+three independent canopy seeds loaded: PASS
+whole-plant study loads neutral support before stone hero: PASS
+connected canopy assembled by actual PCG: PASS
+connected canopy assembled by actual PCG: PASS
+connected canopy assembled by actual PCG: PASS
+spatial canopy bakes real GPU pose with all leaf variants: PASS

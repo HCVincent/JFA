@@ -224,6 +224,12 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
             FMath::SmoothStep(0.f, Q.Parent < 0 ? 3.f : 5.f, float(J)));
         FVector Center = Spatial?Path[J]:Hit.Position + F.Normal * (Radius + .025f);
         if (Natural && Q.Parent<0 && J==0) Center=Hit.Position-F.Normal*(Radius*.85f);
+        if(Canopy && Q.Parent<0 && J<4){
+          // A planted leader emerges from the support; its first ring is fully
+          // buried, so close views do not expose a cut cylinder end.
+          const float Emerge=FMath::SmoothStep(0.f,3.f,float(J));
+          Center=Hit.Position+F.Normal*FMath::Lerp(-Radius*1.3f,Radius+.025f,Emerge);
+        }
         if (Q.Parent >= 0 && J == 0)
           Center = Centers[Q.Parent];
         if (Natural && Q.Parent>=0 && J>0 && J<5) {

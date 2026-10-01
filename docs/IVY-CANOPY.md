@@ -6,20 +6,35 @@
 
 - 中性对照：`/LivingVines/Examples/CinematicStudy/LV_IvyCanopy`。同一 300 × 300 cm 墙面，固定种子 317 / 911 / 2027，各一株。
 - 石墙摄影：`/LivingVines/Examples/CinematicStudy/LV_IvyCourtyard`。使用同一配方；扩大背景仅用于构图，不是新增可生长支撑。近景镜头会裁切植株，完整轮廓以中性对照为准。
-- 新预设：`DA_CanopyDense`。旧 `LV_IvyFoliage`、自然裸枝图和原游戏地图保留。
+- 四支撑对照：`/LivingVines/Examples/CinematicStudy/LV_CanopySupports`，转角、窗洞、圆柱、拱券，共八株。
+- 新预设：`DA_CanopySparse` / `DA_CanopyDense` / `DA_CanopyLedge`。Ledge改变主方向；Sparse/Dense目前主要改变分枝和承叶节奏，习性差异还需美术打磨。旧 `LV_IvyFoliage`、自然裸枝图和原游戏地图保留。
 
 编辑器开启 Show Plugin Content 后可在上述路径打开地图，Play 后左键种植、右键清除、B 切换持续清空/自动恢复、Space 暂停、R 重置。默认一根上限；清到根部后可再次种植。空间短枝的清除 API 是 `ClearAtWorldPosition`，示例右键使用 `RaycastGrowth` 拾取较近的短枝；左键仍用 `RaycastSurface` 在支撑上种植。
 
 ```powershell
-node scripts/ivy-canopy.mjs build --suffix=73206
+node scripts/ivy-canopy.mjs build --suffix=73210
 node scripts/ivy-canopy.mjs assets
+node scripts/ivy-canopy.mjs supports-assets
 node scripts/ivy-canopy.mjs preview
 node scripts/ivy-canopy.mjs audit
+node scripts/ivy-canopy.mjs supports
+node scripts/ivy-canopy.mjs video
 node scripts/ivy-canopy.mjs bake
 node scripts/ivy-canopy.mjs bake-reopen
+node scripts/ivy-canopy.mjs tests
+node scripts/ivy-canopy.mjs host
+node scripts/ivy-canopy.mjs audit --host
+node scripts/ivy-canopy.mjs supports --host
+node scripts/ivy-canopy.mjs package
+node scripts/ivy-canopy.mjs audit --package
+node scripts/ivy-canopy.mjs supports --package
 ```
 
 `assets` 会重新生成这两张样段地图与新材质，保留旧地图；在编辑这些自动生成样段前请另存地图。`build` 的 suffix 用于保留已经打开的旧编辑器 DLL。运行结果、退出码、日志和截图保存在 `.harness/runs/`，索引为 `.harness/ivy-canopy-state.json`。Preview 是形态诊断，不能代替完整产品验证。
+
+`video` 输出真实帧组成的叶片展开和整株生长视频，固定模拟60Hz、每6帧采样一张、以10fps编码，维持实际模拟时长。`bake-reopen` 在独立进程加载保存的网格，以近景和整株两组画面对照动态结果。对照隔离时间缓存并固定LOD0，不能作为通常游戏视图的性能结果。`host` 创建新的无JFA内容宿主；`package` 执行真实Cook，三张新地图均进入打包清单。
+
+大体积构建输出可通过环境变量 `JFA_VALIDATION_ROOT` 指定空余空间充足的目录；仓库、运行日志与状态索引仍留在原处。BuildPlugin先复制源码和必要资源，排除Binaries/Intermediate等可再生成缓存。本轮D:写满后改用C:用户Temp/JFA-CanopyValidation，并无损压缩旧验证宿主的Intermediate释放空间；没有删除旧源码、资产或Saved证据。
 
 ## 本轮结构变化
 
@@ -28,6 +43,8 @@ node scripts/ivy-canopy.mjs bake-reopen
 二、三级短枝沿已经通过拓扑约束的表面路径向外弯出，最大中心离面高度 34 cm；叶片会再向外伸出。短枝有真实相连几何、父节点和独立生命状态。其生存取决于真实表面母枝、祖先生命、出生时刻及三维笔刷记录，而非把整根离面枝条继续映射到下面的墙面覆盖值。连续笔划通过空间线段距离清除；持续按住笔刷保留已经发生的退缩，不会每帧把退缩计时归零。
 
 这只是受限的近墙短枝，不代表完成 M3 的任意障碍、自由长垂挂或重新附着。碰撞与禁入区沿生成路径检查；密集叶片仍可能互相交叠，近景需要继续审查。
+
+根部最初一圈几何完全埋入支撑，前三段逐渐露出，避免近景看到截断圆柱的底面。灰墙和石墙分别保存并冷重开检查：调用SaveMap写出另一张图后必须显式加载副本，不能假定编辑器已经切换当前保存目标。
 
 ## 叶片与材质
 

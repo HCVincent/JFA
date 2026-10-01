@@ -1,0 +1,25 @@
+{
+  "method": "Plant/shadow foreground against same-camera hidden background; max-channel threshold 8/255; union mask",
+  "thresholds": {
+    "minimumForegroundPixels": 1000,
+    "minimumIoU": 0.96,
+    "maximumForegroundColorMAE255": 4
+  },
+  "rows": [
+    {
+      "stage": "canopy-bake",
+      "foregroundPixels": 864900,
+      "silhouetteIoU": 0.9889513238524685,
+      "foregroundColorMAE255": 1.1495232589509385,
+      "passed": true
+    },
+    {
+      "stage": "canopy-wide",
+      "foregroundPixels": 437870,
+      "silhouetteIoU": 0.9924703679174184,
+      "foregroundColorMAE255": 1.0950738803754538,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -8,9 +8,16 @@
   "rows": [
     {
       "stage": "canopy-bake",
-      "foregroundPixels": 864699,
-      "silhouetteIoU": 0.9891661722749766,
-      "foregroundColorMAE255": 1.1433169229986389,
+      "foregroundPixels": 864900,
+      "silhouetteIoU": 0.9889513238524685,
+      "foregroundColorMAE255": 1.1495232589509385,
+      "passed": true
+    },
+    {
+      "stage": "canopy-wide",
+      "foregroundPixels": 437870,
+      "silhouetteIoU": 0.9924703679174184,
+      "foregroundColorMAE255": 1.0950738803754538,
       "passed": true
     }
   ],

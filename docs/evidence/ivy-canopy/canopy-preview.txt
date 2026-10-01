@@ -1,4 +1,5 @@
 three independent canopy seeds loaded: PASS
+whole-plant study loads neutral support before stone hero: PASS
 canopy recording starts with full leaf pool: PASS
 connected canopy assembled by actual PCG: PASS
 connected canopy assembled by actual PCG: PASS

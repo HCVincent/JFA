@@ -74,11 +74,19 @@ def finish(delta):
   try:
    assert levels.save_current_level()
    assert unreal.EditorLoadingAndSavingUtils.save_map(world,base+'/LV_IvyCourtyard')
+   # SaveMap writes the requested package but does not change the active editor
+   # map filename. Explicitly load the copy before changing and saving it.
+   assert levels.load_level(base+'/LV_IvyCourtyard')
    for a in actors.get_all_level_actors():
     if isinstance(a,unreal.LivingVineField):a.get_editor_property('static_support').set_material(0,stone)
     if 'CanopyBackdrop' in [str(t) for t in a.tags]:a.set_actor_hidden_in_game(False)
     if isinstance(a,unreal.CameraActor):a.set_editor_property('auto_activate_for_player',unreal.AutoReceiveInput.PLAYER0 if 'CanopyHero' in [str(t) for t in a.tags] else unreal.AutoReceiveInput.DISABLED)
-   assert levels.save_current_level();unreal.log('IVY_CANOPY_ASSETS_PASS')
+   assert levels.save_current_level()
+   assert levels.load_level(path)
+   for a in actors.get_all_level_actors():
+    if isinstance(a,unreal.LivingVineField):assert a.get_editor_property('static_support').get_material(0)==neutral
+    if 'CanopyBackdrop' in [str(t) for t in a.tags]:assert a.get_editor_property('hidden')
+   unreal.log('IVY_CANOPY_ASSETS_PASS')
   finally:unreal.EditorPythonScripting.set_keep_python_script_alive(False)
  elif time.monotonic()>deadline:
   unreal.unregister_slate_post_tick_callback(handle);unreal.log_error('IVY_CANOPY_ASSETS_TIMEOUT');unreal.EditorPythonScripting.set_keep_python_script_alive(False)
