@@ -1,0 +1,32 @@
+three saved contact fields load: PASS
+saved field runs contact scaffold with per-node state: PASS
+real PCG assembles nonempty layered foliage: PASS
+all compared leaves actually mature through GPU: PASS
+parent chain and unsupported length retain hard constraints: PASS
+saved field runs contact scaffold with per-node state: PASS
+real PCG assembles nonempty layered foliage: PASS
+all compared leaves actually mature through GPU: PASS
+parent chain and unsupported length retain hard constraints: PASS
+saved field runs contact scaffold with per-node state: PASS
+real PCG assembles nonempty layered foliage: PASS
+all compared leaves actually mature through GPU: PASS
+parent chain and unsupported length retain hard constraints: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+matched saved front/side camera exists: PASS
+saved petiole cluster camera exists: PASS
+actual loaded leaf vertex bases match the petiole pivot and physical length convention: PASS
+all leaf petiole bases share an actual supporting branch node: PASS
+actual loaded leaf vertex bases match the petiole pivot and physical length convention: PASS
+all leaf petiole bases share an actual supporting branch node: PASS
+actual loaded leaf vertex bases match the petiole pivot and physical length convention: PASS
+all leaf petiole bases share an actual supporting branch node: PASS

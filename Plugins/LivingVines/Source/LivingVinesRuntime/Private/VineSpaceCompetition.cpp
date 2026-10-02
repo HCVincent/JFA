@@ -1,7 +1,7 @@
 #include "VineSpaceCompetition.h"
 #include <queue>
 namespace LivingVinesShape {
-bool AdvanceAttached(const JFA::FSurfaceAtlas &A,TConstArrayView<uint32> O,TConstArrayView<FLivingVineGuide> Guides,FVector P,int Cell,FVector Heading,float Length,float Radius,FSurfaceSample &Out){
+bool AdvanceAttached(const JFA::FSurfaceAtlas &A,TConstArrayView<uint32> O,TConstArrayView<FLivingVineGuide> Guides,FVector P,int Cell,FVector Heading,float Length,float Radius,FSurfaceSample &Out,TArray<FSurfaceSample>* Crossings){
  if(!A.MeshTriangles.IsValidIndex(Cell)||!O.IsValidIndex(Cell)||O[Cell]||Length<=0)return false;
  double Remain=Length;
  for(int Pass=0;Pass<8;++Pass){
@@ -23,6 +23,10 @@ bool AdvanceAttached(const JFA::FSurfaceAtlas &A,TConstArrayView<uint32> O,TCons
   // A boundary is a stop. No sideways graph detour or nearest-shell jump.
   if(Next<0)return false;
   FVector NewN=A.Frames[Next].Normal;
+  if(Crossings&&FVector::DotProduct(N,NewN)<.9999){
+   Crossings->Add({End,N,Heading,Cell});
+   Crossings->Add({End,NewN,FQuat::FindBetweenNormals(N,NewN).RotateVector(Heading),Next});
+  }
   Heading=FQuat::FindBetweenNormals(N,NewN).RotateVector(Heading).GetSafeNormal();
   P=End;Cell=Next;Remain*=1-Fraction;
   if(Remain<.00001){Out={P,NewN,Heading,Cell};return true;}

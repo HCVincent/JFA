@@ -1,0 +1,275 @@
+{
+  "recordedAt": "2026-10-02T06:46:49.391Z",
+  "engineVersion": "5.8.3",
+  "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+  "baseline": "4179dc5",
+  "technicalPassed": true,
+  "artApproved": false,
+  "runs": {
+    "build": {
+      "directory": "runs/build",
+      "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+      "originalDirectory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T06-42-47-115Z-build-a23cf303"
+    },
+    "tests": {
+      "directory": "runs/tests",
+      "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+      "originalDirectory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T06-42-56-471Z-test-b882e02c"
+    },
+    "capture": {
+      "directory": "runs/capture",
+      "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+      "originalDirectory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T06-43-41-070Z-contact-capture-50d4ecc6"
+    },
+    "runtime": {
+      "directory": "runs/runtime",
+      "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+      "originalDirectory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T06-44-46-003Z-contact-study-whole-audit-e1240c6a"
+    },
+    "bakeReopen": {
+      "directory": "runs/bakeReopen",
+      "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+      "originalDirectory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T06-45-20-945Z-contact-study-bake-reopen-d790bea1"
+    },
+    "legacy": {
+      "directory": "runs/legacy",
+      "sourceFingerprint": "f442e64043b7b0d09eb866559f67fbd8f4bf97ed9958a68ba3fdd2ac49f6b3ad",
+      "originalDirectory": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T06-45-51-094Z-leaf-study-whole-audit-588c3ea6"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "bake/canopy-bake-background.png",
+      "sha256": "2423361fd069a89b5760429067c4d60114dda0f82410c0abe84256c8223147af"
+    },
+    {
+      "path": "bake/canopy-bake-dynamic.png",
+      "sha256": "35dedaa992e7473a0b7af4b7f1949f9307b812187c95d19340f9798567ef553d"
+    },
+    {
+      "path": "bake/canopy-bake-static.png",
+      "sha256": "f872b84e456cd3cf4a2baa502041dc2eb2044dde55dd1174519d2e7a3e20fb8a"
+    },
+    {
+      "path": "bake/canopy-bare-317.png",
+      "sha256": "12720d13bfc66496ac7430361192a1a9c98f575595234f90dfd20fbe18147260"
+    },
+    {
+      "path": "bake/canopy-cluster.png",
+      "sha256": "68d2a85f919512788efc60629a1b8ba4fd52ea184f141dbd9fc986a4a33c9e16"
+    },
+    {
+      "path": "bake/canopy-core-gpu.csv",
+      "sha256": "46ba2cbfe1ad3a66f499a0403c20536066aab56e23fd77bb8f22bc2e3ca0e093"
+    },
+    {
+      "path": "bake/canopy-front-2027.png",
+      "sha256": "1bc9f63acd6b99ef79c0c12fc26ba8093387d93776eb2d8514b014b8d03ae618"
+    },
+    {
+      "path": "bake/canopy-front-317.png",
+      "sha256": "6f779188fb4a2375bfdbe299159862e2f0d2cc4f4f81667e2fdcf30ab7bee63d"
+    },
+    {
+      "path": "bake/canopy-front-911.png",
+      "sha256": "bf15dd1ee563410226ffa963287df94f07b36917ae68b4ba9c822ace46a444c8"
+    },
+    {
+      "path": "bake/canopy-geometry.csv",
+      "sha256": "1e9b0b5700b52f8ec7d6dbf5773dc8d405961957834a8d73df5887b45f2bc952"
+    },
+    {
+      "path": "bake/canopy-hero.png",
+      "sha256": "59ec854fd8170556342feed74065f5991ad053fbff2f4f0f321e960eabf8f4b8"
+    },
+    {
+      "path": "bake/canopy-performance.csv",
+      "sha256": "22b97ac1431e53c3c09ee43bce36fcd189c276a98de57298ed5574f26ecf19f9"
+    },
+    {
+      "path": "bake/canopy-side-317.png",
+      "sha256": "6b7ea09016cdcf3a486ffdf127159fbf6ac23dc285975f5b832a131aec73c4c7"
+    },
+    {
+      "path": "bake/canopy-wide-background.png",
+      "sha256": "ca1895ffae20edd9943a624a7a296c7755277b7c7c999da6f4e5100425a5c726"
+    },
+    {
+      "path": "bake/canopy-wide-dynamic.png",
+      "sha256": "fadcc227e835ec76f53f3e38d1381e4cca4e06f195751a2a6031dbcbffef9f07"
+    },
+    {
+      "path": "bake/canopy-wide-static.png",
+      "sha256": "1ab5f8695043d884f5881b5a0e4ff17add84a92cdb84ca7c80bc4a435f055253"
+    },
+    {
+      "path": "bake/canopy-young.png",
+      "sha256": "e5a973d12831e331d73a171f2127198dbff6fbc56a08a09b51b0359b93b63bb1"
+    },
+    {
+      "path": "bake/comparison.json",
+      "sha256": "b474a623e8a9c5092bbfe74eb52ce55d3bf54cc6cf35dc37313502113239a2ae"
+    },
+    {
+      "path": "capture/2027-bare-front.png",
+      "sha256": "d3718049470e3e0c7459ab59d2831149621aa80d0a7d5c664ead1c87ba9bebf2"
+    },
+    {
+      "path": "capture/2027-bare-side.png",
+      "sha256": "748b6147ce61d8c0c80cd7745eb573611fd08ac992b0a3b32bb7f281fbe508a2"
+    },
+    {
+      "path": "capture/2027-front.png",
+      "sha256": "2d71b948b98e3c9d6272114c2db8543fad1ef1275fa477182f639aceeef1b553"
+    },
+    {
+      "path": "capture/2027-side.png",
+      "sha256": "326824979f4b7c4989ac2878bb77e86b1c90ea8ee8c723121df5e422c94b5a58"
+    },
+    {
+      "path": "capture/317-bare-front.png",
+      "sha256": "d743419128957210ff65656932d55c548999178cb4c6f8d6d707aa9a679baf15"
+    },
+    {
+      "path": "capture/317-bare-side.png",
+      "sha256": "df63762108961d884cb7675ffff2358594c4a14e25064a3d8c28e1a3097e4497"
+    },
+    {
+      "path": "capture/317-front.png",
+      "sha256": "ee5df4881b89f35d1f829178262f56db96d2c305ae18ea101522f6d4dfc03344"
+    },
+    {
+      "path": "capture/317-side.png",
+      "sha256": "1d535dfa62c0f3250097ca6695b933700c9321cef25cde0b7e3a802d4d7a1767"
+    },
+    {
+      "path": "capture/911-bare-front.png",
+      "sha256": "611d1e76998030316a19dc4b4bbf16edcb67095c8d0f72aada1e805b2c0b2f08"
+    },
+    {
+      "path": "capture/911-bare-side.png",
+      "sha256": "b14f5dd29710ec7836df995160022344a9a51376f9de2f468f1d1eef24386270"
+    },
+    {
+      "path": "capture/911-front.png",
+      "sha256": "13e0ad819798be6e9fe1b684df2905173ce8a50e3c191c4b781b3b8f3f510840"
+    },
+    {
+      "path": "capture/911-side.png",
+      "sha256": "afe831aa983d458cd50ac5de24c2e624e93a1c7b163bb2f440b404968fffb138"
+    },
+    {
+      "path": "capture/cluster-bare-front.png",
+      "sha256": "ba1392c263268c4eb4386fd438a093bd1f1746419249002fef7487e7105d27f9"
+    },
+    {
+      "path": "capture/cluster-bare-side.png",
+      "sha256": "f5567f864c9d8805c8a5db079e68cda3cce36c0468f33b4d8ef11d89f3f8025e"
+    },
+    {
+      "path": "capture/cluster-side.png",
+      "sha256": "7f4f2fbde24dfbf5a1e86ded93ebeba1ba1bb1e5d312c827ac7a71c7aa628371"
+    },
+    {
+      "path": "capture/cluster.png",
+      "sha256": "a15e1045a951ad83d3b422e58ab925b5f9e8de4ebf8990bea1ca250ebcc45c32"
+    },
+    {
+      "path": "capture/core-gpu.csv",
+      "sha256": "08eb64ffc0477953711a95ff8883a1a73a7f4e35554b38aa383cd3bac2359b8e"
+    },
+    {
+      "path": "capture/leaf-kit.csv",
+      "sha256": "97713187f7c043393f1053baef5873a083225f2d77faff0fb3e4d760445d97cb"
+    },
+    {
+      "path": "capture/leaves.csv",
+      "sha256": "e2fdf37758b5b034cce08a523aceb9fd4c23b8cc39129a86601cceddb0bde4b0"
+    },
+    {
+      "path": "capture/nodes.csv",
+      "sha256": "c1a5c024d4e7a97f7788b34705587a931d5efae81fb6b067fcc080edea5f6b77"
+    },
+    {
+      "path": "capture/performance.csv",
+      "sha256": "68a5285cab4c92a4e160316aed1ed087f4e37a929d31d8a1925e1f14b33ed625"
+    },
+    {
+      "path": "capture/root.png",
+      "sha256": "6d020c0d6ed02c79cd2b7b19a0b0b4f9ea5228b85b860a294eedb1f39fe366cb"
+    },
+    {
+      "path": "failures/ring-before-corner-fix.png",
+      "sha256": "0ba59eb1b527b4df0d707b6eda02f60a7f48c02b68ab92575bd12be33458676e"
+    },
+    {
+      "path": "failures/ring-before-gravity.png",
+      "sha256": "d8dc820cfd23075452a239fa554b4bf74a57120a76419510b484c1ca1b631e06"
+    },
+    {
+      "path": "failures/root-flat-cap.png",
+      "sha256": "a064cebcd02d7ae58fe989fe551c0ef0743d513329212bf912f3d2f3f84e15d3"
+    },
+    {
+      "path": "runtime/canopy-bare-317.png",
+      "sha256": "c6530e6e6f4390ab51f3c8161da30af32efa071efcfea905d4303b54bdc69826"
+    },
+    {
+      "path": "runtime/canopy-cluster.png",
+      "sha256": "3f28a9bbe4054818928ac82068205aceaa2aa66db25aa2607bf0a7c0054c027f"
+    },
+    {
+      "path": "runtime/canopy-core-gpu.csv",
+      "sha256": "ecc939592c0372ca06eeea50ef92ef4c4d551819619ab61be8603b931d102089"
+    },
+    {
+      "path": "runtime/canopy-front-2027.png",
+      "sha256": "9696b6e713d5b331fc2249137bc00764691fbd810c85aef37e9a78b849846ae5"
+    },
+    {
+      "path": "runtime/canopy-front-317.png",
+      "sha256": "7aa5d38db15d6561b006a78694fa53acda6a874344ae12b287fe798d53cc8018"
+    },
+    {
+      "path": "runtime/canopy-front-911.png",
+      "sha256": "d53b787a9ce60b5cd6d50cc5c2350233ad29d52f4caddbe98ffa2e9d166d413d"
+    },
+    {
+      "path": "runtime/canopy-geometry.csv",
+      "sha256": "1e9b0b5700b52f8ec7d6dbf5773dc8d405961957834a8d73df5887b45f2bc952"
+    },
+    {
+      "path": "runtime/canopy-hero.png",
+      "sha256": "74723351f0800f191e7af09d721146b2a382c5e0c33a9f50e1e784d2fc388f6d"
+    },
+    {
+      "path": "runtime/canopy-performance.csv",
+      "sha256": "61cfbb991ef60314a8f3b43627a175319a2abd288a44421a4dda8d125a174a02"
+    },
+    {
+      "path": "runtime/canopy-recovered.png",
+      "sha256": "70ee565960a728afcbf5e2b639d1a99cc17156006892f380f5dc1d65e303d6ce"
+    },
+    {
+      "path": "runtime/canopy-replanted.png",
+      "sha256": "d6038295248b2900ae3c9347f78ce5969daf8190d7faa57748c11847221a19b1"
+    },
+    {
+      "path": "runtime/canopy-side-317.png",
+      "sha256": "866e450471b62c63bc0131420c333ca18f9700a9d64529fcc9d8715c7b184258"
+    },
+    {
+      "path": "runtime/canopy-spatial-cleared.png",
+      "sha256": "fa6ab72844851113c3d3f51e1707a0d38d23d24ffee8effa7cc6450e420b51d3"
+    },
+    {
+      "path": "runtime/canopy-young.png",
+      "sha256": "5ece5f03fa69f36eb90c63aac798727e6edb4117ebf469808c3a64cd5c4633ca"
+    }
+  ],
+  "limitations": [
+    "Current independent host/Cook not rerun; previous acceptance remains historical.",
+    "Shape and local layering improved; dense reference coverage and cinematic presentation remain unaccepted.",
+    "Leaf carrier vertex depth includes masked regions and is diagnostic, not proof of visible intersections."
+  ]
+}

@@ -1,0 +1,29 @@
+Log file: C:\Users\hc1449\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+Using 'git status' to determine working set for adaptive non-unity build (D:\UE5_Projects\JFA).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\PCH.JFA.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\Module.JFA.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesEditor\Module.LivingVinesEditor.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\LivingVinesIvyFoliageAudit.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\JFAContactGrowthTests.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesEditor\PCH.LivingVinesEditor.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\LivingVineArt.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineContactGrowth.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\Module.LivingVinesRuntime.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineExploringGrowth.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\PCH.LivingVinesRuntime.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineIvyFoliage.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineGarden.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineMeshSurface.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineSpaceCompetition.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineSurface.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineSurfaceWalk.cpp.dep.json!
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.08 seconds
+Output binary: D:\UE5\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 3.11 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 2.9kb

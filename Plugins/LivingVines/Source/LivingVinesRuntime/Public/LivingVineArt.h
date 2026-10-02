@@ -86,6 +86,12 @@ class LIVINGVINESRUNTIME_API ULivingVineArtPreset : public UDataAsset
     /** Several exploring tips share the root budget; earlier branches cannot consume it first. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Morphology")
     bool ExploringGrowth = false;
+    /** Contact-aware scaffold. Historical presets keep their previous generator. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Contact canopy") bool ContactCanopy = false;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Contact canopy", meta=(ClampMin="10", ClampMax="300", Units="cm"))
+    float MaxUnsupportedLength = 110;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Contact canopy", meta=(ClampMin="0", ClampMax="2"))
+    float ShootGravity = .85f;
     /** Branch-correlated leaf pose/tint. Last mesh in the leaf pool is reserved for terminal leaves. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Leaf clusters")
     bool OrganizedFoliage = false;

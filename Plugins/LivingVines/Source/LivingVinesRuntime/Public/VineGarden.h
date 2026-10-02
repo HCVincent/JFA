@@ -73,6 +73,8 @@ public:
  TArray<FVector4f> Nodes;
  /** Actual local segment endpoint/radius. Empty for the legacy generators. */
  TArray<FVector4f> NodeSpheres;
+ /** Contact mode diagnostics: role, attached, continuous unsupported length, support gap. */
+ TArray<FVector4f> ContactDiagnostics;
  TArray<FTransform> LeafTransforms;
  TArray<int32> LeafNodes;
  /** Ordered alongside LeafTransforms, used only by OrganizedFoliage. */

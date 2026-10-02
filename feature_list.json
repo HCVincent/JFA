@@ -1079,9 +1079,10 @@
           "四支撑正面/侧面/背光及根叉/叶柄/芽尖实际微距和展开视频；成簇疏密与离面厚度成立，不用叶丛遮住骨架",
           "固定Root/Branch/Node身份派生叶序，追加根/删除存活株与暂停/风相位重复一致；Legacy和M1裸枝路径保留",
           "连接叶柄/曲面叶/幼叶变体/分档网格与相配动态静态材质，GPU年龄展开及CPU oracle一致",
-          "三种结构预设分别有疏密/节奏区别，檐口离面/重新接触仍明确留M3，不能宣称本阶段垂挂完成",
+          "三种结构预设分别有疏密/节奏区别；按2026-10-02用户要求将贴附/承叶/探索枝、离面/重力/再接触提前到M2，见docs/IVY-CONTACT-REWORK.md；旧模式回归保留",
           "实际RHI运行清除/名额回收/再种与旧图/记录回归；默认资源独立宿主和Cook实际验证",
-          "原始网格/PCG/CPU/GPU性能保存，艺术目标仍需最后用户审看，不以单张成熟图或harness替代"
+          "原始网格/PCG/CPU/GPU性能保存，艺术目标仍需最后用户审看，不以单张成熟图或harness替代",
+          "返工必须提供同镜头正面/侧面有叶与无叶骨架图、接触状态与叶群内层分布；不得以最大离面距离或自由节点数量单独证明厚度"
         ]
       },
       "requiredEvidence": [
@@ -1158,8 +1159,21 @@
           "kind": "visual",
           "path": "docs/evidence/ivy-exploring/checkpoint.json",
           "summary": "Opt-in deterministic interleaved tip scaffold with tapered parent junctions; original reference scene and neutral fixture. 26 real-RHI tests, 32 runtime checks, 15 mature asset-swap checks and cold static parity. Only attached growth; art unaccepted and host/Cook pending."
+        },
+        {
+          "kind": "visual",
+          "path": "docs/evidence/ivy-contact/checkpoint.json",
+          "summary": "Contact-aware attached/bearing/explorer scaffold, gravity/reattachment and hollow-rim tests; secondary bearing shoots, measured petiole bases and leaf depth bands. 27 real-RHI tests, runtime and legacy regression, matched front/side/bare/root images and cold bake pass. Overall M2 art rejected; host/Cook pending."
         }
-      ]
+      ],
+      "rework": {
+        "contract": "docs/IVY-CONTACT-REWORK.md",
+        "baseline": "4179dc5",
+        "structure": "verified",
+        "canopy": "implemented-art-unaccepted",
+        "assetCalibration": "verified",
+        "matchedViewReview": "completed-art-rejected"
+      }
     }
   ],
   "planning": {
@@ -1168,7 +1182,7 @@
     "review": "docs/evidence/product-plan-review.json",
     "activeFeature": "feat-025",
     "nextAcceptanceFeature": "feat-025",
-    "nextPlannedDirection": "M2第三步第一版已完成多枝梢贴附生成；继续带碰撞验证的贴附/脱离/重力/再接触、叶群组织与原始资源动态适配。蓝色预览和空心管专项未完成；美术未验收。",
+    "nextPlannedDirection": "接触结构返工已有真实验证与同镜头审图；M2继续密集区域有效叶面覆盖、减少叶带/叶串和提升整体美术，不批准影视级完成。",
     "priorityPolicy": "默认植物效果与环境美术工作流优先；保留已验收Runtime交互，先自然骨架、叶簇与垂挂，再产品化；素材授权文件或替换在效果定稿后最后收尾。",
     "backlogPolicy": "长期路线保存在 roadmap，当前功能状态与验收条件不变；阶段完成后再逐项登记未来功能，WIP=1。",
     "competitiveReview": "docs/CRAZY-IVY-COMPARISON.md",
@@ -1219,6 +1233,7 @@
     "leafStudy": "docs/IVY-LEAF-STUDY.md",
     "climbingStudy": "docs/IVY-CLIMBING-STUDY.md",
     "assetIsolation": "docs/IVY-ASSET-ISOLATION.md",
-    "exploringStudy": "docs/IVY-EXPLORING-STUDY.md"
+    "exploringStudy": "docs/IVY-EXPLORING-STUDY.md",
+    "contactRework": "docs/IVY-CONTACT-REWORK.md"
   }
 }

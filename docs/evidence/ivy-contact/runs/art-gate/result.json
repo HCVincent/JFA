@@ -1,0 +1,17 @@
+{
+  "label": "contact-art-gate",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "scripts/contact-canopy.mjs",
+    "verify"
+  ],
+  "cwd": "D:\\UE5_Projects\\JFA",
+  "startedAt": "2026-10-02T07:00:10.926Z",
+  "finishedAt": "2026-10-02T07:00:14.169Z",
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "spawnError": null,
+  "pid": 59480,
+  "logPath": "D:\\UE5_Projects\\JFA\\.harness\\runs\\2026-10-02T07-00-10-923Z-contact-art-gate-05278615\\output.log"
+}

@@ -17,10 +17,12 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
   const bool NaturalLeaves = Natural && Art->NaturalFoliage;
   const bool Canopy = NaturalLeaves && Art->NaturalCanopy;
   const bool Exploring = Canopy && Art->ExploringGrowth;
+  const bool Contact = Exploring && Art->ContactCanopy;
   const double Started = FPlatformTime::Seconds();
   Foliage->CleanupLocalImmediate(true);
   Nodes.Reset();
   NodeSpheres.Reset();
+  ContactDiagnostics.Reset();
   DevelopmentKeys.Reset();
   LeafTransforms.Reset();
   LeafNodes.Reset();
@@ -73,7 +75,8 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
     TArray<TArray<int>> PlannedNodes;
     if(Exploring){
       const FVector* Root=RootPositions.Find(Seed.Id);
-      Planned=LivingVinesShape::BuildExploringScaffold(SurfaceAtlas,Obstacles,ActiveGuides,Art,
+      auto Build=Contact?LivingVinesShape::BuildContactScaffold:LivingVinesShape::BuildExploringScaffold;
+      Planned=Build(SurfaceAtlas,Obstacles,ActiveGuides,Art,
         Root?*Root:SF.Position,Start,Up,7919+Seed.Id*971+ArtSeed,2048);
       Branches.Reset();PlannedNodes.SetNum(Planned.Num());
       for(const auto& Plan:Planned){const auto& First=Plan.Samples[0];
@@ -85,7 +88,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         if(!PlannedNodes[Plan.ParentBranch].IsValidIndex(Plan.ParentSample))continue;
         Q.Parent=PlannedNodes[Plan.ParentBranch][Plan.ParentSample];Q.Birth=Nodes[Q.Parent].W+Art->BudDelay;
       }
-      const bool Spatial=Canopy&&Q.Depth>=2;
+      const bool Spatial=Canopy&&!Contact&&Q.Depth>=2;
       TArray<int> Route;
       TSet<int> Used;
       int Cell = Q.Cell, Previous = INDEX_NONE;
@@ -247,9 +250,10 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Radius *= Natural && Q.Parent>=0 ? 1.f : FMath::Lerp(
             Q.Parent < 0 ? (Natural ? .32f : .10f) : .12f, 1.f,
             FMath::SmoothStep(0.f, Q.Parent < 0 ? 3.f : 5.f, float(J)));
-        FVector Center = Spatial?Path[J]:Hit.Position + F.Normal * (Radius + .025f);
-        if (Natural && Q.Parent<0 && J==0) Center=Hit.Position-F.Normal*(Radius*.85f);
-        if(Canopy && Q.Parent<0 && J<4){
+        if(Contact)Radius=Planned[B].Samples[J].Radius;
+        FVector Center = (Spatial||Contact)?Path[J]:Hit.Position + F.Normal * (Radius + .025f);
+        if (Natural && !Contact && Q.Parent<0 && J==0) Center=Hit.Position-F.Normal*(Radius*.85f);
+        if(Canopy && !Contact && Q.Parent<0 && J<4){
           // A planted leader emerges from the support; its first ring is fully
           // buried, so close views do not expose a cut cylinder end.
           const float Emerge=FMath::SmoothStep(0.f,3.f,float(J));
@@ -257,7 +261,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         }
         if (Q.Parent >= 0 && J == 0)
           Center = Centers[Q.Parent];
-        if (Natural && Q.Parent>=0 && J>0 && J<5) {
+        if (Natural && !Contact && Q.Parent>=0 && J>0 && J<5) {
           const float Blend=FMath::SmoothStep(0.f,5.f,float(J));
           Center=FMath::Lerp(Centers[Q.Parent]+Directions[Q.Parent]*(J*Art->InternodeLength),Center,Blend);
         }
@@ -294,9 +298,11 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         }
         int Id = Nodes.Num();
         if(Exploring)PlannedNodes[B].Add(Id);
-        Nodes.Add(FVector4f(Spatial&&(J>0||Nodes[Q.Parent].X<0)?-1.f:Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
+        const bool FreeNode=Contact?!Planned[B].Samples[J].Attached:Spatial&&(J>0||Nodes[Q.Parent].X<0);
+        Nodes.Add(FVector4f(FreeNode?-1.f:Hit.Cell % Grid.X + .5f, Hit.Cell / Grid.X + .5f,
                             float(Prev), Q.Birth + Distance / 100));
         NodeSpheres.Add(FVector4f(FVector3f(Center),Radius));
+        if(Contact)ContactDiagnostics.Add(FVector4f(float(Planned[B].Role),Planned[B].Samples[J].Attached?1.f:0.f,Planned[B].Samples[J].UnsupportedLength,Hit.Distance-Radius));
         DevelopmentKeys.Add(FVector2f(float(Seed.Id), float(Natural ? B*512+J : Id - RootBase)));
         Centers.Add(Center);
         Directions.Add(Direction);
@@ -332,10 +338,11 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         const float Density =
             Art ? LivingVinesArt::GuideDensity(Hit.Position, ActiveGuides) : 1;
         const float TipDensity=NaturalLeaves?FMath::Lerp(1.f,.18f,Art->TipLeafFalloff*FMath::SmoothStep(.58f,1.f,Progress)):1.f;
+        const bool FreeExplorer=Contact&&Planned[B].Role==LivingVinesShape::EShootRole::Explorer&&!Planned[B].Samples[J].Attached;
         const bool Leaf =
             NaturalLeaves ? (J>(Q.Depth?1:4) && J<Path.Num()-1 && Art->LeafDensity*Density>0 &&
-              Distance-LastLeaf>=NextLeaf/FMath::Max(.01f,Art->LeafDensity*Density*TipDensity*(Q.Depth?1.12f:.48f)*
-                (Canopy?1.f:LivingVinesFoliage::ClusterEnvelope(Distance,BranchArc,LeafSeed,Art->ClusterStrength)))) :
+              Distance-LastLeaf>=NextLeaf/FMath::Max(.01f,Art->LeafDensity*Density*TipDensity*(Q.Depth?1.12f:.48f)*(FreeExplorer?.35f:1.f)*
+                 (Contact?LivingVinesFoliage::CanopyDensity(Center,Seed.Id+ArtSeed):(Canopy?1.f:LivingVinesFoliage::ClusterEnvelope(Distance,BranchArc,LeafSeed,Art->ClusterStrength))))) :
             Art ? (J > 6 && J < Path.Num() - 3 &&
                    Art->LeafDensity * Density > 0 &&
                    Distance - LastLeaf >=
@@ -346,6 +353,7 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
           if(NaturalLeaves){
             const int32 Identity=int32(HashCombine(GetTypeHash(LeafSeed),GetTypeHash(J)));
             auto Placement=LivingVinesFoliage::OrganizedLeaf(Center,Direction,Side,F.Normal,LeafOrder,Q.Depth,Progress,LeafSeed,Identity,Art->LeafScale,Art->OutwardPitch);
+            if(Contact)Placement=LivingVinesFoliage::ContactLeaf(Center,Direction,Side,F.Normal,LeafOrder,Progress,LeafSeed,Identity,Art->LeafScale*(FreeExplorer?.62f:1.f));
             auto LT=Art->OrganizedFoliage?Placement.Transform:LivingVinesFoliage::AttachedLeaf(Center,Direction,Side,F.Normal,LeafOrder,Q.Depth,Progress,
               Identity,Art->LeafScale,Art->OutwardPitch,Canopy);
             ++LeafOrder;
@@ -354,8 +362,15 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
               Extent=FMath::Max(Extent,float(Mesh->GetBounds().Origin.Size()+Mesh->GetBounds().BoxExtent.Size()));
             const auto Pool=GetLeafMeshes();
             const int32 MeshIndex=Placement.Terminal?FMath::Max(0,Pool.Num()-1):Placement.MatureVariant%FMath::Max(1,Pool.Num()-1);
+            if(Contact&&Pool.IsValidIndex(MeshIndex)){
+              // The bundled leaf kit has its petiole base at local zero. Match
+              // physical length across silhouettes, rather than mesh-box scale.
+              const auto Bounds=Pool[MeshIndex]->GetBounds();
+              const float Length=FMath::Max(1.f,float(Bounds.Origin.X+Bounds.BoxExtent.X));
+              LT.SetScale3D(LT.GetScale3D()*(12.f/Length));
+            }
             FVector BladeCenter=Center;float BladeRadius=0;bool Spaced=true;
-            if(Art->OrganizedFoliage&&Art->LeafSeparation>0&&Pool.IsValidIndex(MeshIndex)){
+            if(Art->OrganizedFoliage&&!Contact&&Art->LeafSeparation>0&&Pool.IsValidIndex(MeshIndex)){
               const auto Bounds=Pool[MeshIndex]->GetBounds();
               BladeCenter=LT.TransformPosition(Bounds.Origin*LeafScaleMultiplier);
               BladeRadius=FMath::Min(Bounds.BoxExtent.X,Bounds.BoxExtent.Y)*LT.GetScale3D().GetMax()*LeafScaleMultiplier;
@@ -454,6 +469,8 @@ void AVineGarden::RebuildMeshSurface(FIntPoint Grid,
         Ring=P.Num();const FVector Linear=FMath::Lerp(Centers[A],Centers[B],T);
         FVector Offset=FMath::CubicInterp(Centers[A],Directions[A]*Len,Centers[B],Directions[B]*Len,T)-Linear;
         Offset=Offset.GetClampedToMaxSize(FMath::Min(.6f,Len*.12f));
+        // A checked contact skeleton is not subsequently bent through its support.
+        if(Contact)Offset=FVector::ZeroVector;
         if(!LivingVinesArt::SegmentAllowed(Linear,Linear+Offset,FMath::Lerp(Radii[A],Radii[B],T),ActiveGuides))Offset=FVector::ZeroVector;
         for(int K=0;K<=12;++K){const int IA=A*13+K,IB=B*13+K;
           P.Add(FMath::Lerp(P[IA],P[IB],T)+Offset);

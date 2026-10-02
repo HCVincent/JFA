@@ -29,5 +29,5 @@ LIVINGVINESRUNTIME_API TArray<FSurfaceSample> WalkNaturalSurface(
 LIVINGVINESRUNTIME_API FVector TransportSide(FVector OldTangent,FVector Tangent,FVector Side,FVector SurfaceNormal);
 LIVINGVINESRUNTIME_API bool AdvanceAttached(const JFA::FSurfaceAtlas &,
   TConstArrayView<uint32>,TConstArrayView<FLivingVineGuide>,FVector P,int32 Cell,
-  FVector Heading,float Length,float Radius,FSurfaceSample &Out);
+  FVector Heading,float Length,float Radius,FSurfaceSample &Out,TArray<FSurfaceSample>* Crossings=nullptr);
 }

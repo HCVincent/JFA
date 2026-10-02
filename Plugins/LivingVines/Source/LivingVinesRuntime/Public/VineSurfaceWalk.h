@@ -4,6 +4,11 @@ namespace LivingVinesShape {
 struct LIVINGVINESRUNTIME_API FSurfaceSample {
   FVector Position, Normal, Direction;
   int32 Cell = INDEX_NONE;
+  // Used by contact growth only. Position is its actual centreline, not a later lifted surface path.
+  bool Attached = true;
+  float UnsupportedLength = 0;
+  float Radius = 0;
+  FVector Velocity = FVector::ZeroVector;
 };
 /** Bounded continuous motion. The graph certifies connectivity, not shape.
  * Projection is restricted to the current triangle and its topological neighbours.

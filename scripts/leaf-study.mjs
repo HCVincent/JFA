@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {root,config,runLogged,sourceFingerprint,readJson} from './lib/harness.mjs';
 const c=await config(),mode=process.argv[2],before=await sourceFingerprint(),started=Date.now();
-const exploring=process.argv.includes('--exploring'),climbing=exploring||process.argv.includes('--climbing'),prefix=exploring?'exploring-study':climbing?'climbing-study':'leaf-study';
+const contact=process.argv.includes('--contact'),exploring=contact||process.argv.includes('--exploring'),climbing=exploring||process.argv.includes('--climbing'),prefix=contact?'contact-study':exploring?'exploring-study':climbing?'climbing-study':'leaf-study';
 if(exploring&&!['whole','whole-audit','bake','bake-reopen','video'].includes(mode))throw Error('Exploring study supports whole|whole-audit|bake|bake-reopen|video; create the separate fixture first.');
 if(!['assets','capture','whole-assets','whole','whole-audit','bake','bake-reopen','video','supports-assets','supports'].includes(mode))throw Error('leaf-study.mjs assets|capture|whole-assets|whole|whole-audit|bake|bake-reopen|video|supports-assets|supports [--climbing]');
 if(mode.startsWith('supports')&&!climbing)throw Error('Support study currently requires --climbing');
@@ -14,7 +14,7 @@ if(bake){extra.push('-IvyCanopyBake');if(mode==='bake')extra.push('-CanopyBakeOu
 const common=['-RenderOffscreen','-d3d12','-ddc=InstalledNoZenLocalFallback','-unattended','-nop4','-nosound','-stdout','-FullStdOutLogOutput'];
 if(climbing)common.push('-IvyClimbingStudy');
 const args=assets?['-ExecutePythonScript='+path.join(root,mode==='supports-assets'?'scripts/create_climbing_supports.py':mode==='assets'?(climbing?'scripts/create_climbing_leaf_study.py':'scripts/create_leaf_study.py'):'scripts/create_organized_canopy.py')]:[
- exploring?'/Game/Diagnostics/CrazyIvy/LV_ExploringNeutral':'/LivingVines/Examples/CinematicStudy/'+(mode==='supports'?'LV_ClimbingSupports':whole?(climbing?'LV_ClimbingCanopy':'LV_OrganizedCanopy'):(climbing?'LV_ClimbingLeafStudy':'LV_LeafStudy')),'-game','-LivingVinesAudit','-IvyFoliageAudit',mode==='supports'?'-IvyCanopySupports':whole?'-IvyCanopyPreview':'-IvyLeafStudy',...(mode==='whole-audit'?['-IvyCanopyAudit']:[]),...extra,
+ exploring?'/Game/Diagnostics/CrazyIvy/'+(contact?'LV_ContactNeutral':'LV_ExploringNeutral'):'/LivingVines/Examples/CinematicStudy/'+(mode==='supports'?'LV_ClimbingSupports':whole?(climbing?'LV_ClimbingCanopy':'LV_OrganizedCanopy'):(climbing?'LV_ClimbingLeafStudy':'LV_LeafStudy')),'-game','-LivingVinesAudit','-IvyFoliageAudit',mode==='supports'?'-IvyCanopySupports':whole?'-IvyCanopyPreview':'-IvyLeafStudy',...(mode==='whole-audit'?['-IvyCanopyAudit']:[]),...extra,
  '-benchmark','-fps=60','-usefixedtimestep','-windowed','-ForceRes','-ResX=1920','-ResY=1080'];
 const r=await runLogged(prefix+'-'+mode,path.join(c.engineRoot,'Engine/Binaries/Win64/UnrealEditor.exe'),[path.join(root,c.uproject),...args,...common],{timeoutMs:360000});
 const log=await fs.readFile(r.logPath,'utf8');

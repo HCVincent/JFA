@@ -7,6 +7,9 @@ struct FLeafPlacement {
  int32 MatureVariant = 0;
  bool Terminal = false;
 };
+LIVINGVINESRUNTIME_API float CanopyDensity(FVector Position,int32 Seed);
+LIVINGVINESRUNTIME_API FLeafPlacement ContactLeaf(FVector Center,FVector Tangent,FVector Side,
+ FVector Normal,int32 Order,float Progress,int32 BranchSeed,int32 LeafSeed,float Scale);
 /** Stable branch phenotype with restrained per-leaf variation; independent of world transform. */
 LIVINGVINESRUNTIME_API FLeafPlacement OrganizedLeaf(FVector Center,FVector Tangent,FVector Side,
  FVector SurfaceNormal,int32 Order,int32 Depth,float Progress,int32 BranchSeed,int32 LeafSeed,

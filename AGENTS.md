@@ -32,6 +32,7 @@ Before writing code:
 - node scripts/verify.mjs：完整 build + test + 当前源码对应的视觉/性能证据门槛；项目未创建时必须失败。
 
 ## Definition of Done
+M2 当前返工合同见 docs/IVY-CONTACT-REWORK.md：贴附/承叶/探索枝职责及离面/重力/再接触必须真实验证；同镜头正面、侧面、有叶、无叶图不可缺失。最大离面距离和自由节点数量不能单独证明叶群厚度或美术通过。
 一个功能 done only when：行为实现、对应 verification 实际通过、feature_list.json 中 Evidence 引用存在且有结论、依赖完成。每项 requiredEvidence 是最低要求，不能用 harness 通过代替功能通过。
 全部完成还要求真实 UE 场景可交互；growth / retreat / obstacle 三段视觉证据；GPU 对照与误差数据；重开编辑器后仍能复现；完整 verify 通过；干净且可重启的 Git 检查点。
 

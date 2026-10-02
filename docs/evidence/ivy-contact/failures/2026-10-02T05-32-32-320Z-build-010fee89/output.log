@@ -1,0 +1,105 @@
+Log file: C:\Users\hc1449\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+Using 'git status' to determine working set for adaptive non-unity build (D:\UE5_Projects\JFA).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\LivingVinesIvyFoliageAudit.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\PCH.JFA.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesEditor\PCH.LivingVinesEditor.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Intermediate\Build\Win64\x64\UnrealEditor\Development\JFA\Module.JFA.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesEditor\Module.LivingVinesEditor.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\LivingVineArt.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\Module.LivingVinesRuntime.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\PCH.LivingVinesRuntime.h.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineExploringGrowth.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineGarden.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineIvyFoliage.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineSpaceCompetition.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineSurface.cpp.dep.json!
+CppDependencyCache - There is no partition covering path to D:\UE5_Projects\JFA\Plugins\LivingVines\Intermediate\Build\Win64\x64\UnrealEditor\Development\LivingVinesRuntime\VineSurfaceWalk.cpp.dep.json!
+Building JFAEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\UE5\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35221 toolchain (D:\UE5_Projects\JFA\.harness\sdk\HostWin64\Win64\VS2022\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from JFA unity file: LivingVinesIvyFoliageAudit.cpp, JFAContactGrowthTests.cpp
+[Adaptive Build] Excluded from LivingVinesRuntime unity file: LivingVineArt.cpp, VineContactGrowth.cpp, VineExploringGrowth.cpp, VineGarden.cpp, VineIvyFoliage.cpp, VineMeshSurface.cpp, VineSpaceCompetition.cpp, VineSurface.cpp, VineSurfaceWalk.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 14 action(s)
+  CPU 12 physical cores, 24 logical cores
+  Memory 63.72 GB physical, 36.3 GB/76.13 GB committed
+  UBA Storage capacity 40 GB
+[1/14] Compile [x64] VineExploringGrowth.cpp [NoUba]
+[2/14] Compile [x64] VineSpaceCompetition.cpp [NoUba]
+[3/14] Compile [x64] VineContactGrowth.cpp [NoUba]
+[4/14] Compile [x64] VineSurfaceWalk.cpp [NoUba]
+[5/14] Link [x64] UnrealEditor-LivingVinesEditor-73235.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesEditor/UnrealEditor-LivingVinesEditor-73235.lib ?????? D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesEditor/UnrealEditor-LivingVinesEditor-73235.exp
+[6/14] Compile [x64] JFAContactGrowthTests.cpp [NoUba]
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(15,88): warning C4305: ????????: ????double??????float??????
+  if(!AdvanceFreeShoot(Floor,Mask,Reach,{},S,S.Direction,EShootRole::Explorer,3,.3,110,.85,Next))break;
+                                                                                       ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(15,81): warning C4305: ????????: ????double??????float??????
+  if(!AdvanceFreeShoot(Floor,Mask,Reach,{},S,S.Direction,EShootRole::Explorer,3,.3,110,.85,Next))break;
+                                                                                ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(18,119): warning C4305: ????????: ????double??????float??????
+  FSurfaceSample Control;if(AdvanceFreeShoot(Floor,Mask,Reach,{},NoGravity,NoGravity.Direction,EShootRole::Explorer,3,.3,110,0,Control))NoGravity=Control;
+                                                                                                                      ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(25,141): warning C4305: ????????: ????double??????float??????
+ for(int I=0;I<100;++I){FSurfaceSample V;if(!AdvanceFreeShoot(Floor,Mask,Reach,{},Vertical,Vertical.Direction,EShootRole::Explorer,3,.3,110,.85,V))break;
+                                                                                                                                            ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(25,134): warning C4305: ????????: ????double??????float??????
+ for(int I=0;I<100;++I){FSurfaceSample V;if(!AdvanceFreeShoot(Floor,Mask,Reach,{},Vertical,Vertical.Direction,EShootRole::Explorer,3,.3,110,.85,V))break;
+                                                                                                                                     ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(28,124): warning C4305: ??????????: ????double??????float??????
+ Reach.Init(0,Floor.ActiveNodes);FSurfaceSample Near{FVector(0,0,1),FVector::UpVector,FVector::DownVector,Hit.Cell,false,8,.3},Out;
+                                                                                                                           ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(29,172): warning C4305: ????????: ????double??????float??????
+ TestFalse(TEXT("a nearby unreachable sheet cannot become a reattachment shortcut"),AdvanceFreeShoot(Floor,Mask,Reach,{},Near,Near.Direction,EShootRole::Explorer,3,.3,110,.85,Out));
+                                                                                                                                                                           ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(29,165): warning C4305: ????????: ????double??????float??????
+ TestFalse(TEXT("a nearby unreachable sheet cannot become a reattachment shortcut"),AdvanceFreeShoot(Floor,Mask,Reach,{},Near,Near.Direction,EShootRole::Explorer,3,.3,110,.85,Out));
+                                                                                                                                                                    ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(31,156): warning C4305: ????????: ????double??????float??????
+ TestFalse(TEXT("unsupported length hard limit terminates the tip"),AdvanceFreeShoot(Floor,Mask,Reach,{},Near,Near.Direction,EShootRole::Explorer,3,.3,110,.85,Out));
+                                                                                                                                                           ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(31,149): warning C4305: ????????: ????double??????float??????
+ TestFalse(TEXT("unsupported length hard limit terminates the tip"),AdvanceFreeShoot(Floor,Mask,Reach,{},Near,Near.Direction,EShootRole::Explorer,3,.3,110,.85,Out));
+                                                                                                                                                    ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(33,169): warning C4305: ????????: ????double??????float??????
+ TestFalse(TEXT("free growth checks every segment against exclusion volumes"),AdvanceFreeShoot(Floor,Mask,Reach,{Box},Near,Near.Direction,EShootRole::Explorer,4,.3,110,.85,Out));
+                                                                                                                                                                        ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(33,162): warning C4305: ????????: ????double??????float??????
+ TestFalse(TEXT("free growth checks every segment against exclusion volumes"),AdvanceFreeShoot(Floor,Mask,Reach,{Box},Near,Near.Direction,EShootRole::Explorer,4,.3,110,.85,Out));
+                                                                                                                                                                 ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(40,97): warning C4305: ??=??: ????double??????float??????
+ Art->InternodeLength=3;Art->MainLength=820;Art->SideLength=220;Art->TwigLength=95;Art->Meander=.45;Art->DirectionWeight=.055;
+                                                                                                ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(40,122): warning C4305: ??=??: ????double??????float??????
+ Art->InternodeLength=3;Art->MainLength=820;Art->SideLength=220;Art->TwigLength=95;Art->Meander=.45;Art->DirectionWeight=.055;
+                                                                                                                         ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(73,74): error C4456: ??S????????????????????????????
+ for(const auto& B:Around)for(int I=0;I<B.Samples.Num();++I){const auto& S=B.Samples[I];const FVector Radial=FVector(S.Position.X,S.Position.Y,0).GetSafeNormal();
+                                                                         ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAContactGrowthTests.cpp(12,17): note: ??????S????????
+ FSurfaceSample S{FVector(0,0,20),FVector::UpVector,FVector(1,0,.15).GetSafeNormal(),Hit.Cell,false,0,.3f};
+                ^
+[7/14] Compile [x64] VineMeshSurface.cpp [NoUba]
+[8/14] Link [x64] UnrealEditor-LivingVinesRuntime-73235.lib [NoUba]
+  ?????????©V D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesRuntime/UnrealEditor-LivingVinesRuntime-73235.lib ?????? D:/UE5_Projects/JFA/Plugins/LivingVines/Intermediate/Build/Win64/x64/UnrealEditor/Development/LivingVinesRuntime/UnrealEditor-LivingVinesRuntime-73235.exp
+[9/14] Link [x64] UnrealEditor-LivingVinesRuntime-73235.dll [NoUba]
+[10/14] Link [x64] UnrealEditor-LivingVinesEditor-73235.dll [NoUba]
+[11/14] Compile [x64] Module.JFA.cpp [NoUba]
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFACinematicStudyTests.cpp(16,67): warning C4305: ??=??: ????double??????float??????
+  auto Art=NewObject<ULivingVineArtPreset>();Art->DirectionWeight=.06;Art->Meander=.5;
+                                                                  ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAExploringGrowthTests.cpp(13,54): warning C4305: ??=??: ????double??????float??????
+ Art->SideLength=220;Art->TwigLength=95;Art->Meander=.45;Art->DirectionWeight=.055;
+                                                     ^
+D:\UE5_Projects\JFA\Source\JFA\Tests\JFAExploringGrowthTests.cpp(13,79): warning C4305: ??=??: ????double??????float??????
+ Art->SideLength=220;Art->TwigLength=95;Art->Meander=.45;Art->DirectionWeight=.055;
+                                                                              ^
+Total time in Unreal Build Accelerator local executor: 32.55 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 34.58 seconds
+Trace written to file C:\Users\hc1449\AppData\Local\UnrealBuildTool\Trace.uba with size 14.3kb

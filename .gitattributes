@@ -4,6 +4,7 @@
 *.mjs text eol=lf
 *.cpp text eol=lf
 *.h text eol=lf
+*.inl text eol=lf
 *.cs text eol=lf
 *.usf text eol=lf
 *.ush text eol=lf
@@ -16,6 +17,10 @@
 *.mp4 binary
 # Preserve raw execution logs byte-for-byte; code/docs keep text diffs.
 *.log binary
+# Keep measured UE evidence bytes stable across Windows checkouts.
+docs/evidence/ivy-contact/**/*.csv -text
+docs/evidence/ivy-contact/**/*.txt -text
+docs/evidence/ivy-contact/**/comparison.json binary
 *.uasset filter=lfs diff=lfs merge=lfs -text
 *.umap filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text

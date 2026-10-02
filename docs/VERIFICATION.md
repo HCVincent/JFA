@@ -101,3 +101,7 @@ C++消费者若直接包含公开的VineGarden/LivingVineField头，Build.cs除�
 timeline.mjs create生成实际记录；assets生成保存的示例地图/原生Float轨道；reopen与host-reopen检查资产与编辑器GPU跳转；audit、host-audit、package-audit分别真实运行原工程、独立宿主和Cook可执行程序，至少62检查，完整GPU状态、节点/身份/叶片实例零差异，以及8对真实帧固定MAE门槛。捕获输入指纹和保存资产SHA256防止沿用已改变的记录；冷载入必须使用保存的LevelSequence而非只新建瞬态轨道。
 
 重新生成自建示例资产时先保留可恢复副本；不覆盖用户资产。产品源冻结后运行所有整合/回归，再更新四份当前指纹manifest和feature状态，完整node scripts/verify.mjs必须实际输出PASS。GPU出生/展开CSV、原始命令、真实退出码、截图、性能样本和失败历史随阶段证据归档。
+
+## M2 接触与体积返工
+
+按 [返工合同](IVY-CONTACT-REWORK.md) 验证职责、连续离面长度、重力和再接触。同镜头正面/侧面有叶和无叶骨架必须成组归档。旧最大离面距离断言仅是旧模式回归，不能作为新模式美术接受依据。

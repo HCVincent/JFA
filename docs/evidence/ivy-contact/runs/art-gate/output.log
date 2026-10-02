@@ -1,0 +1,8 @@
+file:///D:/UE5_Projects/JFA/scripts/contact-canopy.mjs:36
+ if(!decision.passed)throw Error('Contact art review: '+decision.reason);
+                           ^
+
+Error: Contact art review: Attachment, gravity and local layering improved, but canopy remains uneven and strand-like; reference density and cinematic art target not achieved.
+    at file:///D:/UE5_Projects/JFA/scripts/contact-canopy.mjs:36:28
+
+Node.js v24.18.0

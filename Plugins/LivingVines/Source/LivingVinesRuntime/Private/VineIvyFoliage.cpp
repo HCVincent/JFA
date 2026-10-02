@@ -1,6 +1,27 @@
 #include "VineIvyFoliage.h"
 #include "Math/RotationMatrix.h"
 #include "Math/RandomStream.h"
+float LivingVinesFoliage::CanopyDensity(FVector P,int32 Seed){
+ const float Phase=float(uint32(Seed)%1009)*.137f;
+ // Coherent across neighbouring branches: dense crowns and smaller openings.
+ const float Field=FMath::Sin(P.X*.031f+P.Z*.009f+Phase)*FMath::Cos(P.Z*.023f-P.Y*.017f+Phase*.7f);
+ return FMath::Lerp(.55f,1.65f,FMath::SmoothStep(-.65f,.65f,Field));
+}
+LivingVinesFoliage::FLeafPlacement LivingVinesFoliage::ContactLeaf(FVector P,FVector T,FVector Side,
+ FVector N,int32 Order,float Progress,int32 BranchSeed,int32 LeafSeed,float Scale){
+ FRandomStream Branch(BranchSeed),Leaf(LeafSeed);N.Normalize();T.Normalize();
+ Side=FVector::VectorPlaneProject(Side,N).GetSafeNormal();if(Side.IsNearlyZero())Side=FVector::CrossProduct(T,N).GetSafeNormal();
+ const float Tip=FMath::SmoothStep(.65f,1.f,Progress),Sign=Order%2?1.f:-1.f;
+ const float Phase=Branch.FRandRange(-.5f,.5f);
+ const FVector Out=(Side*Sign*Leaf.FRandRange(.55f,1.1f)+T*Leaf.FRandRange(-.3f,.65f)+N*Leaf.FRandRange(.28f,.95f)).GetSafeNormal();
+ FVector Face=(N*.85+FVector::UpVector*.22+Side*Leaf.FRandRange(-.5f,.5f)+T*Leaf.FRandRange(-.35f,.35f)).GetSafeNormal();
+ FQuat Rot=FRotationMatrix::MakeFromXZ(Out,Face).ToQuat()*FQuat(FVector::ForwardVector,Phase+Leaf.FRandRange(-.55f,.55f));
+ const float Size=Scale*Branch.FRandRange(.8f,1.18f)*Leaf.FRandRange(.72f,1.22f)*FMath::Lerp(1.f,.44f,Tip);
+ FLeafPlacement R;R.Transform=FTransform(Rot,P,FVector(Size,Size*Leaf.FRandRange(.86f,1.1f),Size));
+ R.Terminal=Progress>.9f;R.MatureVariant=Leaf.FRand()<.6f?Branch.RandRange(0,4):Leaf.RandRange(0,4);
+ R.Tint=FMath::Clamp(Branch.FRandRange(.1f,.65f)+.27f*Tip+Leaf.FRandRange(-.12f,.12f),0.f,1.f);
+ return R;
+}
 LivingVinesFoliage::FLeafPlacement LivingVinesFoliage::OrganizedLeaf(
  FVector P,FVector T,FVector Side,FVector N,int32 Order,int32 Depth,float Progress,
  int32 BranchSeed,int32 LeafSeed,float Scale,float Pitch) {

@@ -12,6 +12,8 @@ LivingVines 位于 [Plugins/LivingVines](Plugins/LivingVines/README.md)，提供
 
 ## 新工作流
 
+2026-10-02 新增 [接触与叶群返工](docs/IVY-CONTACT-REWORK.md)：`/Game/Diagnostics/CrazyIvy/LV_ContactIvy` 为原参考支撑对照，`LV_ContactNeutral` 为中性石墙。默认关闭的 `ContactCanopy` 区分贴附轴、承叶侧枝与探索枝，取消新模式按深度整体抬高，加入重力/再接触、转角半径检查和次级承叶枝。实际正面、侧面、无叶图见 [返工审图](docs/evidence/ivy-contact/visual-review.md)。**技术返工不等于影视级美术通过，M2 仍在进行。**
+
 隔离诊断后新增 [多枝梢贴附生长](docs/IVY-EXPLORING-STUDY.md)，开关默认关闭，旧配方保留。原参考场景样段 `/Game/Diagnostics/CrazyIvy/LV_ExploringIvy`；26 真 RHI 测试、32 运行检查和冷重开静态对照通过。当前只完成第三步的第一版，仍缺少自由垂挂/再接触及最终美术效果，不作为 M2 完成。
 
 2026-10-02 的 [资产/场景隔离诊断](docs/IVY-ASSET-ISOLATION.md) 已迁移 Crazy Ivy 原始叶片与清理后的示例关卡，替换为 LivingVines。实图发现并修复导入支撑法线反向，新增局部细分，25 项真实 RHI 测试通过；影视级目标仍未达标。当前诊断图 `/Game/Diagnostics/CrazyIvy/LV_CrazyIvyLivingVinesAdaptive`，原版本与失败证据均保留。

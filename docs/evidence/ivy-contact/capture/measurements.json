@@ -1,0 +1,231 @@
+{
+  "meaning": "Geometric diagnostics, not an art score. Leaf centers are transformed mesh bound centers; signed vertex depths use the nearest local support plane and include alpha-masked carrier vertices. Negative depths are not a count of visibly intersecting leaves. Wind/development are excluded from these CPU measurements.",
+  "layerBandsCm": [
+    0,
+    3,
+    8,
+    16,
+    "more"
+  ],
+  "surfaceTileCm": 25,
+  "fields": [
+    {
+      "seed": 317,
+      "nodes": 2033,
+      "leaves": 1311,
+      "roles": {
+        "attached-axis": 520,
+        "bearing": 1388,
+        "explorer": 125
+      },
+      "attached": 645,
+      "reattachments": 0,
+      "unsupported": {
+        "count": 1388,
+        "min": 0.0,
+        "p10": 3.6179,
+        "median": 20.88827,
+        "p90": 36.10162,
+        "max": 55.0
+      },
+      "stemGap": {
+        "count": 2033,
+        "min": 0.002,
+        "p10": 0.04,
+        "median": 6.08346,
+        "p90": 13.12959,
+        "max": 50.9922
+      },
+      "leafLength": {
+        "count": 1311,
+        "min": 3.83989,
+        "p10": 6.83859,
+        "median": 10.6815,
+        "p90": 14.24231,
+        "max": 17.06558
+      },
+      "leafTint": {
+        "count": 1311,
+        "min": 0.0038,
+        "p10": 0.18659,
+        "median": 0.42172,
+        "p90": 0.66918,
+        "max": 0.92303
+      },
+      "leafDepth": {
+        "count": 1311,
+        "min": 0.60411,
+        "p10": 2.63154,
+        "median": 8.42656,
+        "p90": 15.86164,
+        "max": 36.8294
+      },
+      "layers": {
+        "3-8": 427,
+        "0-3": 192,
+        "8-16": 569,
+        "16+": 123
+      },
+      "occupiedSurfaceTiles": 263,
+      "tilesWithMultipleDepthBands": 165,
+      "tilesWithThreeDepthBands": 73,
+      "attachmentErrorMax": 3e-05,
+      "leafVerticesBelowSupportPlane": 355
+    },
+    {
+      "seed": 911,
+      "nodes": 6097,
+      "leaves": 2953,
+      "roles": {
+        "attached-axis": 2266,
+        "explorer": 625,
+        "bearing": 3206
+      },
+      "attached": 3114,
+      "reattachments": 28,
+      "unsupported": {
+        "count": 2983,
+        "min": 0.0,
+        "p10": 3.92276,
+        "median": 25.09457,
+        "p90": 45.72644,
+        "max": 55.0
+      },
+      "stemGap": {
+        "count": 6097,
+        "min": 0.002,
+        "p10": 0.04,
+        "median": 0.05,
+        "p90": 17.69666,
+        "max": 48.83503
+      },
+      "leafLength": {
+        "count": 2953,
+        "min": 3.42601,
+        "p10": 6.88857,
+        "median": 10.54268,
+        "p90": 13.89302,
+        "max": 17.0234
+      },
+      "leafTint": {
+        "count": 2953,
+        "min": 0.0,
+        "p10": 0.17506,
+        "median": 0.4259,
+        "p90": 0.66521,
+        "max": 0.97524
+      },
+      "leafDepth": {
+        "count": 2953,
+        "min": -2.12626,
+        "p10": 2.51262,
+        "median": 6.79383,
+        "p90": 20.94979,
+        "max": 44.05832
+      },
+      "layers": {
+        "3-8": 1092,
+        "0-3": 489,
+        "inside": 8,
+        "8-16": 738,
+        "16+": 626
+      },
+      "occupiedSurfaceTiles": 353,
+      "tilesWithMultipleDepthBands": 273,
+      "tilesWithThreeDepthBands": 160,
+      "attachmentErrorMax": 2e-05,
+      "leafVerticesBelowSupportPlane": 743
+    },
+    {
+      "seed": 2027,
+      "nodes": 2033,
+      "leaves": 1278,
+      "roles": {
+        "attached-axis": 491,
+        "bearing": 1458,
+        "explorer": 84
+      },
+      "attached": 818,
+      "reattachments": 60,
+      "unsupported": {
+        "count": 1215,
+        "min": 0.0,
+        "p10": 3.58805,
+        "median": 21.17335,
+        "p90": 40.42136,
+        "max": 55.0
+      },
+      "stemGap": {
+        "count": 2033,
+        "min": 0.002,
+        "p10": 0.04,
+        "median": 1.83456,
+        "p90": 8.67847,
+        "max": 20.88553
+      },
+      "leafLength": {
+        "count": 1278,
+        "min": 3.35032,
+        "p10": 6.6963,
+        "median": 10.39474,
+        "p90": 14.09849,
+        "max": 17.15146
+      },
+      "leafTint": {
+        "count": 1278,
+        "min": 0.00383,
+        "p10": 0.15319,
+        "median": 0.40106,
+        "p90": 0.66083,
+        "max": 0.96048
+      },
+      "leafDepth": {
+        "count": 1278,
+        "min": 0.15277,
+        "p10": 2.22962,
+        "median": 5.43666,
+        "p90": 11.97474,
+        "max": 25.81024
+      },
+      "layers": {
+        "3-8": 608,
+        "0-3": 271,
+        "8-16": 362,
+        "16+": 37
+      },
+      "occupiedSurfaceTiles": 235,
+      "tilesWithMultipleDepthBands": 155,
+      "tilesWithThreeDepthBands": 68,
+      "attachmentErrorMax": 3e-05,
+      "leafVerticesBelowSupportPlane": 343
+    }
+  ],
+  "performance": {
+    "context": "whole-frame during offscreen capture, with existing user editor open; not shipping FPS or a budget acceptance",
+    "samples": 2080,
+    "gpuMs": {
+      "count": 2080,
+      "min": 6.9132,
+      "p10": 8.2805,
+      "median": 8.9331,
+      "p90": 9.7927,
+      "max": 26.5126
+    },
+    "gameThreadMs": {
+      "count": 2080,
+      "min": 0.6582,
+      "p10": 1.0915,
+      "median": 1.2332,
+      "p90": 1.3859,
+      "max": 186.013504
+    },
+    "usedLocalBytes": {
+      "count": 2080,
+      "min": 2002862080.0,
+      "p10": 2002993152.0,
+      "median": 2002993152.0,
+      "p90": 2012626944.0,
+      "max": 2022457344.0
+    }
+  }
+}

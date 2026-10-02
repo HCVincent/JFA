@@ -67,6 +67,7 @@ void ALivingVinesAudit::IvyFoliageTick() {
   for(int I=0;I<S.Leaves.Num();++I){auto Key=S.Keys[S.LeafNodes[I]];if(int(Key.X)!=Root)continue;int Node=A->DevelopmentKeys.Find(Key),Leaf=A->LeafNodes.Find(Node);Same&=Node>=0&&Leaf>=0;if(Leaf>=0)Same&=S.Leaves[I].Equals(A->LeafTransforms[Leaf],0);++Count;}
   return Same&&Count>10;};
 #include "LivingVinesAssetIsolation.inl"
+#include "LivingVinesContactAudit.inl"
  if(FParse::Param(FCommandLine::Get(),TEXT("IvyLeafStudy"))){
   if(Frame==10){
    IFileManager::Get().MakeDirectory(*Out,true);
@@ -192,7 +193,7 @@ void ALivingVinesAudit::IvyFoliageTick() {
    if(CanopyBake){TArray<UInstancedStaticMeshComponent*> Parts;A->GetComponents(Parts);for(auto C:Parts)C->SetForcedLodModel(1);}
    for(auto F:StudyFields){Check(F->GeneratedLeaves==F->LeafTransforms.Num()&&F->GeneratedLeaves>100,TEXT("connected canopy assembled by actual PCG"));
     auto S=F->Vines->GetProcMeshSection(0);StudyGeometry+=FString::Printf(TEXT("%s,%d,%d,%d,%d,%d\n"),*F->GetName(),F->Nodes.Num(),F->LeafTransforms.Num(),S?S->ProcIndexBuffer.Num()/3:0,F->GetActiveRootCount(),int(F->ArtPreset->SkeletonMode));F->SetPaused(true);
-    if(F->ArtPreset->OrganizedFoliage&&F->ArtPreset->LeafSeparation>0){
+    if(F->ArtPreset->OrganizedFoliage&&!F->ArtPreset->ContactCanopy&&F->ArtPreset->LeafSeparation>0){
      bool Spaced=F->LeafMeshIndices.Num()==F->LeafTransforms.Num();TArray<FVector4d> Centers;const auto Pool=F->GetLeafMeshes();
      for(int I=0;Spaced&&I<F->LeafTransforms.Num();++I){if(!Pool.IsValidIndex(F->LeafMeshIndices[I])){Spaced=false;break;}
       const auto Bounds=Pool[F->LeafMeshIndices[I]]->GetBounds();const auto& L=F->LeafTransforms[I];
@@ -226,7 +227,7 @@ void ALivingVinesAudit::IvyFoliageTick() {
    FString Asset,Existing;FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeOutput="),Asset);FParse::Value(FCommandLine::Get(),TEXT("CanopyBakeExisting="),Existing);
    auto Stem=LoadObject<UMaterialInterface>(nullptr,TEXT("/LivingVines/Materials/M_LV_NaturalIvyBakedStem.M_LV_NaturalIvyBakedStem"));
    const bool Climbing=FParse::Param(FCommandLine::Get(),TEXT("IvyClimbingStudy"));
-   auto Leaf=LoadObject<UMaterialInterface>(nullptr,Climbing?TEXT("/LivingVines/Materials/M_LV_ClimbingBakedLeaf.M_LV_ClimbingBakedLeaf"):A->ArtPreset->OrganizedFoliage?TEXT("/LivingVines/Materials/M_LV_OrganizedBakedLeaf.M_LV_OrganizedBakedLeaf"):TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
+   auto Leaf=LoadObject<UMaterialInterface>(nullptr,A->ArtPreset->ContactCanopy?TEXT("/LivingVines/Materials/M_LV_ContactBakedLeaf.M_LV_ContactBakedLeaf"):Climbing?TEXT("/LivingVines/Materials/M_LV_ClimbingBakedLeaf.M_LV_ClimbingBakedLeaf"):A->ArtPreset->OrganizedFoliage?TEXT("/LivingVines/Materials/M_LV_OrganizedBakedLeaf.M_LV_OrganizedBakedLeaf"):TEXT("/LivingVines/Materials/M_LV_CanopyBakedLeaf.M_LV_CanopyBakedLeaf"));
    for(auto M:{Stem,Leaf})if(M)M->EnsureIsComplete();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
    IStreamingManager::Get().StreamAllResources(0);FlushRenderingCommands();
    FLivingVineBakeInfo Info;FString Error;UStaticMesh* Mesh=nullptr;
@@ -246,10 +247,12 @@ void ALivingVinesAudit::IvyFoliageTick() {
      JFA::FSurfaceHit H;const FVector P(A->NodeSpheres[I]);
      if(A->Nodes[I].X<0&&A->SurfaceAtlas.ClosestPoint(P,H)){
       ++Spatial;MaxLift=FMath::Max(MaxLift,float(H.Distance));
-      if(H.Distance>14&&V[I].R.GetFloat()>.95&&SpatialTarget<0){SpatialTarget=I;SpatialAnchor=Parent;while(SpatialAnchor>=0&&A->Nodes[SpatialAnchor].X<0)SpatialAnchor=int(A->Nodes[SpatialAnchor].Z);}
+      if(H.Distance>(A->ArtPreset->ContactCanopy?2:14)&&V[I].R.GetFloat()>.95&&SpatialTarget<0){SpatialTarget=I;SpatialAnchor=Parent;while(SpatialAnchor>=0&&A->Nodes[SpatialAnchor].X<0)SpatialAnchor=int(A->Nodes[SpatialAnchor].Z);}
      }
     }
-    Check(Connected&&Spatial>100&&MaxLift>14&&MaxLift<36,TEXT("real connected short shoots occupy bounded 3D volume"));
+    if(A->ArtPreset->ContactCanopy){bool Valid=A->ContactDiagnostics.Num()==A->Nodes.Num();for(auto D:A->ContactDiagnostics)Valid&=D.Z<=A->ArtPreset->MaxUnsupportedLength+.01;
+     Check(Connected&&Spatial>0&&Valid,TEXT("contact shoots retain ancestor connection and bounded unsupported length; not an art verdict"));
+    }else Check(Connected&&Spatial>100&&MaxLift>14&&MaxLift<36,TEXT("legacy lifted-shoot geometry regression only, not canopy art acceptance"));
     Check(SpatialTarget>=0&&SpatialAnchor>=0,TEXT("mature free shoot and attached ancestor selected from GPU state"));
     Check(A->GetLeafMeshes().Num()==6,TEXT("six actual silhouettes available to PCG and recording"));
     if(SpatialTarget>=0){FVector P=A->GetActorTransform().TransformPosition(FVector(A->NodeSpheres[SpatialTarget])),Hit;

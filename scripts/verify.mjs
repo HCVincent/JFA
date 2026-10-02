@@ -11,6 +11,7 @@ try {
   const count=await validateState(await readJson(path.join(root,'feature_list.json')),root);
   for(const file of ['scripts/lib/harness.mjs','scripts/ue.mjs','scripts/verify.mjs','scripts/harness.test.mjs','scripts/plugin.mjs','scripts/support.mjs','scripts/art-direction.mjs','scripts/plant-quality.mjs','scripts/static-bake.mjs','scripts/timeline.mjs','scripts/cinematic-baseline.mjs','scripts/cinematic-study.mjs','scripts/natural-skeleton.mjs','scripts/ivy-foliage.mjs','scripts/archive_ivy_foliage.mjs']) await runLogged('syntax',process.execPath,['--check',file]);
   await runLogged('harness-tests',process.execPath,['--test','scripts/harness.test.mjs','scripts/ivy-visual-gate.test.mjs']);
+  for(const file of ['scripts/contact-canopy.mjs','scripts/leaf-study.mjs','scripts/archive_contact.mjs'])await runLogged('syntax',process.execPath,['--check',file]);
   console.log('PASS harness: '+count+' features. This is NOT product acceptance.');
   if(!args.includes('--harness')) {
    await ue('build'); await ue('test'); await ue('input-audit'); await ue('reopen'); await ue('art-input'); await ue('art-reopen'); await ue('cinema-input'); await ue('cinema-reopen'); await ue('recovery-input'); await ue('surface-input'); await ue('root-input'); await ue('surface-reopen');
@@ -20,6 +21,8 @@ try {
    await runLogged('plant-quality-acceptance',process.execPath,['scripts/plant-quality.mjs','verify']);
    await runLogged('static-bake-acceptance',process.execPath,['scripts/static-bake.mjs','verify']);
    await runLogged('timeline-acceptance',process.execPath,['scripts/timeline.mjs','verify']);
+   await runLogged('ivy-foliage-acceptance',process.execPath,['scripts/ivy-foliage.mjs','verify']);
+   await runLogged('ivy-contact-acceptance',process.execPath,['scripts/contact-canopy.mjs','verify']);
    const c=await readJson(path.join(root,'harness.config.json'));
    await validateAcceptance(await readJson(path.join(root,c.acceptance)));
    await validateAcceptance(await readJson(path.join(root,'docs/evidence/art-acceptance.json')));
