@@ -22,3 +22,11 @@
 最新状态索引：.harness/contact-build.json、contact-tests.json、contact-capture.json、contact-study-whole-audit.json、contact-study-bake-reopen.json；叶片旧模式为leaf-study-whole-audit.json。最后一组控制日志为.harness/contact-final-*-root.log。所有当前指纹相同。D盘曾紧张并导致证据复制失败，压缩旧生成PDB后重试成功；最后观测可用约31GB，无需删除证据。
 
 归档：node scripts/archive_contact.mjs。验收：node scripts/contact-canopy.mjs verify；当前应在技术核验后因明确美术拒绝退出1。不得将该失败改成PASS或篡改visual-decision.json批准。
+
+## 2026-10-02 — Git LFS 发布修复补充
+
+用户明确批准应用迁移并上传codex/natural-ivy。当前分支17个未发布提交的UE资产、图片和视频改用Git LFS；源码/资源实际内容不变。原c2c4877历史保留本地分支codex/natural-ivy-before-lfs-20261002，SHA映射见docs/evidence/git-lfs-commit-map.csv。既有未提交产品工作保持原位且未加入本次提交；M2/feat-025继续in-progress，美术拒绝不变。
+
+迁移/上传证据及最终远端核对以docs/evidence/git-lfs-push-repair.md为准；本机备份、字节校验、原换行日志、推送输出在.harness/push-repair-20261002。原证据中的旧SHA可用备份分支定位。后续正常git add/commit/push即可使用LFS；新克隆需安装/拉取LFS，不能把指针文本当成UE资源。不推送原历史备份分支或旧标签来重传超限二进制历史。产品下一步仍按上文接触/叶群返工执行。
+
+实际首次迁移发布exit0；远端codex/natural-ivy与本地迁移头3c7ef0d一致，1458/1458对象可下载且独立材质读回SHA256一致。分支已跟踪origin/codex/natural-ivy；同分支后续发布本次文档检查点。下一轮无需重复迁移；既有未提交返工仍待其自身真实产品验证，不以此次Git发布当作产品完成。
